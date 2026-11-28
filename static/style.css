@@ -213,3 +213,13 @@ code,pre{overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
 .proform summary{font-size:17px}
 .pfix{align-self:flex-start;background:none;border:0;padding:6px 0 0;min-height:32px;color:var(--soft);font:600 13px Inter,sans-serif;text-decoration:underline;cursor:pointer;text-align:left}
 .byline{border-top:1px solid var(--line);padding-top:12px;margin-top:24px}
+.chips button.chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:600 14px Inter,sans-serif;background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}
+.chips button.chip.on,.chips button.chip:hover{background:var(--court);color:#fff;border-color:var(--court)}
+.card.actu{display:flex;flex-direction:column;gap:6px}
+.card.actu:hover{transform:none}
+.card.actu h3 a{color:var(--ink);text-decoration:none}
+.card.actu h3 a::after{content:"";position:absolute;inset:0}
+.card.actu{position:relative}
+.card.actu .src{margin-top:auto;font-size:13px;font-weight:700;color:var(--court)}
+.card.actu[hidden]{display:none}
+.page .small{font-size:14px;color:var(--soft)}

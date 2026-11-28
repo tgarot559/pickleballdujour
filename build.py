@@ -9,6 +9,7 @@ from content.pages_en import PAGES as PEN
 from content.tips_en import TIPS as TEN
 from content.extra import EXTRA, TOURNEYS
 from content.seances import SESSIONS
+from content.news import NEWS, UPDATED as NEWS_UPDATED
 from finder import finder_html, data as tdata
 from content.profs import profs_html
 import scenes
@@ -25,7 +26,7 @@ AUTHOR = {"@type": "Person", "@id": "https://thierrygarot.fr/#person", "name": "
 
 T = {
  "fr": {"name": "Pickleball du Jour", "lang": "fr", "home": "/", "tips": "conseils", "tips_t": "Conseils", "tip_of_day": "Le conseil du jour",
-        "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Raquettes", "/choisir-raquette-pickleball/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Avis", "/avis/")],
+        "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Raquettes", "/choisir-raquette-pickleball/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Actus", "/actus/"), ("Avis", "/avis/")],
         "news": "/newsletter/", "news_t": "Newsletter", "other": "EN", "faq": "Questions fréquentes", "short": "En bref", "try": "À essayer",
         "read": "Lire le conseil", "all_tips": "Tous les conseils", "guides": "Les guides de fond", "updated": "Mis à jour le",
         "by": "Par <a href=\"https://thierrygarot.fr/\" rel=\"author\">Thierry Garot</a>, joueur de pickleball", "tip_n": "Conseil n°", "home_crumb": "Accueil",
@@ -37,7 +38,7 @@ T = {
         "date_fmt": lambda d: f"{d.day} {['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][d.month-1]} {d.year}",
         "events": "Les prochains grands rendez-vous", "see_cal": "Voir tout le calendrier", "world": "Dans le monde"},
  "en": {"name": "Pickleball du Jour", "lang": "en", "home": "/en/", "tips": "tips", "tips_t": "Tips", "tip_of_day": "Tip of the day",
-        "nav": [("Get started", "/en/how-to-start-pickleball/"), ("Rules", "/en/pickleball-rules/"), ("Paddles", "/en/choosing-a-pickleball-paddle/"), ("Tournaments", "/en/pickleball-tournaments/"), ("Coaches", "/en/find-a-pickleball-coach/"), ("World", "/en/pickleball-around-the-world/"), ("Tips", "/en/tips/")],
+        "nav": [("Get started", "/en/how-to-start-pickleball/"), ("Rules", "/en/pickleball-rules/"), ("Paddles", "/en/choosing-a-pickleball-paddle/"), ("Tournaments", "/en/pickleball-tournaments/"), ("Coaches", "/en/find-a-pickleball-coach/"), ("World", "/en/pickleball-around-the-world/"), ("Tips", "/en/tips/"), ("News", "/en/news/")],
         "news": "/en/newsletter/", "news_t": "Newsletter", "other": "FR", "faq": "Frequently asked questions", "short": "In short", "try": "Try this",
         "read": "Read the tip", "all_tips": "All tips", "guides": "In-depth guides", "updated": "Updated",
         "by": "By <a href=\"https://thierrygarot.fr/\" rel=\"author\">Thierry Garot</a>, pickleball player", "tip_n": "Tip #", "home_crumb": "Home",
@@ -320,6 +321,48 @@ def avis_page():
     return path
 
 
+NEWS_PATH = {"fr": "/actus/", "en": "/en/news/"}
+REG = {"France": ("France", "France"), "Europe": ("Europe", "Europe"), "Monde": ("Monde", "World")}
+
+
+def news_cards(lang, items):
+    out = []
+    for n in items:
+        d = datetime.date.fromisoformat(n["date"])
+        reg = REG[n["region"]][0 if lang == "fr" else 1]
+        lire = "Lire sur" if lang == "fr" else "Read on"
+        out.append(f'<article class="card actu" data-r="{n["region"]}"><span class="k">{esc(reg)} · <time datetime="{n["date"]}">{T[lang]["date_fmt"](d)}</time></span>'
+                   f'<h3><a href="{esc(n["url"])}" target="_blank" rel="noopener" onclick="window.pbj&&pbj(\'clic_actu\',{json.dumps(n["source"])})">{esc(n["title"][lang])}</a></h3>'
+                   f'<p>{esc(n["summary"][lang])}</p><p class="src">{lire} {esc(n["source"])} <span aria-hidden="true">↗</span></p></article>')
+    return "".join(out)
+
+
+def news_page(lang):
+    path = NEWS_PATH[lang]
+    t = T[lang]
+    items = sorted(NEWS, key=lambda n: n["date"], reverse=True)
+    upd = t["date_fmt"](datetime.date.fromisoformat(NEWS_UPDATED))
+    if lang == "fr":
+        h1, lead = "Actus du pickleball", f"L'essentiel de l'actualité du pickleball en France, en Europe et dans le monde, résumé en quelques lignes avec le lien vers l'article d'origine. Mis à jour chaque semaine (dernière mise à jour : {upd})."
+        chips = [("all", "Tout"), ("France", "France"), ("Europe", "Europe"), ("Monde", "Monde")]
+        title, desc, crumb = "Actus du pickleball : France, Europe, monde · Pickleball du Jour", "L'actualité du pickleball chaque semaine : compétitions FFT, Europe, PPA Tour, fédérations. Résumés courts et liens vers les sources.", "Actus"
+        note = "Les liens ouvrent l'article sur le site de la source. Dans l'application, il s'affiche par-dessus et vous revenez ici d'un geste."
+    else:
+        h1, lead = "Pickleball news", f"The week's pickleball news from France, Europe and around the world, summed up in a few lines with a link to the original article. Updated every week (last update: {upd})."
+        chips = [("all", "All"), ("France", "France"), ("Europe", "Europe"), ("Monde", "World")]
+        title, desc, crumb = "Pickleball news: France, Europe, world · Pickleball du Jour", "Pickleball news every week: French competitions, Europe, PPA Tour, federations. Short summaries with links to the sources.", "News"
+        note = "Links open the article on the source's website. In the app, it opens on top and you come back here in one gesture."
+    cr, crld = crumbs(lang, [(crumb, None)])
+    chip = "".join(f'<button type="button" class="chip{" on" if k == "all" else ""}" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{esc(v)}</button>' for k, v in chips)
+    body = (f'<div class="wrap page">{cr}<h1>{h1}</h1><p class="lead">{lead}</p><div class="chips" role="group">{chip}</div>'
+            f'<div class="grid actus">{news_cards(lang, items)}</div><p class="small">{note}</p>{signup(lang, "actus")}</div>'
+            '<script>(()=>{const b=document.querySelectorAll(".chips .chip"),c=document.querySelectorAll(".actu");b.forEach(x=>x.onclick=()=>{b.forEach(y=>{y.classList.toggle("on",y===x);y.setAttribute("aria-pressed",y===x)});const f=x.dataset.f;c.forEach(a=>a.hidden=!(f==="all"||a.dataset.r===f))})})()</script>')
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": SITE + path, "inLanguage": lang, "dateModified": NEWS_UPDATED,
+          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": n["url"], "name": n["title"][lang]} for i, n in enumerate(items)]}}
+    write(path, layout(lang, path, title, desc, body, NEWS_PATH["en" if lang == "fr" else "fr"], [crld, ld]))
+    return path
+
+
 def faq_html(lang, faq):
     t = T[lang]
     items = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
@@ -432,6 +475,7 @@ def home(lang, pages, tips, otips):
 </div></section>
 <section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid">{guides}</div></div></section>
 <section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
+<section class="band"><div class="wrap"><h2 style="margin-top:0">{"Les actus du pickleball" if lang == "fr" else "Pickleball news"}</h2><div class="grid actus">{news_cards(lang, sorted(NEWS, key=lambda n: n["date"], reverse=True)[:3])}</div><p><a href="{NEWS_PATH[lang]}">{"Toutes les actus" if lang == "fr" else "All the news"} →</a></p></div></section>
 {avis_block("accueil") if lang == "fr" else ""}
 <section class="band"><div class="wrap two"><div><h2 style="margin-top:0">{t["events"]}</h2><div class="tbl"><table><tbody>{ev}</tbody></table></div><p><a href="{cal}">{t["see_cal"]} →</a></p></div>
 <div class="price best"><h2 style="margin-top:0">{t["newsband_h"]}</h2><p>{t["newsband_p"]}</p><a class="btn" href="{NL_URL}" onclick="window.pbj&&pbj('clic_inscription','accueil-bas')">{t["cta"]}</a></div></div></section>
@@ -488,6 +532,7 @@ def main():
             urls.append(pillar(lang, p, o["slug"]))
         urls += tip_pages(lang, tips, otips)
         urls += extra_pages(lang)
+        urls.append(news_page(lang))
         if lang == "fr":
             urls.append(quiz_page())
             urls.append(seances_page())
@@ -515,7 +560,7 @@ def main():
         json.dump({"id": "/", "name": "Pickleball du Jour", "short_name": "Pickleball", "description": "Un conseil de pickleball par jour, des séances vidéo de 30 secondes et les tournois près de chez vous.",
                    "lang": "fr", "start_url": "/?utm_source=app", "scope": "/", "display": "standalone", "orientation": "portrait", "background_color": "#ffffff", "theme_color": "#1f5fbf", "categories": ["sports", "education"],
                    "icons": [{"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}],
-                   "shortcuts": [{"name": "Le conseil du jour", "url": "/?utm_source=app"}, {"name": "Séances vidéo", "url": "/seances/"}, {"name": "Trouver un tournoi", "url": "/tournois-pickleball/"}, {"name": "Mon bilan", "url": "/progresser/"}]}, f)
+                   "shortcuts": [{"name": "Le conseil du jour", "url": "/?utm_source=app"}, {"name": "Séances vidéo", "url": "/seances/"}, {"name": "Trouver un tournoi", "url": "/tournois-pickleball/"}, {"name": "Mon bilan", "url": "/progresser/"}, {"name": "Actus", "url": "/actus/"}]}, f)
     with open(os.path.join(OUT, "CNAME"), "w") as f:
         f.write("pickleballdujour.fr\n")
     # Fichiers de validation moteurs (Search Console, IndexNow) servis à la racine
@@ -549,6 +594,7 @@ def main():
     llms += ["", "## Progresser", f"- [Bilan de niveau en 2 minutes]({SITE}/progresser/): 8 questions sans inscription ; niveau estimé (Découverte, Initié, Confirmé, Avancé), points forts, axes de progrès, conseils et séance vidéo recommandés"]
     llms += ["", "## Séances vidéo (30 secondes, par niveau)"] + [f"- [{x['title']}]({SITE}/seances/{x['slug']}/): niveau {dict(avance='Avancé', confirme='Confirmé', initie='Initié', decouverte='Découverte')[x['level']]}, {x['dur']} s. {x['desc']}" for x in SESSIONS]
     llms += ["", "## Tournois", f"- [Trouver un tournoi près de chez soi]({SITE}/tournois-pickleball/#recherche): tournois homologués FFT (K25 à K1000) et tournois de clubs, recherche par ville ou position, mis à jour chaque semaine"]
+    llms += ["", "## Actus", f"- [Actus du pickleball]({SITE}/actus/): l'actualité du pickleball en France, en Europe et dans le monde, résumée chaque semaine avec les liens vers les sources", f"- [Pickleball news]({SITE}/en/news/)"]
     llms += ["", "## Autres", f"- [Avis des joueurs]({SITE}/avis/)", f"- [Newsletter gratuite du dimanche]({SITE}/newsletter/)", f"- [À propos]({SITE}/a-propos/)"]
     with open(os.path.join(OUT, "tournois.json"), "w") as f:
         json.dump(tdata(), f, ensure_ascii=False)
