@@ -223,3 +223,11 @@ code,pre{overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
 .card.actu .src{margin-top:auto;font-size:13px;font-weight:700;color:var(--court)}
 .card.actu[hidden]{display:none}
 .page .small{font-size:14px;color:var(--soft)}
+#map{height:min(70vh,560px);border-radius:16px;border:1px solid var(--line);z-index:0;background:#dfe7f1}
+.mapbar{flex-wrap:wrap;gap:8px}
+.mapchips .mchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 14px Inter,sans-serif;background:var(--card);cursor:pointer;min-height:36px}
+.mapchips .mchip input{margin:0}
+.mapchips .mchip i{width:12px;height:12px;border-radius:50%;border:2px solid #0f1c2e;display:inline-block}
+.mk-t i{background:#d6f03f}.mk-c i{background:#1f5fbf}.mk-p i{background:#e8590c}
+.leaflet-popup-content{font:14px/1.4 Inter,sans-serif}.leaflet-popup-content .mx{color:#55657c;font-size:13px}
+.maplink{margin:.4em 0 1.6em}

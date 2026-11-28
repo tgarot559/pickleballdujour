@@ -13,6 +13,7 @@ from content.news import NEWS, UPDATED as NEWS_UPDATED
 from finder import finder_html, data as tdata
 from content.profs import profs_html
 import scenes
+from mapview import map_html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "docs")
@@ -26,7 +27,7 @@ AUTHOR = {"@type": "Person", "@id": "https://thierrygarot.fr/#person", "name": "
 
 T = {
  "fr": {"name": "Pickleball du Jour", "lang": "fr", "home": "/", "tips": "conseils", "tips_t": "Conseils", "tip_of_day": "Le conseil du jour",
-        "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Raquettes", "/choisir-raquette-pickleball/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Actus", "/actus/"), ("Avis", "/avis/")],
+        "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Raquettes", "/choisir-raquette-pickleball/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Carte", "/carte/"), ("Actus", "/actus/"), ("Avis", "/avis/")],
         "news": "/newsletter/", "news_t": "Newsletter", "other": "EN", "faq": "Questions fréquentes", "short": "En bref", "try": "À essayer",
         "read": "Lire le conseil", "all_tips": "Tous les conseils", "guides": "Les guides de fond", "updated": "Mis à jour le",
         "by": "Par <a href=\"https://thierrygarot.fr/\" rel=\"author\">Thierry Garot</a>, joueur de pickleball", "tip_n": "Conseil n°", "home_crumb": "Accueil",
@@ -38,7 +39,7 @@ T = {
         "date_fmt": lambda d: f"{d.day} {['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][d.month-1]} {d.year}",
         "events": "Les prochains grands rendez-vous", "see_cal": "Voir tout le calendrier", "world": "Dans le monde"},
  "en": {"name": "Pickleball du Jour", "lang": "en", "home": "/en/", "tips": "tips", "tips_t": "Tips", "tip_of_day": "Tip of the day",
-        "nav": [("Get started", "/en/how-to-start-pickleball/"), ("Rules", "/en/pickleball-rules/"), ("Paddles", "/en/choosing-a-pickleball-paddle/"), ("Tournaments", "/en/pickleball-tournaments/"), ("Coaches", "/en/find-a-pickleball-coach/"), ("World", "/en/pickleball-around-the-world/"), ("Tips", "/en/tips/"), ("News", "/en/news/")],
+        "nav": [("Get started", "/en/how-to-start-pickleball/"), ("Rules", "/en/pickleball-rules/"), ("Paddles", "/en/choosing-a-pickleball-paddle/"), ("Tournaments", "/en/pickleball-tournaments/"), ("Coaches", "/en/find-a-pickleball-coach/"), ("World", "/en/pickleball-around-the-world/"), ("Map", "/en/map/"), ("Tips", "/en/tips/"), ("News", "/en/news/")],
         "news": "/en/newsletter/", "news_t": "Newsletter", "other": "FR", "faq": "Frequently asked questions", "short": "In short", "try": "Try this",
         "read": "Read the tip", "all_tips": "All tips", "guides": "In-depth guides", "updated": "Updated",
         "by": "By <a href=\"https://thierrygarot.fr/\" rel=\"author\">Thierry Garot</a>, pickleball player", "tip_n": "Tip #", "home_crumb": "Home",
@@ -181,7 +182,7 @@ def crumbs(lang, items):
 
 
 def fill(body, lang):
-    body = body.replace("{{FINDER}}", finder_html(lang)).replace("{{PROFS}}", profs_html(lang, STATS_API))
+    body = body.replace("{{FINDER}}", finder_html(lang) + maplink(lang)).replace("{{PROFS}}", profs_html(lang, STATS_API) + maplink(lang))
     return body.replace("{{COURT}}", court_svg(lang)).replace("{{PADDLE}}", paddle_svg(lang)).replace("{{SERVE}}", serve_svg(lang))
 
 
@@ -318,6 +319,29 @@ def avis_page():
     cr, crld = crumbs("fr", [("Avis", None)])
     body = f'<div class="wrap page">{cr}<h1>Les avis des joueurs</h1><p class="lead">Ce que les joueurs pensent de Pickleball du Jour : conseils, séances, bilan, tournois. Vous aussi, dites-nous ce qui vous aide et ce qui manque.</p></div>' + avis_block("page-avis", True)
     write(path, layout("fr", path, "Avis des joueurs sur Pickleball du Jour", "Les avis des joueurs sur Pickleball du Jour, relus avant publication, et le formulaire pour donner le vôtre.", body, "/en/", [crld]))
+    return path
+
+
+MAP_PATH = {"fr": "/carte/", "en": "/en/map/"}
+
+
+def maplink(lang):
+    return (f'<p class="maplink"><a class="btn ghost" href="{MAP_PATH[lang]}">🗺 ' + ("Voir les tournois, clubs et profs sur la carte" if lang == "fr" else "See tournaments, clubs and coaches on the map") + '</a></p>')
+
+
+def map_page(lang):
+    path = MAP_PATH[lang]
+    if lang == "fr":
+        h1, lead = "La carte du pickleball en France", "Les tournois à venir, les clubs où jouer et les cours ou profs, sur une seule carte. Touchez un point pour voir les dates et le lien vers la fiche. Votre position reste sur votre téléphone : elle n'est ni envoyée ni enregistrée."
+        title, desc, crumb = "Carte du pickleball en France : tournois, clubs, profs · Pickleball du Jour", "Carte interactive du pickleball en France : tournois homologués à venir, clubs et cours de pickleball près de chez vous.", "Carte"
+        more = f'<p>Pour une liste triée par distance, voir <a href="/tournois-pickleball/#recherche">trouver un tournoi</a> et <a href="/prof-de-pickleball/">trouver un prof</a>. Votre club n\'apparaît pas ? <a href="/prof-de-pickleball/#inscription">Ajoutez votre fiche</a>.</p>'
+    else:
+        h1, lead = "The pickleball map of France", "Upcoming tournaments, clubs to play at, and lessons or coaches, on one map. Tap a dot to see dates and a link to the listing. Your location stays on your phone: it is never sent or stored."
+        title, desc, crumb = "Pickleball map of France: tournaments, clubs, coaches · Pickleball du Jour", "Interactive map of pickleball in France: upcoming sanctioned tournaments, clubs and lessons near you.", "Map"
+        more = '<p>For a list sorted by distance, see <a href="/en/pickleball-tournaments/#recherche">find a tournament</a> and <a href="/en/find-a-pickleball-coach/">find a coach</a>.</p>'
+    cr, crld = crumbs(lang, [(crumb, None)])
+    body = f'<div class="wrap page">{cr}<h1>{h1}</h1><p class="lead">{lead}</p>{map_html(lang, STATS_API)}{more}</div>'
+    write(path, layout(lang, path, title, desc, body, MAP_PATH["en" if lang == "fr" else "fr"], [crld]))
     return path
 
 
@@ -533,6 +557,7 @@ def main():
         urls += tip_pages(lang, tips, otips)
         urls += extra_pages(lang)
         urls.append(news_page(lang))
+        urls.append(map_page(lang))
         if lang == "fr":
             urls.append(quiz_page())
             urls.append(seances_page())
@@ -554,13 +579,15 @@ def main():
     shutil.copytree(os.path.join(ROOT, "static", "fonts"), os.path.join(OUT, "fonts"), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(ROOT, "static", "seances")):
         shutil.copytree(os.path.join(ROOT, "static", "seances"), os.path.join(OUT, "seances"), dirs_exist_ok=True)
+    if os.path.isdir(os.path.join(ROOT, "static", "vendor")):
+        shutil.copytree(os.path.join(ROOT, "static", "vendor"), os.path.join(OUT, "vendor"), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(ROOT, "static", "livret")):
         shutil.copytree(os.path.join(ROOT, "static", "livret"), os.path.join(OUT, "livret"))
     with open(os.path.join(OUT, "manifest.webmanifest"), "w") as f:
         json.dump({"id": "/", "name": "Pickleball du Jour", "short_name": "Pickleball", "description": "Un conseil de pickleball par jour, des séances vidéo de 30 secondes et les tournois près de chez vous.",
                    "lang": "fr", "start_url": "/?utm_source=app", "scope": "/", "display": "standalone", "orientation": "portrait", "background_color": "#ffffff", "theme_color": "#1f5fbf", "categories": ["sports", "education"],
                    "icons": [{"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}],
-                   "shortcuts": [{"name": "Le conseil du jour", "url": "/?utm_source=app"}, {"name": "Séances vidéo", "url": "/seances/"}, {"name": "Trouver un tournoi", "url": "/tournois-pickleball/"}, {"name": "Mon bilan", "url": "/progresser/"}, {"name": "Actus", "url": "/actus/"}]}, f)
+                   "shortcuts": [{"name": "Le conseil du jour", "url": "/?utm_source=app"}, {"name": "Séances vidéo", "url": "/seances/"}, {"name": "Trouver un tournoi", "url": "/tournois-pickleball/"}, {"name": "Mon bilan", "url": "/progresser/"}, {"name": "Carte", "url": "/carte/"}, {"name": "Actus", "url": "/actus/"}]}, f)
     with open(os.path.join(OUT, "CNAME"), "w") as f:
         f.write("pickleballdujour.fr\n")
     # Fichiers de validation moteurs (Search Console, IndexNow) servis à la racine
@@ -594,6 +621,7 @@ def main():
     llms += ["", "## Progresser", f"- [Bilan de niveau en 2 minutes]({SITE}/progresser/): 8 questions sans inscription ; niveau estimé (Découverte, Initié, Confirmé, Avancé), points forts, axes de progrès, conseils et séance vidéo recommandés"]
     llms += ["", "## Séances vidéo (30 secondes, par niveau)"] + [f"- [{x['title']}]({SITE}/seances/{x['slug']}/): niveau {dict(avance='Avancé', confirme='Confirmé', initie='Initié', decouverte='Découverte')[x['level']]}, {x['dur']} s. {x['desc']}" for x in SESSIONS]
     llms += ["", "## Tournois", f"- [Trouver un tournoi près de chez soi]({SITE}/tournois-pickleball/#recherche): tournois homologués FFT (K25 à K1000) et tournois de clubs, recherche par ville ou position, mis à jour chaque semaine"]
+    llms += ["", "## Carte", f"- [Carte du pickleball en France]({SITE}/carte/): tournois à venir, clubs et cours de pickleball sur une carte interactive"]
     llms += ["", "## Actus", f"- [Actus du pickleball]({SITE}/actus/): l'actualité du pickleball en France, en Europe et dans le monde, résumée chaque semaine avec les liens vers les sources", f"- [Pickleball news]({SITE}/en/news/)"]
     llms += ["", "## Autres", f"- [Avis des joueurs]({SITE}/avis/)", f"- [Newsletter gratuite du dimanche]({SITE}/newsletter/)", f"- [À propos]({SITE}/a-propos/)"]
     with open(os.path.join(OUT, "tournois.json"), "w") as f:

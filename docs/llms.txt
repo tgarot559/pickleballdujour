@@ -64,6 +64,9 @@
 ## Tournois
 - [Trouver un tournoi près de chez soi](https://pickleballdujour.fr/tournois-pickleball/#recherche): tournois homologués FFT (K25 à K1000) et tournois de clubs, recherche par ville ou position, mis à jour chaque semaine
 
+## Carte
+- [Carte du pickleball en France](https://pickleballdujour.fr/carte/): tournois à venir, clubs et cours de pickleball sur une carte interactive
+
 ## Actus
 - [Actus du pickleball](https://pickleballdujour.fr/actus/): l'actualité du pickleball en France, en Europe et dans le monde, résumée chaque semaine avec les liens vers les sources
 - [Pickleball news](https://pickleballdujour.fr/en/news/)

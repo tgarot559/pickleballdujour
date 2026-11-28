@@ -1,0 +1,55 @@
+"""Carte du pickleball : tournois à venir, clubs et cours/profs, sur fond OpenStreetMap (Leaflet)."""
+import json
+from finder import data as tourneys
+from content.profs import LIST as PROFS
+
+LEAFLET = "/vendor/leaflet/"
+
+TXT = {
+    "fr": {"t": "Tournois", "c": "Clubs", "p": "Cours et profs", "me": "Autour de moi", "ph": "Ville ou code postal", "go": "Aller",
+           "geo_err": "Position indisponible. Tapez plutôt une ville.", "notfound": "Ville introuvable. Essayez un code postal.",
+           "link": "Voir la fiche", "from": "du", "to": "au", "on": "le", "count": "points sur la carte"},
+    "en": {"t": "Tournaments", "c": "Clubs", "p": "Lessons and coaches", "me": "Near me", "ph": "Town or postcode (France)", "go": "Go",
+           "geo_err": "Location unavailable. Type a town instead.", "notfound": "Town not found. Try a postcode.",
+           "link": "See details", "from": "from", "to": "to", "on": "on", "count": "places on the map"},
+}
+
+
+def points(lang):
+    pts = [dict(k="t", n=e["n"], c=e["c"], d=e["d"], la=e["la"], lo=e["lo"], s=e["s"], e=e["e"], l=e["l"], u=e["u"]) for e in tourneys()]
+    for (n, t, c, d, la, lo, fr, en, u) in PROFS:
+        pts.append(dict(k="p" if t == "cours" else "c", n=n, c=c, d=d, la=la, lo=lo, x=fr if lang == "fr" else en, u=u))
+    return pts
+
+
+def map_html(lang, api):
+    t = TXT[lang]
+    D = json.dumps(points(lang), ensure_ascii=False)
+    loc = "fr-FR" if lang == "fr" else "en-GB"
+    chips = "".join(f'<label class="mchip mk-{k}"><input type="checkbox" data-k="{k}" checked><i></i>{t[k]}</label>' for k in ("t", "c", "p"))
+    return f'''<link rel="stylesheet" href="{LEAFLET}leaflet.css">
+<section class="mapbox"><div class="ffrow mapbar"><form id="mf" class="ffrow" role="search"><label class="sr" for="mq">{t["ph"]}</label><input id="mq" type="search" placeholder="{t["ph"]}" autocomplete="address-level2"><button class="btn" type="submit">{t["go"]}</button></form>
+<button class="btn ghost" id="mme" type="button">◎ {t["me"]}</button></div>
+<div class="chips mapchips">{chips}</div><p class="meta" id="ms" aria-live="polite"></p>
+<div id="map" role="region" aria-label="{t["t"]}, {t["c"]}, {t["p"]}"></div></section>
+<script src="{LEAFLET}leaflet.js"></script>
+<script>(()=>{{const D={D};const T={json.dumps(t, ensure_ascii=False)};const A='{api}';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
+const safe=u=>/^https?:\\/\\//i.test(u||'')?u:'';
+const fd=s=>new Date(s+'T12:00:00').toLocaleDateString('{loc}',{{day:'numeric',month:'short'}});
+const COL={{t:'#d6f03f',c:'#1f5fbf',p:'#e8590c'}};
+if(!window.L){{document.getElementById('map').textContent='';return}}
+const m=L.map('map',{{scrollWheelZoom:false}}).setView([46.6,2.4],5);
+L.tileLayer('https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}}).addTo(m);
+const G={{t:L.layerGroup().addTo(m),c:L.layerGroup().addTo(m),p:L.layerGroup().addTo(m)}};
+function add(e){{const when=e.k==='t'?(e.s===e.e?T.on+' '+fd(e.s):T.from+' '+fd(e.s)+' '+T.to+' '+fd(e.e)):'';
+const u=safe(e.u);const h=`<b>${{esc(e.n)}}</b><br>${{e.k==='t'?esc(e.l)+' · '+when+'<br>':''}}${{esc(e.c)}}${{e.d?' ('+esc(e.d)+')':''}}${{e.x?'<br><span class="mx">'+esc(e.x)+'</span>':''}}${{u?`<br><a href="${{esc(u)}}" target="_blank" rel="nofollow noopener" onclick="window.pbj&&pbj('clic_carte','${{e.k}}')">${{T.link}} ↗</a>`:''}}`;
+L.circleMarker([e.la,e.lo],{{radius:e.k==='t'?8:7,color:'#0f1c2e',weight:2,fillColor:COL[e.k],fillOpacity:.95}}).bindPopup(h).addTo(G[e.k])}}
+D.forEach(add);
+const S=document.getElementById('ms');const cnt=()=>{{let n=0;document.querySelectorAll('.mapchips input').forEach(i=>{{if(i.checked)n+=G[i.dataset.k].getLayers().length}});S.textContent=n+' '+T.count}};cnt();
+document.querySelectorAll('.mapchips input').forEach(i=>i.addEventListener('change',()=>{{i.checked?G[i.dataset.k].addTo(m):m.removeLayer(G[i.dataset.k]);cnt()}}));
+document.getElementById('mf').addEventListener('submit',async ev=>{{ev.preventDefault();const v=document.getElementById('mq').value.trim();if(!v)return;window.pbj&&pbj('recherche_carte',v);
+try{{const j=await fetch('https://api-adresse.data.gouv.fr/search/?type=municipality&limit=1&q='+encodeURIComponent(v)).then(x=>x.json());const f=j.features&&j.features[0];if(!f){{S.textContent=T.notfound;return}}m.setView([f.geometry.coordinates[1],f.geometry.coordinates[0]],9)}}catch(x){{S.textContent=T.notfound}}}});
+document.getElementById('mme').addEventListener('click',()=>{{if(!navigator.geolocation){{S.textContent=T.geo_err;return}}window.pbj&&pbj('autour_de_moi','carte');navigator.geolocation.getCurrentPosition(p=>{{m.setView([p.coords.latitude,p.coords.longitude],9);L.circleMarker([p.coords.latitude,p.coords.longitude],{{radius:6,color:'#fff',weight:3,fillColor:'#0f1c2e',fillOpacity:1}}).addTo(m)}},()=>{{S.textContent=T.geo_err}},{{timeout:8000}})}});
+fetch(A+'/profs/publics').then(x=>{{if(!x.ok)throw 0;return x.json()}}).then(j=>{{(j.profs||[]).forEach(p=>{{if(p.la&&p.lo&&!p.maj)add({{k:'p',n:p.nom,c:p.ville,d:p.dept||'',la:+p.la,lo:+p.lo,x:[p.texte,p.niveaux].filter(Boolean).join(' · '),u:p.url}})}});cnt()}}).catch(()=>{{}});
+}})()</script>'''
