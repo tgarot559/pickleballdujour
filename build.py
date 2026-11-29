@@ -620,7 +620,6 @@ def main():
             f.write(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={NL_URL}"><link rel="canonical" href="{SITE}/newsletter/"><title>Inscription · Pickleball du Jour</title></head><body><script>location.replace("{NL_URL}")</script><p><a href="{NL_URL}">Continuer vers l\'inscription</a></p></body></html>')
     shutil.copytree(os.path.join(ROOT, "static", "img"), os.path.join(OUT, "img"))
     shutil.copytree(os.path.join(ROOT, "static", "fonts"), os.path.join(OUT, "fonts"), dirs_exist_ok=True)
-    shutil.copytree(os.path.join(ROOT, "static", "leaflet"), os.path.join(OUT, "leaflet"), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(ROOT, "static", "seances")):
         shutil.copytree(os.path.join(ROOT, "static", "seances"), os.path.join(OUT, "seances"), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(ROOT, "static", "vendor")):
