@@ -8,6 +8,7 @@ from content.tips_fr import TIPS as TFR
 from content.pages_en import PAGES as PEN
 from content.tips_en import TIPS as TEN
 from content.extra import EXTRA, TOURNEYS
+from content.articles import ARTICLES
 from content.seances import SESSIONS
 from content.news import NEWS, UPDATED as NEWS_UPDATED
 from finder import finder_html, data as tdata
@@ -85,6 +86,9 @@ def tabbar(lang, path):
 
 def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", og_img="/img/og.png"):
     t = T[lang]
+    solo = alt_path is None
+    if solo:
+        alt_path = "/en/" if lang == "fr" else "/"
     url = SITE + path
     alt_url = SITE + alt_path
     nav = "".join(f'<a href="{h}">{esc(n)}</a>' for n, h in t["nav"])
@@ -98,9 +102,7 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="fr" href="{fr_url}">
-<link rel="alternate" hreflang="en" href="{en_url}">
-<link rel="alternate" hreflang="x-default" href="{fr_url}">
+{"" if solo else f'<link rel="alternate" hreflang="fr" href="{fr_url}">\n<link rel="alternate" hreflang="en" href="{en_url}">\n<link rel="alternate" hreflang="x-default" href="{fr_url}">'}
 <meta property="og:type" content="{og_type}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="Pickleball du Jour"><meta property="og:locale" content="{'fr_FR' if lang=='fr' else 'en_GB'}">
 <meta name="theme-color" content="#1f5fbf">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
@@ -524,6 +526,32 @@ document.getElementById('tod-t').textContent=x[2];document.getElementById('tod-s
     return t["home"]
 
 
+def article_pages():
+    """Articles ciblés FR (content/articles.py) : même gabarit que les guides, avec date de publication."""
+    lang, t, out = "fr", T["fr"], []
+    for a in ARTICLES:
+        path = f"/{a['slug']}/"
+        cr, crld = crumbs(lang, [(a["h1"], None)])
+        fq, fqld = faq_html(lang, a["faq"])
+        d = datetime.date.fromisoformat(a["date"])
+        art = {"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"], "inLanguage": lang,
+               "datePublished": a["date"], "dateModified": max(d, TODAY).isoformat() if TODAY >= d else a["date"], "author": AUTHOR,
+               "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "Pickleball du Jour", "url": SITE}, "mainEntityOfPage": SITE + path}
+        rel = "".join(f'<a class="card" href="/{x["slug"]}/"><span class="k">{esc(x["kicker"])}</span><h3>{esc(x["h1"])}</h3></a>' for x in [x for x in ARTICLES if x["slug"] != a["slug"]][:3] + PFR[:6 - min(3, len(ARTICLES) - 1)])
+        body = f'''<div class="wrap page">{cr}<div class="read">
+<h1>{esc(a["h1"])}</h1>
+<div class="answer"><strong>{t["short"]}</strong>{esc(a["answer"])}</div>
+{fill(a["body"], lang)}
+{signup(lang, "article")}
+{fq}
+<p class="meta byline">{esc(a["kicker"])} · {t["updated"]} <time datetime="{a["date"]}">{t["date_fmt"](d)}</time> · {t["by"]}</p>
+</div>
+<h2>{t["guides"]}</h2><div class="grid">{rel}</div></div>'''
+        write(path, layout(lang, path, a["title"] + " | Pickleball du Jour", a["desc"], body, None, [art, crld, fqld], "article"))
+        out.append(path)
+    return out
+
+
 def extra_pages(lang):
     out = []
     for e in EXTRA[lang]:
@@ -575,6 +603,7 @@ def main():
             urls.append(seances_page())
             urls += seance_pages()
             urls.append(avis_page())
+            urls += article_pages()
         rss(lang, tips, otips)
     shutil.copy(os.path.join(ROOT, "static", "style.css"), os.path.join(OUT, "style.css"))
     shutil.copy(os.path.join(ROOT, "static", "widget.js"), os.path.join(OUT, "widget.js"))
@@ -631,6 +660,7 @@ def main():
     llms += [f"- [{p['h1']}]({SITE}/{p['slug']}/): {p['answer']}" for p in PFR]
     llms += ["", "## Guides (EN)"] + [f"- [{p['h1']}]({SITE}/en/{p['slug']}/): {p['answer']}" for p in PEN]
     llms += ["", "## Conseils du jour", f"- [Tous les conseils]({SITE}/conseils/): un conseil pratique publié chaque matin, avec un schéma de terrain et un exercice mesurable", f"- [All tips]({SITE}/en/tips/)"]
+    llms += ["", "## Articles"] + [f"- [{x['h1']}]({SITE}/{x['slug']}/): {x['answer']}" for x in ARTICLES]
     llms += ["", "## Progresser", f"- [Bilan de niveau en 2 minutes]({SITE}/progresser/): 8 questions sans inscription ; niveau estimé (Découverte, Initié, Confirmé, Avancé), points forts, axes de progrès, conseils et séance vidéo recommandés"]
     llms += ["", "## Séances vidéo (30 secondes, par niveau)"] + [f"- [{x['title']}]({SITE}/seances/{x['slug']}/): niveau {dict(avance='Avancé', confirme='Confirmé', initie='Initié', decouverte='Découverte')[x['level']]}, {x['dur']} s. {x['desc']}" for x in SESSIONS]
     llms += ["", "## Tournois", f"- [Trouver un tournoi près de chez soi]({SITE}/tournois-pickleball/#recherche): tournois homologués FFT (K25 à K1000) et tournois de clubs, recherche par ville ou position, mis à jour chaque semaine"]
