@@ -250,6 +250,16 @@ def scene(i, lang):
         o += bounce(4.8, 0.9)
         o += arrow(4.3, CL - 0.3, 3.7, KB + 0.5, "move")
         o += label(1.8, KB + 1.6, ("Décalé côté balle", "Shade to the ball"), lang, 11.5, LIME)
+    elif i == 25:  # stacking : service puis on traverse
+        o += player(1.5, KT - 0.4, OPP, "them", lang)
+        o += player(4.6, -0.6, "", "them", lang)
+        o += player(0.8, CL + 0.6, YOU, "us", lang)
+        o += player(2.6, CL + 0.6, PART, "us", lang)
+        o += arrow(0.9, CL + 0.2, 4.4, 1.3, "ball", -0.06)
+        o += bounce(4.4, 1.3)
+        o += arrow(1.0, CL - 0.3, 4.5, KB + 1.2, "move", 0.08)
+        o += arrow(2.6, CL - 0.3, 1.3, KB + 1.2, "move", -0.08)
+        o += label(4.6, CL - 1.3, ("Vous traversez", "You cross"), lang, 11.5, LIME)
     else:
         return None
     return o
@@ -312,7 +322,7 @@ SPECIAL = {13: balls, 14: grip, 21: weight}
 ORDER = ["service-profond", "retour-et-monter", "troisieme-coup-drop", "raquette-haute", "patience-dink", "communiquer-double",
          "pieds-cuisine", "viser-pieds", "echauffement", "score-annonce", "revers-dink", "lob-prudence", "reset",
          "balles-interieur-exterieur", "grip-continental", "milieu-terrain", "partenaire-ensemble", "speed-up", "vent-exterieur",
-         "mental-point", "ernes", "raquette-legere", "cible-centre", "chaussures", "simple-retour-profond"]
+         "mental-point", "ernes", "raquette-legere", "cible-centre", "chaussures", "simple-retour-profond", "stacking-double"]
 INDEX = {k: n for n, k in enumerate(ORDER)}
 
 FALLBACK = {  # used for new tips without a dedicated drawing, by category
