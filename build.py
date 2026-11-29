@@ -517,9 +517,10 @@ def home(lang, pages, tips, otips):
 <script>{{const D={data};const L=new Date(2026,10,27);const T=new Date();const iso=T.getFullYear()+'-'+String(T.getMonth()+1).padStart(2,'0')+'-'+String(T.getDate()).padStart(2,'0');const n=Math.floor((new Date().setHours(0,0,0,0)-L.getTime())/864e5);const i=D[0][5]===iso?0:((n%D.length)+D.length)%D.length;const x=D[i];document.getElementById('tod-c').textContent=x[1];
 document.getElementById('tod-t').textContent=x[2];document.getElementById('tod-s').textContent=x[3];document.getElementById('tod-a').href=x[0];const im=document.getElementById('tod-img');im.src=x[4];im.alt=x[2];document.getElementById('tod-ia').href=x[0];const dd=new Date().toLocaleDateString('{"fr-FR" if lang == "fr" else "en-GB"}',{{weekday:'long',day:'numeric',month:'long',year:'numeric'}});document.getElementById('tod-d').textContent=dd.charAt(0).toUpperCase()+dd.slice(1);}}</script>'''
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Pickleball du Jour", "url": SITE + t["home"], "inLanguage": lang,
-           "description": t["hero_p"], "publisher": {"@type": "Organization", "name": "Pickleball du Jour", "url": SITE, "founder": AUTHOR}}]
-    title = "Pickleball du Jour · Un conseil de pickleball par jour" if lang == "fr" else "Pickleball du Jour · One pickleball tip a day"
-    write(t["home"], layout(lang, t["home"], title, t["hero_p"], body, "/en/" if lang == "fr" else "/", ld))
+           "description": t["hero_p"], "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "Pickleball du Jour", "url": SITE, "logo": SITE + "/img/icon-512.png", "founder": AUTHOR}}]
+    title = "Pickleball en France : conseils et tournois | Pickleball du Jour" if lang == "fr" else "Pickleball du Jour · One pickleball tip a day"
+    hdesc = "Découvrez le pickleball : règles, raquettes, clubs, tournois, exercices et conseils personnalisés pour débuter et progresser à tous les niveaux." if lang == "fr" else t["hero_p"]
+    write(t["home"], layout(lang, t["home"], title, hdesc, body, "/en/" if lang == "fr" else "/", ld))
     return t["home"]
 
 
