@@ -1,10 +1,18 @@
 """Carte du pickleball : tournois à venir, clubs et cours/profs, sur fond OpenStreetMap (Leaflet)."""
 import json
+import re
+import unicodedata
 from finder import data as tourneys
 from content.profs import LIST as PROFS
 from content.clubs import CLUBS
 
 LEAFLET = "/vendor/leaflet/"
+
+
+def club_id(name, dep):
+    """Identifiant stable d'un club pour le lien direct /carte/?club=<id> (repris dans les e-mails aux clubs)."""
+    t = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-") + "-" + str(dep).lower()
 
 TXT = {
     "fr": {"t": "Tournois", "c": "Clubs", "p": "Cours et profs", "me": "Autour de moi", "ph": "Ville ou code postal", "go": "Aller",
@@ -19,13 +27,13 @@ TXT = {
 def points(lang):
     pts = [dict(k="t", n=e["n"], c=e["c"], d=e["d"], la=e["la"], lo=e["lo"], s=e["s"], e=e["e"], l=e["l"], u=e["u"]) for e in tourneys()]
     for (n, t, c, d, la, lo, fr, en, u) in PROFS:
-        pts.append(dict(k="p" if t == "cours" else "c", n=n, c=c, d=d, la=la, lo=lo, x=fr if lang == "fr" else en, u=u))
+        pts.append(dict(k="p" if t == "cours" else "c", n=n, c=c, d=d, la=la, lo=lo, x=fr if lang == "fr" else en, u=u, i=club_id(n, d)))
     seen = {(d, n.lower()) for (n, t, c, d, *_r) in PROFS}
     for (n, t, c, d, la, lo, fr, en, u, *_src) in CLUBS:
         if (d, n.lower()) in seen:
             continue
         seen.add((d, n.lower()))
-        pts.append(dict(k="p" if t == "cours" else "c", n=n, c=c, d=d, la=la, lo=lo, x=fr if lang == "fr" else en, u=u))
+        pts.append(dict(k="p" if t == "cours" else "c", n=n, c=c, d=d, la=la, lo=lo, x=fr if lang == "fr" else en, u=u, i=club_id(n, d)))
     return pts
 
 
@@ -48,10 +56,11 @@ const COL={{t:'#d6f03f',c:'#1f5fbf',p:'#e8590c'}};
 if(!window.L){{document.getElementById('map').textContent='';return}}
 const m=L.map('map',{{scrollWheelZoom:false}}).setView([46.6,2.4],5);
 L.tileLayer('https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}}).addTo(m);
+const FOC=new URLSearchParams(location.search).get('club');
 const G={{t:L.layerGroup().addTo(m),c:L.layerGroup().addTo(m),p:L.layerGroup().addTo(m)}};
 function add(e){{const when=e.k==='t'?(e.s===e.e?T.on+' '+fd(e.s):T.from+' '+fd(e.s)+' '+T.to+' '+fd(e.e)):'';
 const u=safe(e.u);const h=`<b>${{esc(e.n)}}</b><br>${{e.k==='t'?esc(e.l)+' · '+when+'<br>':''}}${{esc(e.c)}}${{e.d?' ('+esc(e.d)+')':''}}${{e.x?'<br><span class="mx">'+esc(e.x)+'</span>':''}}${{u?`<br><a href="${{esc(u)}}" target="_blank" rel="nofollow noopener" onclick="window.pbj&&pbj('clic_carte','${{e.k}}')">${{T.link}} ↗</a>`:''}}`;
-L.circleMarker([e.la,e.lo],{{radius:e.k==='t'?8:7,color:'#0f1c2e',weight:2,fillColor:COL[e.k],fillOpacity:.95}}).bindPopup(h).addTo(G[e.k])}}
+const mk=L.circleMarker([e.la,e.lo],{{radius:e.k==='t'?8:7,color:'#0f1c2e',weight:2,fillColor:COL[e.k],fillOpacity:.95}}).bindPopup(h).addTo(G[e.k]);if(e.i&&e.i===FOC){{m.setView([e.la,e.lo],13);setTimeout(()=>mk.openPopup(),300)}}}}
 D.forEach(add);
 const S=document.getElementById('ms');const cnt=()=>{{let n=0;document.querySelectorAll('.mapchips input').forEach(i=>{{if(i.checked)n+=G[i.dataset.k].getLayers().length}});S.textContent=n+' '+T.count}};cnt();
 document.querySelectorAll('.mapchips input').forEach(i=>i.addEventListener('change',()=>{{i.checked?G[i.dataset.k].addTo(m):m.removeLayer(G[i.dataset.k]);cnt()}}));
