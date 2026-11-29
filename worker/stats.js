@@ -89,9 +89,9 @@ function device(ua, w) {
   return "Ordinateur";
 }
 
-async function hit(req, env) {
+async function hit(req, env, raw) {
   let b = {};
-  try { b = JSON.parse(await req.text() || "{}"); } catch (e) {}
+  try { b = JSON.parse(raw || "{}"); } catch (e) {}
   const ua = req.headers.get("User-Agent") || "";
   const dev = device(ua, +b.w || 0);
   if (dev === "bot") return;
@@ -201,7 +201,7 @@ export default {
     const url = new URL(req.url), h = cors(req);
     if (req.method === "OPTIONS") return new Response(null, { headers: h });
     if (url.pathname === "/setup") { for (const s of SCHEMA) await env.DB.prepare(s).run(); return json({ ok: true }, h); }
-    if (url.pathname === "/hit" && req.method === "POST") { ctx.waitUntil(hit(req, env).catch(() => {})); return new Response(null, { status: 204, headers: h }); }
+    if (url.pathname === "/hit" && req.method === "POST") { const raw = await req.text().catch(() => ""); ctx.waitUntil(hit(req, env, raw).catch(() => {})); return new Response(null, { status: 204, headers: h }); }
     if (url.pathname === "/push/sub" && req.method === "POST") {
       let b = {}; try { b = JSON.parse(await req.text() || "{}"); } catch (e) {}
       const ep = String(b.endpoint || "");
