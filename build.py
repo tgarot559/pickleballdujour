@@ -473,6 +473,15 @@ def tip_pages(lang, tips, other):
     return paths
 
 
+HERO_AVIS = f'''<a class="heroavis" id="hav" href="/avis/" hidden onclick="window.pbj&&pbj('clic_avis','accueil-haut')"><span class="hst" aria-hidden="true">★</span><span class="hm" id="hav-m"></span><q id="hav-q"></q><span class="hn" id="hav-n"></span></a>
+<script>{{fetch('{STATS_API}/avis/publics').then(r=>{{if(!r.ok)throw 0;return r.json()}}).then(d=>{{const a=d.avis||[];if(!a.length)return;const m=a.reduce((x,y)=>x+y.note,0)/a.length;
+const B=a.filter(x=>x.note>=4&&(x.texte||'').trim().length>=20).sort((x,y)=>y.note-x.note||y.ts-x.ts).slice(0,5);if(!B.length)return;
+const E=document.getElementById('hav'),Q=document.getElementById('hav-q'),N=document.getElementById('hav-n');document.getElementById('hav-m').textContent=m.toFixed(1).replace('.',',')+' / 5 · '+a.length+' avis de joueurs';
+const cut=t=>{{t=t.trim().replace(/\\s+/g,' ');return t.length>150?t.slice(0,t.lastIndexOf(' ',147))+'…':t}};let i=0;const show=()=>{{const x=B[i%B.length];Q.textContent=cut(x.texte);N.textContent='— '+x.nom+(x.ville?', '+x.ville:'');i++}};
+show();E.hidden=false;if(B.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{{Q.style.opacity=0;N.style.opacity=0;setTimeout(()=>{{show();Q.style.opacity=1;N.style.opacity=1}},300)}},7000)}}).catch(()=>{{}})}}</script>
+'''
+
+
 def home(lang, pages, tips, otips):
     t = T[lang]
     pre = "" if lang == "fr" else "/en"
@@ -496,6 +505,7 @@ def home(lang, pages, tips, otips):
     body = f'''<section class="hero"><div class="wrap">
 <div><h1>{t["hero_h"]}</h1><p>{t["hero_p"]}</p>
 <p class="herocta"><a class="btn" href="{NL_URL}" onclick="window.pbj&&pbj('clic_inscription','accueil')">{t["cta"]}</a>{'<a class="btn ghost" href="/progresser/" onclick="window.pbj&&pbj(\'clic_quiz\',\'accueil\')">Faire mon bilan</a>' if lang == "fr" else ""}</p>
+{HERO_AVIS if lang == "fr" else ""}
 <div class="tipcard" id="tod"><span class="k">{t["tip_of_day"]} · <span id="tod-c">{esc(tip[1])}</span></span><p class="tdate" id="tod-d"></p><h2 id="tod-t">{esc(tip[2])}</h2><p id="tod-s">{esc(tip[3])}</p><a id="tod-a" href="{base}{tip[0]}/">{t["read"]} →</a>{'<button class="notifbtn" id="nfb" type="button" hidden>' if PUSH_READY else '<button class="notifbtn" id="nfb-off" type="button" hidden>'}{"🔔 Recevoir le conseil chaque matin" if lang == "fr" else "🔔 Get the tip every morning"}</button><p class="notifmsg" id="nfm" aria-live="polite"></p></div>
 </div>
 <div class="todimg"><a id="tod-ia" href="{base}{tip[0]}/"><img id="tod-img" src="/img/scenes/{fk(idx)}-{lang}.png" width="300" height="{scenes.H}" alt="{esc(tip[2])}"></a></div>

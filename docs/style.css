@@ -231,3 +231,8 @@ code,pre{overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
 .mk-t i{background:#d6f03f}.mk-c i{background:#1f5fbf}.mk-p i{background:#e8590c}
 .leaflet-popup-content{font:14px/1.4 Inter,sans-serif}.leaflet-popup-content .mx{color:#55657c;font-size:13px}
 .maplink{margin:.4em 0 1.6em}
+.heroavis{display:block;max-width:560px;margin:-8px 0 22px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.heroavis:hover{border-color:var(--soft)}.heroavis[hidden]{display:none}
+.heroavis .hst{color:#e0a400;letter-spacing:1px;margin-right:8px}.heroavis .hm{font-weight:700;font-size:15px}
+.heroavis q{display:block;margin:6px 0 2px;font-size:15px;line-height:1.45;transition:opacity .3s}
+.heroavis .hn{display:block;color:var(--soft);font-size:13px;transition:opacity .3s}
