@@ -2,6 +2,7 @@
 import json
 from finder import data as tourneys
 from content.profs import LIST as PROFS
+from content.clubs import CLUBS
 
 LEAFLET = "/vendor/leaflet/"
 
@@ -18,6 +19,12 @@ TXT = {
 def points(lang):
     pts = [dict(k="t", n=e["n"], c=e["c"], d=e["d"], la=e["la"], lo=e["lo"], s=e["s"], e=e["e"], l=e["l"], u=e["u"]) for e in tourneys()]
     for (n, t, c, d, la, lo, fr, en, u) in PROFS:
+        pts.append(dict(k="p" if t == "cours" else "c", n=n, c=c, d=d, la=la, lo=lo, x=fr if lang == "fr" else en, u=u))
+    seen = {(d, n.lower()) for (n, t, c, d, *_r) in PROFS}
+    for (n, t, c, d, la, lo, fr, en, u, *_src) in CLUBS:
+        if (d, n.lower()) in seen:
+            continue
+        seen.add((d, n.lower()))
         pts.append(dict(k="p" if t == "cours" else "c", n=n, c=c, d=d, la=la, lo=lo, x=fr if lang == "fr" else en, u=u))
     return pts
 
