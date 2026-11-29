@@ -334,6 +334,28 @@ PAGES = [
 ],
 },
 {
+"slug": "boutique-pickleball",
+"en": "pickleball-shops-france",
+"title": "Boutique pickleball : où acheter raquettes et balles en France (carte)",
+"h1": "Où acheter son matériel de pickleball",
+"desc": "Carte et liste des boutiques de pickleball en France : magasins où essayer les raquettes, boutiques en ligne françaises et marques. Liste indépendante, sans commission.",
+"kicker": "Matériel",
+"answer": "Pour acheter une raquette de pickleball, vous avez trois options : un magasin de sports de raquette où l'on peut essayer avant d'acheter, une boutique en ligne spécialisée (souvent française, livrée en quelques jours), ou un grand magasin de sport pour un premier équipement à petit prix. La carte ci-dessous recense les adresses vérifiées.",
+"body": """
+{{BOUTIQUES}}
+<h2>Magasin ou boutique en ligne ?</h2>
+<p>Pour une <b>première raquette</b>, un modèle simple en fibre de verre suffit largement, et on le trouve partout. Dès que vous jouez régulièrement, <b>essayer avant d'acheter</b> change tout : le poids et l'épaisseur se sentent dès les premiers échanges. Certains magasins prêtent des raquettes de démonstration ; sinon, demandez aux joueurs de votre club de vous prêter la leur pendant une séance.</p>
+<h2>Les trois points à vérifier avant d'acheter</h2>
+<ul><li><b>L'homologation</b> : si vous visez les tournois, vérifiez que la raquette figure sur la liste officielle USA Pickleball, demandée dans la plupart des compétitions.</li><li><b>Le poids</b> : la plupart des raquettes pèsent entre 210 et 240 g ; plus légère, elle est plus maniable au filet, plus lourde, elle donne plus de puissance.</li><li><b>La balle</b> : une balle d'extérieur (plus dure, petits trous) ne s'utilise pas en salle, et inversement.</li></ul>
+<p>Notre guide <a href="/conseils/">des conseils du jour</a> et le <a href="/progresser/">bilan « Progresser »</a> vous aident à savoir de quoi vous avez besoin.</p>
+""",
+"faq": [
+("Où acheter une raquette de pickleball en magasin ?", "Dans les magasins spécialisés en sports de raquette, qui ajoutent de plus en plus le pickleball, et dans les grands magasins de sport. La carte de cette page recense ceux qui annoncent du matériel de pickleball."),
+("Combien coûte une bonne raquette de pickleball ?", "On trouve des raquettes pour débuter autour de 40 à 70 €, et des modèles carbone pour joueurs réguliers entre 100 et 250 €."),
+("Je vends du matériel de pickleball : comment apparaître sur la carte ?", "Remplissez le formulaire « Ajoutez votre boutique » sur cette page. C'est gratuit, sans commission, et chaque fiche est relue avant publication."),
+],
+},
+{
 "slug": "prof-de-pickleball",
 "en": "find-a-pickleball-coach",
 "title": "Prof de pickleball : trouver un cours ou un entraîneur près de chez vous",

@@ -307,6 +307,24 @@ PAGES = [
 ],
 },
 {
+"slug": "pickleball-shops-france",
+"title": "Pickleball shops in France: where to buy paddles and balls (map)",
+"h1": "Where to buy pickleball gear in France",
+"desc": "Map and list of pickleball shops in France: stores where you can test paddles, French online shops and brands. Independent list, no commission.",
+"kicker": "Gear",
+"answer": "To buy a pickleball paddle in France you have three options: a racket-sports store where you can test before buying, a specialist online shop (often French, delivered in a few days), or a large sports chain for budget first gear. The map below lists verified places.",
+"body": """
+{{BOUTIQUES}}
+<h2>Store or online?</h2>
+<p>For a <b>first paddle</b>, a simple fiberglass model is plenty. Once you play regularly, <b>testing before buying</b> makes a real difference: weight and core thickness are felt within a few rallies.</p>
+<p>Our <a href="/en/">daily tips</a> help you know what you need.</p>
+""",
+"faq": [
+("How much does a good pickleball paddle cost?", "Beginner paddles cost around €40–70, carbon models for regular players €100–250."),
+("I sell pickleball gear: how do I get on the map?", "Fill in the “Add your shop” form on this page. It's free, commission-free, and every listing is checked before publication."),
+],
+},
+{
 "slug": "find-a-pickleball-coach",
 "title": "Pickleball coach in France: find lessons near you",
 "h1": "Find a pickleball coach or class in France",

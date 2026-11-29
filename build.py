@@ -13,6 +13,7 @@ from content.seances import SESSIONS
 from content.news import NEWS, UPDATED as NEWS_UPDATED
 from finder import finder_html, data as tdata
 from content.profs import profs_html
+from content.boutiques import boutiques_html
 import scenes
 from mapview import map_html
 
@@ -28,7 +29,7 @@ AUTHOR = {"@type": "Person", "@id": "https://thierrygarot.fr/#person", "name": "
 
 T = {
  "fr": {"name": "Pickleball du Jour", "lang": "fr", "home": "/", "tips": "conseils", "tips_t": "Conseils", "tip_of_day": "Le conseil du jour",
-        "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Raquettes", "/choisir-raquette-pickleball/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Carte", "/carte/"), ("Actus", "/actus/"), ("Avis", "/avis/")],
+        "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Raquettes", "/choisir-raquette-pickleball/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Boutiques", "/boutique-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Carte", "/carte/"), ("Actus", "/actus/"), ("Avis", "/avis/")],
         "news": "/newsletter/", "news_t": "Newsletter", "other": "EN", "faq": "Questions fréquentes", "short": "En bref", "try": "À essayer",
         "read": "Lire le conseil", "all_tips": "Tous les conseils", "guides": "Les guides de fond", "updated": "Mis à jour le",
         "by": "Par <a href=\"https://thierrygarot.fr/\" rel=\"author\">Thierry Garot</a>, joueur de pickleball", "tip_n": "Conseil n°", "home_crumb": "Accueil",
@@ -40,7 +41,7 @@ T = {
         "date_fmt": lambda d: f"{d.day} {['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][d.month-1]} {d.year}",
         "events": "Les prochains grands rendez-vous", "see_cal": "Voir tout le calendrier", "world": "Dans le monde"},
  "en": {"name": "Pickleball du Jour", "lang": "en", "home": "/en/", "tips": "tips", "tips_t": "Tips", "tip_of_day": "Tip of the day",
-        "nav": [("Get started", "/en/how-to-start-pickleball/"), ("Rules", "/en/pickleball-rules/"), ("Paddles", "/en/choosing-a-pickleball-paddle/"), ("Tournaments", "/en/pickleball-tournaments/"), ("Coaches", "/en/find-a-pickleball-coach/"), ("World", "/en/pickleball-around-the-world/"), ("Map", "/en/map/"), ("Tips", "/en/tips/"), ("News", "/en/news/")],
+        "nav": [("Get started", "/en/how-to-start-pickleball/"), ("Rules", "/en/pickleball-rules/"), ("Paddles", "/en/choosing-a-pickleball-paddle/"), ("Tournaments", "/en/pickleball-tournaments/"), ("Coaches", "/en/find-a-pickleball-coach/"), ("Shops", "/en/pickleball-shops-france/"), ("World", "/en/pickleball-around-the-world/"), ("Map", "/en/map/"), ("Tips", "/en/tips/"), ("News", "/en/news/")],
         "news": "/en/newsletter/", "news_t": "Newsletter", "other": "FR", "faq": "Frequently asked questions", "short": "In short", "try": "Try this",
         "read": "Read the tip", "all_tips": "All tips", "guides": "In-depth guides", "updated": "Updated",
         "by": "By <a href=\"https://thierrygarot.fr/\" rel=\"author\">Thierry Garot</a>, pickleball player", "tip_n": "Tip #", "home_crumb": "Home",
@@ -184,7 +185,7 @@ def crumbs(lang, items):
 
 
 def fill(body, lang):
-    body = body.replace("{{FINDER}}", finder_html(lang) + maplink(lang)).replace("{{PROFS}}", profs_html(lang, STATS_API) + maplink(lang))
+    body = body.replace("{{FINDER}}", finder_html(lang) + maplink(lang)).replace("{{PROFS}}", profs_html(lang, STATS_API) + maplink(lang)).replace("{{BOUTIQUES}}", boutiques_html(lang, STATS_API))
     return body.replace("{{COURT}}", court_svg(lang)).replace("{{PADDLE}}", paddle_svg(lang)).replace("{{SERVE}}", serve_svg(lang))
 
 
@@ -619,6 +620,7 @@ def main():
             f.write(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={NL_URL}"><link rel="canonical" href="{SITE}/newsletter/"><title>Inscription · Pickleball du Jour</title></head><body><script>location.replace("{NL_URL}")</script><p><a href="{NL_URL}">Continuer vers l\'inscription</a></p></body></html>')
     shutil.copytree(os.path.join(ROOT, "static", "img"), os.path.join(OUT, "img"))
     shutil.copytree(os.path.join(ROOT, "static", "fonts"), os.path.join(OUT, "fonts"), dirs_exist_ok=True)
+    shutil.copytree(os.path.join(ROOT, "static", "leaflet"), os.path.join(OUT, "leaflet"), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(ROOT, "static", "seances")):
         shutil.copytree(os.path.join(ROOT, "static", "seances"), os.path.join(OUT, "seances"), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(ROOT, "static", "vendor")):

@@ -162,7 +162,7 @@ async function profDepot(req, env) {
   const nom = clean(b.nom, 80), ville = clean(b.ville, 60), email = clean(b.email, 120).toLowerCase();
   let url = clean(b.url, 200); if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
   if (nom.length < 2 || ville.length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || b.accord !== true) return [400, { error: "champs" }];
-  const type = ["prof", "club", "salle"].includes(b.type) ? b.type : "prof";
+  const type = ["prof", "club", "salle", "boutique"].includes(b.type) ? b.type : "prof";
   const la = Number(b.la), lo = Number(b.lo);
   const ip = req.headers.get("CF-Connecting-IP") || "", day = new Date().toISOString().slice(0, 10);
   const vid = (await sha(ip + "|prof|" + day)).slice(0, 16);
