@@ -58,15 +58,50 @@ LEGAL_EN = """
 <h2>Intellectual property</h2><p>Texts and illustrations on this site are original. Reproduction without permission is prohibited. Brands mentioned belong to their owners.</p>
 """
 
+WIDGET_CODE_FR = '&lt;div class="pbj-widget" data-lang="fr"&gt;&lt;a href="https://pickleballdujour.fr/"&gt;Pickleball du Jour&lt;/a&gt; : un conseil de pickleball par jour&lt;/div&gt;\n&lt;script src="https://pickleballdujour.fr/widget.js" async&gt;&lt;/script&gt;'
+WIDGET_CODE_EN = '&lt;div class="pbj-widget" data-lang="en"&gt;&lt;a href="https://pickleballdujour.fr/en/"&gt;Pickleball du Jour&lt;/a&gt;: one pickleball tip a day&lt;/div&gt;\n&lt;script src="https://pickleballdujour.fr/widget.js" async&gt;&lt;/script&gt;'
+COPY_JS = """<script>document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.dataset.copy).textContent;navigator.clipboard.writeText(c).then(()=>{const o=b.textContent;b.textContent=b.dataset.ok;setTimeout(()=>b.textContent=o,2000);window.pbj&&pbj('copie_widget',document.documentElement.lang)})}))</script>"""
+
+WIDGET_FR = """
+<div class="answer"><strong>Gratuit, sans inscription, sans publicité</strong>Affichez chaque jour un nouveau conseil de pickleball sur le site de votre club. Le conseil change tout seul chaque matin : vous collez le code une fois, et c'est tout.</div>
+<h2>Aperçu</h2>
+<div class="pbj-widget" data-lang="fr"><a href="https://pickleballdujour.fr/">Pickleball du Jour</a> : un conseil de pickleball par jour</div>
+<script src="/widget.js" async></script>
+<h2>Le code à copier</h2>
+<pre id="wcode" style="white-space:pre-wrap;word-break:break-all;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px">""" + WIDGET_CODE_FR + """</pre>
+<p><button class="btn" data-copy="wcode" data-ok="Code copié ✓">Copier le code</button></p>
+<h2>Où le coller</h2>
+<ul><li><strong>WordPress</strong> : ajoutez un bloc « HTML personnalisé » dans la page ou dans un widget de la barre latérale, puis collez le code.</li><li><strong>Wix</strong> : Ajouter › Intégrer du code › Intégrer HTML, puis collez le code.</li><li><strong>Squarespace</strong> : ajoutez un bloc « Code », puis collez le code.</li><li><strong>Google Sites</strong> : Insérer › Intégrer › Code d'intégration.</li><li><strong>Autre site</strong> : collez le code dans le HTML de la page, à l'endroit où le conseil doit apparaître.</li></ul>
+<h2>Bon à savoir</h2>
+<ul><li>Le widget s'adapte à la largeur de votre page (440 px au maximum) et aux téléphones.</li><li>Il ne dépose aucun cookie et ne suit pas vos visiteurs.</li><li>Pour un site au fond sombre, ajoutez <code>data-theme="sombre"</code> dans la première balise.</li><li>Les conseils couvrent tous les niveaux : débutants, joueurs confirmés et compétition.</li></ul>
+<p>Une question, ou envie que votre club apparaisse sur la <a href="/carte/">carte du pickleball</a> ? Écrivez-moi sur <a href="https://www.linkedin.com/in/thierry-garot">LinkedIn</a>.</p>
+""" + COPY_JS
+
+WIDGET_EN = """
+<div class="answer"><strong>Free, no sign-up, no ads</strong>Show a new pickleball tip every day on your club's website. The tip changes by itself every morning: paste the code once and you're done.</div>
+<h2>Preview</h2>
+<div class="pbj-widget" data-lang="en"><a href="https://pickleballdujour.fr/en/">Pickleball du Jour</a>: one pickleball tip a day</div>
+<script src="/widget.js" async></script>
+<h2>Code to copy</h2>
+<pre id="wcode" style="white-space:pre-wrap;word-break:break-all;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px">""" + WIDGET_CODE_EN + """</pre>
+<p><button class="btn" data-copy="wcode" data-ok="Copied ✓">Copy the code</button></p>
+<h2>Where to paste it</h2>
+<ul><li><strong>WordPress</strong>: add a “Custom HTML” block to the page or a sidebar widget, then paste the code.</li><li><strong>Wix</strong>: Add › Embed code › Embed HTML, then paste.</li><li><strong>Squarespace</strong>: add a “Code” block, then paste.</li><li><strong>Google Sites</strong>: Insert › Embed › Embed code.</li><li><strong>Any other site</strong>: paste the code into the page HTML where the tip should appear.</li></ul>
+<h2>Good to know</h2>
+<ul><li>The widget fits your page width (440 px max) and phones.</li><li>No cookies, no visitor tracking.</li><li>On a dark site, add <code>data-theme="dark"</code> to the first tag.</li></ul>
+""" + COPY_JS
+
 EXTRA = {
  "fr": [
   {"path": "/newsletter/", "alt": "/en/newsletter/", "h1": "La lettre de Pickleball du Jour", "title": "Newsletter pickleball gratuite · Pickleball du Jour", "desc": "La newsletter pickleball gratuite en français : les conseils de la semaine, les tournois près de chez vous et l'actu, chaque semaine.", "body": NEWS_FR},
   {"path": "/a-propos/", "alt": "/en/about/", "h1": "À propos", "title": "À propos · Pickleball du Jour", "desc": "Qui fait Pickleball du Jour, comment les informations sont vérifiées, et comment nous contacter.", "body": ABOUT_FR},
   {"path": "/mentions-legales/", "alt": "/en/legal/", "h1": "Mentions légales", "title": "Mentions légales · Pickleball du Jour", "desc": "Mentions légales du site Pickleball du Jour.", "body": LEGAL_FR},
+  {"path": "/widget/", "alt": "/en/widget/", "h1": "Le conseil de pickleball du jour sur le site de votre club", "title": "Widget pickleball gratuit pour les clubs · Pickleball du Jour", "desc": "Un widget gratuit à coller sur le site de votre club : un nouveau conseil de pickleball chaque jour, sans cookie ni publicité.", "body": WIDGET_FR},
  ],
  "en": [
   {"path": "/en/newsletter/", "alt": "/newsletter/", "h1": "The Pickleball du Jour letter", "title": "Free pickleball newsletter · Pickleball du Jour", "desc": "A free weekly pickleball newsletter: the week's tips, upcoming tournaments and news.", "body": NEWS_EN},
   {"path": "/en/about/", "alt": "/a-propos/", "h1": "About", "title": "About · Pickleball du Jour", "desc": "Who makes Pickleball du Jour, how facts are checked, and how to get in touch.", "body": ABOUT_EN},
   {"path": "/en/legal/", "alt": "/mentions-legales/", "h1": "Legal notice", "title": "Legal notice · Pickleball du Jour", "desc": "Legal notice for Pickleball du Jour.", "body": LEGAL_EN},
+  {"path": "/en/widget/", "alt": "/widget/", "h1": "The pickleball tip of the day on your club's website", "title": "Free pickleball widget for clubs · Pickleball du Jour", "desc": "A free widget for your club's website: a new pickleball tip every day, no cookies, no ads.", "body": WIDGET_EN},
  ],
 }

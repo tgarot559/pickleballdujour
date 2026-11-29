@@ -121,7 +121,7 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <footer class="foot"><div class="wrap cols">
 <div><h4>Pickleball du Jour</h4><p>{t['foot_p']}</p></div>
 <div><h4>{t['guides']}</h4><ul>{''.join(f'<li><a href="{h}">{esc(n)}</a></li>' for n,h in [x for x in t['nav'] if x[1] not in ('/progresser/', '/seances/')][:5])}</ul></div>
-<div><h4>{t['name']}</h4><ul><li><a href="{t['news']}">{t['news_t']}</a></li><li><a href="{t['about']}">{t['about_t']}</a></li>{'<li><a href="/avis/">Avis des joueurs</a></li>' if lang == "fr" else ""}<li><a href="{t['legal']}">{t['legal_t']}</a></li><li><a href="{alt_path}">{'English version' if lang=='fr' else 'Version française'}</a></li></ul></div>
+<div><h4>{t['name']}</h4><ul><li><a href="{t['news']}">{t['news_t']}</a></li><li><a href="{t['about']}">{t['about_t']}</a></li>{'<li><a href="/avis/">Avis des joueurs</a></li>' if lang == "fr" else ""}<li><a href="{'/widget/' if lang == 'fr' else '/en/widget/'}">{'Widget pour les clubs' if lang == 'fr' else 'Widget for clubs'}</a></li><li><a href="{t['legal']}">{t['legal_t']}</a></li><li><a href="{alt_path}">{'English version' if lang=='fr' else 'Version française'}</a></li></ul></div>
 </div><div class="wrap"><p class="note" style="color:#a9bcd8;margin-top:24px">© {TODAY.year} Pickleball du Jour</p></div></footer>
 {tabbar(lang, path)}
 <script>{{const b=document.getElementById('mb'),n=document.getElementById('nv');b.addEventListener('click',()=>{{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}}</script>
@@ -481,6 +481,9 @@ def home(lang, pages, tips, otips):
         x0 = tips[0]
         with open(os.path.join(OUT, "tip-du-jour.json"), "w", encoding="utf-8") as f:
             json.dump({"date": x0[6] if len(x0) > 6 else "", "title": "Conseil du jour : " + x0[2], "summary": x0[3], "url": f"{base}{x0[0]}/?utm_source=notification"}, f, ensure_ascii=False)
+    os.makedirs(os.path.join(OUT, "widget"), exist_ok=True)
+    with open(os.path.join(OUT, "widget", f"conseils-{lang}.json"), "w", encoding="utf-8") as f:
+        json.dump([[f"{base}{x[0]}/", x[1], x[2], x[3], x[6] if len(x) > 6 else ""] for x in tips], f, ensure_ascii=False)
     fresh = len(tips[0]) > 6 and tips[0][6] == TODAY.isoformat()
     idx = 0 if fresh else (TODAY - LAUNCH).days % len(tips)
     tip = tips[idx]
@@ -565,6 +568,7 @@ def main():
             urls.append(avis_page())
         rss(lang, tips, otips)
     shutil.copy(os.path.join(ROOT, "static", "style.css"), os.path.join(OUT, "style.css"))
+    shutil.copy(os.path.join(ROOT, "static", "widget.js"), os.path.join(OUT, "widget.js"))
     shutil.copy(os.path.join(ROOT, "static", "img", "icone.svg"), os.path.join(OUT, "favicon.svg"))
     os.makedirs(os.path.join(OUT, "admin"), exist_ok=True)
     with open(os.path.join(OUT, "admin", "seances.json"), "w", encoding="utf-8") as _f:
