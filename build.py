@@ -473,12 +473,10 @@ def tip_pages(lang, tips, other):
     return paths
 
 
-HERO_AVIS = f'''<a class="heroavis" id="hav" href="/avis/" hidden onclick="window.pbj&&pbj('clic_avis','accueil-haut')"><span class="hst" aria-hidden="true">★</span><span class="hm" id="hav-m"></span><q id="hav-q"></q><span class="hn" id="hav-n"></span></a>
-<script>{{fetch('{STATS_API}/avis/publics').then(r=>{{if(!r.ok)throw 0;return r.json()}}).then(d=>{{const a=d.avis||[];if(!a.length)return;const m=a.reduce((x,y)=>x+y.note,0)/a.length;
-const B=a.filter(x=>x.note>=4&&(x.texte||'').trim().length>=20).sort((x,y)=>y.note-x.note||y.ts-x.ts).slice(0,5);if(!B.length)return;
-const E=document.getElementById('hav'),Q=document.getElementById('hav-q'),N=document.getElementById('hav-n');document.getElementById('hav-m').textContent=m.toFixed(1).replace('.',',')+' / 5 · '+a.length+' avis de joueurs';
-const cut=t=>{{t=t.trim().replace(/\\s+/g,' ');return t.length>150?t.slice(0,t.lastIndexOf(' ',147))+'…':t}};let i=0;const show=()=>{{const x=B[i%B.length];Q.textContent=cut(x.texte);N.textContent='— '+x.nom+(x.ville?', '+x.ville:'');i++}};
-show();E.hidden=false;if(B.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{{Q.style.opacity=0;N.style.opacity=0;setTimeout(()=>{{show();Q.style.opacity=1;N.style.opacity=1}},300)}},7000)}}).catch(()=>{{}})}}</script>
+HERO_AVIS = f'''<a class="heroavis" id="hav" href="/avis/" hidden onclick="window.pbj&&pbj('clic_avis','accueil-haut')"><span class="hst" id="hav-s" aria-hidden="true"></span><span id="hav-m"></span><span class="hl">Voir →</span></a>
+<script>{{fetch('{STATS_API}/avis/publics').then(r=>{{if(!r.ok)throw 0;return r.json()}}).then(d=>{{const a=d.avis||[];if(!a.length)return;const m=a.reduce((x,y)=>x+y.note,0)/a.length,f=Math.round(m);
+document.getElementById('hav-s').innerHTML='★'.repeat(f)+'<i>'+'★'.repeat(5-f)+'</i>';document.getElementById('hav-m').textContent=m.toFixed(1).replace('.',',')+'/5 · '+a.length+' avis de joueurs';
+const E=document.getElementById('hav');E.setAttribute('aria-label','Note moyenne '+m.toFixed(1).replace('.',',')+' sur 5, '+a.length+' avis de joueurs. Lire les avis');E.hidden=false}}).catch(()=>{{}})}}</script>
 '''
 
 
