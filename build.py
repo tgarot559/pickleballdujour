@@ -823,6 +823,7 @@ def main():
         json.dump({x["slug"]: {"t": x["title"], "l": x["level"]} for x in SESSIONS}, _f, ensure_ascii=False)
     os.makedirs(os.path.join(OUT, "admin"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "static", "admin.html"), os.path.join(OUT, "admin", "index.html"))
+    calendrier_admin()
     for short in ("inscription", "en/signup"):
         os.makedirs(os.path.join(OUT, short), exist_ok=True)
         with open(os.path.join(OUT, short, "index.html"), "w") as f:
@@ -889,6 +890,33 @@ def main():
     langlinks([])
     print(f"{len(urls)} pages built")
 
+
+
+def calendrier_admin():
+    """Console admin, onglet Calendrier : conseils écrits à l'avance et lettres du dimanche à valider."""
+    import datetime as _dt
+    from content.a_venir import QUEUE, LETTRES
+    from content.local_tourneys import LOCAL
+    from content.boutiques import PROMO, LIST as BLIST
+    keys = ("slug", "cat", "titre", "resume", "corps", "exercice")
+    conseils = [{"id": "conseil-" + q["date"], "date": q["date"],
+                 "fr": dict(zip(keys, q["fr"])), "en": dict(zip(keys, q["en"]))} for q in QUEUE]
+    pub = [(t[6] if len(t) > 6 else "", t[0], t[2]) for t in TFR]
+    lettres = []
+    for L in LETTRES:
+        d = L["date"]
+        pool = [(dd, sl, ti, False) for dd, sl, ti in pub if dd <= d] + [(q["date"], q["fr"][0], q["fr"][2], True) for q in QUEUE if q["date"] <= d]
+        pool.sort(key=lambda x: x[0], reverse=True)
+        d0 = _dt.date.fromisoformat(d)
+        tour = [{"debut": t[0], "nom": t[2], "ville": t[3], "dep": t[4]} for t in sorted(LOCAL)
+                if d0 <= _dt.date.fromisoformat(t[0]) <= d0 + _dt.timedelta(days=30)][:6]
+        url = {b[0]: b[8] if len(b) > 8 and str(b[8]).startswith("http") else "" for b in BLIST}
+        lettres.append({"id": "lettre-" + d, "date": d, "objet": L["objet"], "accroche": L["accroche"],
+                        "conseils": [{"date": x[0], "slug": x[1], "titre": x[2], "a_venir": x[3]} for x in pool[:5]],
+                        "avantages": [{"boutique": k, "texte": v["fr"], "lien": url.get(k, "")} for k, v in PROMO.items()],
+                        "tournois": tour})
+    with open(os.path.join(OUT, "admin", "calendrier.json"), "w", encoding="utf-8") as f:
+        json.dump({"maj": _dt.datetime.now().isoformat(timespec="minutes"), "conseils": conseils, "lettres": lettres}, f, ensure_ascii=False)
 
 if __name__ == "__main__":
     main()

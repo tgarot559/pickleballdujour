@@ -5,6 +5,7 @@
 const ADMIN_HASH = "__ADMIN_HASH__";
 const ORIGINS = ["https://pickleballdujour.fr", "https://www.pickleballdujour.fr"];
 
+const EDITO_TABLE = "CREATE TABLE IF NOT EXISTS edito (id TEXT PRIMARY KEY, statut TEXT, data TEXT, ts INTEGER)";
 const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS avis (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, nom TEXT, ville TEXT, niveau TEXT, note INTEGER, texte TEXT, statut TEXT, vid TEXT, page TEXT)",
   "CREATE INDEX IF NOT EXISTS avis_statut ON avis(statut)",
@@ -264,6 +265,23 @@ export default {
       }
       const r = await env.DB.prepare("SELECT * FROM profs ORDER BY (statut='attente') DESC, ts DESC LIMIT 500").all();
       return json({ profs: r.results }, h);
+    }
+    if (url.pathname === "/edito") {
+      await env.DB.prepare(EDITO_TABLE).run();
+      const r = await env.DB.prepare("SELECT id, statut, data, ts FROM edito").all();
+      return json({ edito: r.results.map((x) => ({ ...x, data: JSON.parse(x.data || "{}") })) }, { ...h, "Cache-Control": "no-store" });
+    }
+    if (url.pathname === "/edito/admin" && req.method === "POST") {
+      const k = url.searchParams.get("k") || "";
+      if (!k || (await sha(k)) !== ADMIN_HASH) return json({ error: "code" }, h, 401);
+      await env.DB.prepare(EDITO_TABLE).run();
+      let b = {}; try { b = JSON.parse(await req.text() || "{}"); } catch (e) {}
+      const id = String(b.id || "");
+      if (!/^(conseil|lettre)-\d{4}-\d{2}-\d{2}$/.test(id)) return json({ error: "id" }, h, 400);
+      const statut = ["valide", "a_valider"].includes(b.statut) ? b.statut : "a_valider";
+      const data = JSON.stringify(b.data && typeof b.data === "object" ? b.data : {}).slice(0, 60000);
+      await env.DB.prepare("INSERT OR REPLACE INTO edito (id, statut, data, ts) VALUES (?,?,?,?)").bind(id, statut, data, Date.now()).run();
+      return json({ ok: true }, h);
     }
     if (url.pathname === "/stats") {
       const k = url.searchParams.get("k") || "";
