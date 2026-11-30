@@ -257,3 +257,4 @@ code,pre{overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
 .price.nlph{background:linear-gradient(rgba(11,31,58,.82),rgba(11,31,58,.9)),url(/img/photos/soiree-900.jpg) center 40%/cover;border-color:transparent;color:#fff}
 .price.nlph h2{color:#fff}.price.nlph p{color:#dbe6ff}.price.nlph .phcr{color:#9fb4d6;margin-top:14px}
 @media(max-width:820px){.hero.hph{background:linear-gradient(180deg,rgba(14,40,92,.55) 0%,rgba(14,40,92,.8) 30%,rgba(14,40,92,.95) 60%),url(/img/photos/hero-800.jpg) 65% top/170% auto no-repeat}.hero .hcr{text-align:left}}
+.ghero{margin:8px 0 18px}.ghero img{display:block;width:100%;height:clamp(200px,42vw,380px);object-fit:cover;border-radius:18px}
