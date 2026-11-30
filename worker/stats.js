@@ -253,6 +253,11 @@ export default {
       if (req.method === "POST") {
         let b = {}; try { b = JSON.parse(await req.text() || "{}"); } catch (e) {}
         const id = Math.round(+b.id);
+        if (b.action === "mail") {
+          try { await env.DB.prepare("ALTER TABLE profs ADD COLUMN mail_ts INTEGER").run(); } catch (e) {}
+          await env.DB.prepare("UPDATE profs SET mail_ts=? WHERE id=?").bind(Date.now(), id).run();
+          return json({ ok: true }, h);
+        }
         if (b.action === "supprimer") await env.DB.prepare("DELETE FROM profs WHERE id=?").bind(id).run();
         else if (["publie", "refuse", "attente"].includes(b.action)) await env.DB.prepare("UPDATE profs SET statut=? WHERE id=?").bind(b.action, id).run();
         return json({ ok: true }, h);
