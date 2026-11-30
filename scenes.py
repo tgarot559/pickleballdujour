@@ -18,8 +18,25 @@ def X(x): return OX + x * S
 def Y(y): return OY + y * S
 
 
+ES = {"You": "Tú", "Partner": "Compañero", "Opponent": "Rival", "Target": "Objetivo", "Short = attacked": "Corta = atacada", "Move up!": "¡Sube!",
+      "Their kitchen": "Su cocina", "Paddle up, chest high": "Pala arriba, al pecho", "Wait for the high ball": "Espera la pelota alta",
+      "“Mine!”": "«¡Mía!»", "“Yours!”": "«¡Tuya!»", "Kitchen": "Cocina", "Volley then step in = fault": "Volea y luego pisar = falta", "At the feet": "A los pies",
+      "Shuffles · lunges · shoulders": "Laterales · zancadas · hombros", "5 minutes": "5 minutos", "“4 – 2 – 1”": "«4 – 2 – 1»", "us · them · server": "nosotros · ellos · sacador",
+      "Backhand": "Revés", "Too short = smash": "Demasiado corto = remate", "Fast ball → soft ball": "Pelota rápida → pelota suave", "Transition zone": "Zona de transición",
+      "A 3 m rope": "Una cuerda de 3 m", "High ball": "Pelota alta", "Wind": "Viento", "Server": "Sacador", "Only the server scores": "Solo puntúa quien saca",
+      "Next point": "Siguiente punto", "Around the kitchen, outside": "Por fuera de la cocina", "“Yours? Mine?”": "«¿Tuya? ¿Mía?»",
+      "Side steps and sudden stops": "Pasos laterales y frenadas", "Backhand corner": "Esquina del revés", "Shade to the ball": "Ladéate hacia la pelota", "You cross": "Tú cruzas",
+      "Indoor": "Interior", "Outdoor": "Exterior", "big holes, softer": "agujeros grandes, blanda", "40 small holes, harder": "40 agujeros, dura",
+      "Hammer grip": "Empuñadura martillo", "edge pointing at the target": "el canto hacia el objetivo", "forehand, backhand, volley": "derecha, revés, volea",
+      "Beginner": "Principiante", "Experienced": "Jugador avanzado", "forgiving, easy on the elbow": "perdona, cuida el codo", "more power": "más potencia"}
+
+
 def tr(v, lang):
-    return v if isinstance(v, str) else (v[0] if lang == "fr" else v[1])
+    if isinstance(v, str):
+        return v
+    if lang == "fr":
+        return v[0]
+    return ES.get(v[1], v[1]) if lang == "es" else v[1]
 
 
 def esc(s):
@@ -270,6 +287,8 @@ def scene(i, lang):
 def balls(lang):
     t = (("Intérieur", "Extérieur", "gros trous, souple", "40 petits trous, dure") if lang == "fr"
          else ("Indoor", "Outdoor", "big holes, softer", "40 small holes, harder"))
+    if lang == "es":
+        t = tuple(ES.get(x, x) for x in t)
     o = [f'<rect x="0" y="0" width="{W}" height="300" rx="18" fill="{BLUE}"/>']
     import math
     for cx, col, n, r, name, sub in ((W * 0.28, "#ffb347", 26, 9, t[0], t[2]), (W * 0.72, LIME, 40, 5.5, t[1], t[3])):
@@ -291,6 +310,8 @@ def balls(lang):
 
 def grip(lang):
     t = ("Prise marteau", "la tranche face à la cible", "coup droit, revers, volée") if lang == "fr" else ("Hammer grip", "edge pointing at the target", "forehand, backhand, volley")
+    if lang == "es":
+        t = tuple(ES.get(x, x) for x in t)
     o = [f'<rect x="0" y="0" width="{W}" height="320" rx="18" fill="{BLUE}"/>',
          # paddle seen from the edge, like a hammer
          f'<rect x="{W/2-9}" y="40" width="18" height="150" rx="9" fill="{LIME}" stroke="#0f1c2e" stroke-width="3"/>',
@@ -306,6 +327,8 @@ def grip(lang):
 
 def weight(lang):
     t = ("Débutant", "Joueur confirmé", "pardonne, protège le coude", "plus de puissance") if lang == "fr" else ("Beginner", "Experienced", "forgiving, easy on the elbow", "more power")
+    if lang == "es":
+        t = tuple(ES.get(x, x) for x in t)
     o = [f'<rect x="0" y="0" width="{W}" height="300" rx="18" fill="{BLUE}"/>']
     for cx, g, name, sub, col, big in ((W * 0.28, "200–230 g", t[0], t[2], LIME, False), (W * 0.72, "230–250 g", t[1], t[3], "#ffffff", True)):
         w = 66 if not big else 74
@@ -334,7 +357,7 @@ FALLBACK = {  # used for new tips without a dedicated drawing, by category
 
 def svg(key, lang, cat="", caption=""):
     i = INDEX.get(key, -1)
-    aria = esc(caption) or ("Schéma de la situation" if lang == "fr" else "Diagram of the situation")
+    aria = esc(caption) or {"fr": "Schéma de la situation", "es": "Esquema de la situación"}.get(lang, "Diagram of the situation")
     if i in SPECIAL:
         parts, h = SPECIAL[i](lang)
         return f'<svg viewBox="0 0 {W} {h}" role="img" aria-label="{aria}" style="{FONT}">' + "".join(parts) + "</svg>"
@@ -348,4 +371,5 @@ def svg(key, lang, cat="", caption=""):
 LEGEND = {
     "fr": '<span><i style="background:#d6f03f"></i>vous et votre partenaire</span><span><i style="background:#fff"></i>adversaires</span><span><i class="dash"></i>trajectoire de la balle</span>',
     "en": '<span><i style="background:#d6f03f"></i>you and your partner</span><span><i style="background:#fff"></i>opponents</span><span><i class="dash"></i>ball path</span>',
+    "es": '<span><i style="background:#d6f03f"></i>tú y tu compañero</span><span><i style="background:#fff"></i>rivales</span><span><i class="dash"></i>trayectoria de la pelota</span>',
 }

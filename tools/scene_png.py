@@ -5,13 +5,15 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import scenes
 from content.tips_fr import TIPS as TFR
 from content.tips_en import TIPS as TEN
+from content.tips_es import TIPS as TES
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "img", "scenes")
 
 async def main():
     from playwright.async_api import async_playwright
     jobs = []
     for i, t in enumerate(TFR):
-        for lang, tip in (("fr", t), ("en", TEN[i])):
+        langs = [("fr", t), ("en", TEN[i])] + ([("es", TES[t[0]])] if t[0] in TES else [])
+        for lang, tip in langs:
             f = os.path.join(OUT, f"{t[0]}-{lang}.png")
             if "--all" in sys.argv or not os.path.exists(f):
                 jobs.append((f, scenes.svg(t[0], lang, tip[1], tip[2])))

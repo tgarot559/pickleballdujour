@@ -13,6 +13,11 @@ TXT = {
         "km": "km", "src": "Details and entry", "more": "Show more tournaments", "found": "tournaments found", "checked": "List checked on",
         "geo_err": "Location unavailable. Type a town instead.", "notfound": "Town not found. Try a postcode.",
         "note": "FFT-sanctioned tournaments (K25 to K1000) and club events in France. Entry via Ten'Up or the organiser's page. Your location stays on your phone: it is never sent or stored."},
+ "es": {"h": "Encuentra un torneo cerca de ti", "ph": "Ciudad o código postal (Francia)", "go": "Buscar", "me": "Cerca de mí",
+        "r": "Radio", "all": "Toda Francia", "none": "Todavía no hay torneos en este radio. Prueba con una zona más amplia.",
+        "km": "km", "src": "Ficha e inscripción", "more": "Ver más torneos", "found": "torneos encontrados", "checked": "Lista revisada el",
+        "geo_err": "Ubicación no disponible. Escribe una ciudad.", "notfound": "Ciudad no encontrada. Prueba con un código postal.",
+        "note": "Torneos homologados por la FFT (K25 a K1000) y torneos de clubes en Francia. Inscripción en Ten'Up o en la página del organizador. Tu ubicación se queda en tu teléfono: no se envía ni se guarda."}
 }
 
 def data():
@@ -22,7 +27,7 @@ def data():
 def finder_html(lang):
     t = TXT[lang]
     D = json.dumps(data(), ensure_ascii=False)
-    loc = "fr-FR" if lang == "fr" else "en-GB"
+    loc = {"fr": "fr-FR", "es": "es-ES"}.get(lang, "en-GB")
     return f'''<section class="finder" id="recherche"><h2 style="margin-top:0">{t["h"]}</h2>
 <form id="ff" class="ffrow" role="search"><label class="sr" for="fq">{t["ph"]}</label><input id="fq" type="search" inputmode="search" autocomplete="address-level2" placeholder="{t["ph"]}"><button class="btn" type="submit">{t["go"]}</button></form>
 <div class="ffrow"><button class="btn ghost" id="fme" type="button">◎ {t["me"]}</button>

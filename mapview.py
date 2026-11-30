@@ -21,6 +21,9 @@ TXT = {
     "en": {"t": "Tournaments", "c": "Clubs", "p": "Lessons and coaches", "me": "Near me", "ph": "Town or postcode (France)", "go": "Go",
            "geo_err": "Location unavailable. Type a town instead.", "notfound": "Town not found. Try a postcode.",
            "link": "See details", "from": "from", "to": "to", "on": "on", "count": "places on the map"},
+    "es": {"t": "Torneos", "c": "Clubes", "p": "Clases y profesores", "me": "Cerca de mí", "ph": "Ciudad o código postal (Francia)", "go": "Ir",
+           "geo_err": "Ubicación no disponible. Escribe una ciudad.", "notfound": "Ciudad no encontrada. Prueba con un código postal.",
+           "link": "Ver la ficha", "from": "del", "to": "al", "on": "el", "count": "puntos en el mapa"}
 }
 
 
@@ -40,7 +43,7 @@ def points(lang):
 def map_html(lang, api):
     t = TXT[lang]
     D = json.dumps(points(lang), ensure_ascii=False)
-    loc = "fr-FR" if lang == "fr" else "en-GB"
+    loc = {"fr": "fr-FR", "es": "es-ES"}.get(lang, "en-GB")
     chips = "".join(f'<label class="mchip mk-{k}"><input type="checkbox" data-k="{k}" checked><i></i>{t[k]}</label>' for k in ("t", "c", "p"))
     return f'''<link rel="stylesheet" href="{LEAFLET}leaflet.css">
 <section class="mapbox"><div class="ffrow mapbar"><form id="mf" class="ffrow" role="search"><label class="sr" for="mq">{t["ph"]}</label><input id="mq" type="search" placeholder="{t["ph"]}" autocomplete="address-level2"><button class="btn" type="submit">{t["go"]}</button></form>

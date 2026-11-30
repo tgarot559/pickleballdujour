@@ -91,6 +91,51 @@ WIDGET_EN = """
 <ul><li>The widget fits your page width (440 px max) and phones.</li><li>No cookies, no visitor tracking.</li><li>On a dark site, add <code>data-theme="dark"</code> to the first tag.</li></ul>
 """ + COPY_JS
 
+
+NL_TP_ES = "https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour-es"
+
+NEWS_ES = """
+<div class="answer"><strong>Gratis, una vez por semana</strong>Cada semana: los consejos nuevos, los próximos torneos y un vistazo rápido a la actualidad del pickleball. Un e-mail corto que se lee bien en el móvil. Para darte de baja, basta con responder «stop».</div>
+<div id="inscription" class="price best" style="margin:20px 0 28px"><h2 style="margin-top:0">Apúntate</h2><div id="nl-form"><p>La carta del domingo, en español, con los consejos de la semana y sus esquemas.</p><p><a class="btn" href=\"""" + NL_TP_ES + """\" onclick="window.pbj&&pbj('clic_inscription','es')">Me apunto gratis →</a></p></div></div>
+<h2>Lo que recibes</h2>
+<ul><li>Los consejos de la semana, cada uno con un ejercicio para probar</li><li>Los próximos torneos en Francia, de las grandes citas a los K25 de club</li><li>Los cambios de reglas y la actualidad de Francia y del mundo, cuando los hay</li></ul>
+<div class="drill" style="margin:28px 0"><strong>De regalo: el cuaderno de ejercicios.</strong> Todos los ejercicios del sitio en un PDF, cada uno con su esquema de pista. Imprímelo o guárdalo en el móvil. <a href="/livret/ejercicios-pickleball.pdf" download onclick="window.pbj&&pbj('telechargement_livret','es')">Descargar el cuaderno (PDF)</a></div>
+<p class="note">Tu dirección solo se usa para enviarte la carta. Nunca se vende.</p>
+"""
+
+ABOUT_ES = """
+<p>Soy Thierry Garot. Juego al pickleball con regularidad en Francia y, como muchos jugadores, aprendí juntando respuestas por aquí y por allá: vídeos estadounidenses, foros, reglas a medio traducir.</p>
+<p>Creé Pickleball du Jour para ofrecer lo que me habría gustado encontrar cuando empecé: un consejo sencillo al día para probar en tu próximo partido, y guías claras y comprobadas sobre reglas, material y torneos, con una mirada desde Francia y Europa.</p>
+<h2>Cómo se hace el sitio</h2>
+<ul><li>Cada cifra y cada regla se comprueban en fuentes oficiales (Federación Francesa de Tenis, USA Pickleball) o en la prensa, con la fecha de comprobación.</li><li>Las páginas se actualizan en cuanto cambia una regla o un calendario.</li><li>Las ilustraciones son originales.</li><li>El sitio es independiente: ninguna marca paga por una reseña.</li></ul>
+<h2>Contacto</h2>
+<p>¿Has visto un error, un club que añadir, una pregunta para la carta? Escríbeme en <a href="https://www.linkedin.com/in/thierry-garot">LinkedIn</a>. Mis otros proyectos están en <a href="https://thierrygarot.fr/en/">thierrygarot.fr</a>.</p>
+"""
+
+LEGAL_ES = """
+<h2>Editor</h2><p>Pickleball du Jour es un sitio editado por IROKO SAS, sociedad por acciones simplificada francesa con un capital de 100 €, SIREN 945 241 156, con domicilio social en 60 rue François 1er, 75008 París, Francia.</p>
+<p>Director de la publicación: Thierry Garot.</p>
+<h2>Alojamiento</h2><p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos.</p>
+<h2>Datos personales</h2><p><b>Sin cookies y sin banner.</b> El sitio no instala ninguna cookie, ni publicitaria ni de medición, y no carga ningún rastreador de terceros (las fuentes se alojan en el propio sitio, sin Google Analytics). Las visitas se cuentan de forma anónima: no se guarda ninguna dirección IP, el identificador de visita es un código irreversible que se renueva cada día, y los datos solo sirven para nuestras propias estadísticas, sin cruzarse ni compartirse. Puedes oponerte: <a href="#" id="optout">no contar mis visitas</a>.</p><p>Tu navegador guarda algunos ajustes de comodidad solo en tu dispositivo (páginas vistas durante la visita, si ya cerraste la invitación a opinar). Nada de eso se nos envía.</p><p>Las direcciones de e-mail dadas para la carta solo se usan para enviarla, nunca se venden, y cada e-mail permite darse de baja en un clic. Para ejercer tus derechos (acceso, rectificación, supresión), contacta con el editor.</p>
+<h2>Propiedad intelectual</h2><p>Los textos y las ilustraciones de este sitio son originales. Queda prohibida su reproducción sin autorización. Las marcas citadas pertenecen a sus propietarios.</p>
+"""
+
+WIDGET_ES = """
+<div class="answer"><strong>Gratis, sin registro y sin publicidad</strong>Muestra un consejo de pickleball nuevo cada día en la web de tu club. El consejo cambia solo cada mañana: pega el código una vez y listo.</div>
+<h2>Vista previa</h2>
+<div class="pbj-widget" data-lang="es"><a href="https://pickleballdujour.fr/es/">Pickleball du Jour</a>: un consejo de pickleball al día</div>
+<script src="/widget.js" async></script>
+<h2>Código para copiar</h2>
+<pre id="wcode" style="white-space:pre-wrap;word-break:break-all;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px">&lt;div class="pbj-widget" data-lang="es"&gt;&lt;a href="https://pickleballdujour.fr/es/"&gt;Pickleball du Jour&lt;/a&gt;: un consejo de pickleball al día&lt;/div&gt;
+&lt;script src="https://pickleballdujour.fr/widget.js" async&gt;&lt;/script&gt;</pre>
+<p><button class="btn" data-copy="wcode" data-ok="Copiado ✓">Copiar el código</button></p>
+<h2>Dónde pegarlo</h2>
+<ul><li><strong>WordPress</strong>: añade un bloque «HTML personalizado» en la página o en un widget de la barra lateral y pega el código.</li><li><strong>Wix</strong>: Añadir › Insertar código › Insertar HTML y pega.</li><li><strong>Squarespace</strong>: añade un bloque «Código» y pega.</li><li><strong>Google Sites</strong>: Insertar › Insertar › Insertar código.</li><li><strong>Cualquier otra web</strong>: pega el código en el HTML de la página, donde quieras que aparezca el consejo.</li></ul>
+<h2>Bueno saberlo</h2>
+<ul><li>El widget se adapta al ancho de tu página (440 px como máximo) y a los móviles.</li><li>Sin cookies y sin seguimiento de visitantes.</li><li>En una web con fondo oscuro, añade <code>data-theme="dark"</code> a la primera etiqueta.</li></ul>
+<script>document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.dataset.copy).textContent;navigator.clipboard.writeText(c).then(()=>{const o=b.textContent;b.textContent=b.dataset.ok;setTimeout(()=>b.textContent=o,2000);window.pbj&&pbj('copie_widget',document.documentElement.lang)})}))</script>
+"""
+
 EXTRA = {
  "fr": [
   {"path": "/newsletter/", "alt": "/en/newsletter/", "h1": "La lettre de Pickleball du Jour", "title": "Newsletter pickleball gratuite · Pickleball du Jour", "desc": "La newsletter pickleball gratuite en français : les conseils de la semaine, les tournois près de chez vous et l'actu, chaque semaine.", "body": NEWS_FR},
@@ -103,5 +148,11 @@ EXTRA = {
   {"path": "/en/about/", "alt": "/a-propos/", "h1": "About", "title": "About · Pickleball du Jour", "desc": "Who makes Pickleball du Jour, how facts are checked, and how to get in touch.", "body": ABOUT_EN},
   {"path": "/en/legal/", "alt": "/mentions-legales/", "h1": "Legal notice", "title": "Legal notice · Pickleball du Jour", "desc": "Legal notice for Pickleball du Jour.", "body": LEGAL_EN},
   {"path": "/en/widget/", "alt": "/widget/", "h1": "The pickleball tip of the day on your club's website", "title": "Free pickleball widget for clubs · Pickleball du Jour", "desc": "A free widget for your club's website: a new pickleball tip every day, no cookies, no ads.", "body": WIDGET_EN},
+ ],
+ "es": [
+  {"path": "/es/newsletter/", "alt": "/en/newsletter/", "h1": "La carta de Pickleball du Jour", "title": "Newsletter de pickleball gratis · Pickleball du Jour", "desc": "Una newsletter de pickleball gratuita cada semana: los consejos de la semana, los próximos torneos y la actualidad.", "body": NEWS_ES},
+  {"path": "/es/acerca-de/", "alt": "/en/about/", "h1": "Quiénes somos", "title": "Quiénes somos · Pickleball du Jour", "desc": "Quién hace Pickleball du Jour, cómo se comprueban los datos y cómo contactar.", "body": ABOUT_ES},
+  {"path": "/es/aviso-legal/", "alt": "/en/legal/", "h1": "Aviso legal", "title": "Aviso legal · Pickleball du Jour", "desc": "Aviso legal de Pickleball du Jour.", "body": LEGAL_ES},
+  {"path": "/es/widget/", "alt": "/en/widget/", "h1": "El consejo de pickleball del día en la web de tu club", "title": "Widget de pickleball gratis para clubes · Pickleball du Jour", "desc": "Un widget gratuito para la web de tu club: un consejo de pickleball nuevo cada día, sin cookies ni publicidad.", "body": WIDGET_ES},
  ],
 }

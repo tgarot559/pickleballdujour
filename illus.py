@@ -9,6 +9,10 @@ L = {
         "svc_r": "Right service court", "svc_l": "Left service court", "center": "Centerline",
         "face": "Face", "core": "Core", "edge": "Edge guard", "grip": "Handle (grip)", "sweet": "Sweet spot",
         "server": "Server", "target": "Target court", "nvz": "Kitchen is out on the serve"},
+ "es": {"kitchen": "Cocina (zona de no volea)", "net": "Red", "base": "Línea de fondo", "side": "Línea lateral",
+        "svc_r": "Zona de saque derecha", "svc_l": "Zona de saque izquierda", "center": "Línea central",
+        "face": "Cara", "core": "Núcleo", "edge": "Protector de borde", "grip": "Mango (grip)", "sweet": "Punto dulce",
+        "server": "Sacador", "target": "Zona objetivo", "nvz": "La cocina está fuera en el saque"}
 }
 
 FONT = "font-family:Inter,system-ui,sans-serif"
@@ -34,20 +38,20 @@ def court_svg(lang="fr"):
     out.append(f'<line x1="{x_net}" y1="{oy-18}" x2="{x_net}" y2="{oy+H+18}" stroke="#0f1c2e" stroke-width="6" stroke-dasharray="3 5"/>')
     tx = 'fill="#fff" font-size="17" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#1f5fbf;stroke-width:5px"'
     out.append(f'<text x="{x_net}" y="{oy+H/2-8}" {tx}>{t["kitchen"].split(" (")[0]}</text>')
-    out.append(f'<text x="{x_net}" y="{oy+H/2+14}" fill="#e6eeff" font-size="13" text-anchor="middle">2,13 m + 2,13 m</text>' if lang == "fr" else f'<text x="{x_net}" y="{oy+H/2+14}" fill="#e6eeff" font-size="13" text-anchor="middle">7 ft + 7 ft</text>')
+    out.append(f'<text x="{x_net}" y="{oy+H/2+14}" fill="#e6eeff" font-size="13" text-anchor="middle">2,13 m + 2,13 m</text>' if lang != "en" else f'<text x="{x_net}" y="{oy+H/2+14}" fill="#e6eeff" font-size="13" text-anchor="middle">7 ft + 7 ft</text>')
     q = (x_net - k - ox) / 2
     out.append(f'<text x="{ox+q}" y="{oy+H/4+6}" {tx}>{t["svc_l"] if lang=="fr" else t["svc_l"]}</text>')
     out.append(f'<text x="{ox+q}" y="{oy+3*H/4+6}" {tx}>{t["svc_r"]}</text>')
     out.append(f'<text x="{ox+W-q}" y="{oy+H/4+6}" {tx}>{t["svc_r"]}</text>')
     out.append(f'<text x="{ox+W-q}" y="{oy+3*H/4+6}" {tx}>{t["svc_l"]}</text>')
     dim = 'fill="#fff" font-size="16" font-weight="700" text-anchor="middle"'
-    L1 = "13,41 m" if lang == "fr" else "44 ft (13.41 m)"
-    L2 = "6,10 m" if lang == "fr" else "20 ft (6.10 m)"
+    L1 = "13,41 m" if lang != "en" else "44 ft (13.41 m)"
+    L2 = "6,10 m" if lang != "en" else "20 ft (6.10 m)"
     out.append(f'<line x1="{ox}" y1="{oy+H+48}" x2="{ox+W}" y2="{oy+H+48}" stroke="#fff" stroke-width="2"/>')
     out.append(f'<text x="{ox+W/2}" y="{oy+H+74}" {dim}>{L1}</text>')
     out.append(f'<line x1="{ox-48}" y1="{oy}" x2="{ox-48}" y2="{oy+H}" stroke="#fff" stroke-width="2"/>')
     out.append(f'<text x="{ox-56}" y="{oy+H/2}" {dim} transform="rotate(-90 {ox-56} {oy+H/2})">{L2}</text>')
-    out.append(f'<text x="{x_net}" y="{oy-38}" fill="#fff" font-size="15" text-anchor="middle">{t["net"]} · 86 cm / 91 cm</text>' if lang == "fr" else f'<text x="{x_net}" y="{oy-38}" fill="#fff" font-size="15" text-anchor="middle">{t["net"]} · 34 in centre / 36 in posts</text>')
+    out.append(f'<text x="{x_net}" y="{oy-38}" fill="#fff" font-size="15" text-anchor="middle">{t["net"]} · 86 cm / 91 cm</text>' if lang != "en" else f'<text x="{x_net}" y="{oy-38}" fill="#fff" font-size="15" text-anchor="middle">{t["net"]} · 34 in centre / 36 in posts</text>')
     out.append('</svg>')
     return "".join(out)
 
@@ -92,7 +96,7 @@ def paddle_svg(lang="fr"):
 <line x1="320" y1="200" x2="420" y2="160" stroke="#fff" stroke-width="2"/><text x="428" y="165">{t['face']}</text>
 <line x1="272" y1="310" x2="420" y2="300" stroke="#fff" stroke-width="2"/><text x="428" y="305">{t['grip']}</text>
 </g>
-<g fill="#e6eeff" font-size="14"><text x="20" y="352">{'≈ 40 cm × 20 cm · 200 à 250 g' if lang=='fr' else '≈ 16 in × 8 in · 7 to 9 oz'}</text></g>
+<g fill="#e6eeff" font-size="14"><text x="20" y="352">{'≈ 40 cm × 20 cm · 200 à 250 g' if lang=='fr' else '≈ 40 cm × 20 cm · 200 a 250 g' if lang=='es' else '≈ 16 in × 8 in · 7 to 9 oz'}</text></g>
 </svg>'''
 
 

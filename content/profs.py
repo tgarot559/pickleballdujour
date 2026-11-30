@@ -42,6 +42,12 @@ TXT = {
         "geo_err": "Location unavailable. Type a town instead.", "notfound": "Town not found. Try a postcode.", "new": "Listed",
         "fix": "Your club? Listing incomplete: update it here", "fixh": "Update this listing", "fixp": "Correct or complete the details below: the listing will be updated once approved.",
         "note": "“Lessons”: the venue advertises lessons or coached sessions. “Club”: you can play there, ask them about lessons. Your location stays on your phone."},
+ "es": {"h": "Encuentra un profesor o una clase cerca de ti", "ph": "Ciudad o código postal (Francia)", "go": "Buscar", "me": "Cerca de mí",
+        "r": "Radio", "all": "Toda Francia", "km": "km", "found": "lugares", "none": "Todavía no hay nada en este radio. Prueba con una zona más amplia o pregunta en el club de tenis más cercano: más de 1.000 clubes de la FFT ofrecen pickleball.",
+        "only": "Solo clases", "cours": "Clases", "club": "Club · pregunta", "see": "Abrir", "more": "Ver más", "checked": "Lista revisada el",
+        "geo_err": "Ubicación no disponible. Escribe una ciudad.", "notfound": "Ciudad no encontrada. Prueba con un código postal.", "new": "Publicado",
+        "fix": "¿Es tu club? Ficha incompleta: complétala aquí", "fixh": "Actualizar esta ficha", "fixp": "Corrige o completa los datos: la ficha se actualizará después de revisarla.",
+        "note": "«Clases»: el lugar anuncia clases o sesiones guiadas. «Club»: puedes jugar allí, pregunta por las clases. Tu ubicación se queda en tu teléfono."}
 }
 
 FORM = {
@@ -61,6 +67,14 @@ FORM = {
         "ok": "I confirm this information is accurate and agree to its publication (except the e-mail).", "send": "Send my listing",
         "thanks": "Thank you! Your listing will go live after review.", "err": "Sending failed. Write to contact@pickleballdujour.fr.",
         "e_nom": "Enter a name.", "e_ville": "Enter the town.", "e_mail": "Enter a valid e-mail so we can reach you.", "e_ok": "Tick the confirmation box."},
+ "es": {"h": "¿Eres profesor, club o instalación? Añade tu ficha", "p": "Es gratis. Cada ficha se revisa antes de aparecer en el mapa.",
+        "nom": "Nombre (tú o tu entidad)", "type": "Eres", "t1": "Profesor o entrenador", "t2": "Club o asociación", "t3": "Instalación o complejo",
+        "ville": "Ciudad", "cp": "Código postal", "url": "Web, página o red social", "email": "E-mail de contacto", "email_n": "nunca se publica: solo para contactarte",
+        "niv": "¿Para quién?", "niv_ph": "Principiantes, niños, competición…", "dip": "Titulación", "dip_ph": "Título de entrenador de tenis, módulo de pickleball FFT…",
+        "msg": "Qué ofreces", "msg_ph": "Clases en grupo los martes por la tarde, campus en vacaciones…",
+        "ok": "Confirmo que estos datos son correctos y acepto que se publiquen (salvo el e-mail).", "send": "Enviar mi ficha",
+        "thanks": "¡Gracias! Tu ficha se publicará después de revisarla.", "err": "El envío ha fallado. Escribe a contact@pickleballdujour.fr.",
+        "e_nom": "Indica un nombre.", "e_ville": "Indica la ciudad.", "e_mail": "Indica un e-mail válido para poder contactarte.", "e_ok": "Marca la casilla de confirmación."}
 }
 
 

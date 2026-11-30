@@ -35,6 +35,11 @@ TXT = {
         "none": "No place with this filter.", "fix": "Your shop? Listing incomplete: update it here", "fixh": "Update this listing", "fixp": "Correct or complete the details below: the listing will be updated once approved.",
         "note": "Pickleball du Jour takes no commission: this list is independent and free for shops. Your location stays on your phone.", "checked": "List checked on",
         "geo_err": "Location unavailable. Type a town instead.", "notfound": "Town not found. Try a postcode.", "map": "Map of pickleball shops and stores in France", "online_only": "Online shop, delivers across France"},
+ "es": {"h": "Encuentra una tienda", "all": "Todo", "ligne": "Online", "magasin": "Tiendas físicas", "marque": "Marcas", "near": "Cerca de mí", "ph": "Ciudad o código postal (Francia)", "go": "Buscar",
+        "lab": {"ligne": "Online", "magasin": "Tienda física", "les2": "Tienda + online", "marque": "Marca"}, "see": "Ver la tienda", "km": "km", "found": "direcciones",
+        "none": "Ninguna dirección con este filtro.", "fix": "¿Es tu tienda? Ficha incompleta: complétala aquí", "fixh": "Actualizar esta ficha", "fixp": "Corrige o completa los datos: la ficha se actualizará después de revisarla.",
+        "note": "Pickleball du Jour no cobra ninguna comisión: esta lista es independiente y gratuita para las tiendas. Tu ubicación se queda en tu teléfono.", "checked": "Lista revisada el",
+        "geo_err": "Ubicación no disponible. Escribe una ciudad.", "notfound": "Ciudad no encontrada. Prueba con un código postal.", "map": "Mapa de tiendas de pickleball en Francia", "online_only": "Tienda online, envíos a toda Francia"}
 }
 
 FORM = {
@@ -50,12 +55,18 @@ FORM = {
         "msg": "What you sell", "msg_ph": "JOOLA and HEAD paddles, balls, nets, in-store testing…",
         "ok": "I confirm this information is accurate and agree to its publication (except the e-mail).", "send": "Send my listing",
         "thanks": "Thank you! Your listing will go live after review.", "e_nom": "Enter the shop name.", "e_ville": "Enter the town.", "e_mail": "Enter a valid e-mail so we can reach you.", "e_ok": "Tick the confirmation box."},
+ "es": {"h": "¿Vendes material de pickleball? Añade tu tienda", "p": "Es gratis. Cada ficha se revisa antes de aparecer en el mapa.",
+        "nom": "Nombre de la tienda", "mode": "Eres", "m1": "Tienda online", "m2": "Tienda física", "m3": "Tienda + online", "m4": "Marca",
+        "ville": "Ciudad (tienda o sede)", "cp": "Código postal", "url": "Web de la tienda", "email": "E-mail de contacto", "email_n": "nunca se publica: solo para contactarte",
+        "msg": "Qué vendes", "msg_ph": "Palas JOOLA y HEAD, pelotas, redes, prueba en tienda…",
+        "ok": "Confirmo que estos datos son correctos y acepto que se publiquen (salvo el e-mail).", "send": "Enviar mi ficha",
+        "thanks": "¡Gracias! Tu ficha se publicará después de revisarla.", "e_nom": "Indica el nombre de la tienda.", "e_ville": "Indica la ciudad.", "e_mail": "Indica un e-mail válido para poder contactarte.", "e_ok": "Marca la casilla de confirmación."}
 }
 
 
 # Avantages réservés aux lecteurs (validés par la boutique) : affichés sur la fiche.
 PROMO = {
-    "Pickle Master": {"fr": "Avantage lecteurs : code PDJ10, -10 % sur toute la boutique (une fois par client)", "en": "Reader offer: code PDJ10, 10% off the whole shop (once per customer)"},
+    "Pickle Master": {"fr": "Avantage lecteurs : code PDJ10, -10 % sur toute la boutique (une fois par client)", "en": "Reader offer: code PDJ10, 10% off the whole shop (once per customer)", "es": "Ventaja para lectores: código PDJ10, -10 % en toda la tienda (una vez por cliente)"},
 }
 # Fiches dont le texte a été validé par e-mail avec la boutique : une mise à jour via le formulaire ne les écrase pas.
 LOCK = {"Pickle Master"}
