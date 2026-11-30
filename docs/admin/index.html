@@ -151,7 +151,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <section id="avis"><h2>Avis des joueurs</h2><p class="muted">Les avis arrivent ici en attente. Rien n'est publié sur le site sans votre clic sur « Publier ». Écartez seulement les avis injurieux, hors sujet ou publicitaires : la loi demande de publier aussi les avis négatifs.</p>
 <div class="per" id="avf"><button data-s="attente" class="on">En attente</button><button data-s="publie">Publiés</button><button data-s="refuse">Refusés</button></div>
 <div id="avl"></div></section>
-<section id="profs"><h2>Annuaire des profs</h2><p class="muted">Les profs, clubs et salles qui s'inscrivent sur la page « Trouver un prof » arrivent ici. Rien n'apparaît sur le site sans votre clic sur « Publier ». Vérifiez le lien avant de publier.</p>
+<section id="profs"><h2>Annuaire des profs</h2><p class="muted">Les profs, clubs et salles qui s'inscrivent sur la page « Trouver un prof » arrivent ici. Rien n'apparaît sur le site sans votre clic sur « Publier ». Vérifiez le lien avant de publier. Dès que vous publiez, votre messagerie s'ouvre avec un e-mail prêt à partir : il prévient la personne et lui propose un échange de liens ou un avantage pour vos lecteurs. Vous n'avez plus qu'à appuyer sur « Envoyer ».</p>
 <div class="per" id="prf2"><button data-s="attente" class="on">En attente</button><button data-s="publie">Publiés</button><button data-s="refuse">Refusés</button></div>
 <div id="prl"></div></section>
 <section id="liens"><h2>Liens utiles</h2><div class="links">
@@ -268,8 +268,9 @@ $('avf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 let prs='attente',PR=[];const PT={prof:'Prof ou entraîneur',club:'Club ou association',salle:'Salle ou complexe',boutique:'Boutique'};
 async function profs(){if(!code)return;try{const r=await fetch(`${API}/profs/admin?k=${encodeURIComponent(code)}`,{cache:'no-store'});if(!r.ok)throw 0;PR=(await r.json()).profs||[];drawProfs()}catch(e){$('prl').innerHTML='<p class="muted">Les inscriptions arriveront ici après la mise à jour du service de comptage. En attendant, elles arrivent par e-mail sur contact@pickleballdujour.fr.</p>'}}
 function drawProfs(){todo();$('prn').textContent=PR.filter(a=>a.statut==='attente').length||'';const L=PR.filter(a=>a.statut===prs);const sf=u=>/^https?:\/\//i.test(u||'')?u:'';
-$('prl').innerHTML=L.length?L.map(a=>`<div class="av"><p><b>${esc(a.nom)}</b> <span class="pill">${esc(PT[a.type]||a.type)}</span>${a.maj?` <span class="pill" style="background:var(--ball);color:#0f1c2e">mise à jour de « ${esc(a.maj)} »</span>`:''}</p><div class="who">${esc(a.ville)}${a.cp?' ('+esc(a.cp)+')':''}${a.la?'':' · <span class="warn">position introuvable : n\'apparaîtra pas sur la carte</span>'} · ${new Date(a.ts).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>${a.texte?`<p>${esc(a.texte)}</p>`:''}<div class="who">${a.niveaux?'Pour : '+esc(a.niveaux)+' · ':''}${a.diplome?'Diplôme : '+esc(a.diplome):''}</div><div class="who">${sf(a.url)?`<a href="${esc(sf(a.url))}" target="_blank" rel="noopener">${esc(a.url)}</a> · `:''}<a href="mailto:${esc(a.email)}?subject=${encodeURIComponent('Votre fiche sur Pickleball du Jour')}">${esc(a.email)}</a></div><div class="acts">${a.statut!=='publie'?`<button class="pub" data-pid="${a.id}" data-a="publie">Publier</button>`:`<button data-pid="${a.id}" data-a="attente">Retirer du site</button>`}${a.statut!=='refuse'?`<button data-pid="${a.id}" data-a="refuse">Refuser</button>`:''}<button data-pid="${a.id}" data-a="supprimer">Supprimer</button></div></div>`).join(''):'<p class="muted">Aucune fiche ici pour le moment.</p>'}
-$('prl').addEventListener('click',async e=>{const b=e.target.closest('button[data-pid]');if(!b)return;b.disabled=true;try{await fetch(`${API}/profs/admin?k=${encodeURIComponent(code)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:+b.dataset.pid,action:b.dataset.a})});await profs()}catch(x){b.disabled=false}});
+$('prl').innerHTML=L.length?L.map(a=>`<div class="av"><p><b>${esc(a.nom)}</b> <span class="pill">${esc(PT[a.type]||a.type)}</span>${a.maj?` <span class="pill" style="background:var(--ball);color:#0f1c2e">mise à jour de « ${esc(a.maj)} »</span>`:''}</p><div class="who">${esc(a.ville)}${a.cp?' ('+esc(a.cp)+')':''}${a.la?'':' · <span class="warn">position introuvable : n\'apparaîtra pas sur la carte</span>'} · ${new Date(a.ts).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>${a.texte?`<p>${esc(a.texte)}</p>`:''}<div class="who">${a.niveaux?'Pour : '+esc(a.niveaux)+' · ':''}${a.diplome?'Diplôme : '+esc(a.diplome):''}</div><div class="who">${sf(a.url)?`<a href="${esc(sf(a.url))}" target="_blank" rel="noopener">${esc(a.url)}</a> · `:''}<a href="mailto:${esc(a.email)}?subject=${encodeURIComponent('Votre fiche sur Pickleball du Jour')}">${esc(a.email)}</a></div><div class="acts">${a.statut!=='publie'?`<button class="pub" data-pid="${a.id}" data-a="publie">Publier</button>`:`<button data-pid="${a.id}" data-a="attente">Retirer du site</button>`}${a.statut!=='refuse'?`<button data-pid="${a.id}" data-a="refuse">Refuser</button>`:''}<button data-pid="${a.id}" data-a="supprimer">Supprimer</button>${a.statut==='publie'&&a.email?`<button class="pub" data-mail="${a.id}">${MS[a.id]?'✓ E-mail envoyé · renvoyer':'Envoyer l\'e-mail d\'info et de partenariat'}</button>`:''}</div></div>`).join(''):'<p class="muted">Aucune fiche ici pour le moment.</p>'}
+$('prl').addEventListener('click',async e=>{const m=e.target.closest('button[data-mail]');if(m){sendPro(PR.find(x=>x.id==m.dataset.mail));setTimeout(drawProfs,500);return}
+const b=e.target.closest('button[data-pid]');if(!b)return;b.disabled=true;const id=+b.dataset.pid,act=b.dataset.a,fi=PR.find(x=>x.id===id);try{const r=await fetch(`${API}/profs/admin?k=${encodeURIComponent(code)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,action:act})});await profs();if(r.ok&&act==='publie'&&fi&&fi.email)sendPro(fi)}catch(x){b.disabled=false}});
 $('prf2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prs=b.dataset.s;document.querySelectorAll('#prf2 button').forEach(x=>x.classList.toggle('on',x===b));drawProfs()});
 
 // ===== Newsletter (fichier chiffré avec le code de la console, mis à jour chaque jour depuis TinyPages)
@@ -311,6 +312,38 @@ function todo(){const T=[];const na=AV.filter(a=>a.statut==='attente').length,np
 if(na)T.push(`<a data-go="avis">${na} avis à valider</a>`);if(np)T.push(`<a data-go="profs">${np} fiche${np>1?'s':''} prof/club/boutique à valider</a>`);if(n1)T.push(`<a data-go="nl">${n1>1?n1+' nouveaux inscrits':'1 nouvel inscrit'} à la newsletter aujourd'hui</a>`);
 $('todo').hidden=!T.length;$('todo').innerHTML='À voir : '+T.join(' · ')}
 $('todo').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)document.querySelector(`#tabs button[data-t="${a.dataset.go}"]`).click()});
+
+// ===== E-mail d'information + proposition de partenariat après publication d'une fiche
+const MS=(()=>{try{return JSON.parse(localStorage.getItem('pbjmail')||'{}')}catch(e){return {}}})();
+function mailPro(a){const B='https://pickleballdujour.fr',bt=a.type==='boutique',pg=bt?'/boutique-pickleball/':'/prof-de-pickleball/';
+const lien=`${B}${pg}?q=${encodeURIComponent(a.ville||'')}#recherche`,maj=!!a.maj,nom=a.nom||'';
+const offre={prof:"une séance d'essai offerte ou une petite remise sur le premier cours pour les lecteurs qui viennent de ma part",
+club:"une séance découverte ou une initiation ouverte aux lecteurs du site, et l'annonce de vos tournois dans notre agenda (gratuit)",
+salle:"un créneau découverte ou un tarif d'essai pour les lecteurs du site, et l'annonce de vos tournois dans notre agenda (gratuit)",
+boutique:"un code promo réservé aux lecteurs du site, ou un prêt de raquettes à l'essai"}[a.type]||"un avantage réservé aux lecteurs du site";
+const sub=maj?`Votre fiche est à jour sur Pickleball du Jour`:`${nom} est en ligne sur Pickleball du Jour`;
+const body=`Bonjour,
+
+${maj?`Merci pour vos précisions : la fiche de ${nom} est maintenant à jour`:`Bonne nouvelle : ${nom} figure maintenant`} sur Pickleball du Jour, dans la rubrique ${bt?'« Boutiques »':'« Trouver un prof »'} :
+${lien}
+
+Pickleball du Jour, c'est un site gratuit, en français et en anglais, pour aider les joueurs à progresser et à trouver où jouer : un conseil chaque matin, des séances vidéo pour tous les niveaux, les tournois près de chez soi et une lettre gratuite le dimanche.
+
+Deux idées, si cela vous parle :
+
+1. Un échange de liens. Si vous ajoutez sur votre site un lien vers votre fiche (ou vers ${B}), je mets en avant le vôtre sur la fiche. C'est bon pour vos visiteurs comme pour votre référencement.
+
+2. Un petit partenariat au profit de nos lecteurs : par exemple ${offre}. Je le présente sur votre fiche et dans la lettre du dimanche, sans aucune commission.
+
+Rien d'obligatoire bien sûr : votre fiche reste en ligne dans tous les cas. Une info à corriger ? Répondez simplement à ce message.
+
+Sportivement,
+Thierry
+pickleballdujour.fr
+
+Si vous préférez ne plus recevoir de message de ma part, répondez simplement « stop ».`;
+return `mailto:${encodeURIComponent(a.email)}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`}
+function sendPro(a){if(!a||!a.email)return;MS[a.id]=Date.now();try{localStorage.setItem('pbjmail',JSON.stringify(MS))}catch(e){}location.href=mailPro(a)}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t))});
 $('per').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;days=+b.dataset.d;document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x===b));load()});
 $('gf').addEventListener('submit',e=>{e.preventDefault();code=$('gc').value.trim();try{localStorage.setItem('pbjk',code)}catch(e){}$('gerr').textContent='';load();avis();profs();nlLoad()});
