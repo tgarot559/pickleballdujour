@@ -328,7 +328,7 @@ INDEX = {k: n for n, k in enumerate(ORDER)}
 FALLBACK = {  # used for new tips without a dedicated drawing, by category
     "Service": 0, "Retour": 1, "Stratégie": 2, "Technique": 3, "Double": 22, "Règles": 6, "Santé": 8, "Extérieur": 18,
     "Mental": 19, "Avancé": 20, "Return": 1, "Strategy": 2, "Technique ": 3, "Doubles": 22, "Rules": 6, "Health": 8,
-    "Outdoor": 18, "Advanced": 20, "Serve": 0, "Simple": 24, "Singles": 24,
+    "Outdoor": 18, "Advanced": 20, "Serve": 0, "Simple": 24, "Singles": 24, "Compétition": 8, "Competition": 8,
 }
 
 
