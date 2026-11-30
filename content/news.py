@@ -5,9 +5,21 @@ titre et résumé rédigés par nous (fr / en, jamais copiés), uniquement des f
 Ajouter les nouvelles actus EN TÊTE. Mise à jour chaque semaine. Garder au maximum 40 actus.
 """
 
-UPDATED = "2026-11-28"
+UPDATED = "2026-11-30"
 
 NEWS = [
+ {"date": "2026-11-22", "region": "Monde", "source": "Pickleball.com",
+  "url": "https://pickleball.com/news/augie-ge-and-jw-johnson-deliver-daytonas-biggest-surprise-with-back-to-back-titles",
+  "title": {"fr": "Daytona Beach Open : Ge et Johnson conservent leur titre en double",
+            "en": "Daytona Beach Open: Ge and Johnson defend their doubles title"},
+  "summary": {"fr": "Augie Ge et JW Johnson battent les têtes de série n°1 Daescu et Alshon (11-8, 11-3) et gagnent pour la deuxième année de suite. Judit Castillo remporte le simple dames et Hunter Johnson le simple messieurs.",
+              "en": "Augie Ge and JW Johnson beat top seeds Daescu and Alshon 11-8, 11-3 to win for a second straight year. Judit Castillo took the women's singles and Hunter Johnson the men's singles."}},
+ {"date": "2026-11-20", "region": "France", "source": "Bonjour Pickleball",
+  "url": "https://www.bonjourpickleball.fr/ppa-tour-europe-p125-lille-resultats/",
+  "title": {"fr": "PPA Tour Europe à Lille : Manon Garcia gagne le simple dames",
+            "en": "PPA Tour Europe in Lille: Manon Garcia wins the women's singles"},
+  "summary": {"fr": "Le P125 de Villeneuve-d'Ascq a réuni 135 joueurs de 21 pays du 13 au 15 novembre. Manon Garcia s'impose en simple dames, Théo Platel est finaliste en simple messieurs, et les Français repartent avec 25 médailles.",
+              "en": "The P125 in Villeneuve-d'Ascq drew 135 players from 21 countries, November 13-15. Manon Garcia won the women's singles, Théo Platel reached the men's singles final, and French players took home 25 medals."}},
  {"date": "2026-11-24", "region": "Monde", "source": "Major League Pickleball",
   "url": "https://majorleaguepickleball.co/news/2026-opendoor-pickleball-world-championships-is-biggest-event-in-ppa-mlp-history/",
   "title": {"fr": "Championnats du monde PPA à Dallas : 70 000 spectateurs, un record",
