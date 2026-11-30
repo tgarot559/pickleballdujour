@@ -56,6 +56,7 @@ h2{font:800 22px/1.15 Archivo,Inter,sans-serif;margin:8px 0 12px}
 .gate{max-width:420px;margin:40px auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .gate input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;min-height:48px;margin:10px 0;background:var(--bg);color:var(--ink)}
 .btn{background:var(--ball);color:#0f1c2e;border:0;border-radius:999px;font:700 16px Inter,sans-serif;padding:12px 20px;min-height:48px;cursor:pointer}
+.todo{background:#fff6d6;border:1px solid #f0d27a;border-radius:14px;padding:10px 14px;margin:-4px 0 14px;font-size:15px}.todo a{color:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
 .ok{color:#1f8a4c}.warn{color:#b26b00}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px}
@@ -91,7 +92,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header><h1>Pickleball <span>du Jour</span> · console</h1><p id="hsub">Visites, origines, contenus et automatisations</p>
-<nav id="tabs"><button class="on" data-t="vue">Vue d'ensemble</button><button data-t="orig">Origines</button><button data-t="pages">Pages</button><button data-t="pub">Public</button><button data-t="vid">Vidéos</button><button data-t="rech">Recherches</button><button data-t="cont">Contenu</button><button data-t="avis">Avis <span id="avn"></span></button><button data-t="profs">Profs <span id="prn" class="cnt"></span></button><button data-t="liens">Liens</button></nav></header>
+<nav id="tabs"><button class="on" data-t="vue">Vue d'ensemble</button><button data-t="nl">Newsletter <span id="nln" class="cnt"></span></button><button data-t="orig">Origines</button><button data-t="pages">Pages</button><button data-t="pub">Public</button><button data-t="vid">Vidéos</button><button data-t="rech">Recherches</button><button data-t="cont">Contenu</button><button data-t="avis">Avis <span id="avn"></span></button><button data-t="profs">Profs <span id="prn" class="cnt"></span></button><button data-t="liens">Liens</button></nav></header>
 <main>
 <div class="gate" id="gate" hidden><h2>Accès à la console</h2><p class="muted">Entrez le code d'accès. Il reste enregistré sur cet appareil.</p><form id="gf"><label for="gc" class="muted">Code d'accès</label><input id="gc" type="password" autocomplete="current-password"><button class="btn" type="submit">Ouvrir</button></form><p class="muted" id="gerr"></p></div>
 <div id="app">
@@ -99,6 +100,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <p class="muted" id="state"></p>
 <section id="vue" class="on">
 <div class="sum" id="sum">Chargement du résumé…</div>
+<div class="todo" id="todo" hidden></div>
 <div class="kpis">
 <div class="kpi"><b id="kv">–</b><span>visiteurs uniques</span><em id="dv"></em></div>
 <div class="kpi"><b id="kp">–</b><span>pages vues</span><em id="dp"></em></div>
@@ -106,12 +108,26 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <div class="kpi"><b id="kdur">–</b><span>temps moyen sur une page</span><small id="kscr"></small></div>
 <div class="kpi"><b id="kbn">–</b><span>repartent après 1 page</span></div>
 <div class="kpi"><b id="kia">–</b><span>visiteurs venus d'une IA</span></div>
+<div class="kpi"><b id="knl">–</b><span>inscrits à la newsletter</span><em id="dnl"></em></div>
 </div>
 <div class="card"><h3>Visiteurs par jour, selon leur origine</h3><div class="sbars" id="chart"></div><div class="axis"><span id="a0"></span><span id="a1"></span></div><div class="leg" id="leg"></div><p class="chd muted" id="chd">Touchez une barre pour voir le détail du jour.</p></div>
 <div class="card"><h3>Objectifs</h3><p class="muted" style="margin-top:-4px">Ce que les visiteurs font vraiment sur le site, comparé à la période précédente.</p><div class="goals" id="goals"></div></div>
 <div class="two"><div class="card"><h3>Canaux d'arrivée</h3><ul class="rank" id="vchan"></ul></div><div class="card"><h3>Pages d'entrée</h3><ul class="rank" id="vland"></ul></div></div>
 <div class="two"><div class="card"><h3>D'où viennent les visiteurs</h3><ul class="rank" id="vsrc"></ul></div><div class="card"><h3>Pages les plus lues</h3><ul class="rank" id="vpages"></ul></div></div>
 <div class="card"><h3>En direct : dernières visites</h3><div class="scroll"><table><thead><tr><th>Heure</th><th>Page</th><th>Origine</th><th>Lieu</th><th>Appareil</th></tr></thead><tbody id="live"></tbody></table></div></div>
+</section>
+<section id="nl"><h2>Newsletter</h2><p class="muted" id="nlmaj">Chargement…</p>
+<div class="kpis">
+<div class="kpi"><b id="n_tot">–</b><span>inscrits actifs</span></div>
+<div class="kpi"><b id="n_per">–</b><span id="n_perl">nouveaux sur la période</span></div>
+<div class="kpi"><b id="n_7">–</b><span id="n_7l">nouveaux aujourd'hui</span></div>
+<div class="kpi"><b id="n_tx">–</b><span>des clics deviennent des inscrits</span><small id="n_txs"></small></div>
+<div class="kpi"><b id="n_off">–</b><span>désinscrits</span></div>
+<div class="kpi"><b id="n_bv">–</b><span>e-mail de bienvenue reçu</span></div>
+</div>
+<div class="card"><h3>Inscrits cumulés, jour après jour</h3><div class="sbars" id="nlchart"></div><div class="axis"><span id="na0"></span><span id="na1"></span></div><p class="chd muted" id="nlchd">Touchez une barre pour voir le détail du jour.</p></div>
+<div class="two"><div class="card"><h3>Boutons qui envoient vers l'inscription</h3><p class="muted" style="margin-top:-4px">Clics sur la période choisie, selon l'endroit du site.</p><ul class="rank" id="nlbtn"></ul></div><div class="card"><h3>Pays des inscrits</h3><ul class="rank" id="nlpays"></ul></div></div>
+<div class="card"><h3>Liste des inscrits</h3><div class="scroll"><table><thead><tr><th>Inscrit le</th><th>Prénom</th><th>E-mail</th><th>Pays</th><th>Bienvenue</th></tr></thead><tbody id="nltab"></tbody></table></div><p style="margin-top:10px"><button class="ghost" id="nlcsv" type="button">Exporter la liste (tableur)</button></p></div>
 </section>
 <section id="orig"><h2>Origines</h2><p class="muted">Moteurs de recherche, assistants IA (ChatGPT, Perplexity, Claude, Gemini…), réseaux sociaux, e-mails et sites qui envoient des visiteurs.</p>
 <div class="card"><h3>Par canal</h3><ul class="rank" id="ochan"></ul></div>
@@ -165,7 +181,7 @@ const PG={'/':'Accueil','/en/':'Accueil (EN)','/conseils/':'Conseils','/progress
 const pl=p=>PG[p]?`${PG[p]} · ${p}`:p;
 const fmtd=s=>s==null||isNaN(s)?'–':s<60?`${Math.round(s)} s`:`${Math.floor(s/60)} min ${String(Math.round(s%60)).padStart(2,'0')}`;
 const delta=(n,o)=>{if(o==null)return '';if(!o)return n?'<span class="d up">nouveau</span>':'';const p=Math.round((n-o)/o*100);return `<span class="d ${p>0?'up':p<0?'dn':'eq'}">${p>0?'+':''}${p} %</span>`};
-const GL=[['quiz_resultat','bilans « Progresser » faits'],['lecture_seance','séances vidéo lancées'],['clic_newsletter','clics vers la newsletter'],['telechargement_livret','livrets téléchargés'],['recherche_tournoi','recherches de tournoi'],['clic_inscription','clics vers une inscription'],['recherche_prof','recherches de prof'],['inscription_prof','inscriptions de profs'],['avis_envoye','avis envoyés']];
+const GL=[['quiz_resultat','bilans « Progresser » faits'],['lecture_seance','séances vidéo lancées'],['clic_newsletter','clics « newsletter » (ancien bouton)'],['telechargement_livret','livrets téléchargés'],['recherche_tournoi','recherches de tournoi'],['clic_inscription','clics vers l\'inscription newsletter'],['recherche_prof','recherches de prof'],['inscription_prof','inscriptions de profs'],['avis_envoye','avis envoyés']];
 let D=null,SEL=-1;
 function chart(d){const days=[];const s0=new Date(d.since);for(let i=0;i<d.days;i++){days.push(new Date(s0.getTime()+i*864e5).toISOString().slice(0,10))}
 const by={};(d.series||[]).forEach(x=>by[x.day]={t:x.visitors,v:x.views,c:{}});
@@ -193,7 +209,7 @@ chart(d);
 const G={},GP={};(d.goals||[]).forEach(r=>G[r.k]=r.n);(d.goals_prev||[]).forEach(r=>GP[r.k]=r.n);
 if(!d.goals){(d.events||[]).forEach(r=>{const e=String(r.k).split(' · ')[0];G[e]=(G[e]||0)+r.n})}
 const T=d.totals||{};
-$('goals').innerHTML=GL.map(([k,l])=>`<div class="goal"><b>${G[k]||0}</b><span>${l}</span> ${d.goals_prev?delta(G[k]||0,GP[k]||0):''}</div>`).join('')+
+$('goals').innerHTML=GL.filter(([k])=>k!=='clic_newsletter'||G[k]||GP[k]).map(([k,l])=>`<div class="goal"><b>${G[k]||0}</b><span>${l}</span> ${d.goals_prev?delta(G[k]||0,GP[k]||0):''}</div>`).join('')+
 (d.totals?`<div class="goal"><b>${T.push||0}</b><span>abonnés aux notifications (total)</span></div><div class="goal"><b>${T.installs||0}</b><span>applis installées (total)</span></div><div class="goal"><b>${T.avis_pub||0}</b><span>avis publiés${T.avis_att?` · ${T.avis_att} en attente`:''}</span></div>`:'');
 rank('vsrc',d.sources.slice(0,8));rank('vpages',d.pages.slice(0,8),pl);rank('osrc',d.sources);rank('orefs',d.refs);rank('outm',d.utm);
 rank('vland',(d.landing||[]).slice(0,8),pl);rank('pland',d.landing||[],pl);
@@ -205,13 +221,14 @@ const WD=['lun','mar','mer','jeu','ven','sam','dim'];
 if(d.hours){mini('hrs',d.hours,24,i=>i+' h','hrsb',i=>`vers ${i} h`)}else{$('hrsb').textContent='Disponible après la mise à jour du service de comptage.'}
 if(d.wdays){mini('wds',d.wdays.map(r=>({k:(r.k+6)%7,n:r.n})),7,i=>WD[i],'wdsb',i=>['le lundi','le mardi','le mercredi','le jeudi','le vendredi','le samedi','le dimanche'][i])}else{$('wdsb').textContent='Disponible après la mise à jour du service de comptage.'}
 $('live').innerHTML=d.live.map(v=>`<tr><td>${new Date(v.ts).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(pl(v.path))}</td><td>${esc(v.src)}</td><td>${esc(v.city)} ${esc(v.country)}</td><td>${esc(v.device)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Pas encore de visite enregistrée</td></tr>';
-videos(d);
+videos(d);nlDraw();
 // résumé en une phrase
 const per=d.days===1?"Aujourd'hui":`Sur ${d.days} jours`;const P=[];
 P.push(`${per} : <b>${d.visitors} visiteur${d.visitors>1?'s':''}</b>${pvd&&pvd.visitors?` (${d.visitors>=pvd.visitors?'+':''}${Math.round((d.visitors-pvd.visitors)/pvd.visitors*100)} % par rapport à la période d'avant)`:''}`);
 if(chr[0])P.push(`ils arrivent surtout par <b>${(CHL[chr[0][0]]||chr[0][0]).toLowerCase()}</b> (${Math.round(chr[0][1]/cht*100)} %)`);
 const tp=d.pages.find(r=>r.k!=='/');if(tp)P.push(`page la plus lue après l'accueil : <b>${esc(PG[tp.k]||tp.k)}</b>`);
 if(G.quiz_resultat)P.push(`<b>${G.quiz_resultat}</b> bilan${G.quiz_resultat>1?'s':''} fait${G.quiz_resultat>1?'s':''}`);
+if(NL){const nn=nlNew(d.days);if(nn)P.push(`<b>${nn}</b> ${nn>1?'nouveaux inscrits':'nouvel inscrit'} à la newsletter`)}
 if(d.hours&&d.hours.length){const h=d.hours.reduce((a,b)=>b.n>a.n?b:a);P.push(`pic de visites vers <b>${h.k} h</b>`)}
 $('sum').innerHTML=d.visitors?P.join(' · ')+'.':`${per} : pas encore de visite enregistrée.`}
 async function load(){if(!code){$('gate').hidden=false;$('state').textContent='';return}
@@ -244,20 +261,58 @@ try{const x=await fetch('/conseils/feed.xml',{cache:'no-store'}).then(r=>r.text(
 try{const c=await fetch('https://api.github.com/repos/tgarot559/pickleballdujour/commits?per_page=15').then(r=>r.json());$('commits').innerHTML=c.map(x=>`<li><span class="k">${esc(x.commit.message.split('\n')[0])}</span><span class="n muted">${new Date(x.commit.author.date).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span></li>`).join('')}catch(e){}}
 let avs='attente',AV=[];
 async function avis(){if(!code)return;try{const r=await fetch(`${API}/avis/admin?k=${encodeURIComponent(code)}`,{cache:'no-store'});if(!r.ok)throw 0;AV=(await r.json()).avis||[];drawAvis()}catch(e){$('avl').innerHTML='<p class="muted">Le service des avis n\'est pas encore branché : il démarre avec le comptage des visites.</p>'}}
-function drawAvis(){const n=AV.filter(a=>a.statut==='attente').length;$('avn').textContent=n||'';const L=AV.filter(a=>a.statut===avs);
+function drawAvis(){todo();const n=AV.filter(a=>a.statut==='attente').length;$('avn').textContent=n||'';const L=AV.filter(a=>a.statut===avs);
 $('avl').innerHTML=L.length?L.map(a=>`<div class="av"><div class="st" aria-label="${a.note} sur 5">${'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.85 6.05 6.65.82-4.9 4.58 1.28 6.6L12 17.4l-5.88 3.25 1.28-6.6-4.9-4.58 6.65-.82z"/></svg>'.repeat(a.note)}<span style="color:var(--line)">${'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.85 6.05 6.65.82-4.9 4.58 1.28 6.6L12 17.4l-5.88 3.25 1.28-6.6-4.9-4.58 6.65-.82z"/></svg>'.repeat(5-a.note)}</span></div><p>${esc(a.texte)}</p><div class="who">${esc(a.nom)}${a.ville?', '+esc(a.ville):''}${a.niveau?' · '+esc(a.niveau):''} · ${new Date(a.ts).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${a.page?' · depuis '+esc(a.page):''}${a.email?` · <a href="mailto:${esc(a.email)}?subject=${encodeURIComponent('Votre avis sur Pickleball du Jour')}">${esc(a.email)}</a>`:''}</div><div class="acts">${a.statut!=='publie'?`<button class="pub" data-id="${a.id}" data-a="publie">Publier</button>`:`<button data-id="${a.id}" data-a="attente">Retirer du site</button>`}${a.statut!=='refuse'?`<button data-id="${a.id}" data-a="refuse">Refuser</button>`:''}<button data-id="${a.id}" data-a="supprimer">Supprimer</button></div></div>`).join(''):'<p class="muted">Aucun avis ici pour le moment.</p>'}
 $('avl').addEventListener('click',async e=>{const b=e.target.closest('button[data-id]');if(!b)return;b.disabled=true;try{await fetch(`${API}/avis/admin?k=${encodeURIComponent(code)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:+b.dataset.id,action:b.dataset.a})});await avis()}catch(x){b.disabled=false}});
 $('avf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;avs=b.dataset.s;document.querySelectorAll('#avf button').forEach(x=>x.classList.toggle('on',x===b));drawAvis()});
 let prs='attente',PR=[];const PT={prof:'Prof ou entraîneur',club:'Club ou association',salle:'Salle ou complexe',boutique:'Boutique'};
 async function profs(){if(!code)return;try{const r=await fetch(`${API}/profs/admin?k=${encodeURIComponent(code)}`,{cache:'no-store'});if(!r.ok)throw 0;PR=(await r.json()).profs||[];drawProfs()}catch(e){$('prl').innerHTML='<p class="muted">Les inscriptions arriveront ici après la mise à jour du service de comptage. En attendant, elles arrivent par e-mail sur contact@pickleballdujour.fr.</p>'}}
-function drawProfs(){$('prn').textContent=PR.filter(a=>a.statut==='attente').length||'';const L=PR.filter(a=>a.statut===prs);const sf=u=>/^https?:\/\//i.test(u||'')?u:'';
+function drawProfs(){todo();$('prn').textContent=PR.filter(a=>a.statut==='attente').length||'';const L=PR.filter(a=>a.statut===prs);const sf=u=>/^https?:\/\//i.test(u||'')?u:'';
 $('prl').innerHTML=L.length?L.map(a=>`<div class="av"><p><b>${esc(a.nom)}</b> <span class="pill">${esc(PT[a.type]||a.type)}</span>${a.maj?` <span class="pill" style="background:var(--ball);color:#0f1c2e">mise à jour de « ${esc(a.maj)} »</span>`:''}</p><div class="who">${esc(a.ville)}${a.cp?' ('+esc(a.cp)+')':''}${a.la?'':' · <span class="warn">position introuvable : n\'apparaîtra pas sur la carte</span>'} · ${new Date(a.ts).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>${a.texte?`<p>${esc(a.texte)}</p>`:''}<div class="who">${a.niveaux?'Pour : '+esc(a.niveaux)+' · ':''}${a.diplome?'Diplôme : '+esc(a.diplome):''}</div><div class="who">${sf(a.url)?`<a href="${esc(sf(a.url))}" target="_blank" rel="noopener">${esc(a.url)}</a> · `:''}<a href="mailto:${esc(a.email)}?subject=${encodeURIComponent('Votre fiche sur Pickleball du Jour')}">${esc(a.email)}</a></div><div class="acts">${a.statut!=='publie'?`<button class="pub" data-pid="${a.id}" data-a="publie">Publier</button>`:`<button data-pid="${a.id}" data-a="attente">Retirer du site</button>`}${a.statut!=='refuse'?`<button data-pid="${a.id}" data-a="refuse">Refuser</button>`:''}<button data-pid="${a.id}" data-a="supprimer">Supprimer</button></div></div>`).join(''):'<p class="muted">Aucune fiche ici pour le moment.</p>'}
 $('prl').addEventListener('click',async e=>{const b=e.target.closest('button[data-pid]');if(!b)return;b.disabled=true;try{await fetch(`${API}/profs/admin?k=${encodeURIComponent(code)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:+b.dataset.pid,action:b.dataset.a})});await profs()}catch(x){b.disabled=false}});
 $('prf2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prs=b.dataset.s;document.querySelectorAll('#prf2 button').forEach(x=>x.classList.toggle('on',x===b));drawProfs()});
+
+// ===== Newsletter (fichier chiffré avec le code de la console, mis à jour chaque jour depuis TinyPages)
+let NL=null;const MOI='thierry.garot.17@gmail.com';
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function nlLoad(){if(!code)return;try{const j=await fetch('/admin-nl.enc?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.s),iterations:200000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+NL=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.i)},k,b64(j.d))));nlDraw();if(D)draw(D)}
+catch(e){$('nlmaj').textContent='La liste des inscrits n\'est pas encore disponible (elle se met à jour chaque matin).'}}
+const nlAct=()=>NL?NL.inscrits.filter(x=>x.ok&&x.e!==MOI):[];
+function nlNew(n){const t=Date.now()-n*864e5;return nlAct().filter(x=>new Date(x.le).getTime()>=t).length}
+function nlDraw(){if(!NL)return;const A=nlAct(),off=NL.inscrits.filter(x=>!x.ok);
+$('nlmaj').innerHTML=`Liste à jour au <b>${new Date(NL.maj).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</b> (relevée chaque matin dans TinyPages). Votre propre adresse n'est pas comptée.`;
+const np=nlNew(days);$('n_tot').textContent=A.length;$('n_per').textContent=np;$('n_perl').textContent=days===1?'nouveaux aujourd\'hui':`nouveaux sur ${days} jours`;const alt=days===1?7:1;$('n_7').textContent=nlNew(alt);$('n_7l').textContent=alt===1?'nouveaux aujourd\'hui':'nouveaux sur 7 jours';
+$('n_off').textContent=off.length;$('n_bv').textContent=A.length?Math.round(A.filter(x=>x.bv).length/A.length*100)+' %':'–';
+$('knl').textContent=A.length;$('dnl').innerHTML=np?`<span class="d up">+${np} sur la période</span>`:'';$('nln').textContent=nlNew(1)?'+'+nlNew(1):'';
+const ev=D?(D.events||[]).filter(r=>String(r.k).startsWith('clic_inscription')):[];const clics=ev.reduce((a,r)=>a+r.n,0);
+$('n_tx').textContent=clics?Math.min(100,Math.round(np/clics*100))+' %':'–';$('n_txs').textContent=D?`${clics} clic${clics>1?'s':''} → ${np} inscrit${np>1?'s':''}`:'';
+const WH={accueil:'Accueil, haut de page','accueil-bas':'Accueil, bas de page',fr:'Page newsletter',en:'Page newsletter (EN)'};
+rank('nlbtn',ev.map(r=>({k:String(r.k).split(' · ')[1]||'(autre)',n:r.n})).sort((a,b)=>b.n-a.n),k=>WH[k]||('Fin d\'article : '+k));
+const pc={};A.forEach(x=>pc[x.pays||'?']=(pc[x.pays||'?']||0)+1);let RN=null;try{RN=new Intl.DisplayNames(['fr'],{type:'region'})}catch(e){}
+rank('nlpays',Object.entries(pc).map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n),k=>{try{return k!=='?'&&RN?RN.of(k):'Inconnu'}catch(e){return k}});
+// courbe cumulée sur la période (au moins 14 jours)
+const nd=Math.max(14,Math.min(days,365)),t0=new Date();t0.setHours(0,0,0,0);const dd=[];for(let i=nd-1;i>=0;i--)dd.push(new Date(t0.getTime()-i*864e5));
+const cum=dd.map(d=>{const e=d.getTime()+864e5;return {d,c:A.filter(x=>new Date(x.le).getTime()<e).length,n:A.filter(x=>{const t=new Date(x.le).getTime();return t>=d.getTime()&&t<e}).length}});
+const mx=Math.max(1,...cum.map(x=>x.c));$('nlchart').innerHTML=cum.map((x,i)=>`<div class="c" data-i="${i}" title="${x.c} inscrits" style="height:${Math.max(2,x.c/mx*100).toFixed(1)}%"><i style="height:100%;background:${x.n?'#0d9488':'var(--court)'}"></i></div>`).join('');
+const f=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});$('na0').textContent=f(dd[0]);$('na1').textContent=f(dd[dd.length-1]);
+$('nlchart').onclick=e=>{const c=e.target.closest('.c');if(!c)return;const x=cum[+c.dataset.i];$('nlchd').innerHTML=`<b>${x.d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</b> : ${x.c} inscrits au total${x.n?`, dont <b>${x.n}</b> nouveau${x.n>1?'x':''} ce jour-là`:''}`};
+const fl=s=>s?s.charAt(0).toUpperCase()+s.slice(1):'';
+$('nltab').innerHTML=NL.inscrits.map(x=>`<tr${x.ok?'':' style="opacity:.5"'}><td>${new Date(x.le).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(fl(x.p))}${x.e===MOI?' <span class="pill">vous</span>':''}</td><td><a href="mailto:${esc(x.e)}">${esc(x.e)}</a></td><td>${esc(x.pays)}</td><td>${x.ok?(x.bv?'✓':'<span class="muted">en cours</span>'):'<span class="warn">désinscrit</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Aucun inscrit pour le moment</td></tr>';
+todo()}
+$('nlcsv').addEventListener('click',()=>{if(!NL)return;const L=[['Inscrit le','Prénom','E-mail','Pays','Statut']].concat(NL.inscrits.map(x=>[x.le.slice(0,10),x.p,x.e,x.pays,x.ok?'actif':'désinscrit']));
+const csv='﻿'+L.map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='pickleballdujour-inscrits-newsletter.csv';a.click()});
+// bandeau « à traiter »
+function todo(){const T=[];const na=AV.filter(a=>a.statut==='attente').length,np=PR.filter(a=>a.statut==='attente').length,n1=NL?nlNew(1):0;
+if(na)T.push(`<a data-go="avis">${na} avis à valider</a>`);if(np)T.push(`<a data-go="profs">${np} fiche${np>1?'s':''} prof/club/boutique à valider</a>`);if(n1)T.push(`<a data-go="nl">${n1>1?n1+' nouveaux inscrits':'1 nouvel inscrit'} à la newsletter aujourd'hui</a>`);
+$('todo').hidden=!T.length;$('todo').innerHTML='À voir : '+T.join(' · ')}
+$('todo').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)document.querySelector(`#tabs button[data-t="${a.dataset.go}"]`).click()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t))});
 $('per').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;days=+b.dataset.d;document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x===b));load()});
-$('gf').addEventListener('submit',e=>{e.preventDefault();code=$('gc').value.trim();try{localStorage.setItem('pbjk',code)}catch(e){}$('gerr').textContent='';load();avis();profs()});
-load();content();avis();profs();setInterval(()=>{load();avis();profs()},60000);
+$('gf').addEventListener('submit',e=>{e.preventDefault();code=$('gc').value.trim();try{localStorage.setItem('pbjk',code)}catch(e){}$('gerr').textContent='';load();avis();profs();nlLoad()});
+load();content();avis();profs();nlLoad();setInterval(()=>{load();avis();profs()},60000);
 }
 </script>
 </body>
