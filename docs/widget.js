@@ -2,13 +2,14 @@
    Intégration :
    <div class="pbj-widget" data-lang="fr"><a href="https://pickleballdujour.fr/">Pickleball du Jour</a> : un conseil de pickleball par jour</div>
    <script src="https://pickleballdujour.fr/widget.js" async></script>
-   Options : data-lang="fr|en", data-theme="clair|sombre". Aucun cookie, aucun traceur. */
+   Options : data-lang="fr|en|es", data-theme="clair|sombre". Aucun cookie, aucun traceur. */
 (function () {
   var SITE = "https://pickleballdujour.fr";
   var host = (location.hostname || "site").replace(/^www\./, "").slice(0, 60);
   var TXT = {
     fr: { k: "Le conseil pickleball du jour", read: "Lire le conseil", by: "Un conseil par jour, gratuit, par", try_: "Essayez-le dès votre prochaine partie." },
-    en: { k: "Pickleball tip of the day", read: "Read the tip", by: "One free tip a day from", try_: "Try it in your next game." }
+    en: { k: "Pickleball tip of the day", read: "Read the tip", by: "One free tip a day from", try_: "Try it in your next game." },
+    es: { k: "El consejo de pickleball del día", read: "Leer el consejo", by: "Un consejo gratis al día, por", try_: "Pruébalo en tu próximo partido." }
   };
   var CSS = ":host{all:initial;display:block}" +
     ".c{font:15px/1.5 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;max-width:440px;border-radius:14px;overflow:hidden;border:1px solid #dfe6f0;background:#fff;color:#0f1c2e;box-shadow:0 2px 10px rgba(15,28,46,.06)}" +
@@ -34,7 +35,7 @@
   function mount(box) {
     if (box.getAttribute("data-pbj-ok")) return;
     box.setAttribute("data-pbj-ok", "1");
-    var lang = box.getAttribute("data-lang") === "en" ? "en" : "fr", t = TXT[lang];
+    var lang = ({ en: "en", es: "es" })[box.getAttribute("data-lang")] || "fr", t = TXT[lang];
     var dark = box.getAttribute("data-theme") === "sombre" || box.getAttribute("data-theme") === "dark";
     var holder = document.createElement("div");
     box.insertBefore(holder, box.firstChild);
@@ -52,7 +53,7 @@
       var x = pick(D), url = SITE + x[0] + "?utm_source=widget-" + encodeURIComponent(host);
       var c = el("div", "c"), h = el("div", "h"), m = el("div", "m");
       h.appendChild(el("span", "b")); h.appendChild(el("span", "", t.k));
-      var dd = new Date().toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long" });
+      var dd = new Date().toLocaleDateString(({ fr: "fr-FR", es: "es-ES" })[lang] || "en-GB", { day: "numeric", month: "long" });
       h.appendChild(el("span", "d", dd));
       m.appendChild(el("span", "cat", x[1]));
       m.appendChild(el("div", "t", x[2]));
