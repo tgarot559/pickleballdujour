@@ -12,7 +12,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:image" content="https://pickleballdujour.fr/img/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=4d7d08a2">
+<link rel="stylesheet" href="/style.css?v=ce5301d9">
 <link rel="alternate" type="application/rss+xml" title="Pickleball du Jour" href="/en/tips/feed.xml">
 
 </head>
@@ -87,4 +87,9 @@ const mobile=matchMedia('(hover:none)').matches;
 if(!mobile)document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=0)show()});
 setTimeout(function tick(){if(ok)show();else setTimeout(tick,5000)},mobile?25000:60000);
 })()}</script>
+<script>(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+document.addEventListener('click',e=>{const a=e.target.closest('a.btn,button.btn');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+const r=a.getBoundingClientRect(),b=document.createElement('span');b.className='pbball';b.style.left=(r.left+r.width/2-9)+'px';b.style.top=(r.top-4)+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),900);
+const h=a.getAttribute('href')||'';if(a.tagName==='A'&&/newsletter|tinypages|nl[.]pickleballdujour/.test(h)&&a.target!=='_blank'){e.preventDefault();setTimeout(()=>{location.href=a.href},420)}},true);
+})()</script>
 </body></html>

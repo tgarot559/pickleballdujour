@@ -1,5 +1,6 @@
 """Annuaire « Trouver un prof ou un cours de pickleball » : liste vérifiée + inscriptions modérées (worker /profs)."""
 import json
+from content.fiche_photos import ph
 
 CHECKED = "2026-11-29"
 
@@ -79,7 +80,7 @@ FORM = {
 
 
 def data(lang):
-    return [dict(n=n, t=t, c=c, d=d, la=la, lo=lo, x=(fr if lang == "fr" else en), u=u) for (n, t, c, d, la, lo, fr, en, u) in LIST]
+    return [dict(n=n, t=t, c=c, d=d, la=la, lo=lo, x=(fr if lang == "fr" else en), u=u, ph=ph(n)) for (n, t, c, d, la, lo, fr, en, u) in LIST]
 
 
 def profs_html(lang, api):
@@ -116,7 +117,7 @@ const safe=u=>/^https?:\\/\\//i.test(u||'')?u:'';
 function draw(){{const rad=+r.value;let x=D.map(e=>({{...e,k:P?km(P[0],P[1],e.la,e.lo):null}}));if(o.checked)x=x.filter(e=>e.t==='cours');
 if(P&&rad)x=x.filter(e=>e.k<=rad);x.sort((a,b)=>P?a.k-b.k:(a.t===b.t?a.c.localeCompare(b.c):a.t==='cours'?-1:1));
 S.textContent=x.length?x.length+' '+T.found+(P&&P[2]?' · '+P[2]:''):T.none;const M=document.getElementById('pm');M.hidden=x.length<=N;M.textContent=T.more+' ('+(x.length-N)+')';
-L.innerHTML=x.slice(0,N).map(e=>`<li><div class="ti"><span class="lv ${{e.t==='cours'?'':'lvc'}}">${{e.t==='cours'?T.cours:T.club}}</span><strong>${{esc(e.n)}}</strong><span class="meta">${{esc(e.c)}} (${{esc(e.d)}})${{e.k!=null?' · '+Math.round(e.k)+' '+T.km:''}}</span><span>${{esc(e.x)}}</span>${{safe(e.u)?`<a href="${{esc(safe(e.u))}}" rel="noopener" target="_blank" onclick="window.pbj&&pbj('clic_prof',this.dataset.n)" data-n="${{esc(e.n)}}">${{T.see}} →</a>`:''}}<button type="button" class="pfix" data-i="${{D.indexOf(D.find(z=>z.n===e.n))}}">${{T.fix}}</button></div></li>`).join('')}}
+L.innerHTML=x.slice(0,N).map(e=>`<li${{e.ph?' class="hasph"':''}}>${{e.ph?`<img class="fph" src="/img/fiches/${{esc(e.ph)}}" alt="" loading="lazy" width="900" height="600">`:''}}<div class="ti"><span class="lv ${{e.t==='cours'?'':'lvc'}}">${{e.t==='cours'?T.cours:T.club}}</span><strong>${{esc(e.n)}}</strong><span class="meta">${{esc(e.c)}} (${{esc(e.d)}})${{e.k!=null?' · '+Math.round(e.k)+' '+T.km:''}}</span><span>${{esc(e.x)}}</span>${{safe(e.u)?`<a href="${{esc(safe(e.u))}}" rel="noopener" target="_blank" onclick="window.pbj&&pbj('clic_prof',this.dataset.n)" data-n="${{esc(e.n)}}">${{T.see}} →</a>`:''}}<button type="button" class="pfix" data-i="${{D.indexOf(D.find(z=>z.n===e.n))}}">${{T.fix}}</button></div></li>`).join('')}}
 async function geo(v){{try{{const j=await fetch('https://api-adresse.data.gouv.fr/search/?type=municipality&limit=1&q='+encodeURIComponent(v)).then(x=>x.json());const f=j.features&&j.features[0];if(!f)return null;return [f.geometry.coordinates[1],f.geometry.coordinates[0],f.properties.city,f.properties.context]}}catch(e){{return null}}}}
 document.getElementById('pf').addEventListener('submit',async e=>{{e.preventDefault();const v=q.value.trim();if(!v)return;window.pbj&&pbj('recherche_prof',v);const g=await geo(v);if(!g){{S.textContent=T.notfound;return}}P=g;N=12;draw()}});
 /*pbjq*/try{{const u=new URLSearchParams(location.search).get('q');if(u){{q.value=u;document.getElementById('pf').requestSubmit()}}}}catch(x){{}}

@@ -197,6 +197,11 @@ const mobile=matchMedia('(hover:none)').matches;
 if(!mobile)document.addEventListener('mouseout',e=>{{if(!e.relatedTarget&&e.clientY<=0)show()}});
 setTimeout(function tick(){{if(ok)show();else setTimeout(tick,5000)}},mobile?25000:60000);
 }})()}}</script>
+<script>(()=>{{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+document.addEventListener('click',e=>{{const a=e.target.closest('a.btn,button.btn');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+const r=a.getBoundingClientRect(),b=document.createElement('span');b.className='pbball';b.style.left=(r.left+r.width/2-9)+'px';b.style.top=(r.top-4)+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),900);
+const h=a.getAttribute('href')||'';if(a.tagName==='A'&&/newsletter|tinypages|nl[.]pickleballdujour/.test(h)&&a.target!=='_blank'){{e.preventDefault();setTimeout(()=>{{location.href=a.href}},420)}}}},true);
+}})()</script>
 </body></html>'''
 
 
@@ -497,6 +502,9 @@ def pillar(lang, p, other_slug):
     return path
 
 
+TIPCAT = {x[0]: x[1] for x in TFR}
+
+
 def tip_pages(lang, tips, other):
     t = T[lang]
     pre = PRE[lang]
@@ -514,13 +522,15 @@ def tip_pages(lang, tips, other):
         path = f"{base}{slug}/"
         alt = f"{alt_base}{other[i][1] if lang == 'es' else other[i][0]}/"
         cr, crld = crumbs(lang, [(t["tips_t"], base), (title, None)])
+        tk = TIP_IMG.get(TIPCAT.get(fkey, ""))
+        tipfig = f'<figure class="ghero tph"><img src="/img/photos/{tk}-900.jpg" alt="{esc(photo_alt(tk, lang))}" width="900" height="600" style="object-position:{POS.get(tk, "50% 40%")}"></figure>' if tk else ""
         prev_l = f'<a href="{base}{tips[i-1][0]}/">← {esc(tips[i-1][2])}</a>' if i > 0 else ""
         next_l = f'<a href="{base}{tips[(i+1)%len(tips)][0]}/">{esc(tips[(i+1)%len(tips)][2])} →</a>'
         art = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": summary, "inLanguage": lang, "articleSection": cat,
                "datePublished": tdate, "dateModified": TODAY.isoformat(), "author": AUTHOR, "publisher": {"@type": "Organization", "name": "Pickleball du Jour", "url": SITE}}
         b = f'''<div class="wrap page">{cr}<div class="read">
 <h1>{esc(title)}</h1>
-<div class="answer"><strong>{t["short"]}</strong>{esc(summary)}</div>
+{tipfig}<div class="answer"><strong>{t["short"]}</strong>{esc(summary)}</div>
 <figure class="scene">{scenes.svg(fkey, lang, cat, title)}<figcaption>{scenes.LEGEND.get(lang, scenes.LEGEND["en"]) if scenes.INDEX.get(fkey, -1) not in scenes.SPECIAL else ""}</figcaption></figure>
 {body}
 <div class="drill"><b>{t["try"]}{" :" if lang=="fr" else ":"}</b> {esc(drill)}</div>
@@ -569,10 +579,24 @@ CREDITS = [  # (fichier, auteur, id Pexels, légende fr, en, es)
  ("monde", "K", 37143606, "Terrains de pickleball à Philadelphie", "Pickleball courts in Philadelphia", "Pistas de pickleball en Filadelfia"),
  ("lexique", "Mason Tuttle", 17299528, "Raquette et balle sur un terrain bleu", "Paddle and ball on a blue court", "Pala y pelota en una pista azul"),
  ("soiree", "Jessie Kiermayr", 35688546, "Match en soirée sous les lumières", "Evening match under the lights", "Partido nocturno bajo las luces"),
+ ("strategie", "Jessie Kiermayr", 35688558, "Partenaires de double qui se parlent au filet", "Doubles partners talking at the net", "Compañeros de dobles hablando en la red"),
+ ("volee", "Anh Lee", 29439336, "Joueur en pleine volée au filet", "Player hitting a volley at the net", "Jugador haciendo una volea en la red"),
+ ("frappe", "Anh Lee", 29439366, "Joueur concentré au moment de la frappe", "Focused player at the moment of contact", "Jugador concentrado en el golpe"),
+ ("echauffement", "Gunel Huseynova", 39602995, "Joueuse qui lace ses chaussures avant de jouer", "Player lacing her shoes before playing", "Jugadora atándose las zapatillas antes de jugar"),
+ ("materiel", "AnnRoth 20", 37968668, "Raquettes, balles et gourdes", "Paddles, balls and water bottles", "Palas, pelotas y botellas de agua"),
+ ("competition", "Thanh Long Bùi", 29665447, "Joueuse sur un court de tournoi", "Player on a tournament court", "Jugadora en una pista de torneo"),
+ ("service", "Thanh Long Bùi", 29665452, "Joueuse qui lance la balle pour servir", "Player tossing the ball to serve", "Jugadora lanzando la pelota para sacar"),
+ ("retour", "Rodrigo Ortega", 30864598, "Joueur prêt à retourner la balle", "Player ready to return the ball", "Jugador listo para devolver la pelota"),
+ ("soleil", "Frank Schrader", 29820785, "Filet et ombres sur un terrain au soleil", "Net shadows on a sunny court", "Red y sombras en una pista soleada"),
+ ("sourire", "Jessie Kiermayr", 35775730, "Joueur souriant et détendu sur le terrain", "Smiling, relaxed player on court", "Jugador sonriente y relajado en la pista"),
 ]
+# Photo d'illustration de chaque conseil, selon sa catégorie (catégories du fichier français)
+TIP_IMG = {"Stratégie": "strategie", "Technique": "volee", "Double": "double", "Avancé": "frappe", "Règles": "regles", "Santé": "echauffement",
+           "Matériel": "materiel", "Compétition": "competition", "Simple": "padel", "Service": "service", "Retour": "retour", "Extérieur": "soleil", "Mental": "sourire"}
 CRED = {c[0]: c for c in CREDITS}
 GUIDE_IMG = ["quoi", "regles", "terrain", "coup-droit", "raquette", "padel", "filet", "double", "boutique", "prof", "monde", "lexique"]
 POS = {"regles": "50% 62%", "filet": "50% 42%", "double": "50% 45%", "boutique": "50% 70%", "padel": "50% 55%"}
+POS.update({"volee": "50% 30%", "frappe": "50% 30%", "echauffement": "50% 55%", "materiel": "50% 50%", "competition": "50% 45%", "retour": "50% 40%", "soleil": "50% 50%", "sourire": "50% 30%", "service": "50% 40%", "strategie": "50% 50%"})
 PHOTOS = {}
 for _lst in (PFR, PEN, PES):
     for _k, _p in zip(GUIDE_IMG, _lst):
@@ -595,6 +619,9 @@ def credits_page(lang):
                "Las fotos de ilustración del sitio proceden de Pexels, con licencia Pexels (uso libre). Gracias a sus autores:")
     rows = "".join(f'<li style="display:flex;gap:14px;align-items:center"><img src="/img/photos/{c[0]}-{800 if c[0] == "hero" else 900}.jpg" alt="" loading="lazy" width="120" height="80" style="flex:none;width:120px;height:80px;object-fit:cover;border-radius:10px">'
                    f'<span>{esc(c[{"fr": 3, "en": 4, "es": 5}[lang]])}<br><a href="https://www.pexels.com/photo/{c[2]}/" rel="noopener" target="_blank">{esc(c[1])} · Pexels</a></span></li>' for c in CREDITS)
+    from content.fiche_photos import FICHE_PHOTOS
+    if FICHE_PHOTOS:
+        rows += "".join(f'<li style="display:flex;gap:14px;align-items:center"><img src="/img/fiches/{f}" alt="" loading="lazy" width="120" height="80" style="flex:none;width:120px;height:80px;object-fit:cover;border-radius:10px"><span>{esc(n)}<br>{tr(lang, "Photo", "Photo", "Foto")} : {esc(c)}</span></li>' for n, (f, c) in FICHE_PHOTOS.items())
     note = tr(lang, "Les schémas de terrain et les illustrations sont originaux.", "Court diagrams and illustrations are original.", "Los esquemas de pista y las ilustraciones son originales.")
     cr, crld = crumbs(lang, [(h1, None)])
     body = f'<div class="wrap page">{cr}<div class="read"><h1>{h1}</h1><p>{intro}</p><ul class="credl" style="list-style:none;padding:0;display:grid;gap:12px">{rows}</ul><p class="note">{note}</p></div></div>'

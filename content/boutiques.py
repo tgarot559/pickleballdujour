@@ -1,5 +1,6 @@
 """Rubrique « Où acheter son matériel de pickleball » : boutiques en ligne et magasins, carte + liste + fiche à compléter."""
 import json
+from content.fiche_photos import ph
 
 CHECKED = "2026-11-29"
 
@@ -73,7 +74,7 @@ LOCK = {"Pickle Master"}
 
 
 def data(lang):
-    return [dict(n=n, m=m, c=c, d=d, la=la, lo=lo, x=(fr if lang == "fr" else en), u=u, p=PROMO.get(n, {}).get(lang, ""), lk=(n in LOCK))
+    return [dict(n=n, m=m, c=c, d=d, la=la, lo=lo, x=(fr if lang == "fr" else en), u=u, p=PROMO.get(n, {}).get(lang, ""), lk=(n in LOCK), ph=ph(n))
             for (n, m, c, d, la, lo, fr, en, u) in LIST]
 
 
@@ -113,7 +114,7 @@ const ico=m=>window.L.divIcon({{className:'bpin bpin-'+(m==='magasin'||m==='les2
 function draw(){{let x=D.filter(ok).map(e=>({{...e,k:P&&e.la!=null?km(P[0],P[1],e.la,e.lo):null}}));
 x.sort((a,b)=>{{if(P){{if(a.k==null)return 1;if(b.k==null)return -1;return a.k-b.k}}const r=z=>z.m==='magasin'||z.m==='les2'?0:z.m==='ligne'?1:2;return r(a)-r(b)||a.n.localeCompare(b.n)}});
 S.textContent=x.length?x.length+' '+T.found+(P&&P[2]?' · '+P[2]:''):T.none;
-L.innerHTML=x.map(e=>`<li><div class="ti"><span class="lv ${{e.m==='magasin'||e.m==='les2'?'':'lvc'}}">${{T.lab[e.m]||e.m}}</span><strong>${{esc(e.n)}}</strong><span class="meta">${{e.c?esc(e.c)+(e.d?' ('+esc(e.d)+')':''):T.online_only}}${{e.k!=null?' · '+Math.round(e.k)+' '+T.km:''}}</span><span>${{esc(e.x)}}</span>${{e.p?`<span class="promo">🎁 ${{esc(e.p)}}</span>`:''}}${{safe(e.u)?`<a href="${{esc(safe(e.u))}}" rel="noopener" target="_blank" onclick="window.pbj&&pbj('clic_boutique',this.dataset.n)" data-n="${{esc(e.n)}}">${{T.see}} →</a>`:''}}<button type="button" class="pfix" data-n="${{esc(e.n)}}">${{T.fix}}</button></div></li>`).join('');
+L.innerHTML=x.map(e=>`<li${{e.ph?' class="hasph"':''}}>${{e.ph?`<img class="fph" src="/img/fiches/${{esc(e.ph)}}" alt="" loading="lazy" width="900" height="600">`:''}}<div class="ti"><span class="lv ${{e.m==='magasin'||e.m==='les2'?'':'lvc'}}">${{T.lab[e.m]||e.m}}</span><strong>${{esc(e.n)}}</strong><span class="meta">${{e.c?esc(e.c)+(e.d?' ('+esc(e.d)+')':''):T.online_only}}${{e.k!=null?' · '+Math.round(e.k)+' '+T.km:''}}</span><span>${{esc(e.x)}}</span>${{e.p?`<span class="promo">🎁 ${{esc(e.p)}}</span>`:''}}${{safe(e.u)?`<a href="${{esc(safe(e.u))}}" rel="noopener" target="_blank" onclick="window.pbj&&pbj('clic_boutique',this.dataset.n)" data-n="${{esc(e.n)}}">${{T.see}} →</a>`:''}}<button type="button" class="pfix" data-n="${{esc(e.n)}}">${{T.fix}}</button></div></li>`).join('');
 if(G){{G.clearLayers();x.filter(e=>e.la!=null).forEach(e=>window.L.marker([e.la,e.lo],{{icon:ico(e.m),title:e.n}}).bindPopup(`<b>${{esc(e.n)}}</b><br>${{esc(T.lab[e.m]||'')}} · ${{esc(e.c)}}${{safe(e.u)?`<br><a href="${{esc(safe(e.u))}}" target="_blank" rel="noopener">${{T.see}} →</a>`:''}}`).addTo(G));if(P)M.setView([P[0],P[1]],7)}}}}
 document.querySelector('.bfilt').addEventListener('click',e=>{{const b=e.target.closest('button');if(!b)return;FL=b.dataset.f;document.querySelectorAll('.bfilt button').forEach(z=>z.classList.toggle('on',z===b));draw()}});
 async function geo(v){{try{{const j=await fetch('https://api-adresse.data.gouv.fr/search/?type=municipality&limit=1&q='+encodeURIComponent(v)).then(x=>x.json());const f=j.features&&j.features[0];if(!f)return null;return [f.geometry.coordinates[1],f.geometry.coordinates[0],f.properties.city,f.properties.context]}}catch(e){{return null}}}}

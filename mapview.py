@@ -5,6 +5,7 @@ import unicodedata
 from finder import data as tourneys
 from content.profs import LIST as PROFS
 from content.clubs import CLUBS
+from content.fiche_photos import ph
 
 LEAFLET = "/vendor/leaflet/"
 
@@ -30,13 +31,13 @@ TXT = {
 def points(lang):
     pts = [dict(k="t", n=e["n"], c=e["c"], d=e["d"], la=e["la"], lo=e["lo"], s=e["s"], e=e["e"], l=e["l"], u=e["u"]) for e in tourneys()]
     for (n, t, c, d, la, lo, fr, en, u) in PROFS:
-        pts.append(dict(k="p" if t == "cours" else "c", n=n, c=c, d=d, la=la, lo=lo, x=fr if lang == "fr" else en, u=u, i=club_id(n, d)))
+        pts.append(dict(k="p" if t == "cours" else "c", n=n, c=c, d=d, la=la, lo=lo, x=fr if lang == "fr" else en, u=u, i=club_id(n, d), ph=ph(n)))
     seen = {(d, n.lower()) for (n, t, c, d, *_r) in PROFS}
     for (n, t, c, d, la, lo, fr, en, u, *_src) in CLUBS:
         if (d, n.lower()) in seen:
             continue
         seen.add((d, n.lower()))
-        pts.append(dict(k="p" if t == "cours" else "c", n=n, c=c, d=d, la=la, lo=lo, x=fr if lang == "fr" else en, u=u, i=club_id(n, d)))
+        pts.append(dict(k="p" if t == "cours" else "c", n=n, c=c, d=d, la=la, lo=lo, x=fr if lang == "fr" else en, u=u, i=club_id(n, d), ph=ph(n)))
     return pts
 
 
@@ -62,7 +63,7 @@ L.tileLayer('https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZo
 const FOC=new URLSearchParams(location.search).get('club');
 const G={{t:L.layerGroup().addTo(m),c:L.layerGroup().addTo(m),p:L.layerGroup().addTo(m)}};
 function add(e){{const when=e.k==='t'?(e.s===e.e?T.on+' '+fd(e.s):T.from+' '+fd(e.s)+' '+T.to+' '+fd(e.e)):'';
-const u=safe(e.u);const h=`<b>${{esc(e.n)}}</b><br>${{e.k==='t'?esc(e.l)+' · '+when+'<br>':''}}${{esc(e.c)}}${{e.d?' ('+esc(e.d)+')':''}}${{e.x?'<br><span class="mx">'+esc(e.x)+'</span>':''}}${{u?`<br><a href="${{esc(u)}}" target="_blank" rel="nofollow noopener" onclick="window.pbj&&pbj('clic_carte','${{e.k}}')">${{T.link}} ↗</a>`:''}}`;
+const u=safe(e.u);const h=`${{e.ph?`<img src="/img/fiches/${{esc(e.ph)}}" alt="" style="display:block;width:220px;height:130px;object-fit:cover;border-radius:8px;margin-bottom:6px">`:''}}<b>${{esc(e.n)}}</b><br>${{e.k==='t'?esc(e.l)+' · '+when+'<br>':''}}${{esc(e.c)}}${{e.d?' ('+esc(e.d)+')':''}}${{e.x?'<br><span class="mx">'+esc(e.x)+'</span>':''}}${{u?`<br><a href="${{esc(u)}}" target="_blank" rel="nofollow noopener" onclick="window.pbj&&pbj('clic_carte','${{e.k}}')">${{T.link}} ↗</a>`:''}}`;
 const mk=L.circleMarker([e.la,e.lo],{{radius:e.k==='t'?8:7,color:'#0f1c2e',weight:2,fillColor:COL[e.k],fillOpacity:.95}}).bindPopup(h).addTo(G[e.k]);if(e.i&&e.i===FOC){{m.setView([e.la,e.lo],13);setTimeout(()=>mk.openPopup(),300)}}}}
 D.forEach(add);
 const S=document.getElementById('ms');const cnt=()=>{{let n=0;document.querySelectorAll('.mapchips input').forEach(i=>{{if(i.checked)n+=G[i.dataset.k].getLayers().length}});S.textContent=n+' '+T.count}};cnt();
