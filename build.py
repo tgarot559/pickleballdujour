@@ -911,7 +911,15 @@ def calendrier_admin():
         tour = [{"debut": t[0], "nom": t[2], "ville": t[3], "dep": t[4]} for t in sorted(LOCAL)
                 if d0 <= _dt.date.fromisoformat(t[0]) <= d0 + _dt.timedelta(days=30)][:6]
         url = {b[0]: b[8] if len(b) > 8 and str(b[8]).startswith("http") else "" for b in BLIST}
-        lettres.append({"id": "lettre-" + d, "date": d, "objet": L["objet"], "accroche": L["accroche"],
+        from tools.lettre import donnees as _ld, render as _lr
+        _extra = [{"date": q["date"], "slug": q["fr"][0], "titre": q["fr"][2], "resume": q["fr"][3], "exercice": q["fr"][5], "a_venir": True} for q in QUEUE]
+        _c, _a, _t = _ld(d, _extra)
+        _h, _ = _lr(L["objet"], L["accroche"], _c, _a, _t, premier_avantage=(d == "2026-12-06"))
+        os.makedirs(os.path.join(OUT, "admin", "lettres"), exist_ok=True)
+        with open(os.path.join(OUT, "admin", "lettres", d + ".html"), "w", encoding="utf-8") as f:
+            f.write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aperçu de la lettre</title></head><body style="margin:0;padding:16px;background:#eef2f7">' + _h.replace("{prenom}", "Thierry") + "</body></html>")
+        lettres.append({"id": "lettre-" + d, "date": d, "objet": L["objet"], "accroche": L["accroche"], "apercu": "lettres/" + d + ".html",
+                        "ids_conseils": ["conseil-" + c["date"] for c in _c if c.get("a_venir")], "slugs": [c["slug"] for c in _c],
                         "conseils": [{"date": x[0], "slug": x[1], "titre": x[2], "a_venir": x[3]} for x in pool[:5]],
                         "avantages": [{"boutique": k, "texte": v["fr"], "lien": url.get(k, "")} for k, v in PROMO.items()],
                         "tournois": tour})
