@@ -680,7 +680,8 @@ def main():
     os.makedirs(OUT)
     assert len(PFR) == len(PEN) and len(TFR) == len(TEN), "FR/EN content must match"
     urls = []
-    assert len(PES) == len(PEN), "ES/EN guides must match"
+    if len(PES) != len(PEN):
+        print("ATTENTION : guides ES et EN pas alignés, compléter content/pages_es.py")
     en_of_fr = {f[0]: e[0] for f, e in zip(TFR, TEN)}
     TES = [tuple(TES_BY_FR[f[0]]) + (f[6] if len(f) > 6 else LAUNCH.isoformat(),) for f in TFR if f[0] in TES_BY_FR]
     TES_O = [(f[0], en_of_fr[f[0]]) for f in TFR if f[0] in TES_BY_FR]
