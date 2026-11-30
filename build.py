@@ -552,6 +552,15 @@ const E=document.getElementById('hav');E.setAttribute('aria-label','Note moyenne
 '''
 
 
+PHOTOS = {}  # slug de guide -> (photo, auteur, texte alternatif) ; photos Pexels, licence Pexels, auteur crédité
+for _slugs, _ph in ((("debuter-au-pickleball", "how-to-start-pickleball", "como-empezar-pickleball"), ("coup-droit", "Jessie Kiermayr", {"fr": "Joueuse de pickleball frappant un coup droit", "en": "Player hitting a forehand", "es": "Jugadora golpeando una derecha"})),
+                    (("regles-du-pickleball", "pickleball-rules", "reglas-del-pickleball"), ("regles", "HONG SON", {"fr": "Jeune joueur en fente basse pour reprendre une balle", "en": "Young player lunging low for a ball", "es": "Joven jugador en zancada baja"})),
+                    (("tournois-pickleball", "pickleball-tournaments", "torneos-pickleball"), ("double", "Keith Cassill", {"fr": "Match de double sur un terrain extérieur", "en": "Doubles match on an outdoor court", "es": "Partido de dobles en pista exterior"})),
+                    (("ou-jouer-au-pickleball", "where-to-play-pickleball", "donde-jugar-pickleball"), ("filet", "Jessie Kiermayr", {"fr": "Joueurs qui se serrent la main au filet", "en": "Players shaking hands at the net", "es": "Jugadores dándose la mano en la red"}))):
+    for _s in _slugs:
+        PHOTOS[_s] = _ph
+
+
 def home(lang, pages, tips, otips):
     t = T[lang]
     pre = PRE[lang]
@@ -569,24 +578,29 @@ def home(lang, pages, tips, otips):
     fk = lambda j: tips[j][0] if lang == "fr" else otips[j][0]
     il = "en" if lang == "es" and not os.path.exists(os.path.join(ROOT, "static", "img", "scenes", f"{fk(0)}-es.png")) else lang
     data = json.dumps([[f"{base}{x[0]}/", x[1], x[2], x[3], f"/img/scenes/{fk(j)}-{il}.png", x[6] if len(x) > 6 else ""] for j, x in enumerate(tips)], ensure_ascii=False)
-    guides = "".join(f'<a class="card" href="{pre}/{p["slug"]}/"><span class="k">{esc(p["kicker"])}</span><h3>{esc(p["h1"])}</h3><p>{esc(p["desc"])}</p></a>' for p in pages)
-    latest = "".join(f'<a class="card" href="{base}{x[0]}/"><span class="k">{esc(x[1])}</span><h3>{esc(x[2])}</h3><p>{esc(x[3])}</p></a>' for x in tips[:6])
+    phc = lambda a: f'<span class="phcr">{tr(lang, "Photo", "Photo", "Foto")} : {a} · Pexels</span>'
+    def gcard(p):
+        ph = PHOTOS.get(p["slug"])
+        img = f'<img class="cimg" style="object-position:{dict(regles="50% 62%",filet="50% 42%",double="50% 45%").get(ph[0],"50% 30%")}" src="/img/photos/{ph[0]}-900.jpg" alt="{esc(ph[2].get(lang, ph[2]["en"]))}" loading="lazy" width="900" height="600">{phc(ph[1])}' if ph else ""
+        return f'<a class="card{" ph" if ph else ""}" href="{pre}/{p["slug"]}/">{img}<span class="k">{esc(p["kicker"])}</span><h3>{esc(p["h1"])}</h3><p>{esc(p["desc"])}</p></a>'
+    guides = "".join(gcard(p) for p in sorted(pages, key=lambda p: 0 if p["slug"] in PHOTOS else 1))
+    latest = "".join(f'<a class="card ph" href="{base}{x[0]}/"><img class="cimg sc" src="/img/scenes/{fk(j)}-{il}.png" alt="" loading="lazy" width="300" height="{scenes.H}"><span class="k">{esc(x[1])}</span><h3>{esc(x[2])}</h3><p>{esc(x[3])}</p></a>' for j, x in enumerate(tips[:6]))
     ev = "".join(f'<tr><td class="n">{esc(e["label"].get(lang, e["label"]["en"]))}</td><td>{esc(e["name"].get(lang, e["name"]["en"]))}</td><td>{esc(e["place"])}</td></tr>' for e in TOURNEYS[:5])
     cal = tr(lang, "/tournois-pickleball/", "/en/pickleball-tournaments/", "/es/torneos-pickleball/")
-    body = f'''<section class="hero"><div class="wrap">
+    body = f'''<section class="hero hph"><div class="wrap">
 <div><h1>{t["hero_h"]}</h1><p>{t["hero_p"]}</p>
 <p class="herocta"><a class="btn" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil')">{t["cta"]}</a>{'<a class="btn ghost" href="/progresser/" onclick="window.pbj&&pbj(\'clic_quiz\',\'accueil\')">Faire mon bilan</a>' if lang == "fr" else ""}</p>
 {HERO_AVIS if lang == "fr" else ""}
 <div class="tipcard" id="tod"><span class="k">{t["tip_of_day"]} · <span id="tod-c">{esc(tip[1])}</span></span><p class="tdate" id="tod-d"></p><h2 id="tod-t">{esc(tip[2])}</h2><p id="tod-s">{esc(tip[3])}</p><a id="tod-a" href="{base}{tip[0]}/">{t["read"]} →</a>{'<button class="notifbtn" id="nfb" type="button" hidden>' if PUSH_READY else '<button class="notifbtn" id="nfb-off" type="button" hidden>'}{tr(lang, "🔔 Recevoir le conseil chaque matin", "🔔 Get the tip every morning", "🔔 Recibir el consejo cada mañana")}</button><p class="notifmsg" id="nfm" aria-live="polite"></p></div>
 </div>
 <div class="todimg"><a id="tod-ia" href="{base}{tip[0]}/"><img id="tod-img" src="/img/scenes/{fk(idx)}-{il}.png" width="300" height="{scenes.H}" alt="{esc(tip[2])}"></a></div>
-</div></section>
+</div><p class="wrap phcr hcr">{tr(lang, "Photo", "Photo", "Foto")} : HONG SON · Pexels</p></section>
 <section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid">{guides}</div></div></section>
 <section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
 {"" if lang == "es" else f'<section class="band"><div class="wrap"><h2 style="margin-top:0">{"Les actus du pickleball" if lang == "fr" else "Pickleball news"}</h2><div class="grid actus">{news_cards(lang, sorted(NEWS, key=lambda n: n["date"], reverse=True)[:3])}</div><p><a href="{NEWS_PATH[lang]}">{"Toutes les actus" if lang == "fr" else "All the news"} →</a></p></div></section>'}
 {avis_block("accueil") if lang == "fr" else ""}
 <section class="band"><div class="wrap two"><div><h2 style="margin-top:0">{t["events"]}</h2><div class="tbl"><table><tbody>{ev}</tbody></table></div><p><a href="{cal}">{t["see_cal"]} →</a></p></div>
-<div class="price best"><h2 style="margin-top:0">{t["newsband_h"]}</h2><p>{t["newsband_p"]}</p><a class="btn" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil-bas')">{t["cta"]}</a></div></div></section>
+<div class="price best nlph"><h2 style="margin-top:0">{t["newsband_h"]}</h2><p>{t["newsband_p"]}</p><a class="btn" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil-bas')">{t["cta"]}</a>{phc("Jessie Kiermayr")}</div></div></section>
 <script>{{const D={data};const L=new Date(2026,10,27);const T=new Date();const iso=T.getFullYear()+'-'+String(T.getMonth()+1).padStart(2,'0')+'-'+String(T.getDate()).padStart(2,'0');const n=Math.floor((new Date().setHours(0,0,0,0)-L.getTime())/864e5);const i=D[0][5]===iso?0:((n%D.length)+D.length)%D.length;const x=D[i];document.getElementById('tod-c').textContent=x[1];
 document.getElementById('tod-t').textContent=x[2];document.getElementById('tod-s').textContent=x[3];document.getElementById('tod-a').href=x[0];const im=document.getElementById('tod-img');im.src=x[4];im.alt=x[2];document.getElementById('tod-ia').href=x[0];const dd=new Date().toLocaleDateString('{dict(fr="fr-FR", en="en-GB", es="es-ES")[lang]}',{{weekday:'long',day:'numeric',month:'long',year:'numeric'}});document.getElementById('tod-d').textContent=dd.charAt(0).toUpperCase()+dd.slice(1);}}</script>'''
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Pickleball du Jour", "url": SITE + t["home"], "inLanguage": lang,
