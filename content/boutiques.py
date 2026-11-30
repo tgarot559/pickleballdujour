@@ -11,7 +11,7 @@ LIST = [
     ("Riposte Pickleball", "marque", "Laval", "53", 48.0720, -0.7660, "Marque française de raquettes et de kits de pickleball, du débutant au joueur confirmé.", "French brand of pickleball paddles and kits, beginner to advanced.", "https://ripostepickleball.com/fr/"),
     ("Univers Pickle", "ligne", "Hauts-de-France", "59", 50.6292, 3.0573, "Boutique française en ligne : grandes marques (HEAD…), livraison rapide en point relais.", "French online shop: major brands (HEAD…), fast relay-point delivery.", "https://universpickle.com/"),
     ("Le Pickleball", "ligne", "", "", None, None, "Raquettes, balles, kits et filets, avec des modèles pour enfants. Livraison en France.", "Paddles, balls, kits and nets, including kids' models. Delivery in France.", "https://le-pickleball.fr/"),
-    ("Pickle Master", "ligne", "Yves", "17", 46.0200, -1.0480, "Boutique en ligne (raquettes Joysent, kits). Expédition depuis l'étranger, 8 à 23 jours ouvrés.", "Online shop (Joysent paddles, kits). Ships from abroad, 8 to 23 working days.", "https://picklemaster.fr/"),
+    ("Pickle Master", "ligne", "Yves", "17", 46.0200, -1.0480, "Revendeur agréé Joysent en France : raquettes dès 39 €, dont quatre homologuées USA Pickleball, packs pour débuter à deux, balles, sacs et textile Li-Ning. Livraison suivie, offerte dès 65 €.", "Authorised Joysent dealer in France: paddles from €39, four of them USA Pickleball approved, two-player starter packs, balls, bags and Li-Ning apparel. Tracked delivery, free from €65.", "https://picklemaster.fr/"),
     ("PickleBall Store", "ligne", "", "", None, None, "Boutique française du pickleball : raquettes, balles, filets, chaussures et packs pour les clubs.", "French pickleball shop: paddles, balls, nets, shoes and club packs.", "https://www.pickleball-store.fr/"),
     ("Pickleball Passion", "ligne", "Talant (Dijon)", "21", 47.3370, 5.0060, "Boutique et site d'information sur le pickleball : balles, accessoires, protections de raquette.", "Pickleball shop and news site: balls, accessories, paddle guards.", "https://www.pickleball-passion.fr/"),
     ("Le Troisième Coup", "marque", "Côte d'Azur", "06", 43.7000, 7.2600, "Marque de raquettes au design inspiré du sud de la France, livraison offerte en France.", "Paddle brand with designs inspired by the south of France, free delivery in France.", "https://www.letroisiemecoup.com/"),
@@ -53,8 +53,17 @@ FORM = {
 }
 
 
+# Avantages réservés aux lecteurs (validés par la boutique) : affichés sur la fiche.
+PROMO = {
+    "Pickle Master": {"fr": "Avantage lecteurs : code PDJ10, -10 % sur toute la boutique (une fois par client)", "en": "Reader offer: code PDJ10, 10% off the whole shop (once per customer)"},
+}
+# Fiches dont le texte a été validé par e-mail avec la boutique : une mise à jour via le formulaire ne les écrase pas.
+LOCK = {"Pickle Master"}
+
+
 def data(lang):
-    return [dict(n=n, m=m, c=c, d=d, la=la, lo=lo, x=(fr if lang == "fr" else en), u=u) for (n, m, c, d, la, lo, fr, en, u) in LIST]
+    return [dict(n=n, m=m, c=c, d=d, la=la, lo=lo, x=(fr if lang == "fr" else en), u=u, p=PROMO.get(n, {}).get(lang, ""), lk=(n in LOCK))
+            for (n, m, c, d, la, lo, fr, en, u) in LIST]
 
 
 def boutiques_html(lang, api):
@@ -93,7 +102,7 @@ const ico=m=>window.L.divIcon({{className:'bpin bpin-'+(m==='magasin'||m==='les2
 function draw(){{let x=D.filter(ok).map(e=>({{...e,k:P&&e.la!=null?km(P[0],P[1],e.la,e.lo):null}}));
 x.sort((a,b)=>{{if(P){{if(a.k==null)return 1;if(b.k==null)return -1;return a.k-b.k}}const r=z=>z.m==='magasin'||z.m==='les2'?0:z.m==='ligne'?1:2;return r(a)-r(b)||a.n.localeCompare(b.n)}});
 S.textContent=x.length?x.length+' '+T.found+(P&&P[2]?' · '+P[2]:''):T.none;
-L.innerHTML=x.map(e=>`<li><div class="ti"><span class="lv ${{e.m==='magasin'||e.m==='les2'?'':'lvc'}}">${{T.lab[e.m]||e.m}}</span><strong>${{esc(e.n)}}</strong><span class="meta">${{e.c?esc(e.c)+(e.d?' ('+esc(e.d)+')':''):T.online_only}}${{e.k!=null?' · '+Math.round(e.k)+' '+T.km:''}}</span><span>${{esc(e.x)}}</span>${{safe(e.u)?`<a href="${{esc(safe(e.u))}}" rel="noopener" target="_blank" onclick="window.pbj&&pbj('clic_boutique',this.dataset.n)" data-n="${{esc(e.n)}}">${{T.see}} →</a>`:''}}<button type="button" class="pfix" data-n="${{esc(e.n)}}">${{T.fix}}</button></div></li>`).join('');
+L.innerHTML=x.map(e=>`<li><div class="ti"><span class="lv ${{e.m==='magasin'||e.m==='les2'?'':'lvc'}}">${{T.lab[e.m]||e.m}}</span><strong>${{esc(e.n)}}</strong><span class="meta">${{e.c?esc(e.c)+(e.d?' ('+esc(e.d)+')':''):T.online_only}}${{e.k!=null?' · '+Math.round(e.k)+' '+T.km:''}}</span><span>${{esc(e.x)}}</span>${{e.p?`<span class="promo">🎁 ${{esc(e.p)}}</span>`:''}}${{safe(e.u)?`<a href="${{esc(safe(e.u))}}" rel="noopener" target="_blank" onclick="window.pbj&&pbj('clic_boutique',this.dataset.n)" data-n="${{esc(e.n)}}">${{T.see}} →</a>`:''}}<button type="button" class="pfix" data-n="${{esc(e.n)}}">${{T.fix}}</button></div></li>`).join('');
 if(G){{G.clearLayers();x.filter(e=>e.la!=null).forEach(e=>window.L.marker([e.la,e.lo],{{icon:ico(e.m),title:e.n}}).bindPopup(`<b>${{esc(e.n)}}</b><br>${{esc(T.lab[e.m]||'')}} · ${{esc(e.c)}}${{safe(e.u)?`<br><a href="${{esc(safe(e.u))}}" target="_blank" rel="noopener">${{T.see}} →</a>`:''}}`).addTo(G));if(P)M.setView([P[0],P[1]],7)}}}}
 document.querySelector('.bfilt').addEventListener('click',e=>{{const b=e.target.closest('button');if(!b)return;FL=b.dataset.f;document.querySelectorAll('.bfilt button').forEach(z=>z.classList.toggle('on',z===b));draw()}});
 async function geo(v){{try{{const j=await fetch('https://api-adresse.data.gouv.fr/search/?type=municipality&limit=1&q='+encodeURIComponent(v)).then(x=>x.json());const f=j.features&&j.features[0];if(!f)return null;return [f.geometry.coordinates[1],f.geometry.coordinates[0],f.properties.city,f.properties.context]}}catch(e){{return null}}}}
@@ -101,7 +110,7 @@ document.getElementById('bf').addEventListener('submit',async e=>{{e.preventDefa
 /*pbjq*/try{{const u=new URLSearchParams(location.search).get('q');if(u){{document.getElementById('bq').value=u;document.getElementById('bf').requestSubmit()}}}}catch(x){{}}
 document.getElementById('bme').addEventListener('click',()=>{{if(!navigator.geolocation){{S.textContent=T.geo_err;return}}navigator.geolocation.getCurrentPosition(p=>{{P=[p.coords.latitude,p.coords.longitude,''];draw()}},()=>{{S.textContent=T.geo_err}},{{timeout:8000}})}});
 draw();
-fetch(A+'/profs/publics').then(x=>{{if(!x.ok)throw 0;return x.json()}}).then(j=>{{(j.profs||[]).filter(p=>p.type==='boutique').forEach(p=>{{if(p.maj){{const k=D.findIndex(z=>z.n===p.maj);if(k>=0)D.splice(k,1)}}const md=(String(p.niveaux||'').match(/^mode:(\\w+)/)||[])[1]||'ligne';D.push({{n:p.maj||p.nom,m:md,c:p.ville,d:p.dept||'',la:p.la!=null?+p.la:null,lo:p.lo!=null?+p.lo:null,x:p.texte||'',u:p.url}})}});draw()}}).catch(()=>{{}});
+fetch(A+'/profs/publics').then(x=>{{if(!x.ok)throw 0;return x.json()}}).then(j=>{{(j.profs||[]).filter(p=>p.type==='boutique').forEach(p=>{{if(p.maj){{const k=D.findIndex(z=>z.n===p.maj);if(k>=0&&D[k].lk)return;if(k>=0)D.splice(k,1)}}const md=(String(p.niveaux||'').match(/^mode:(\\w+)/)||[])[1]||'ligne';D.push({{n:p.maj||p.nom,m:md,c:p.ville,d:p.dept||'',la:p.la!=null?+p.la:null,lo:p.lo!=null?+p.lo:null,x:p.texte||'',u:p.url}})}});draw()}}).catch(()=>{{}});
 const PF=document.getElementById('brf'),PM=document.getElementById('brmsg'),PD=document.getElementById('inscription'),PS=PD.querySelector('summary'),S0=PS.textContent,PN=PD.querySelector('p.note'),N0=PN.textContent;let MAJ='';
 L.addEventListener('click',ev=>{{const b=ev.target.closest('.pfix');if(!b)return;const e=D.find(z=>z.n===b.dataset.n);if(!e)return;MAJ=e.n;PF.reset();PF.elements.nom.value=e.n;PF.elements.ville.value=e.c;PF.elements.url.value=e.u||'';PF.elements.mode.value=e.m;PF.elements.texte.value=e.x||'';PS.textContent=T.fixh+' : '+e.n;PN.textContent=T.fixp;PN.style.fontWeight='600';PM.textContent='';PD.open=true;PD.scrollIntoView({{behavior:'smooth',block:'start'}});window.pbj&&pbj('maj_fiche',e.n)}});
 PF.addEventListener('submit',async e=>{{e.preventDefault();const f=new FormData(PF);const d=Object.fromEntries(['nom','ville','cp','url','email','texte','site'].map(k=>[k,(f.get(k)||'').trim()]));d.accord=!!f.get('accord');d.maj=MAJ;d.type='boutique';d.niveaux='mode:'+(f.get('mode')||'ligne');

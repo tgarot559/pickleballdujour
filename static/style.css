@@ -243,3 +243,5 @@ code,pre{overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
 .bfilt{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}.bfilt button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font:600 14px Inter,sans-serif;cursor:pointer}.bfilt button.on{background:var(--deep,#0f2a44);color:#fff;border-color:transparent}
 .bmap{height:340px;border-radius:16px;border:1px solid var(--line);margin-bottom:12px;z-index:0}@media(min-width:900px){.bmap{height:440px}}
 .bpin span{display:block;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}.bpin-mag span{background:#e8590c}.bpin-web span{background:#1f5fbf}
+
+.tlist .promo{align-self:flex-start;background:#fff3e0;border:1px solid #f97316;color:#9a3412;font-weight:700;font-size:13px;border-radius:10px;padding:4px 10px;margin:4px 0}
