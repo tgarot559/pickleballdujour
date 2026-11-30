@@ -275,15 +275,17 @@ $('prf2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 // ===== Newsletter (fichier chiffré avec le code de la console, mis à jour chaque jour depuis TinyPages)
 let NL=null;const MOI='thierry.garot.17@gmail.com';
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function nlLoad(){if(!code)return;try{const j=await fetch('/admin-nl.enc?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+async function nlLoad(){if(!code)return;try{const g=u=>fetch(u+'?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});const [w,j]=await Promise.all([g('/admin-nl.key'),g('/admin-nl.enc')]);
 const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
-const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.s),iterations:200000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
-NL=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.i)},k,b64(j.d))));nlDraw();if(D)draw(D)}
-catch(e){$('nlmaj').textContent='La liste des inscrits n\'est pas encore disponible (elle se met à jour chaque matin).'}}
+const kw=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(w.s),iterations:200000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+const pk=await crypto.subtle.importKey('pkcs8',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(w.i)},kw,b64(w.d)),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+const ak=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'RSA-OAEP'},pk,b64(j.k)),'AES-GCM',false,['decrypt']);
+NL=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.i)},ak,b64(j.d))));nlDraw();if(D)draw(D)}
+catch(e){$('nlmaj').textContent='La liste des inscrits n\'est pas encore disponible (elle se met à jour trois fois par jour).'}}
 const nlAct=()=>NL?NL.inscrits.filter(x=>x.ok&&x.e!==MOI):[];
 function nlNew(n){const t=Date.now()-n*864e5;return nlAct().filter(x=>new Date(x.le).getTime()>=t).length}
 function nlDraw(){if(!NL)return;const A=nlAct(),off=NL.inscrits.filter(x=>!x.ok);
-$('nlmaj').innerHTML=`Liste à jour au <b>${new Date(NL.maj).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</b> (relevée chaque matin dans TinyPages). Votre propre adresse n'est pas comptée.`;
+$('nlmaj').innerHTML=`Liste à jour au <b>${new Date(NL.maj).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</b> (relevée dans TinyPages trois fois par jour). Votre propre adresse n'est pas comptée.`;
 const np=nlNew(days);$('n_tot').textContent=A.length;$('n_per').textContent=np;$('n_perl').textContent=days===1?'nouveaux aujourd\'hui':`nouveaux sur ${days} jours`;const alt=days===1?7:1;$('n_7').textContent=nlNew(alt);$('n_7l').textContent=alt===1?'nouveaux aujourd\'hui':'nouveaux sur 7 jours';
 $('n_off').textContent=off.length;$('n_bv').textContent=A.length?Math.round(A.filter(x=>x.bv).length/A.length*100)+' %':'–';
 $('knl').textContent=A.length;$('dnl').innerHTML=np?`<span class="d up">+${np} sur la période</span>`:'';$('nln').textContent=nlNew(1)?'+'+nlNew(1):'';
