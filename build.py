@@ -348,6 +348,38 @@ M.textContent='Envoi…';try{{const r=await fetch(A+'/avis',{{method:'POST',head
 if(r.status===429){{M.textContent='Vous avez déjà envoyé plusieurs avis aujourd’hui. Merci !';return}}if(!r.ok)throw 0;F.reset();M.textContent='Merci ! Votre avis sera publié après relecture.';window.pbj&&pbj('avis_envoye','{where}')}}catch(x){{M.textContent='L’envoi n’a pas fonctionné. Réessayez dans un instant.'}}}})}}</script>'''
 
 
+MERCI = {
+ "fr": ("/merci/", "Merci, vous êtes inscrit !", "Votre livret d'exercices arrive par e-mail dans l'heure (envois entre 7 h et 23 h : inscrit la nuit, il vous attend le lendemain matin).",
+        "Ensuite, la lettre de Pickleball du Jour arrive <b>chaque dimanche matin</b> : les conseils de la semaine avec leurs schémas, un exercice à tester et les tournois près de chez vous.",
+        "Lire le conseil du jour", "/", "Inscription confirmée · Pickleball du Jour"),
+ "en": ("/en/thanks/", "Thank you, you're in!", "Your drill booklet arrives by email within the hour (sent between 7 am and 11 pm, French time).",
+        "Then the Pickleball du Jour letter arrives <b>every Sunday morning</b>: the week's tips with their diagrams, a drill to try and upcoming tournaments.",
+        "Read today's tip", "/en/", "Signed up · Pickleball du Jour"),
+ "es": ("/es/gracias/", "¡Gracias, ya estás apuntado!", "Tu cuaderno de ejercicios llega por e-mail en menos de una hora (envíos entre las 7 h y las 23 h, hora de Francia).",
+        "Después, la carta de Pickleball du Jour llega <b>cada domingo por la mañana</b>: los consejos de la semana con sus esquemas, un ejercicio para probar y los próximos torneos.",
+        "Leer el consejo del día", "/es/", "Inscripción confirmada · Pickleball du Jour"),
+}
+
+
+def merci_page(lang):
+    """Page de remerciement après l'inscription à la lettre (redirection depuis TinyPages), avec le logo animé."""
+    path, h1, p1, p2, cta, home, title = MERCI[lang]
+    logo = ICON.replace('width="36" height="36"', 'width="132" height="132" class="mlogo"')
+    body = f'''<div class="wrap page merci"><div class="mbox">{logo}
+<h1>{h1}</h1><p class="lead">{p1}</p><p>{p2}</p>
+<p><a class="btn" href="{home}">{cta} →</a></p></div></div>
+<style>.merci .mbox{{text-align:center;max-width:560px;margin:32px auto}}.merci h1{{margin:18px 0 8px}}
+.mlogo{{border-radius:30px;box-shadow:0 10px 30px rgba(31,95,191,.25);animation:mpop .7s cubic-bezier(.2,1.4,.4,1) both}}
+.mlogo line{{transform-box:view-box;transform-origin:256px 300px;animation:mray 1.6s ease-in-out .6s infinite}}
+.mlogo g{{animation:mbounce 1.6s ease-in-out .6s infinite;transform-box:view-box}}
+@keyframes mpop{{from{{transform:scale(.3) rotate(-12deg);opacity:0}}to{{transform:none;opacity:1}}}}
+@keyframes mbounce{{0%,100%{{transform:translateY(0)}}45%{{transform:translateY(-26px)}}60%{{transform:translateY(0)}}70%{{transform:translateY(-6px)}}}}
+@keyframes mray{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}
+@media (prefers-reduced-motion:reduce){{.mlogo,.mlogo g,.mlogo line{{animation:none}}}}</style>
+<script>window.pbj&&pbj('inscription_newsletter','{lang}')</script>'''
+    write(path, layout(lang, path, title, h1, body, None).replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"', 1))
+
+
 def avis_page():
     path = "/avis/"
     cr, crld = crumbs("fr", [("Avis", None)])
@@ -693,6 +725,7 @@ def main():
         urls += extra_pages(lang)
         if lang != "es":
             urls.append(news_page(lang))
+        merci_page(lang)
         urls.append(map_page(lang))
         if lang == "fr":
             urls.append(quiz_page())
