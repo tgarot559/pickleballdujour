@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:image" content="https://pickleballdujour.fr/img/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=ce5301d9">
+<link rel="stylesheet" href="/style.css?v=2a775b38">
 <link rel="alternate" type="application/rss+xml" title="Pickleball du Jour" href="/es/consejos/feed.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://pickleballdujour.fr/es/"}, {"@type": "ListItem", "position": 2, "name": "Mapa"}]}</script>
 </head>
@@ -40,7 +40,7 @@ const COL={t:'#d6f03f',c:'#1f5fbf',p:'#e8590c'};
 if(!window.L){document.getElementById('map').textContent='';return}
 const m=L.map('map',{scrollWheelZoom:false}).setView([46.6,2.4],5);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
-const FOC=new URLSearchParams(location.search).get('club');
+const QS=new URLSearchParams(location.search),FOC=QS.get('club');try{const r=(QS.get('r')||'').split(',').map(Number);if(r.length===3&&r.every(isFinite))m.setView([r[0],r[1]],r[2])}catch(x){}
 const G={t:L.layerGroup().addTo(m),c:L.layerGroup().addTo(m),p:L.layerGroup().addTo(m)};
 const MK={};function add(e){const when=e.k==='t'?(e.s===e.e?T.on+' '+fd(e.s):T.from+' '+fd(e.s)+' '+T.to+' '+fd(e.e)):'';
 const u=safe(e.u);const h=`${e.ph?`<img src="/img/fiches/${esc(e.ph)}" alt="" style="display:block;width:220px;height:130px;object-fit:cover;border-radius:8px;margin-bottom:6px">`:''}<b>${esc(e.n)}</b><br>${e.k==='t'?esc(e.l)+' · '+when+'<br>':''}${esc(e.c)}${e.d?' ('+esc(e.d)+')':''}${e.x?'<br><span class="mx">'+esc(e.x)+'</span>':''}${u?`<br><a href="${esc(u)}" target="_blank" rel="nofollow noopener" onclick="window.pbj&&pbj('clic_carte','${e.k}')">${T.link} ↗</a>`:''}`;
@@ -51,6 +51,7 @@ document.querySelectorAll('.mapchips input').forEach(i=>i.addEventListener('chan
 document.getElementById('mf').addEventListener('submit',async ev=>{ev.preventDefault();const v=document.getElementById('mq').value.trim();if(!v)return;window.pbj&&pbj('recherche_carte',v);
 try{const j=await fetch('https://api-adresse.data.gouv.fr/search/?type=municipality&limit=1&q='+encodeURIComponent(v)).then(x=>x.json());const f=j.features&&j.features[0];if(!f){S.textContent=T.notfound;return}m.setView([f.geometry.coordinates[1],f.geometry.coordinates[0]],9)}catch(x){S.textContent=T.notfound}});
 document.getElementById('mme').addEventListener('click',()=>{if(!navigator.geolocation){S.textContent=T.geo_err;return}window.pbj&&pbj('autour_de_moi','carte');navigator.geolocation.getCurrentPosition(p=>{m.setView([p.coords.latitude,p.coords.longitude],9);L.circleMarker([p.coords.latitude,p.coords.longitude],{radius:6,color:'#fff',weight:3,fillColor:'#0f1c2e',fillOpacity:1}).addTo(m)},()=>{S.textContent=T.geo_err},{timeout:8000})});
+if(QS.get('moi')==='1')setTimeout(()=>document.getElementById('mme').click(),600);
 fetch(A+'/events/publics').then(x=>{if(!x.ok)throw 0;return x.json()}).then(j=>{const td=new Date().toISOString().slice(0,10);(j.events||[]).forEach(v=>{if(v.la&&v.lo&&(v.fin||v.debut)>=td)add({k:'t',n:v.nom,c:v.ville,d:v.dept||'',la:+v.la,lo:+v.lo,s:v.debut,e:v.fin||v.debut,l:v.niveau||v.club||'',u:v.url||'',x:v.club||''})});cnt()}).catch(()=>{});
 fetch(A+'/profs/publics').then(x=>{if(!x.ok)throw 0;return x.json()}).then(j=>{(j.profs||[]).forEach(p=>{if(p.maj&&MK[p.maj]){G[MK[p.maj][1]].removeLayer(MK[p.maj][0]);delete MK[p.maj]}if(p.la&&p.lo&&p.type!=='boutique')add({k:(p.type==='club'||p.type==='salle')?'c':'p',n:p.maj||p.nom,c:p.ville,d:p.dept||'',la:+p.la,lo:+p.lo,x:[p.texte,p.niveaux].filter(Boolean).join(' · '),u:p.url})});cnt()}).catch(()=>{});
 })()</script><p>Para una lista ordenada por distancia, consulta <a href="/es/torneos-pickleball/#recherche">encontrar un torneo</a> y <a href="/es/profesor-de-pickleball/">encontrar un profesor</a>.</p></div></main>

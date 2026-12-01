@@ -107,7 +107,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <div class="kpi"><b id="kp">–</b><span>pages vues</span><em id="dp"></em></div>
 <div class="kpi"><b id="kpv">–</b><span>pages par visiteur</span></div>
 <div class="kpi"><b id="kdur">–</b><span>temps moyen sur une page</span><small id="kscr"></small></div>
-<div class="kpi"><b id="kbn">–</b><span>repartent après 1 page</span></div>
+<div class="kpi"><b id="kbn">–</b><span>repartent après 1 page</span><small id="kbq"></small></div>
 <div class="kpi"><b id="kia">–</b><span>visiteurs venus d'une IA</span></div>
 <div class="kpi"><b id="knl">–</b><span>inscrits à la newsletter</span><em id="dnl"></em></div>
 </div>
@@ -136,7 +136,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <section id="pages"><h2>Pages</h2><p class="muted">Temps moyen et lecture (jusqu'où on fait défiler la page) s'affichent dès que les premières visites sont mesurées.</p>
 <div class="kpis"><div class="kpi"><b id="pg_n">–</b><span>pages différentes vues</span></div><div class="kpi"><b id="pg_se">–</b><span>vues des séances vidéo</span></div><div class="kpi"><b id="pg_en">–</b><span>vues en anglais</span></div></div>
 <div class="card"><div class="scroll"><table><thead><tr><th>Page</th><th class="r">Vues</th><th class="r">Visiteurs</th><th class="r">Temps moyen</th><th class="r">Lecture</th></tr></thead><tbody id="ptab"></tbody></table></div></div>
-<div class="card"><h3>Pages d'entrée</h3><ul class="rank" id="pland"></ul></div></section>
+<div class="card"><h3>Pages d'entrée</h3><ul class="rank" id="pland"></ul></div><div class="card"><h3>Taux de départ par page d'entrée</h3><p class="muted" style="margin-top:-4px">Part des visiteurs arrivés sur cette page qui sont repartis sans en voir une autre (pages avec au moins 3 entrées). Les plus hautes sont les premières à améliorer.</p><ul class="rank" id="pbnc"></ul></div></section>
 <section id="pub"><h2>Public</h2>
 <div class="two"><div class="card"><h3>Heure des visites (heure de Paris)</h3><div class="mini" id="hrs"></div><div class="maxis"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div><p class="muted chd" id="hrsb"></p></div>
 <div class="card"><h3>Jours de la semaine</h3><div class="mini" id="wds"></div><div class="maxis"><span>lun</span><span>mar</span><span>mer</span><span>jeu</span><span>ven</span><span>sam</span><span>dim</span></div><p class="muted chd" id="wdsb"></p></div></div>
@@ -208,7 +208,8 @@ function draw(d){D=d;const pvd=d.prev||null;
 $('kv').textContent=d.visitors;$('kp').textContent=d.views;$('kpv').textContent=d.visitors?(d.views/d.visitors).toFixed(1):'–';
 $('dv').innerHTML=pvd?delta(d.visitors,pvd.visitors):'';$('dp').innerHTML=pvd?delta(d.views,pvd.views):'';
 $('kdur').textContent=fmtd(d.dur);$('kscr').textContent=d.scroll!=null?`page lue à ${d.scroll} % en moyenne`:'';
-$('kbn').textContent=d.bounce!=null?Math.round(d.bounce*100)+' %':'–';
+$('kbn').textContent=d.bounce!=null?Math.round(d.bounce*100)+' %':'–';{const q=d.quick;$('kbq').textContent=q&&q.mesure?`dont ${Math.round(q.quick/q.mesure*100)} % partis déçus (moins de 15 s, sans faire défiler) ; les autres ont lu avant de partir`:'';}
+{const L=(d.landb||[]).map(r=>({k:r.k,n:r.n,p:Math.round(r.one/r.n*100)})).sort((a,b)=>b.p-a.p||b.n-a.n);$('pbnc').innerHTML=L.length?L.slice(0,15).map(r=>`<li><span>${esc(pl(r.k))}</span><b>${r.p} %</b><small style="margin-left:6px;color:#8896aa">${r.n} entrées</small></li>`).join(''):'<li class="muted">Pas encore assez de visites.</li>';}
 const chs={};(d.channels||d.sources.map(s=>({k:s.k,n:s.n}))).forEach(r=>{const c=chan(r.k);chs[c]=(chs[c]||0)+r.n});const chr=Object.entries(chs).sort((a,b)=>b[1]-a[1]);const cht=chr.reduce((a,b)=>a+b[1],0)||1;
 const chRows=chr.map(([k,n])=>({k:CHL[k]||k,n}));rank('vchan',chRows,null);rank('ochan',chRows,null);
 document.querySelectorAll('#vchan .n,#ochan .n').forEach((e,i)=>{if(chr[i])e.textContent=`${chr[i][1]} · ${Math.round(chr[i][1]/cht*100)} %`});

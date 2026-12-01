@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Static site generator for pickleballdujour.fr (FR + EN + ES)."""
-import json, os, shutil, html, datetime, sys
+import json, os, shutil, html, datetime, sys, re
 sys.path.insert(0, os.path.dirname(__file__))
 from illus import court_svg, hero_svg, paddle_svg, serve_svg
 from content.pages_fr import PAGES as PFR
@@ -485,13 +485,26 @@ def pillar(lang, p, other_slug):
             lds.append({"@context": "https://schema.org", "@type": "Event", "name": e["name"].get(lang, e["name"]["en"]), "startDate": e["start"], "endDate": e["end"],
                         "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
                         "location": {"@type": "Place", "name": e["place"], "address": e["addr"]}, "organizer": {"@type": "Organization", "name": e["org"]}})
-    related = [x for x in {"fr": PFR, "en": PEN, "es": PES}[lang] if x["slug"] != p["slug"]][:6]
+    lst = {"fr": PFR, "en": PEN, "es": PES}[lang]
+    gi = [x["slug"] for x in lst].index(p["slug"]) if p["slug"] in [x["slug"] for x in lst] else -1
+    REL = {0: (3, 1, 5), 1: (2, 11, 3), 2: (1, 6, 4), 3: (4, 1, 6), 4: (8, 3, 9), 5: (0, 3, 4), 6: (7, 9, 3), 7: (6, 1, 9), 8: (4, 9, 6), 9: (6, 3, 7), 10: (7, 0, 5), 11: (1, 3, 0)}
+    picks = [lst[j] for j in REL.get(gi, ()) if j < len(lst)]
+    suite = rel_cards(lang, [(f"{pre}/{x['slug']}/", PHOTOS.get(x["slug"], "double"), x["kicker"], x["h1"], short(x["desc"])) for x in picks]) if picks else ""
+    # appel à l'action adapté au guide : trouver un club près de chez soi, ou faire son bilan
+    CL = {"fr": "/carte/", "en": "/en/map/", "es": "/es/mapa/"}[lang]
+    if gi in (0, 2, 3, 5, 6, 7, 9):
+        cta = f'<a class="quizlink" href="{CL}?moi=1" onclick="window.pbj&&pbj(\'clic_autour\',\'{p["slug"]}\')"><b>{tr(lang, "Où jouer près de chez vous ?", "Where to play near you?", "¿Dónde jugar cerca de ti?")}</b> {tr(lang, "Clubs, cours et tournois autour de vous sur la carte, en un clic →", "Clubs, lessons and tournaments around you on the map, in one tap →", "Clubes, clases y torneos a tu alrededor en el mapa, con un clic →")}</a>'
+    else:
+        cta = quizlink(lang) or f'<a class="quizlink" href="{pre}/{t["tips"]}/"><b>{tr(lang, "", "One tip a day", "Un consejo al día")}</b> {tr(lang, "", "Short, practical tips with a court diagram, to try at your next game →", "Consejos cortos y prácticos con esquema de pista, para tu próximo partido →")}</a>'
+    related = [x for x in lst if x["slug"] != p["slug"] and x not in picks][:6]
     rel = "".join(f'<a class="card" href="{pre}/{x["slug"]}/"><span class="k">{esc(x["kicker"])}</span><h3>{esc(x["h1"])}</h3></a>' for x in related)
     body = f'''<div class="wrap page">{cr}<div class="read">
 <h1>{esc(p["h1"])}</h1>
 {f'<figure class="ghero"><img src="/img/photos/{PHOTOS[p["slug"]]}-1400.jpg" srcset="/img/photos/{PHOTOS[p["slug"]]}-900.jpg 900w, /img/photos/{PHOTOS[p["slug"]]}-1400.jpg 1400w" sizes="(max-width: 820px) 100vw, 760px" alt="{esc(photo_alt(PHOTOS[p["slug"]], lang))}" width="1400" height="900" style="object-position:{POS.get(PHOTOS[p["slug"]], "50% 35%")}"></figure>' if p["slug"] in PHOTOS else ""}
 <div class="answer"><strong>{t["short"]}</strong>{esc(p["answer"])}</div>
 {fill(p["body"], lang)}
+{cta}
+{suite}
 {signup(lang, "guide")}
 {fq}
 <p class="meta byline">{esc(p["kicker"])} · {t["updated"]} <time datetime="{TODAY.isoformat()}">{t["date_fmt"](TODAY)}</time> · {t["by"]}</p>
@@ -503,6 +516,18 @@ def pillar(lang, p, other_slug):
 
 
 TIPCAT = {x[0]: x[1] for x in TFR}
+NEXT_T = {"fr": "À lire ensuite", "en": "Read next", "es": "Para leer después"}
+
+
+def rel_cards(lang, items):
+    """items : [(href, photo_key, kicker, title, desc)] → 3 cartes avec photo, comme sur l'accueil."""
+    cards = "".join(f'<a class="card ph" href="{h}" onclick="window.pbj&&pbj(\'clic_suite\',\'{esc(h)}\')"><img class="cimg" style="object-position:{POS.get(k, "50% 35%")}" src="/img/photos/{k}-900.jpg" alt="" loading="lazy" width="900" height="600"><span class="k">{esc(kk)}</span><h3>{esc(ti)}</h3><p>{esc(de)}</p></a>' for h, k, kk, ti, de in items)
+    return f'<section class="suite"><h2>{NEXT_T[lang]}</h2><div class="grid">{cards}</div></section>'
+
+
+def short(s, n=110):
+    s = re.sub(r"\s+", " ", s or "").strip()
+    return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + "…"
 
 
 def tip_pages(lang, tips, other):
@@ -524,6 +549,16 @@ def tip_pages(lang, tips, other):
         cr, crld = crumbs(lang, [(t["tips_t"], base), (title, None)])
         tk = TIP_IMG.get(TIPCAT.get(fkey, ""))
         tipfig = f'<figure class="ghero tph"><img src="/img/photos/{tk}-900.jpg" alt="{esc(photo_alt(tk, lang))}" width="900" height="600" style="object-position:{POS.get(tk, "50% 40%")}"></figure>' if tk else ""
+        fk = lambda j: tips[j][0] if lang == "fr" else other[j][0]
+        same = [j for j in range(len(tips)) if j != i and TIPCAT.get(fk(j)) == TIPCAT.get(fkey)]
+        near = [j for k in range(1, len(tips)) for j in ((i + k) % len(tips), (i - k) % len(tips)) if j != i]
+        pick = []
+        for j in same + near:
+            if j not in pick:
+                pick.append(j)
+            if len(pick) == 3:
+                break
+        suite = rel_cards(lang, [(f"{base}{tips[j][0]}/", TIP_IMG.get(TIPCAT.get(fk(j), ""), "double"), tips[j][1], tips[j][2], short(tips[j][3])) for j in pick])
         prev_l = f'<a href="{base}{tips[i-1][0]}/">← {esc(tips[i-1][2])}</a>' if i > 0 else ""
         next_l = f'<a href="{base}{tips[(i+1)%len(tips)][0]}/">{esc(tips[(i+1)%len(tips)][2])} →</a>'
         art = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": summary, "inLanguage": lang, "articleSection": cat,
@@ -536,6 +571,7 @@ def tip_pages(lang, tips, other):
 <div class="drill"><b>{t["try"]}{" :" if lang=="fr" else ":"}</b> {esc(drill)}</div>
 <p class="meta byline">{t["tip_n"]}{i+1} · {esc(cat)} · {t["by"]}</p>
 {quizlink(lang)}
+{suite}
 {signup(lang, "conseil")}
 <p style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">{prev_l}{next_l}</p>
 </div></div>'''
@@ -609,6 +645,39 @@ def photo_alt(k, lang):
 
 
 CREDIT_PATH = {"fr": "/credits-photos/", "en": "/en/photo-credits/", "es": "/es/creditos-fotos/"}
+
+
+def region_pages():
+    """Pages /bienvenue/<région>/ pour les visiteurs venus des groupes Facebook (français uniquement)."""
+    from content.regions import REGIONS
+    from content.clubs import CLUBS
+    from content.profs import LIST as PL
+    from mapview import club_id
+    out = []
+    for slug, (nom, deps, (la, lo, z), acc) in REGIONS.items():
+        seen, items = set(), []
+        for row in list(PL) + list(CLUBS):
+            n, typ, c, d = row[0], row[1], row[2], str(row[3])
+            if d.zfill(2) in deps and n not in seen:
+                seen.add(n)
+                items.append((c, n, typ, d))
+        items.sort(key=lambda x: (x[0].lower(), x[1].lower()))
+        lis = "".join(f'<li><a href="/carte/?club={club_id(n, d)}">{esc(n)}</a> <span class="muted">· {esc(c)}{" · cours" if typ in ("cours", "prof") else ""}</span></li>' for c, n, typ, d in items)
+        path = f"/bienvenue/{slug}/"
+        h1 = f"Bienvenue aux joueurs de {nom} 👋"
+        body = f'''<div class="wrap page"><div class="read">
+<h1>{esc(h1)}</h1>
+<p class="lead">{esc(acc)} Pickleball du Jour est un site gratuit, sans pub et indépendant : un conseil de jeu chaque jour, les règles expliquées simplement, et la carte des clubs et des tournois.</p>
+<p style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0"><a class="btn" href="/carte/?r={la},{lo},{z}" onclick="window.pbj&&pbj('clic_region','{slug}')">Voir la carte de {esc(nom)}</a><a class="btn ghost" href="/carte/?moi=1">Autour de moi</a></p>
+<h2>Où jouer en {esc(nom.replace("la ", "").replace("les ", "")) if False else esc(nom)}{f" : {len(items)} lieux sur la carte" if len(items) > 1 else ""}</h2>
+{f'<ul class="reglist" style="columns:2 260px;padding-left:18px">{lis}</ul>' if items else '<p>La carte de la région se remplit en ce moment.</p>'}
+<p class="note">Votre club n'y est pas, ou une info est fausse ? <a href="/declarer-un-club/">Ajoutez-le ou corrigez sa fiche</a> en deux minutes. Vous organisez un tournoi ? <a href="/declarer-un-tournoi/">Déclarez-le gratuitement</a>.</p>
+{rel_cards("fr", [("/debuter-au-pickleball/", "coup-droit", "Débuter", "Débuter au pickleball", "Les bases pour votre première partie, sans se blesser ni se ruiner."), ("/regles-du-pickleball/", "regles", "Règles", "Les règles du pickleball", "Service, rebond, cuisine, score : tout expliqué simplement."), ("/conseils/", "strategie", "Chaque jour", "Le conseil du jour", "Un conseil concret avec son schéma, à tester à la prochaine partie.")])}
+{signup("fr", "region")}
+</div></div>'''
+        write(path, layout("fr", path, f"Pickleball en {nom} : clubs, cours et tournois · Pickleball du Jour", f"Où jouer au pickleball en {nom} : {len(items)} clubs et lieux sur la carte, les tournois à venir et un conseil de jeu par jour. Gratuit.", body, None, []))
+        out.append(path)
+    return out
 
 
 def event_page(lang):
@@ -828,6 +897,8 @@ def main():
         merci_page(lang)
         urls.append(credits_page(lang))
         urls.append(event_page(lang))
+        if lang == "fr":
+            urls.extend(region_pages())
         urls.append(club_page(lang))
         urls.append(map_page(lang))
         if lang == "fr":

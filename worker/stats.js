@@ -146,13 +146,19 @@ async function stats(url, env) {
       q(`SELECT ev k, COUNT(*) n FROM hits WHERE day>=? AND ev IN ('clic_newsletter','quiz_resultat','lecture_seance','fin_seance','notif_abonne','avis_envoye','telechargement_livret','clic_inscription','recherche_tournoi','recherche_prof','inscription_prof') GROUP BY ev`),
       q(`SELECT ev k, COUNT(*) n FROM hits WHERE day>=? AND day<? AND ev IN ('clic_newsletter','quiz_resultat','lecture_seance','fin_seance','notif_abonne','avis_envoye','telechargement_livret','clic_inscription','recherche_tournoi','recherche_prof','inscription_prof') GROUP BY ev`, prev, since),
       q(`SELECT ev_val k, SUM(ev='lecture_seance') lu, SUM(ev='mi_seance') mi, SUM(ev='fin_seance') fin, COUNT(DISTINCT CASE WHEN ev='lecture_seance' THEN vid||day END) u FROM hits WHERE day>=? AND ev IN ('lecture_seance','mi_seance','fin_seance') GROUP BY ev_val ORDER BY lu DESC`),
+      // départs déçus : visites d'une seule page, quittée en moins de 15 s sans défiler
+      q(`WITH s AS (SELECT vid, day FROM hits WHERE day>=? AND ${pv} GROUP BY vid, day HAVING COUNT(*)=1),
+         f AS (SELECT vid, day, MAX(CAST(ev_val AS INTEGER)) d, MAX(CAST(substr(ev_val, instr(ev_val,'|')+1) AS INTEGER)) sc FROM hits WHERE day>=? AND ev='_fin' GROUP BY vid, day)
+         SELECT COUNT(*) one, SUM(CASE WHEN f.d IS NOT NULL AND f.d<15 AND COALESCE(f.sc,0)<25 THEN 1 ELSE 0 END) quick, SUM(CASE WHEN f.d IS NOT NULL THEN 1 ELSE 0 END) mesure FROM s LEFT JOIN f ON f.vid=s.vid AND f.day=s.day`, since, since),
+      // taux de départ par page d'entrée
+      q(`SELECT path k, COUNT(*) n, SUM(CASE WHEN c=1 THEN 1 ELSE 0 END) one FROM (SELECT path, ROW_NUMBER() OVER (PARTITION BY vid, day ORDER BY ts) rn, COUNT(*) OVER (PARTITION BY vid, day) c FROM hits WHERE day>=? AND ${pv}) WHERE rn=1 GROUP BY path HAVING n>=3 ORDER BY n DESC LIMIT 40`),
       q(`SELECT (SELECT COUNT(*) FROM push_subs) push, (SELECT COUNT(*) FROM avis WHERE statut='publie') avis_pub, (SELECT COUNT(*) FROM avis WHERE statut='attente') avis_att, (SELECT COUNT(*) FROM hits WHERE ev='appli_invite' AND ev_val='accepted') installs`),
     ]),
   ]);
-  const [series, pages, sources, refs, utm, countries, cities, devices, langs, events, live, chan_day, channels, landing, [bn], hours, wdays, [dur], page_dur, goals, goals_prev, videos, [totals]] = res;
+  const [series, pages, sources, refs, utm, countries, cities, devices, langs, events, live, chan_day, channels, landing, [bn], hours, wdays, [dur], page_dur, goals, goals_prev, videos, [qb], landb, [totals]] = res;
   return { v: 2, days, since, views: tot.views, visitors: tot.visitors, prev: old, series, pages, sources, refs, utm, countries, cities, devices, langs, events, live,
     chan_day, channels, landing, bounce: bn && bn.n ? bn.one / bn.n : null, hours, wdays, dur: dur && dur.n ? Math.round(dur.s) : null, scroll: dur && dur.n ? Math.round(dur.sc) : null,
-    page_dur, goals, goals_prev, videos, totals };
+    page_dur, goals, goals_prev, videos, totals, quick: qb && qb.one ? { one: qb.one, quick: qb.quick || 0, mesure: qb.mesure || 0 } : null, landb };
 }
 
 // ---------- Annuaire des profs : inscription publique, modération dans la console ----------
