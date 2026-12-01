@@ -99,7 +99,7 @@ NEWS_ES = """
 <div id="inscription" class="price best" style="margin:20px 0 28px"><h2 style="margin-top:0">Apúntate</h2><div id="nl-form"><p>La carta del domingo, en español, con los consejos de la semana y sus esquemas.</p><p><a class="btn" href=\"""" + NL_TP_ES + """\" onclick="window.pbj&&pbj('clic_inscription','es')">Me apunto gratis →</a></p></div></div>
 <h2>Lo que recibes</h2>
 <ul><li>Los consejos de la semana, cada uno con un ejercicio para probar</li><li>Los próximos torneos en Francia, de las grandes citas a los K25 de club</li><li>Los cambios de reglas y la actualidad de Francia y del mundo, cuando los hay</li></ul>
-<div class="drill" style="margin:28px 0"><strong>De regalo: el cuaderno de ejercicios.</strong> Todos los ejercicios del sitio en un PDF, cada uno con su esquema de pista. Imprímelo o guárdalo en el móvil. <a href="/livret/ejercicios-pickleball.pdf" download onclick="window.pbj&&pbj('telechargement_livret','es')">Descargar el cuaderno (PDF)</a></div>
+<div class="drill" style="margin:28px 0"><strong>De regalo: el cuaderno de ejercicios.</strong> Todos los ejercicios del sitio en un PDF, cada uno con su esquema de pista. Imprímelo o guárdalo en el móvil. <a href="/livret/pickleball-drills.pdf" download onclick="window.pbj&&pbj('telechargement_livret','es')">Descargar el cuaderno (PDF)</a></div>
 <p class="note">Tu dirección solo se usa para enviarte la carta. Nunca se vende.</p>
 """
 

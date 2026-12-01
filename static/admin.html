@@ -123,7 +123,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <div class="kpi"><b id="n_per">–</b><span id="n_perl">nouveaux sur la période</span></div>
 <div class="kpi"><b id="n_7">–</b><span id="n_7l">nouveaux aujourd'hui</span></div>
 <div class="kpi"><b id="n_tx">–</b><span>des clics deviennent des inscrits</span><small id="n_txs"></small></div>
-<div class="kpi"><b id="n_off">–</b><span>désinscrits</span></div>
+<div class="kpi"><b id="n_off">–</b><span>désinscrits</span></div><div class="kpi"><b id="n_liv">–</b><span>livrets PDF envoyés et téléchargés</span><small id="n_livs"></small></div>
 <div class="kpi"><b id="n_bv">–</b><span>e-mail de bienvenue reçu</span></div>
 </div>
 <div class="card"><h3>Inscrits cumulés, jour après jour</h3><div class="sbars" id="nlchart"></div><div class="axis"><span id="na0"></span><span id="na1"></span></div><p class="chd muted" id="nlchd">Touchez une barre pour voir le détail du jour.</p></div>
@@ -314,7 +314,7 @@ function nlNew(n){const t=Date.now()-n*864e5;return nlAct().filter(x=>new Date(x
 function nlDraw(){if(!NL)return;const A=nlAct(),off=NL.inscrits.filter(x=>!x.ok);
 $('nlmaj').innerHTML=`Liste à jour au <b>${new Date(NL.maj).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</b> (relevée dans TinyPages trois fois par jour). Votre propre adresse n'est pas comptée.`;
 const np=nlNew(days);$('n_tot').textContent=A.length;$('n_per').textContent=np;$('n_perl').textContent=days===1?'nouveaux aujourd\'hui':`nouveaux sur ${days} jours`;const alt=days===1?7:1;$('n_7').textContent=nlNew(alt);$('n_7l').textContent=alt===1?'nouveaux aujourd\'hui':'nouveaux sur 7 jours';
-$('n_off').textContent=off.length;$('n_bv').textContent=A.length?Math.round(A.filter(x=>x.bv).length/A.length*100)+' %':'–';
+$('n_off').textContent=off.length;{const env=NL.inscrits.filter(x=>x.bv&&x.e!==MOI).length;const lv=D?(D.events||[]).filter(r=>String(r.k).startsWith('telechargement_livret')):[];const tl=lv.reduce((a,r)=>a+r.n,0);const tm=lv.filter(r=>/email/.test(r.k)).reduce((a,r)=>a+r.n,0);$('n_liv').textContent=env+' / '+tl;$('n_livs').textContent=`${env} envoyé${env>1?'s':''} par l'e-mail de bienvenue (depuis le début) · ${tl} téléchargé${tl>1?'s':''} sur la période (${tm} depuis l'e-mail, ${tl-tm} depuis le site)`}$('n_bv').textContent=A.length?Math.round(A.filter(x=>x.bv).length/A.length*100)+' %':'–';
 $('knl').textContent=A.length;$('dnl').innerHTML=np?`<span class="d up">+${np} sur la période</span>`:'';$('nln').textContent=nlNew(1)?'+'+nlNew(1):'';
 const ev=D?(D.events||[]).filter(r=>String(r.k).startsWith('clic_inscription')):[];const clics=ev.reduce((a,r)=>a+r.n,0);
 $('n_tx').textContent=clics?Math.min(100,Math.round(np/clics*100))+' %':'–';$('n_txs').textContent=D?`${clics} clic${clics>1?'s':''} → ${np} inscrit${np>1?'s':''}`:'';

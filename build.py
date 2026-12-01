@@ -858,6 +858,15 @@ def main():
         shutil.copytree(os.path.join(ROOT, "static", "vendor"), os.path.join(OUT, "vendor"), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(ROOT, "static", "livret")):
         shutil.copytree(os.path.join(ROOT, "static", "livret"), os.path.join(OUT, "livret"))
+        # Lien de téléchargement suivi (e-mail de bienvenue) : compte le téléchargement puis ouvre le PDF
+        os.makedirs(os.path.join(OUT, "livret", "telecharger"), exist_ok=True)
+        with open(os.path.join(OUT, "livret", "telecharger", "index.html"), "w") as f:
+            f.write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Livret d\'exercices · Pickleball du Jour</title></head><body style="font-family:system-ui;padding:24px">'
+                    '<p>Ouverture du livret… <a id="l" href="/livret/exercices-pickleball.pdf">Cliquez ici s\'il ne s\'ouvre pas</a>.</p>'
+                    '<script>(function(){var q=new URLSearchParams(location.search),l=q.get("l")||"fr",s=q.get("src")||"lien",p=l==="fr"?"/livret/exercices-pickleball.pdf":"/livret/pickleball-drills.pdf";document.getElementById("l").href=p;'
+                    'var d=JSON.stringify({p:"/livret/",r:"",l:navigator.language,w:innerWidth,u:s,e:"telechargement_livret",v:l+"|"+s});'
+                    'try{if(!localStorage.getItem("pbj_optout"))navigator.sendBeacon("https://pickleballdujour-stats.thierry-garot-17.workers.dev/hit",d)}catch(e){}'
+                    'setTimeout(function(){location.replace(p)},350)})()</script></body></html>')
     with open(os.path.join(OUT, "manifest.webmanifest"), "w") as f:
         json.dump({"id": "/", "name": "Pickleball du Jour", "short_name": "Pickleball", "description": "Un conseil de pickleball par jour, des séances vidéo de 30 secondes et les tournois près de chez vous.",
                    "lang": "fr", "start_url": "/?utm_source=app", "scope": "/", "display": "standalone", "orientation": "portrait", "background_color": "#ffffff", "theme_color": "#1f5fbf", "categories": ["sports", "education"],
