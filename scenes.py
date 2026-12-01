@@ -28,7 +28,8 @@ ES = {"You": "Tú", "Partner": "Compañero", "Opponent": "Rival", "Target": "Obj
       "Side steps and sudden stops": "Pasos laterales y frenadas", "Backhand corner": "Esquina del revés", "Shade to the ball": "Ladéate hacia la pelota", "You cross": "Tú cruzas",
       "Indoor": "Interior", "Outdoor": "Exterior", "big holes, softer": "agujeros grandes, blanda", "40 small holes, harder": "40 agujeros, dura",
       "Hammer grip": "Empuñadura martillo", "edge pointing at the target": "el canto hacia el objetivo", "forehand, backhand, volley": "derecha, revés, volea",
-      "Beginner": "Principiante", "Experienced": "Jugador avanzado", "forgiving, easy on the elbow": "perdona, cuida el codo", "more power": "más potencia"}
+      "Beginner": "Principiante", "Experienced": "Jugador avanzado", "forgiving, easy on the elbow": "perdona, cuida el codo", "more power": "más potencia",
+      "Let it bounce": "Deja que bote", "Too far in": "Demasiado adelantado"}
 
 
 def tr(v, lang):
@@ -277,6 +278,17 @@ def scene(i, lang):
         o += arrow(1.0, CL - 0.3, 4.5, KB + 1.2, "move", 0.08)
         o += arrow(2.6, CL - 0.3, 1.3, KB + 1.2, "move", -0.08)
         o += label(4.6, CL - 1.3, ("Vous traversez", "You cross"), lang, 11.5, LIME)
+    elif i == 26:  # simple : servir long, rester au fond
+        o += zone(0, 0, CW / 2, 1.2, LIME, ("Zone visée", "Target"), lang, at=(1.0, 1.8))
+        o += player(1.5, -0.6, OPP, "them", lang)
+        o += player(4.6, CL + 0.6, YOU, "us", lang)
+        o += arrow(4.6, CL + 0.3, 2.0, 0.6, "ball", 0.18)
+        o += bounce(2.0, 0.6)
+        o += arrow(1.3, -0.2, 4.0, CL - 1.4, "ball", -0.12)
+        o += bounce(4.0, CL - 1.4)
+        o += label(2.2, CL - 1.0, ("Laissez rebondir", "Let it bounce"), lang, 11.5, LIME)
+        o += cross(5.3, KB + 0.9)
+        o += label(5.0, KB + 0.1, ("Trop avancé", "Too far in"), lang, 11, "#ffd0d0")
     else:
         return None
     return o
@@ -345,7 +357,8 @@ SPECIAL = {13: balls, 14: grip, 21: weight}
 ORDER = ["service-profond", "retour-et-monter", "troisieme-coup-drop", "raquette-haute", "patience-dink", "communiquer-double",
          "pieds-cuisine", "viser-pieds", "echauffement", "score-annonce", "revers-dink", "lob-prudence", "reset",
          "balles-interieur-exterieur", "grip-continental", "milieu-terrain", "partenaire-ensemble", "speed-up", "vent-exterieur",
-         "mental-point", "ernes", "raquette-legere", "cible-centre", "chaussures", "simple-retour-profond", "stacking-double"]
+         "mental-point", "ernes", "raquette-legere", "cible-centre", "chaussures", "simple-retour-profond", "stacking-double",
+         "simple-servir-rester-fond"]
 INDEX = {k: n for n, k in enumerate(ORDER)}
 
 FALLBACK = {  # used for new tips without a dedicated drawing, by category

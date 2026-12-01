@@ -12,25 +12,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 
 QUEUE = [
     {
-        "date": "2026-12-01",
-        "fr": (
-            "simple-servir-rester-fond",
-            "Simple",
-            "En simple, servez long et restez au fond",
-            "En simple, le retour doit rebondir avant que vous le jouiez. Après votre service, restez donc derrière la ligne de fond, prêt à frapper.",
-            "<p>Au service, la règle des deux rebonds s'applique aussi en simple : le retour adverse doit toucher le sol dans votre camp avant que vous puissiez le jouer. Si vous avancez juste après avoir servi, vous risquez de vous retrouver au milieu du terrain avec une balle qui rebondit dans vos pieds.</p><p>Le bon réflexe : servez profond, vers la ligne de fond adverse, puis faites un petit pas en arrière et attendez. Un service long oblige l'adversaire à retourner depuis le fond, et son retour arrive moins vite et moins bas. Vous jouez ensuite votre troisième coup posé, en avançant seulement si la balle vous le permet.</p>",
-            "Servez 20 balles en visant le dernier tiers de la zone de service adverse (posez un plot ou une serviette à environ un mètre de la ligne de fond). Comptez les services qui tombent dans cette zone. Objectif : 12 sur 20, puis 15 sur 20 la semaine suivante.",
-        ),
-        "en": (
-            "singles-serve-stay-back",
-            "Singles",
-            "In singles, serve deep and stay back",
-            "In singles, the return must bounce before you play it. So after your serve, stay behind the baseline, ready to hit.",
-            "<p>The two-bounce rule applies in singles too: the return has to land in your court before you can play it. If you move forward right after serving, you may end up mid-court with a ball bouncing at your feet.</p><p>The right habit: serve deep toward your opponent's baseline, take a small step back and wait. A deep serve forces your opponent to return from the back, so the return comes slower and higher. You then play a controlled third shot and only move in when the ball lets you.</p>",
-            "Serve 20 balls aiming at the last third of your opponent's service box (put a cone or a towel about one meter from the baseline). Count the serves that land in that zone. Goal: 12 out of 20, then 15 out of 20 the following week.",
-        ),
-    },
-    {
         "date": "2026-12-02",
         "fr": (
             "zone-transition-arret",
