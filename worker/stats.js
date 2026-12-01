@@ -176,6 +176,31 @@ async function profDepot(req, env) {
   return [200, { ok: true }];
 }
 
+// ---------- Tournois et événements déclarés par les clubs : dépôt public, modération dans la console ----------
+const EVENT_TABLE = "CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, nom TEXT, type TEXT, niveau TEXT, debut TEXT, fin TEXT, club TEXT, lieu TEXT, ville TEXT, cp TEXT, dept TEXT, la REAL, lo REAL, url TEXT, email TEXT, texte TEXT, lang TEXT, statut TEXT, vid TEXT, mail_ts INTEGER)";
+async function eventDepot(req, env) {
+  let b = {};
+  try { b = JSON.parse(await req.text() || "{}"); } catch (e) { return [400, { error: "format" }]; }
+  if (b.site) return [200, { ok: true }];
+  const nom = clean(b.nom, 100), ville = clean(b.ville, 60), email = clean(b.email, 120).toLowerCase();
+  const d = (v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : "";
+  const debut = d(b.debut), fin = d(b.fin) || debut, today = new Date().toISOString().slice(0, 10);
+  let url = clean(b.url, 200); if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
+  if (nom.length < 3 || ville.length < 2 || !debut || fin < debut || fin < today || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || b.accord !== true) return [400, { error: "champs" }];
+  const type = ["tournoi", "club", "initiation", "stage", "autre"].includes(b.type) ? b.type : "autre";
+  const la = Number(b.la), lo = Number(b.lo);
+  const ip = req.headers.get("CF-Connecting-IP") || "", day = new Date().toISOString().slice(0, 10);
+  const vid = (await sha(ip + "|event|" + day)).slice(0, 16);
+  await env.DB.prepare(EVENT_TABLE).run();
+  const [{ n }] = (await env.DB.prepare("SELECT COUNT(*) n FROM events WHERE vid=?").bind(vid).all()).results;
+  if (n >= 8) return [429, { error: "limite" }];
+  await env.DB.prepare("INSERT INTO events (ts,nom,type,niveau,debut,fin,club,lieu,ville,cp,dept,la,lo,url,email,texte,lang,statut,vid) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+    .bind(Date.now(), nom, type, clean(b.niveau, 60), debut, fin, clean(b.club, 80), clean(b.lieu, 120), ville, clean(b.cp, 5), clean(b.dept, 3),
+      isFinite(la) && la > 40 && la < 52 ? la : null, isFinite(lo) && lo > -6 && lo < 10 ? lo : null, url, email, clean(b.texte, 500),
+      ["fr", "en", "es"].includes(b.lang) ? b.lang : "fr", "attente", vid).run();
+  return [200, { ok: true }];
+}
+
 // ---------- Avis des joueurs : dépôt public, modération dans la console, publication ----------
 const clean = (v, n) => String(v || "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 async function avisDepot(req, env) {
@@ -240,6 +265,28 @@ export default {
       }
       const r = await env.DB.prepare("SELECT * FROM avis ORDER BY (statut='attente') DESC, ts DESC LIMIT 200").all();
       return json({ avis: r.results }, h);
+    }
+    if (url.pathname === "/events" && req.method === "POST") { const [st, d] = await eventDepot(req, env); return json(d, h, st); }
+    if (url.pathname === "/events/publics") {
+      await env.DB.prepare(EVENT_TABLE).run();
+      const td = new Date().toISOString().slice(0, 10);
+      const r = await env.DB.prepare("SELECT id, nom, type, niveau, debut, fin, club, lieu, ville, cp, dept, la, lo, url, texte FROM events WHERE statut='publie' AND fin>=? ORDER BY debut LIMIT 500").bind(td).all();
+      return json({ events: r.results }, { ...h, "Cache-Control": "public, max-age=300" });
+    }
+    if (url.pathname.startsWith("/events/admin")) {
+      const k = url.searchParams.get("k") || "";
+      if (!k || (await sha(k)) !== ADMIN_HASH) return json({ error: "code" }, h, 401);
+      await env.DB.prepare(EVENT_TABLE).run();
+      if (req.method === "POST") {
+        let b = {}; try { b = JSON.parse(await req.text() || "{}"); } catch (e) {}
+        const id = Math.round(+b.id);
+        if (b.action === "mail") await env.DB.prepare("UPDATE events SET mail_ts=? WHERE id=?").bind(Date.now(), id).run();
+        else if (b.action === "supprimer") await env.DB.prepare("DELETE FROM events WHERE id=?").bind(id).run();
+        else if (["publie", "refuse", "attente"].includes(b.action)) await env.DB.prepare("UPDATE events SET statut=? WHERE id=?").bind(b.action, id).run();
+        return json({ ok: true }, h);
+      }
+      const r = await env.DB.prepare("SELECT * FROM events ORDER BY (statut='attente') DESC, debut LIMIT 500").all();
+      return json({ events: r.results }, h);
     }
     if (url.pathname === "/profs" && req.method === "POST") { const [st, d] = await profDepot(req, env); return json(d, h, st); }
     if (url.pathname === "/profs/publics") {
