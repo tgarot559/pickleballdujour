@@ -3,7 +3,6 @@
 // d'un hachage (IP + navigateur + date), non réversible, renouvelé chaque jour.
 // À coller dans le Worker « pickleballdujour-stats ». Remplacer ADMIN_HASH par le SHA-256 du code d'accès.
 const ADMIN_HASH = "__ADMIN_HASH__";
-const MAILQ_HASH = "__MAILQ_HASH__"; // clé de la tâche programmée qui envoie les e-mails de confirmation depuis Gmail
 const ORIGINS = ["https://pickleballdujour.fr", "https://www.pickleballdujour.fr"];
 
 const EDITO_TABLE = "CREATE TABLE IF NOT EXISTS edito (id TEXT PRIMARY KEY, statut TEXT, data TEXT, ts INTEGER)";
@@ -266,37 +265,6 @@ export default {
       }
       const r = await env.DB.prepare("SELECT * FROM avis ORDER BY (statut='attente') DESC, ts DESC LIMIT 200").all();
       return json({ avis: r.results }, h);
-    }
-    // ---------- File d'e-mails de confirmation (fiches et événements publiés), envoyés par la tâche Gmail horaire ----------
-    if (url.pathname.startsWith("/mailq")) {
-      await env.DB.prepare("CREATE TABLE IF NOT EXISTS mailq (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, kind TEXT, ref INTEGER, dest TEXT, su TEXT, body TEXT, sent_ts INTEGER)").run();
-      const k = url.searchParams.get("k") || "", hk = k ? await sha(k) : "";
-      if (url.pathname === "/mailq/admin") {
-        if (hk !== ADMIN_HASH) return json({ error: "code" }, h, 401);
-        if (req.method === "POST") {
-          let b = {}; try { b = JSON.parse(await req.text() || "{}"); } catch (e) {}
-          const kind = b.kind === "events" ? "events" : "profs", ref = Math.round(+b.ref), dest = clean(b.to, 120);
-          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(dest) || !b.su || !b.body) return json({ error: "champs" }, h, 400);
-          await env.DB.prepare("DELETE FROM mailq WHERE kind=? AND ref=? AND sent_ts IS NULL").bind(kind, ref).run();
-          await env.DB.prepare("INSERT INTO mailq (ts,kind,ref,dest,su,body) VALUES (?,?,?,?,?,?)").bind(Date.now(), kind, ref, dest, String(b.su).slice(0, 200), String(b.body).slice(0, 6000)).run();
-          return json({ ok: true }, h);
-        }
-        const r = await env.DB.prepare("SELECT id, ts, kind, ref, dest, su, sent_ts FROM mailq ORDER BY id DESC LIMIT 300").all();
-        return json({ q: r.results }, h);
-      }
-      if (hk !== MAILQ_HASH && hk !== ADMIN_HASH) return json({ error: "code" }, h, 401);
-      if (url.pathname === "/mailq/done") {
-        const id = Math.round(+url.searchParams.get("id"));
-        const row = (await env.DB.prepare("SELECT kind, ref FROM mailq WHERE id=?").bind(id).all()).results[0];
-        if (!row) return json({ error: "inconnu" }, h, 404);
-        const now = Date.now();
-        await env.DB.prepare("UPDATE mailq SET sent_ts=? WHERE id=?").bind(now, id).run();
-        if (row.kind === "events") await env.DB.prepare("UPDATE events SET mail_ts=? WHERE id=?").bind(now, row.ref).run();
-        else { try { await env.DB.prepare("ALTER TABLE profs ADD COLUMN mail_ts INTEGER").run(); } catch (e) {} await env.DB.prepare("UPDATE profs SET mail_ts=? WHERE id=?").bind(now, row.ref).run(); }
-        return json({ ok: true, id }, { ...h, "Cache-Control": "no-store" });
-      }
-      const r = await env.DB.prepare("SELECT id, dest, su, body FROM mailq WHERE sent_ts IS NULL ORDER BY id LIMIT 20").all();
-      return json({ a_envoyer: r.results }, { ...h, "Cache-Control": "no-store" });
     }
     if (url.pathname === "/events" && req.method === "POST") { const [st, d] = await eventDepot(req, env); return json(d, h, st); }
     if (url.pathname === "/events/publics") {
