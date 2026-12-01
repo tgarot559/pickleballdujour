@@ -521,6 +521,15 @@ NEXT_T = {"fr": "À lire ensuite", "en": "Read next", "es": "Para leer después"
 
 def rel_cards(lang, items):
     """items : [(href, photo_key, kicker, title, desc)] → 3 cartes avec photo, comme sur l'accueil."""
+    # jamais deux fois la même photo dans le bloc (ni celle de la page) : on pioche une autre photo du site
+    pool = [c[0] for c in CREDITS if c[0] != "hero"]
+    used, fixed = set(items and [] or []), []
+    for n, (h, k, kk, ti, de) in enumerate(items):
+        if k in used:
+            k = next((x for x in pool[(n * 5 + len(ti)) % len(pool):] + pool if x not in used), k)
+        used.add(k)
+        fixed.append((h, k, kk, ti, de))
+    items = fixed
     cards = "".join(f'<a class="card ph" href="{h}" onclick="window.pbj&&pbj(\'clic_suite\',\'{esc(h)}\')"><img class="cimg" style="object-position:{POS.get(k, "50% 35%")}" src="/img/photos/{k}-900.jpg" alt="" loading="lazy" width="900" height="600"><span class="k">{esc(kk)}</span><h3>{esc(ti)}</h3><p>{esc(de)}</p></a>' for h, k, kk, ti, de in items)
     return f'<section class="suite"><h2>{NEXT_T[lang]}</h2><div class="grid">{cards}</div></section>'
 
