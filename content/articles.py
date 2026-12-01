@@ -4,6 +4,62 @@ Ajouter un article EN TÊTE de la liste, puis python3 build.py."""
 
 ARTICLES = [
  {
+  "slug": "balle-pickleball-indoor-ou-outdoor",
+  "date": "2026-12-01",
+  "kicker": "Matériel",
+  "title": "Balle de pickleball indoor ou outdoor : laquelle choisir ?",
+  "h1": "Balle de pickleball indoor ou outdoor : laquelle choisir ?",
+  "desc": "Trous, poids, dureté, rebond : ce qui distingue une balle de pickleball indoor d'une balle outdoor, et laquelle prendre selon votre salle ou votre terrain.",
+  "answer": "Prenez une balle indoor (environ 26 gros trous, plus légère et plus souple) pour jouer en gymnase, et une balle outdoor (environ 40 petits trous, plus lourde et plus dure) pour jouer dehors. Les deux respectent les mêmes règles officielles : la différence tient au sol, au vent et à la sensation de frappe.",
+  "body": """
+<h2>Ce que disent les règles</h2>
+<p>Le règlement officiel, celui de USA Pickleball repris par la Fédération française de tennis, ne fait pas deux catégories de balles. Il fixe un seul cadre : une balle ronde en matière plastique moulée, lisse, d'un diamètre compris entre 7,29 et 7,54 cm, d'un poids entre 22,1 et 26,5 g, percée de 26 à 40 trous ronds. Lâchée de 78 pouces (environ 2 m) sur une dalle de granit, elle doit rebondir entre 30 et 34 pouces (76 à 86 cm).</p>
+<p>« Indoor » et « outdoor » sont donc des choix de fabrication à l'intérieur de ces limites. Les fabricants placent la balle d'intérieur près d'un bout de la fourchette, la balle d'extérieur près de l'autre.</p>
+
+<h2>La balle indoor : légère, souple, plus lente</h2>
+<p>Une balle indoor a en général autour de 26 trous, plus gros. Elle est plus légère et son plastique est plus tendre. Résultat sur le terrain :</p>
+<ul>
+<li>elle va moins vite et rebondit un peu moins haut, ce qui laisse plus de temps pour se placer ;</li>
+<li>elle se contrôle facilement, ce qui aide les débutants et rallonge les échanges ;</li>
+<li>elle accroche bien les sols de gymnase lisses (parquet, revêtement synthétique) sans glisser.</li>
+</ul>
+<p>Dehors, ses défauts apparaissent vite : le moindre vent la dévie, et un sol rugueux comme le béton ou la résine extérieure l'use rapidement.</p>
+
+<h2>La balle outdoor : lourde, dure, plus rapide</h2>
+<p>Une balle outdoor a en général autour de 40 trous, plus petits, des parois plus épaisses et un plastique plus dur. Elle pèse plus lourd. Ce qui change :</p>
+<ul>
+<li>elle tient sa trajectoire par vent léger, ce qui est indispensable sur un terrain ouvert ;</li>
+<li>elle va plus vite et rebondit plus franchement : les échanges sont plus courts et plus punchy ;</li>
+<li>elle résiste mieux à l'abrasion des surfaces extérieures.</li>
+</ul>
+<p>Son point faible est la casse. Plus le plastique est dur, plus il devient cassant quand il fait froid. En hiver, une balle outdoor peut se fendre après quelques parties : surveillez-la et changez-la dès qu'elle n'est plus ronde ou qu'elle fait un bruit différent.</p>
+
+<h2>Laquelle choisir selon votre situation</h2>
+<p>Le plus simple est de vous caler sur le lieu où vous jouez le plus souvent.</p>
+<ul>
+<li><strong>Vous jouez en gymnase ou en salle de club</strong> : balle indoor. C'est ce que la plupart des clubs utilisent l'hiver en France.</li>
+<li><strong>Vous jouez dehors</strong> (court de tennis tracé ou terrain extérieur) : balle outdoor, sans hésiter, surtout en bord de mer.</li>
+<li><strong>Vous jouez sous une halle couverte mais ouverte au vent</strong>, ou sur un sol de court de tennis en salle, assez rugueux : la balle outdoor est souvent le meilleur compromis.</li>
+<li><strong>Vous débutez et ne savez pas encore</strong> : demandez au club quelle balle il utilise. Mieux vaut vous habituer à celle de vos futures parties.</li>
+</ul>
+<p>Dans le doute, avoir un tube de chaque n'est pas un luxe : les balles s'achètent par lots et ne coûtent pas cher comparées à une raquette. Pour la raquette justement, le guide <a href="/choisir-raquette-pickleball/">choisir sa raquette de pickleball</a> vous aide à ne pas vous tromper, et les boutiques spécialisées sont listées sur la page <a href="/boutique-pickleball/">où acheter son matériel</a>.</p>
+
+<h2>Et en tournoi ?</h2>
+<p>En tournoi, vous n'avez pas le choix : l'organisateur impose une balle précise et l'annonce en général dans le règlement de l'épreuve. Pour les compétitions sanctionnées, la balle doit figurer sur la liste des balles approuvées par la fédération organisatrice. Si vous préparez un tournoi, entraînez-vous quelques semaines avec la balle annoncée : le passage d'une balle souple à une balle dure change le timing des volées et des amortis. Les prochaines dates près de chez vous sont dans la <a href="/tournois-pickleball/#recherche">recherche de tournois par ville</a>.</p>
+
+<h2>Faire durer vos balles</h2>
+<p>Quelques réflexes simples allongent leur vie : gardez-les à température ambiante plutôt que dans un coffre de voiture en plein été ou en plein hiver, ne jouez pas avec une balle fendue (elle rebondit mal et fausse l'échange), et réservez les balles neuves aux matchs, les anciennes aux exercices. Pour vos premières séances, le guide <a href="/debuter-au-pickleball/">débuter au pickleball</a> récapitule tout le matériel utile, et la <a href="/carte/">carte des clubs</a> vous indique où jouer près de chez vous.</p>
+
+<p class="note">Sources : <a href="https://usapickleball.org/what-is-pickleball/official-rules/" rel="nofollow">règlement officiel USA Pickleball</a>, chapitre sur les caractéristiques de la balle (dimensions, poids, nombre de trous, rebond), repris par la FFT pour le pickleball en France ; <a href="https://www.selkirk.com/blogs/paddles-and-product-education/the-difference-between-indoor-and-outdoor-pickleballs" rel="nofollow">fiche Selkirk sur les balles indoor et outdoor</a>. Une info à corriger ? Écrivez-moi sur <a href="https://www.linkedin.com/in/thierry-garot">LinkedIn</a>, je mets à jour.</p>
+""",
+  "faq": [
+   ("Peut-on jouer dehors avec une balle indoor ?", "Oui, mais elle sera déviée par le moindre vent et s'usera vite sur un sol rugueux. Pour jouer dehors régulièrement, une balle outdoor est bien plus adaptée."),
+   ("Combien de trous a une balle de pickleball ?", "Le règlement autorise de 26 à 40 trous ronds. Les balles indoor en ont en général autour de 26, plus gros, et les balles outdoor autour de 40, plus petits."),
+   ("Pourquoi ma balle outdoor casse-t-elle en hiver ?", "Le plastique dur des balles d'extérieur devient plus cassant au froid. C'est normal : changez la balle dès qu'elle est fendue ou n'est plus ronde."),
+   ("Quelle balle pour un débutant ?", "Celle du lieu où vous jouez : indoor en gymnase, outdoor dehors. La balle indoor, plus lente, est un peu plus facile à contrôler pour apprendre."),
+  ],
+ },
+ {
   "slug": "ou-jouer-au-pickleball-la-rochelle",
   "date": "2026-11-30",
   "kicker": "Où jouer",
