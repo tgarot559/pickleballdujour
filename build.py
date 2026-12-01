@@ -405,7 +405,7 @@ def map_page(lang):
     if lang == "fr":
         h1, lead = "La carte du pickleball en France", "Les tournois à venir, les clubs où jouer et les cours ou profs, sur une seule carte. Touchez un point pour voir les dates et le lien vers la fiche. Votre position reste sur votre téléphone : elle n'est ni envoyée ni enregistrée."
         title, desc, crumb = "Carte du pickleball en France : tournois, clubs, profs · Pickleball du Jour", "Carte interactive du pickleball en France : tournois homologués à venir, clubs et cours de pickleball près de chez vous.", "Carte"
-        more = f'<p>Pour une liste triée par distance, voir <a href="/tournois-pickleball/#recherche">trouver un tournoi</a> et <a href="/prof-de-pickleball/">trouver un prof</a>. Votre club n\'apparaît pas ? <a href="/prof-de-pickleball/#inscription">Ajoutez votre fiche</a>. Vous organisez un tournoi ou une initiation ? <a href="/declarer-un-tournoi/">Déclarez-le gratuitement</a>.</p>'
+        more = f'<p>Pour une liste triée par distance, voir <a href="/tournois-pickleball/#recherche">trouver un tournoi</a> et <a href="/prof-de-pickleball/">trouver un prof</a>. Votre club n\'apparaît pas ? <a href="/declarer-un-club/">Ajoutez-le ou corrigez sa fiche</a>. Vous organisez un tournoi ou une initiation ? <a href="/declarer-un-tournoi/">Déclarez-le gratuitement</a>.</p>'
     elif lang == "es":
         h1, lead = "El mapa del pickleball en Francia", "Los próximos torneos, los clubes donde jugar y las clases o profesores, en un solo mapa. Toca un punto para ver las fechas y el enlace a la ficha. Tu ubicación se queda en tu teléfono: no se envía ni se guarda."
         title, desc, crumb = "Mapa del pickleball en Francia: torneos, clubes, profesores · Pickleball du Jour", "Mapa interactivo del pickleball en Francia: próximos torneos homologados, clubes y clases de pickleball cerca de ti.", "Mapa"
@@ -621,6 +621,16 @@ def event_page(lang):
     return path
 
 
+def club_page(lang):
+    from content import clubform as CF
+    t = CF.TXT[lang]
+    path = CF.PATH[lang]
+    cr, crld = crumbs(lang, [(t["h1"], None)])
+    body = f'<div class="wrap page">{cr}<div class="read"><h1>{esc(t["h1"])}</h1>{CF.club_body(lang, STATS_API)}</div></div>'
+    write(path, layout(lang, path, t["title"], t["desc"], body, CF.PATH["fr" if lang == "en" else "en"], [crld]))
+    return path
+
+
 def credits_page(lang):
     path = CREDIT_PATH[lang]
     h1 = tr(lang, "Crédits photos", "Photo credits", "Créditos fotográficos")
@@ -818,6 +828,7 @@ def main():
         merci_page(lang)
         urls.append(credits_page(lang))
         urls.append(event_page(lang))
+        urls.append(club_page(lang))
         urls.append(map_page(lang))
         if lang == "fr":
             urls.append(quiz_page())
