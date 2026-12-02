@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>The game · Pickleball du Jour</title>
+<meta name="description" content="Free pickleball game for your phone: you against the computer, with the real rules and a new challenge every day.">
+<link rel="canonical" href="https://pickleballdujour.fr/en/game/">
+<link rel="icon" href="/favicon.svg">
+<meta name="theme-color" content="#0e3a78">
+<style>@font-face{font-family:Archivo;font-weight:800;font-display:swap;src:url(/fonts/archivo-latin-800-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(/fonts/inter-latin-700-normal.woff2) format('woff2')}</style>
+<style>
+/* VOICE: arcade sportive, franche, joyeuse
+   IDEA: un vrai terrain de pickleball vu d'en haut, comme sur un club en salle
+   PICTURE: le terrain lui-même, avec joueurs, filet, cuisine et balle jaune
+   COLOUR and TYPE: bleu terrain, bleu nuit #0e3a78, jaune balle #d6f03f (charte du site) ; Archivo et Inter
+   LAYOUT: score en haut, terrain plein écran, boutons de coups en bas sous le pouce */
+:root{color-scheme:dark;--navy:#0e3a78;--deep:#0a2550;--or:#1f5fbf;--cream:#ffffff;--ball:#d6f03f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--deep);color:#fff;font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#app{position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:560px;margin:0 auto;background:#1d4f9c}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 14px;background:var(--navy)}
+.sc{display:flex;align-items:center;gap:8px;font:800 32px/1 Archivo,sans-serif}
+.sc small{font:700 14px Inter,sans-serif;opacity:.85}
+.sc.r{justify-content:flex-end}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--ball);visibility:hidden;box-shadow:0 0 8px var(--ball)}
+.dot.on{visibility:visible}
+#mid{display:flex;flex-direction:column;align-items:center;gap:2px}
+#call{font:600 13px Inter,sans-serif;opacity:.8;white-space:nowrap}
+#bPause{min-height:30px;padding:2px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 13px Inter,sans-serif}
+#stage{position:relative;flex:1}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+#toast{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);background:rgba(10,37,80,.94);border:2px solid var(--ball);padding:10px 18px;border-radius:14px;text-align:center;max-width:88%;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+#tA{display:block;font:700 16px Inter,sans-serif}
+#tB{display:block;color:var(--ball);font:800 24px/1.1 Archivo,sans-serif}
+footer{display:flex;gap:10px;padding:10px 12px 12px;background:var(--navy)}
+footer button{flex:1;min-height:54px;border-radius:14px;border:2px solid rgba(255,255,255,.28);background:transparent;color:#fff;font:800 20px Archivo,sans-serif}
+footer button.sel{background:var(--ball);border-color:var(--ball);color:var(--deep)}
+footer button:focus-visible,.card button:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+#bServe{background:var(--ball);border-color:var(--ball);color:var(--deep);display:none}
+.ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,24,44,.86)}
+.ov[hidden]{display:none}
+.card{width:100%;max-width:410px;max-height:100%;overflow:auto;background:var(--cream);color:var(--navy);border-radius:22px;padding:24px 22px;touch-action:pan-y}
+.card h1{margin:0;font:800 52px/1 Archivo,sans-serif}
+.card h1 span,.card h2 span{color:var(--or)}
+.card h2{margin:0 0 6px;font:800 40px/1.05 Archivo,sans-serif;text-wrap:balance}
+.card p{margin:6px 0 14px}
+.lbl{font:700 14px Inter,sans-serif;margin:14px 0 6px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:46px;border-radius:12px;border:2px solid var(--navy);background:transparent;color:var(--navy);font:800 18px Archivo,sans-serif}
+.seg button.sel{background:var(--navy);color:#fff}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.card li{margin:5px 0}
+.go{display:block;width:100%;min-height:56px;margin-top:18px;border:0;border-radius:14px;background:var(--or);color:#fff;font:800 24px Archivo,sans-serif}
+.alt{display:block;width:100%;min-height:48px;margin-top:10px;border:2px solid var(--navy);border-radius:14px;background:transparent;color:var(--navy);font:800 20px Archivo,sans-serif}
+.note{font-size:13px;opacity:.75;margin-top:12px}
+.note a,.card a.lk{color:var(--or);font-weight:700}
+.dfc{background:#eef4fd;border-radius:14px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.dfc b{display:block;font:800 13px Inter,sans-serif;color:var(--or)}
+.dfc.ok{background:var(--ball)}
+#dban{position:absolute;left:50%;top:8px;transform:translateX(-50%);max-width:94%;background:rgba(10,37,80,.88);color:#fff;font:700 13px Inter,sans-serif;padding:6px 12px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#dban.ok{background:var(--ball);color:var(--deep)}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:15px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="sc"><span class="dot" id="dP"></span><span id="sP">0</span><small>You</small></div>
+    <div id="mid"><span id="call">Score call 0 – 0</span><button id="bPause" type="button">Pause</button></div>
+    <div class="sc r"><small>CPU</small><span id="sC">0</span><span class="dot" id="dC"></span></div>
+  </header>
+  <div id="stage">
+    <canvas id="c"></canvas>
+    <div id="dban" hidden></div>
+    <div id="toast"><span id="tA"></span><span id="tB"></span></div>
+  </div>
+  <footer>
+    <button id="bDink" type="button">Dink</button>
+    <button id="bLob" type="button">Lob</button>
+    <button id="bServe" type="button">Serve</button>
+  </footer>
+
+  <div class="ov" id="menu">
+    <div class="card">
+      <h1>Pickle<span>ball</span></h1>
+      <p>You against the computer. Games to 11, win by 2.</p>
+      <div class="dfc" id="mDef"></div>
+      <div class="lbl">Opponent level</div>
+      <div class="seg" id="seg">
+        <button type="button" data-d="0">Easy</button>
+        <button type="button" data-d="1" class="sel">Normal</button>
+        <button type="button" data-d="2">Pro</button>
+      </div>
+      <div class="lbl">How to play</div>
+      <ul>
+        <li>Slide your finger on the court to move. Your player swings automatically when the ball is in reach.</li>
+        <li>To aim, take the ball on your right or your left. Your default shot is a drive. “Dink” plays short into the kitchen, “Lob” plays high and deep.</li>
+        <li>Two-bounce rule: the return of serve and the shot after it must bounce before they are hit.</li>
+        <li>Kitchen: no volleys in the zone next to the net.</li>
+        <li>Only the server scores. Lose the rally on your serve and the serve goes to the computer.</li>
+      </ul>
+      <button class="go" id="bGo" type="button">Play</button>
+      <div class="note" id="stats"></div>
+      <div class="note">On a computer: arrow keys to move, J for a dink, K for a lob, space to serve.</div>
+      <div class="links"><a class="lk" href="/en/">← Back to Pickleball du Jour</a><a class="lk" href="/en/pickleball-rules/">The full rules</a></div>
+    </div>
+  </div>
+
+  <div class="ov" id="over" hidden>
+    <div class="card">
+      <h2 id="oT"></h2>
+      <p id="oS"></p>
+      <div class="dfc" id="oDef"></div>
+      <button class="go" id="bAgain" type="button">Play again</button>
+      <button class="alt" id="bMenu" type="button">Change level</button>
+      <div class="links"><a class="lk" href="/en/">Tip of the day</a><a class="lk" href="/en/newsletter/">The weekly tips letter (free)</a></div>
+    </div>
+  </div>
+
+  <div class="ov" id="pause" hidden>
+    <div class="card">
+      <h2>Pause</h2>
+      <button class="go" id="bResume" type="button">Resume</button>
+      <button class="alt" id="bQuit" type="button">Quit the match</button>
+      <div class="links"><a class="lk" href="/en/">← Back to the site</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const W_C=6.1, L_C=13.41, NET=6.705, NET_H=0.86, G=9.8, REACH=0.9, PS=5.2;
+const KP=NET-2.13, KC=NET+2.13;
+const DIFF=[
+  {spd:3.4,err:0.8,miss:0.13,pace:0.82,react:0.38,home:10.6},
+  {spd:4.3,err:0.5,miss:0.07,pace:1,react:0.24,home:KC+0.6},
+  {spd:5.1,err:0.28,miss:0.035,pace:1.12,react:0.13,home:KC+0.35}];
+const $=id=>document.getElementById(id);
+const cv=$('c'), ctx=cv.getContext('2d');
+let sc=30, ox=0, oy=0, cw=0, ch=0;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const SX=x=>ox+x*sc, SY=y=>oy+(L_C-y)*sc;
+
+const S={lk:['',''],streak:0,mode:'menu',diff:1,score:[0,0],server:0,phase:'idle',hits:0,last:-1,bounces:0,shot:'drive',st:0,land:null,plan:null,planFor:-1,cpuLeave:false,since:0,timer:0,serveX:0,
+  ball:{x:4.6,y:0.2,z:0.8,vx:0,vy:0,vz:0,netHit:false}};
+const P=[{x:4.4,y:-0.45,vx:0,vy:0,swing:0},{x:1.7,y:13.9,vx:0,vy:0,swing:0}];
+const D=()=>DIFF[S.diff];
+
+let AC=null;
+function snd(f,d,v,type){
+  if(!AC) return;
+  try{const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||'triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*0.5,t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.001,t+d);
+  o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+0.02);}catch(e){}
+}
+
+function resize(){
+  const r=cv.parentElement.getBoundingClientRect(), d=window.devicePixelRatio||1;
+  cw=r.width; ch=r.height; cv.width=Math.round(cw*d); cv.height=Math.round(ch*d);
+  ctx.setTransform(d,0,0,d,0,0);
+  sc=Math.min(cw/9.2, ch/17.4); ox=(cw-W_C*sc)/2; oy=(ch-L_C*sc)/2+sc*0.35;
+}
+const ro=new ResizeObserver(resize); ro.observe(cv.parentElement);
+
+/* ---------- jeu ---------- */
+function ui(){
+  $('sP').textContent=S.score[0]; $('sC').textContent=S.score[1];
+  $('dP').classList.toggle('on',S.server===0); $('dC').classList.toggle('on',S.server===1);
+  $('call').textContent='Score call '+S.score[S.server]+' – '+S.score[1-S.server];
+  const srv=S.mode==='play'&&S.phase==='serve'&&S.server===0;
+  $('bServe').style.display=srv?'block':'none';
+  $('bDink').style.display=$('bLob').style.display=srv?'none':'block';
+  $('bDink').classList.toggle('sel',S.shot==='dink'); $('bLob').classList.toggle('sel',S.shot==='lob');
+}
+let tt=0;
+function toast(a,b){ $('tA').textContent=a; $('tB').textContent=b; $('toast').classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>$('toast').classList.remove('on'),1500); }
+
+function setupPoint(){
+  const sv=S.server, even=S.score[sv]%2===0;
+  const sx=sv===0?(even?4.4:1.7):(even?1.7:4.4);
+  P[sv].x=sx; P[sv].y=sv===0?-0.45:13.86;
+  P[1-sv].x=W_C-sx; P[1-sv].y=sv===0?13.9:-0.5;
+  P.forEach(p=>{p.vx=p.vy=0;});
+  Object.assign(S,{phase:'serve',st:1.0,hits:0,last:-1,bounces:0,land:null,plan:null,planFor:-1,cpuLeave:false});
+  touchT=null; ui();
+  if(sv===0) toast('Your serve','Tap Serve');
+}
+
+function launch(who,tx,ty,kind,err){
+  const b=S.ball; let mode=null;
+  if(err){
+    if(Math.random()<0.5) mode='net';
+    else if(Math.random()<0.6) ty=who?-rnd(0.4,1.3):L_C+rnd(0.4,1.3);
+    else tx=tx<3.05?-rnd(0.3,0.9):W_C+rnd(0.3,0.9);
+  }
+  const dx=tx-b.x, dy=ty-b.y, d=Math.hypot(dx,dy);
+  const base={serve:10,drive:13,dink:5.5,lob:7.5,smash:18}[kind]*(who?D().pace:1);
+  let T=d/base;
+  if(kind==='dink') T=cl(T,0.85,1.45); else if(kind==='lob') T=cl(T,1.6,2.1); else T=Math.max(T,0.4);
+  const clr=kind==='dink'?0.1:kind==='smash'?0.12:0.28;
+  let vz=0, tn=0;
+  for(let i=0;i<40;i++){
+    vz=(0.5*G*T*T-b.z)/T; tn=T*(NET-b.y)/dy;
+    if(b.z+vz*tn-0.5*G*tn*tn>NET_H+clr) break;
+    T*=1.07;
+  }
+  if(mode==='net'){ tn=T*(NET-b.y)/dy; vz=(NET_H*0.45-b.z+0.5*G*tn*tn)/tn; }
+  b.vx=dx/T; b.vy=dy/T; b.vz=vz; b.netHit=false;
+  S.last=who; S.hits++; S.bounces=0; S.since=0; S.plan=null; S.lk[who]=kind;
+  P[who].swing=0.28;
+  snd(kind==='smash'?520:760,0.07,0.32,'square');
+  if(mode==='net'){ S.land=null; S.cpuLeave=false; return; }
+  const tl=(b.vz+Math.sqrt(b.vz*b.vz+2*G*b.z))/G;
+  S.land={x:b.x+b.vx*tl,y:b.y+b.vy*tl};
+  const L=S.land, out=L.x<0||L.x>W_C||L.y<0||L.y>L_C;
+  S.cpuLeave=who===0&&out&&Math.random()<[0.35,0.75,0.95][S.diff];
+}
+
+function serve(who){
+  if(S.phase!=='serve') return;
+  const p=P[who], b=S.ball;
+  b.x=p.x; b.y=who?p.y-0.2:p.y+0.2; b.z=0.7;
+  S.serveX=p.x;
+  const low=p.x>3.05;
+  const tx=low?rnd(0.5,2.6):rnd(3.5,5.6), ty=who?rnd(1.2,3.6):rnd(9.8,12.2);
+  const err=Math.random()<(who?D().miss*0.5:0.02);
+  S.hits=0; S.phase='rally';
+  $('toast').classList.remove('on');
+  launch(who,tx,ty,'serve',err);
+  ui();
+}
+
+function fault(loser,why){
+  if(S.phase!=='rally') return;
+  S.phase='dead';
+  const w=1-loser; let res;
+  dstep('rally',S.hits);
+  if(loser===1) dstep(S.lk[0],1);
+  if(w===S.server){ S.score[w]++; res=w===0?'Point to you':'Point to the computer'; S.streak=w===0?S.streak+1:0; dstep('streak',S.streak); }
+  else { S.server=w; res=w===0?'Side out: your serve':'Side out: computer serves'; }
+  toast(why,res); ui();
+  const a=S.score[0], c=S.score[1];
+  clearTimeout(S.timer);
+  if((a>=11||c>=11)&&Math.abs(a-c)>=2) S.timer=setTimeout(over,1500);
+  else S.timer=setTimeout(setupPoint,1700);
+}
+
+function onBounce(){
+  const b=S.ball, side=b.y<NET?0:1;
+  if(side===S.last){ fault(S.last,'The ball stayed on its own side'); return; }
+  S.bounces++;
+  if(S.bounces===1){
+    const inC=b.x>=-0.03&&b.x<=W_C+0.03&&(side?b.y<=L_C+0.03:b.y>=-0.03);
+    if(!inC){ fault(S.last,S.last===0?'Your shot is out':"The computer's shot is out"); return; }
+    if(S.hits===1){
+      const okX=S.serveX>3.05?b.x<=3.08:b.x>=3.02;
+      const okY=side?b.y>=KC-0.03:b.y<=KP+0.03;
+      if(!okY){ fault(S.last,'Serve in the kitchen: fault'); return; }
+      if(!okX){ fault(S.last,'Serve outside the box: fault'); return; }
+    }
+  } else fault(side,side===0?'Double bounce, you missed it':'The computer missed it');
+}
+
+function canHit(who){
+  const b=S.ball, side=b.y<NET?0:1;
+  if(side!==who||who===S.last||S.bounces>=2) return false;
+  const p=P[who];
+  if(Math.hypot(b.x-p.x,b.y-p.y)>REACH||b.z>2.3) return false;
+  const must=S.hits<3, inK=who===0?p.y>KP:p.y<KC;
+  if(S.bounces===0&&(must||inK)) return false;
+  if(who===1&&S.bounces===0&&S.cpuLeave) return false;
+  return true;
+}
+
+function tryHits(){
+  if(canHit(0)) hitPlayer(); else if(canHit(1)) hitCpu();
+}
+
+function hitPlayer(){
+  const b=S.ball, p=P[0];
+  let kind=S.shot;
+  if(S.bounces===0&&b.z>1.35&&kind==='drive') kind='smash';
+  const off=cl((b.x-p.x)/REACH,-1,1);
+  const tx=cl(3.05+off*1.7+cl(p.vx,-5,5)*0.35,0.35,5.75)+rnd(-0.2,0.2);
+  const ty={drive:rnd(11.2,12.7),dink:rnd(7.2,8.4),lob:rnd(12.2,13),smash:rnd(9.5,12)}[kind]+rnd(-0.25,0.25);
+  launch(0,tx,ty,kind,false);
+  S.shot='drive'; ui();
+}
+
+function hitCpu(){
+  const b=S.ball, pl=P[0], dd=D();
+  const vol=S.bounces===0, atK=pl.y>KP-1.0; let kind, r=Math.random();
+  if(vol&&b.z>1.4&&r<0.8) kind='smash';
+  else if(S.hits===1) kind='drive';
+  else if(S.hits===2) kind=r<0.5?'dink':'drive';
+  else if(atK) kind=r<0.55?'dink':r<0.67?'lob':'drive';
+  else kind=r<0.45?'dink':'drive';
+  let tx=Math.random()<0.6?(pl.x<3.05?rnd(3.6,5.7):rnd(0.4,2.5)):rnd(0.5,5.6);
+  let ty={drive:rnd(0.6,2.2),dink:rnd(4.7,5.9),lob:rnd(0.3,1.3),smash:rnd(1,4)}[kind];
+  tx+=rnd(-1,1)*dd.err*0.7; ty+=rnd(-1,1)*dd.err*(kind==='dink'?0.35:0.7);
+  if(kind==='dink') ty=Math.min(ty,NET-0.35);
+  launch(1,tx,ty,kind,Math.random()<dd.miss);
+}
+
+function cpuTarget(){
+  const c=P[1], b=S.ball;
+  const home={x:3.05+(b.x-3.05)*0.35,y:(S.server===1&&S.hits<3)?13.3:D().home};
+  if(S.last!==0||S.cpuLeave) return home;
+  if(S.since<D().react) return {x:c.x,y:c.y};
+  if(S.planFor===S.hits&&S.plan) return S.plan;
+  const s={x:b.x,y:b.y,z:b.z,vx:b.vx,vy:b.vy,vz:b.vz};
+  let bo=S.bounces, t=0, best=null; const must=S.hits<3, h=0.02;
+  for(let i=0;i<220;i++){
+    t+=h; s.vz-=G*h; s.x+=s.vx*h; s.y+=s.vy*h; s.z+=s.vz*h;
+    if(s.z<=0&&s.vz<0){ s.z=0; s.vz*=-0.55; s.vx*=0.75; s.vy*=0.75; bo++; if(bo>=2) break; }
+    if(s.y<NET||s.z>2.1) continue;
+    const sy=s.y+0.25;
+    if(bo===0&&(must||sy<KC)) continue;
+    const pt={x:s.x,y:sy};
+    if(!best) best=pt;
+    if(Math.hypot(s.x-c.x,sy-c.y)-REACH*0.6<=D().spd*(t-0.05)){ best=pt; break; }
+  }
+  S.plan=best||home; S.planFor=S.hits;
+  return S.plan;
+}
+
+let touchT=null, down=false; const keys={};
+function movePlayer(dt){
+  const p=P[0]; let mx=0,my=0;
+  if(keys.arrowleft||keys.a||keys.q) mx-=1;
+  if(keys.arrowright||keys.d) mx+=1;
+  if(keys.arrowup||keys.w||keys.z) my+=1;
+  if(keys.arrowdown||keys.s) my-=1;
+  if(mx||my){ const l=Math.hypot(mx,my); p.vx=mx/l*PS; p.vy=my/l*PS; }
+  else if(touchT){
+    const dx=touchT.x-p.x, dy=touchT.y-p.y, d=Math.hypot(dx,dy);
+    if(d>0.05){ const s=Math.min(PS,d*8); p.vx=dx/d*s; p.vy=dy/d*s; } else p.vx=p.vy=0;
+  } else p.vx=p.vy=0;
+  p.x=cl(p.x+p.vx*dt,-1.4,7.5); p.y=cl(p.y+p.vy*dt,-2.4,NET-0.25);
+  if(S.phase==='serve'&&S.server===0){
+    p.y=Math.min(p.y,-0.15);
+    p.x=S.score[0]%2===0?cl(p.x,3.15,5.95):cl(p.x,0.15,2.95);
+  }
+}
+function moveCpu(dt){
+  if(S.phase!=='rally'&&S.phase!=='dead') return;
+  const c=P[1];
+  const t=S.phase==='rally'?cpuTarget():{x:c.x,y:c.y};
+  const dx=t.x-c.x, dy=t.y-c.y, d=Math.hypot(dx,dy);
+  if(d>0.04){ const s=Math.min(D().spd,d*6); c.vx=dx/d*s; c.vy=dy/d*s; } else c.vx=c.vy=0;
+  c.x=cl(c.x+c.vx*dt,-1.4,7.5); c.y=cl(c.y+c.vy*dt,NET+0.25,15.6);
+}
+
+function step(dt){
+  movePlayer(dt); moveCpu(dt); S.since+=dt;
+  const b=S.ball;
+  if(S.phase==='serve'){
+    const p=P[S.server];
+    b.x=p.x+0.25; b.y=p.y+(S.server?-0.15:0.15); b.z=0.8; b.vx=b.vy=b.vz=0;
+    if(S.server===1){ S.st-=dt; if(S.st<=0) serve(1); }
+    return;
+  }
+  const n=5, h=dt/n;
+  for(let i=0;i<n;i++){
+    const py=b.y;
+    b.vz-=G*h; b.x+=b.vx*h; b.y+=b.vy*h; b.z+=b.vz*h;
+    if(!b.netHit&&(py-NET)*(b.y-NET)<0&&b.z<NET_H&&b.x>-0.3&&b.x<W_C+0.3){
+      b.netHit=true; b.y=py; b.vy*=-0.2; b.vx*=0.3; b.vz=Math.min(b.vz,0);
+      snd(170,0.1,0.22); fault(S.last,'Into the net');
+    }
+    if(b.z<=0){
+      b.z=0;
+      if(b.vz<-0.5){ b.vz*=-0.55; b.vx*=0.75; b.vy*=0.75; snd(360,0.05,0.16); if(S.phase==='rally') onBounce(); }
+      else { b.vz=0; b.vx*=0.98; b.vy*=0.98; }
+    }
+    if(S.phase==='rally') tryHits();
+  }
+}
+
+/* ---------- dessin ---------- */
+function rr(x,y,w,h,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h); ctx.fill(); }
+function circ(x,y,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
+function ln(x1,y1,x2,y2){ ctx.beginPath(); ctx.moveTo(SX(x1),SY(y1)); ctx.lineTo(SX(x2),SY(y2)); ctx.stroke(); }
+function shadow(x,y,rx,a){ ctx.fillStyle='rgba(8,20,45,'+a+')'; ctx.beginPath(); ctx.ellipse(x,y,rx,rx*0.45,0,0,Math.PI*2); ctx.fill(); }
+
+function drawP(i){
+  const p=P[i], X=SX(p.x), Y=SY(p.y), u=sc, b=S.ball;
+  const shirt=i?'#e11d48':'#F97316', shorts=i?'#7f1d3a':'#1E3A5F', skin=i?'#c98b5e':'#f1c7a0';
+  const dir=(b.x-p.x)>=0?1:-1;
+  ctx.fillStyle=skin; ctx.fillRect(X-0.15*u,Y-0.42*u,0.1*u,0.42*u); ctx.fillRect(X+0.05*u,Y-0.42*u,0.1*u,0.42*u);
+  ctx.fillStyle='#fff'; ctx.fillRect(X-0.17*u,Y-0.07*u,0.14*u,0.07*u); ctx.fillRect(X+0.03*u,Y-0.07*u,0.14*u,0.07*u);
+  rr(X-0.22*u,Y-0.62*u,0.44*u,0.24*u,0.06*u,shorts);
+  rr(X-0.25*u,Y-1.02*u,0.5*u,0.44*u,0.12*u,shirt);
+  ctx.fillStyle='rgba(255,255,255,.35)'; ctx.fillRect(X-0.25*u,Y-0.84*u,0.5*u,0.05*u);
+  const sw=p.swing>0?Math.sin((1-p.swing/0.28)*Math.PI):0;
+  ctx.save(); ctx.translate(X+dir*0.22*u,Y-0.92*u); ctx.rotate(-dir*(0.55+sw*1.7));
+  ctx.fillStyle=skin; ctx.fillRect(-0.04*u,0,0.08*u,0.3*u);
+  ctx.fillStyle='#333'; ctx.fillRect(-0.025*u,0.28*u,0.05*u,0.1*u);
+  rr(-0.1*u,0.36*u,0.2*u,0.26*u,0.08*u,i?'#1f2937':'#0ea5e9');
+  ctx.restore();
+  circ(X,Y-1.17*u,0.15*u,skin);
+  ctx.fillStyle=i?'#111827':'#fff'; ctx.beginPath(); ctx.arc(X,Y-1.2*u,0.155*u,Math.PI,0); ctx.fill();
+  ctx.fillRect(X-(i?0.2:0.05)*u,Y-1.22*u,0.25*u,0.04*u);
+}
+
+function drawNet(){
+  const y0=SY(NET), top=y0-NET_H*sc*0.9, x0=SX(-0.3), x1=SX(W_C+0.3);
+  ctx.fillStyle='rgba(10,20,35,.42)'; ctx.fillRect(x0,top,x1-x0,y0-top);
+  ctx.strokeStyle='rgba(255,255,255,.22)'; ctx.lineWidth=1;
+  for(let x=x0;x<x1;x+=6){ ctx.beginPath(); ctx.moveTo(x,top); ctx.lineTo(x,y0); ctx.stroke(); }
+  for(let y=top;y<y0;y+=6){ ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke(); }
+  ctx.fillStyle='#fff'; ctx.fillRect(x0,top-2,x1-x0,4);
+  ctx.fillStyle='#d1d5db'; ctx.fillRect(x0-4,top-4,5,y0-top+4); ctx.fillRect(x1-1,top-4,5,y0-top+4);
+}
+
+function drawBall(){
+  const b=S.ball, r=Math.max(4.5,0.075*sc*1.45), X=SX(b.x), Y=SY(b.y)-b.z*sc*0.9;
+  circ(X,Y,r,'#E4F04A'); ctx.strokeStyle='#9aa516'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(X,Y,r,0,Math.PI*2); ctx.stroke();
+  circ(X-r*0.35,Y-r*0.2,r*0.18,'#9aa516'); circ(X+r*0.3,Y+r*0.25,r*0.18,'#9aa516'); circ(X+r*0.25,Y-r*0.4,r*0.15,'#9aa516');
+}
+
+function pill(x,y,txt){
+  ctx.font='700 13px Inter,sans-serif'; const w=ctx.measureText(txt).width+16;
+  rr(x-w/2,y-22,w,22,11,'rgba(16,34,58,.92)'); ctx.fillStyle='#E4F04A'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(txt,x,y-11);
+}
+
+function draw(){
+  ctx.fillStyle='#1d4f9c'; ctx.fillRect(0,0,cw,ch);
+  ctx.fillStyle='rgba(255,255,255,.04)';
+  for(let x=-ch;x<cw;x+=46){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+18,0); ctx.lineTo(x+18+ch,ch); ctx.lineTo(x+ch,ch); ctx.fill(); }
+  ctx.fillStyle='#2f6fd1'; ctx.fillRect(SX(0),SY(L_C),W_C*sc,L_C*sc);
+  ctx.fillStyle='#4f8de6'; ctx.fillRect(SX(0),SY(KC),W_C*sc,(KC-KP)*sc);
+  ctx.fillStyle='rgba(255,255,255,.2)'; ctx.font='800 '+Math.round(sc*0.5)+'px Archivo,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('KITCHEN',SX(3.05),SY(NET-1.2)); ctx.fillText('KITCHEN',SX(3.05),SY(NET+1.35));
+  ctx.strokeStyle='#fff'; ctx.lineWidth=Math.max(2,0.05*sc);
+  ctx.strokeRect(SX(0),SY(L_C),W_C*sc,L_C*sc);
+  ln(0,KP,W_C,KP); ln(0,KC,W_C,KC); ln(3.05,0,3.05,KP); ln(3.05,KC,3.05,L_C);
+  const b=S.ball, play=S.mode==='play'||S.mode==='pause';
+  if(play&&S.phase==='rally'&&S.last===1&&S.bounces===0&&S.land&&S.diff<2){
+    ctx.strokeStyle='rgba(249,115,22,.9)'; ctx.lineWidth=2; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.ellipse(SX(S.land.x),SY(S.land.y),0.28*sc,0.14*sc,0,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+  }
+  P.forEach(p=>shadow(SX(p.x),SY(p.y),0.32*sc,0.35));
+  shadow(SX(b.x),SY(b.y),Math.max(4,0.1*sc)/(1+b.z*0.25),0.4/(1+b.z*0.4));
+  const items=[{y:P[0].y,f:()=>drawP(0)},{y:P[1].y,f:()=>drawP(1)},{y:NET,f:drawNet},{y:b.y-0.01,f:drawBall}];
+  items.sort((a,c)=>c.y-a.y).forEach(o=>o.f());
+  if(play&&S.phase==='rally'&&S.last===1&&S.bounces===0&&S.ball.y<NET+3){
+    const p=P[0], X=SX(p.x), Y=SY(p.y)-1.42*sc;
+    if(S.hits<3) pill(X,Y,'Let it bounce');
+    else if(p.y>KP) pill(X,Y,'Kitchen: no volley');
+  }
+}
+
+let lt=0;
+function loop(t){
+  const dt=Math.min(0.033,Math.max(0,(t-lt)/1000)); lt=t;
+  if(S.mode==='play') step(dt);
+  P.forEach(p=>{p.swing=Math.max(0,p.swing-dt);});
+  if(cw) draw();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- défi du jour et mesure d'audience ---------- */
+function beacon(e,v){
+  try{ if(localStorage.getItem('pbj_optout')) return; }catch(x){}
+  try{ const d=JSON.stringify({p:'/en/game/play/',r:e?'':document.referrer,l:navigator.language,w:innerWidth,u:new URLSearchParams(location.search).get('utm_source')||'',e:e||'',v:v||''});
+    if(navigator.sendBeacon) navigator.sendBeacon('https://pickleballdujour-stats.thierry-garot-17.workers.dev/hit',d); }catch(x){}
+}
+const DEFIS=[{"id": "win0", "t": "win", "d": 0, "n": 1, "txt": "Win a match on Easy"}, {"id": "rally12", "t": "rally", "n": 12, "txt": "Keep a 12-shot rally going"}, {"id": "dink2", "t": "dink", "n": 2, "txt": "Win 2 rallies with a dink"}, {"id": "win1", "t": "win", "d": 1, "n": 1, "txt": "Win a match on Normal (or Pro)"}, {"id": "smash3", "t": "smash", "n": 3, "txt": "Win 3 rallies with a smash"}, {"id": "streak4", "t": "streak", "n": 4, "txt": "Score 4 points in a row"}, {"id": "lob1", "t": "lob", "n": 1, "txt": "Win a rally with a lob"}, {"id": "rally25", "t": "rally", "n": 25, "txt": "Keep a 25-shot rally going"}, {"id": "shut5", "t": "win", "d": 1, "max": 5, "n": 1, "txt": "Win on Normal and hold the computer to 5 points or fewer"}, {"id": "dink4", "t": "dink", "n": 4, "txt": "Win 4 rallies with a dink"}, {"id": "streak6", "t": "streak", "n": 6, "txt": "Score 6 points in a row"}, {"id": "win2", "t": "win", "d": 2, "n": 1, "txt": "Beat the computer on Pro"}];
+const T0=new Date(); T0.setHours(0,0,0,0);
+const dn=Math.round((T0-new Date(2026,10,27))/864e5);
+const DF=DEFIS.length?DEFIS[((dn%DEFIS.length)+DEFIS.length)%DEFIS.length]:null;
+const dkey='pbj-defi-'+T0.getFullYear()+'-'+(T0.getMonth()+1)+'-'+T0.getDate();
+let dprog=0, ddone=false;
+try{ const v=JSON.parse(localStorage.getItem(dkey)); if(v){ dprog=v.p||0; ddone=!!v.d; } }catch(e){}
+function defiText(){
+  if(!DF) return '';
+  if(ddone) return 'Daily challenge done: '+DF.txt;
+  return 'Daily challenge: '+DF.txt+(DF.n>1&&DF.t!=='win'?' ('+Math.min(dprog,DF.n)+'/'+DF.n+')':'');
+}
+function showDefi(){
+  if(!DF) return;
+  const t=defiText();
+  $('dban').hidden=false; $('dban').textContent=t; $('dban').classList.toggle('ok',ddone);
+  ['mDef','oDef'].forEach(id=>{ const el=$(id); el.innerHTML='<b>'+(ddone?'Daily challenge done':'Daily challenge')+'</b>'; el.appendChild(document.createTextNode(DF.txt+(ddone||DF.t==='win'||DF.n<2?'':' ('+Math.min(dprog,DF.n)+'/'+DF.n+')'))); el.classList.toggle('ok',ddone); });
+}
+function dstep(type,val){
+  if(!DF||ddone||DF.t!==type) return;
+  let ok=false;
+  if(type==='rally'||type==='streak'){ dprog=Math.max(dprog,val); ok=dprog>=DF.n; }
+  else if(type==='win'){ ok=val.won&&val.diff>=DF.d&&(DF.max==null||val.c<=DF.max); }
+  else { dprog++; ok=dprog>=DF.n; }
+  if(ok){ ddone=true; beacon('jeu_defi',DF.id); snd(880,0.25,0.25,'sine'); }
+  try{ localStorage.setItem(dkey,JSON.stringify({p:dprog,d:ddone})); }catch(e){}
+  showDefi();
+}
+
+/* ---------- écrans et commandes ---------- */
+function stats(){
+  let w=[0,0,0]; try{ w=JSON.parse(localStorage.getItem('pbj-wins'))||w; }catch(e){}
+  return w;
+}
+function showStats(){ const w=stats(); $('stats').textContent='Your wins: '+w[0]+' on Easy, '+w[1]+' on Normal, '+w[2]+' on Pro.'; }
+function start(){
+  if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  clearTimeout(S.timer);
+  S.score=[0,0]; S.server=0; S.shot='drive'; S.mode='play'; S.streak=0;
+  beacon('jeu_partie',['facile','normal','pro'][S.diff]);
+  $('menu').hidden=true; $('over').hidden=true; $('pause').hidden=true;
+  setupPoint();
+}
+function over(){
+  S.mode='over'; const a=S.score[0], c=S.score[1], won=a>c;
+  if(won){ const w=stats(); w[S.diff]++; try{ localStorage.setItem('pbj-wins',JSON.stringify(w)); }catch(e){} }
+  $('oT').innerHTML=won?'You <span>win</span>!':'The computer wins';
+  beacon('jeu_fin',(won?'gagne':'perdu')+'|'+a+'-'+c+'|'+['facile','normal','pro'][S.diff]);
+  dstep('win',{won:won,diff:S.diff,c:c});
+  $('oS').textContent=(won?'Great match: ':'Final score: ')+a+' – '+c+' on '+['Easy','Normal','Pro'][S.diff]+'.';
+  $('over').hidden=false;
+}
+function toMenu(){ clearTimeout(S.timer); S.mode='menu'; S.phase='idle'; $('over').hidden=true; $('pause').hidden=true; $('menu').hidden=false; showStats(); }
+
+$('seg').addEventListener('click',e=>{
+  const bt=e.target.closest('button'); if(!bt) return;
+  S.diff=+bt.dataset.d; [...$('seg').children].forEach(x=>x.classList.toggle('sel',x===bt));
+});
+$('bGo').addEventListener('click',start);
+$('bAgain').addEventListener('click',start);
+$('bMenu').addEventListener('click',toMenu);
+$('bQuit').addEventListener('click',toMenu);
+$('bPause').addEventListener('click',()=>{ if(S.mode==='play'){ S.mode='pause'; $('pause').hidden=false; } });
+$('bResume').addEventListener('click',()=>{ S.mode='play'; $('pause').hidden=true; });
+const setShot=k=>{ if(S.mode!=='play') return; S.shot=S.shot===k?'drive':k; ui(); };
+$('bDink').addEventListener('pointerdown',e=>{e.preventDefault(); setShot('dink');});
+$('bLob').addEventListener('pointerdown',e=>{e.preventDefault(); setShot('lob');});
+$('bServe').addEventListener('pointerdown',e=>{e.preventDefault(); if(S.mode==='play'&&S.server===0) serve(0);});
+
+function setT(e){
+  const r=cv.getBoundingClientRect(), off=e.pointerType==='mouse'?0:56;
+  touchT={x:(e.clientX-r.left-ox)/sc, y:L_C-(e.clientY-r.top-off-oy)/sc};
+}
+cv.addEventListener('pointerdown',e=>{ down=true; try{cv.setPointerCapture(e.pointerId);}catch(_){} setT(e); });
+cv.addEventListener('pointermove',e=>{ if(down) setT(e); });
+const up=()=>{ down=false; touchT=null; };
+cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase(); keys[k]=true;
+  if(k.startsWith('arrow')||k===' ') e.preventDefault();
+  if(k===' '&&S.mode==='play'&&S.phase==='serve'&&S.server===0) serve(0);
+  if(k==='j'||k==='1') setShot('dink');
+  if(k==='k'||k==='2') setShot('lob');
+});
+addEventListener('keyup',e=>{ keys[e.key.toLowerCase()]=false; });
+addEventListener('blur',()=>{ for(const k in keys) keys[k]=false; });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&S.mode==='play'){ S.mode='pause'; $('pause').hidden=false; } });
+
+showStats(); ui(); showDefi(); beacon(); requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

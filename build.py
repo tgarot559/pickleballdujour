@@ -44,7 +44,7 @@ T = {
         "date_fmt": lambda d: f"{d.day} {['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][d.month-1]} {d.year}",
         "events": "Les prochains grands rendez-vous", "see_cal": "Voir tout le calendrier", "world": "Dans le monde"},
  "en": {"name": "Pickleball du Jour", "lang": "en", "home": "/en/", "tips": "tips", "tips_t": "Tips", "tip_of_day": "Tip of the day",
-        "nav": [("Get started", "/en/how-to-start-pickleball/"), ("Rules", "/en/pickleball-rules/"), ("Paddles", "/en/choosing-a-pickleball-paddle/"), ("Tournaments", "/en/pickleball-tournaments/"), ("Coaches", "/en/find-a-pickleball-coach/"), ("Shops", "/en/pickleball-shops-france/"), ("World", "/en/pickleball-around-the-world/"), ("Map", "/en/map/"), ("Tips", "/en/tips/"), ("News", "/en/news/")],
+        "nav": [("Get started", "/en/how-to-start-pickleball/"), ("Rules", "/en/pickleball-rules/"), ("Paddles", "/en/choosing-a-pickleball-paddle/"), ("Tournaments", "/en/pickleball-tournaments/"), ("Coaches", "/en/find-a-pickleball-coach/"), ("Shops", "/en/pickleball-shops-france/"), ("World", "/en/pickleball-around-the-world/"), ("Map", "/en/map/"), ("Tips", "/en/tips/"), ("Game", "/en/game/"), ("News", "/en/news/")],
         "news": "/en/newsletter/", "news_t": "Newsletter", "other": "FR", "faq": "Frequently asked questions", "short": "In short", "try": "Try this",
         "read": "Read the tip", "all_tips": "All tips", "guides": "In-depth guides", "updated": "Updated",
         "by": "By <a href=\"https://thierrygarot.fr/\" rel=\"author\">Thierry Garot</a>, pickleball player", "tip_n": "Tip #", "home_crumb": "Home",
@@ -261,6 +261,100 @@ DEFIS = [
 ]
 
 
+DEFIS_EN = {
+    "win0": "Win a match on Easy", "rally12": "Keep a 12-shot rally going", "dink2": "Win 2 rallies with a dink",
+    "win1": "Win a match on Normal (or Pro)", "smash3": "Win 3 rallies with a smash", "streak4": "Score 4 points in a row",
+    "lob1": "Win a rally with a lob", "rally25": "Keep a 25-shot rally going", "shut5": "Win on Normal and hold the computer to 5 points or fewer",
+    "dink4": "Win 4 rallies with a dink", "streak6": "Score 6 points in a row", "win2": "Beat the computer on Pro",
+}
+
+GAME_EN = [
+    ('<html lang="fr">', '<html lang="en">'),
+    ('<title>Le jeu · Pickleball du Jour</title>', '<title>The game · Pickleball du Jour</title>'),
+    ("Jeu de pickleball gratuit sur mobile : toi contre l'ordi, avec les vraies règles et un défi chaque jour.", "Free pickleball game for your phone: you against the computer, with the real rules and a new challenge every day."),
+    ('https://pickleballdujour.fr/jeu/"', 'https://pickleballdujour.fr/en/game/"'),
+    ('<small>Toi</small>', '<small>You</small>'), ('<small>Ordi</small>', '<small>CPU</small>'),
+    ('>Annonce 0 – 0<', '>Score call 0 – 0<'), ("'Annonce '+", "'Score call '+"),
+    ('>Amortie<', '>Dink<'), ('>Servir<', '>Serve<'),
+    ("Toi contre l'ordi. Partie en 11 points, avec 2 points d'écart.", "You against the computer. Games to 11, win by 2."),
+    ("Niveau de l'adversaire", "Opponent level"), ('>Facile<', '>Easy<'),
+    ('>Comment jouer<', '>How to play<'),
+    ("Glisse le doigt sur le terrain pour bouger. La frappe part toute seule quand la balle est à portée.", "Slide your finger on the court to move. Your player swings automatically when the ball is in reach."),
+    ("Pour viser, prends la balle sur ta droite ou sur ta gauche. Par défaut tu joues un drive. « Amortie » joue court dans la cuisine, « Lob » joue haut et long.", "To aim, take the ball on your right or your left. Your default shot is a drive. “Dink” plays short into the kitchen, “Lob” plays high and deep."),
+    ("Deux rebonds : le retour de service et le coup suivant doivent rebondir avant d'être frappés.", "Two-bounce rule: the return of serve and the shot after it must bounce before they are hit."),
+    ("Cuisine : pas de volée dans la zone près du filet.", "Kitchen: no volleys in the zone next to the net."),
+    ("Seul le serveur marque. Si tu perds l'échange au service, le service passe à l'ordi.", "Only the server scores. Lose the rally on your serve and the serve goes to the computer."),
+    ('>Jouer<', '>Play<'),
+    ("Sur ordinateur : flèches pour bouger, J amortie, K lob, espace pour servir.", "On a computer: arrow keys to move, J for a dink, K for a lob, space to serve."),
+    ('<a class="lk" href="/">← Retour à Pickleball du Jour</a><a class="lk" href="/regles-du-pickleball/">Les règles complètes</a>', '<a class="lk" href="/en/">← Back to Pickleball du Jour</a><a class="lk" href="/en/pickleball-rules/">The full rules</a>'),
+    ('>Rejouer<', '>Play again<'), ('>Changer de niveau<', '>Change level<'),
+    ('<a class="lk" href="/">Le conseil du jour</a><a class="lk" href="/newsletter/">Les conseils chaque dimanche (gratuit)</a>', '<a class="lk" href="/en/">Tip of the day</a><a class="lk" href="/en/newsletter/">The weekly tips letter (free)</a>'),
+    ('>Reprendre<', '>Resume<'), ('>Quitter la partie<', '>Quit the match<'),
+    ('<a class="lk" href="/">← Retour au site</a>', '<a class="lk" href="/en/">← Back to the site</a>'),
+    ("toast('À toi de servir','Touche Servir')", "toast('Your serve','Tap Serve')"),
+    ("res=w===0?'Point pour toi':\"Point pour l'ordi\"", "res=w===0?'Point to you':'Point to the computer'"),
+    ("res=w===0?'Le service passe à toi':\"Le service passe à l'ordi\"", "res=w===0?'Side out: your serve':'Side out: computer serves'"),
+    ("'La balle reste de son côté'", "'The ball stayed on its own side'"),
+    ("S.last===0?'Ta balle sort':\"La balle de l'ordi sort\"", "S.last===0?'Your shot is out':\"The computer's shot is out\""),
+    ("'Service dans la cuisine : faute'", "'Serve in the kitchen: fault'"),
+    ("'Service hors du carré : faute'", "'Serve outside the box: fault'"),
+    ("side===0?'Double rebond, balle pas rattrapée':\"L'ordi ne la rattrape pas\"", "side===0?'Double bounce, you missed it':'The computer missed it'"),
+    ("'Dans le filet'", "'Into the net'"),
+    ("ctx.fillText('CUISINE',SX(3.05),SY(NET-1.2)); ctx.fillText('CUISINE',", "ctx.fillText('KITCHEN',SX(3.05),SY(NET-1.2)); ctx.fillText('KITCHEN',"),
+    ("pill(X,Y,'Laisse rebondir')", "pill(X,Y,'Let it bounce')"),
+    ("pill(X,Y,'Cuisine : pas de volée')", "pill(X,Y,'Kitchen: no volley')"),
+    ("p:'/jeu/jouer/'", "p:'/en/game/play/'"),
+    ("return 'Défi du jour réussi : '+DF.txt;", "return 'Daily challenge done: '+DF.txt;"),
+    ("return 'Défi du jour : '+DF.txt", "return 'Daily challenge: '+DF.txt"),
+    ("(ddone?'Défi du jour réussi':'Défi du jour')", "(ddone?'Daily challenge done':'Daily challenge')"),
+    ("'Tes victoires : '+w[0]+' en Facile, '+w[1]+' en Normal, '+w[2]+' en Pro.'", "'Your wins: '+w[0]+' on Easy, '+w[1]+' on Normal, '+w[2]+' on Pro.'"),
+    ("won?'Tu <span>gagnes</span> !':\"L'ordi gagne\"", "won?'You <span>win</span>!':'The computer wins'"),
+    ("(won?'Belle partie : ':'Score final : ')+a+' – '+c+' en niveau '+['Facile','Normal','Pro'][S.diff]+'.'", "(won?'Great match: ':'Final score: ')+a+' – '+c+' on '+['Easy','Normal','Pro'][S.diff]+'.'"),
+]
+
+
+def game_file(lang):
+    g = open(os.path.join(ROOT, "static", "jeu", "index.html"), encoding="utf-8").read()
+    defis = DEFIS if lang == "fr" else [dict(d, txt=DEFIS_EN[d["id"]]) for d in DEFIS]
+    if lang == "en":
+        for a, b in GAME_EN:
+            assert a in g, "GAME_EN introuvable : " + a[:60]
+            g = g.replace(a, b)
+    return g.replace("/*DEFIS*/[]", json.dumps(defis, ensure_ascii=False))
+
+
+def game_page_en():
+    path = "/en/game/"
+    cr, crld = crumbs("en", [("Game", None)])
+    dj = json.dumps({d["id"]: DEFIS_EN[d["id"]] for d in DEFIS}, ensure_ascii=False)
+    ids = json.dumps([d["id"] for d in DEFIS])
+    body = f'''<div class="wrap page">{cr}<h1>Free pickleball game: the daily challenge</h1>
+<p class="lead">A real pickleball match on your phone against the computer, played by the official rules: diagonal serve, the kitchen, the two-bounce rule, and points scored only on serve. A new challenge every day.</p>
+<div class="two jeu"><div>
+<div class="tipcard"><span class="k">Daily challenge</span><p class="tdate" id="jd-d"></p><h2 id="jd-t">Win a match on Easy</h2><p id="jd-s">The challenge changes at midnight. Pass or fail, a new one is waiting tomorrow.</p>
+<p class="herocta"><a class="btn" href="/en/game/play/" onclick="window.pbj&&pbj('clic_jeu','page-en')">Play now</a></p></div>
+<h2>How to play</h2>
+<ul><li>Slide your finger on the court to move your player. The swing is automatic when the ball is in reach.</li>
+<li>Take the ball on your right or your left to aim. Your normal shot is a drive; the “Dink” button plays short into the kitchen and “Lob” plays high and deep. A high ball taken on the volley becomes a smash.</li>
+<li>Three opponent levels: Easy, Normal and Pro. On Easy and Normal, a marker shows where the ball will bounce.</li>
+<li>On a computer: arrow keys to move, J for a dink, K for a lob, space to serve.</li></ul>
+</div><div><a href="/en/game/play/" onclick="window.pbj&&pbj('clic_jeu','image-en')"><img class="jeuimg" src="/img/game-preview.jpg" width="390" height="760" alt="The Pickleball du Jour game: top-down court view, your orange player facing the computer" loading="lazy"></a></div></div>
+<h2>What the game teaches you</h2>
+<p>The faults that cost you points on a real court cost you here too. Volleying in the kitchen is not allowed, so your player waits for the bounce when standing in the zone. The return of serve and the next shot must bounce, and a “Let it bounce” reminder tells you so. Only the server scores, and the score call follows the official format. To go further, read <a href="/en/pickleball-rules/">the pickleball rules</a> or <a href="/en/how-to-start-pickleball/">how to start pickleball</a>.</p>
+<a class="quizlink" href="/en/newsletter/" onclick="window.pbj&&pbj('clic_newsletter','game')"><b>Take it from the screen to the court</b> Get the week's tips by email, with the free drills booklet. Free →</a>
+</div>
+<script>{{const D={dj};const I={ids};const L=new Date(2026,10,27);const T=new Date();T.setHours(0,0,0,0);const n=Math.round((T-L)/864e5);const id=I[((n%I.length)+I.length)%I.length];document.getElementById('jd-t').textContent=D[id];
+let ok=false;try{{const v=JSON.parse(localStorage.getItem('pbj-defi-'+T.getFullYear()+'-'+(T.getMonth()+1)+'-'+T.getDate()));ok=v&&v.d}}catch(e){{}}
+if(ok)document.getElementById('jd-s').textContent='Well done, challenge completed today. Come back tomorrow for the next one.';
+document.getElementById('jd-d').textContent=T.toLocaleDateString('en-GB',{{weekday:'long',day:'numeric',month:'long'}});}}</script>'''
+    ld = {"@context": "https://schema.org", "@type": "VideoGame", "name": "Pickleball du Jour, the game", "url": SITE + path, "inLanguage": "en", "genre": "Sports", "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": AUTHOR}
+    write(path, layout("en", path, "Free online pickleball game: the daily challenge", "Play pickleball on your phone against the computer, with the real rules (kitchen, two-bounce rule, serve scoring) and a new challenge every day. Free, no sign-up.", body, "/jeu/", [crld, ld]))
+    os.makedirs(os.path.join(OUT, "en", "game", "play"), exist_ok=True)
+    with open(os.path.join(OUT, "en", "game", "play", "index.html"), "w", encoding="utf-8") as f:
+        f.write(game_file("en"))
+    return path
+
+
 def jeu_page():
     path = "/jeu/"
     cr, crld = crumbs("fr", [("Jeu", None)])
@@ -285,8 +379,8 @@ let ok=false;try{{const v=JSON.parse(localStorage.getItem('pbj-defi-'+T.getFullY
 if(ok)document.getElementById('jd-s').textContent='Bravo, défi réussi aujourd\\'hui. Revenez demain pour le suivant.';
 const dd=T.toLocaleDateString('fr-FR',{{weekday:'long',day:'numeric',month:'long'}});document.getElementById('jd-d').textContent=dd.charAt(0).toUpperCase()+dd.slice(1);}}</script>'''
     ld = {"@context": "https://schema.org", "@type": "VideoGame", "name": "Pickleball du Jour, le jeu", "url": SITE + path, "inLanguage": "fr", "genre": "Sport", "gamePlatform": "Navigateur web", "applicationCategory": "Game", "operatingSystem": "Tous", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": AUTHOR}
-    write(path, layout("fr", path, "Jeu de pickleball gratuit en ligne : le défi du jour", "Jouez au pickleball sur mobile contre l'ordinateur, avec les vraies règles (cuisine, deux rebonds, service) et un nouveau défi chaque jour. Gratuit, sans inscription.", body, "/en/", [crld, ld]))
-    game = open(os.path.join(ROOT, "static", "jeu", "index.html"), encoding="utf-8").read().replace("/*DEFIS*/[]", dj)
+    write(path, layout("fr", path, "Jeu de pickleball gratuit en ligne : le défi du jour", "Jouez au pickleball sur mobile contre l'ordinateur, avec les vraies règles (cuisine, deux rebonds, service) et un nouveau défi chaque jour. Gratuit, sans inscription.", body, "/en/game/", [crld, ld]))
+    game = game_file("fr")
     os.makedirs(os.path.join(OUT, "jeu", "jouer"), exist_ok=True)
     with open(os.path.join(OUT, "jeu", "jouer", "index.html"), "w", encoding="utf-8") as f:
         f.write(game)
@@ -813,6 +907,7 @@ def home(lang, pages, tips, otips):
 <section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
 {"" if lang == "es" else f'<section class="band"><div class="wrap"><h2 style="margin-top:0">{"Les actus du pickleball" if lang == "fr" else "Pickleball news"}</h2><div class="grid actus">{news_cards(lang, sorted(NEWS, key=lambda n: n["date"], reverse=True)[:3])}</div><p><a href="{NEWS_PATH[lang]}">{"Toutes les actus" if lang == "fr" else "All the news"} →</a></p></div></section>'}
 {'<section class="band tint"><div class="wrap"><a class="quizlink jeulink" href="/jeu/" onclick="window.pbj&&pbj(\'clic_jeu\',\'accueil\')"><b>Nouveau : le jeu de pickleball, avec un défi chaque jour</b> Un vrai match contre l\'ordinateur sur votre téléphone, avec les règles officielles. Gratuit, sans inscription →</a></div></section>' if lang == "fr" else ""}
+{'<section class="band tint"><div class="wrap"><a class="quizlink jeulink" href="/en/game/" onclick="window.pbj&&pbj(\'clic_jeu\',\'home-en\')"><b>New: the pickleball game, with a daily challenge</b> A real match against the computer on your phone, played by the official rules. Free, no sign-up →</a></div></section>' if lang == "en" else ""}
 {avis_block("accueil") if lang == "fr" else ""}
 <section class="band"><div class="wrap two"><div><h2 style="margin-top:0">{t["events"]}</h2><div class="tbl"><table><tbody>{ev}</tbody></table></div><p><a href="{cal}">{t["see_cal"]} →</a></p></div>
 <div class="price best nlph"><h2 style="margin-top:0">{t["newsband_h"]}</h2><p>{t["newsband_p"]}</p><a class="btn" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil-bas')">{t["cta"]}</a></div></div></section>
@@ -959,6 +1054,8 @@ def main():
         urls.append(event_page(lang))
         if lang == "fr":
             urls.extend(region_pages())
+        if lang == "en":
+            urls.append(game_page_en())
         urls.append(club_page(lang))
         urls.append(map_page(lang))
         if lang == "fr":
@@ -1039,7 +1136,7 @@ def main():
     llms += ["", "## Conseils du jour", f"- [Tous les conseils]({SITE}/conseils/): un conseil pratique publié chaque matin, avec un schéma de terrain et un exercice mesurable", f"- [All tips]({SITE}/en/tips/)", f"- [Todos los consejos]({SITE}/es/consejos/)"]
     llms += ["", "## Articles"] + [f"- [{x['h1']}]({SITE}/{x['slug']}/): {x['answer']}" for x in ARTICLES]
     llms += ["", "## Progresser", f"- [Bilan de niveau en 2 minutes]({SITE}/progresser/): 8 questions sans inscription ; niveau estimé (Découverte, Initié, Confirmé, Avancé), points forts, axes de progrès, conseils et séance vidéo recommandés"]
-    llms += ["", "## Jeu", f"- [Jeu de pickleball gratuit, défi du jour]({SITE}/jeu/): match contre l'ordinateur sur mobile avec les règles officielles (cuisine, deux rebonds, score au service), trois niveaux, un défi différent chaque jour"]
+    llms += ["", "## Jeu", f"- [Jeu de pickleball gratuit, défi du jour]({SITE}/jeu/): match contre l'ordinateur sur mobile avec les règles officielles (cuisine, deux rebonds, score au service), trois niveaux, un défi différent chaque jour", f"- [Free pickleball game, daily challenge]({SITE}/en/game/): the same game in English"]
     llms += ["", "## Séances vidéo (30 secondes, par niveau)"] + [f"- [{x['title']}]({SITE}/seances/{x['slug']}/): niveau {dict(avance='Avancé', confirme='Confirmé', initie='Initié', decouverte='Découverte')[x['level']]}, {x['dur']} s. {x['desc']}" for x in SESSIONS]
     llms += ["", "## Tournois", f"- [Trouver un tournoi près de chez soi]({SITE}/tournois-pickleball/#recherche): tournois homologués FFT (K25 à K1000) et tournois de clubs, recherche par ville ou position, mis à jour chaque semaine"]
     llms += ["", "## Carte", f"- [Carte du pickleball en France]({SITE}/carte/): tournois à venir, clubs et cours de pickleball sur une carte interactive"]
