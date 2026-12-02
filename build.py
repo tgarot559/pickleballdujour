@@ -280,8 +280,8 @@ GAME_EN = [
     ("Toi contre l'ordi. Partie en 11 points, avec 2 points d'écart.", "You against the computer. Games to 11, win by 2."),
     ("Niveau de l'adversaire", "Opponent level"), ('>Facile<', '>Easy<'),
     ('>Comment jouer<', '>How to play<'),
-    ("Pouce gauche sur le joystick pour bouger (ou glisse le doigt sur le terrain), pouce droit pour les coups. La frappe part toute seule quand la balle est à portée. Ça marche aussi en mode paysage.", "Left thumb on the joystick to move (or slide your finger on the court), right thumb for your shots. Your player swings automatically when the ball is in reach. Works in landscape too."),
-    ("Pour viser, prends la balle sur ta droite ou sur ta gauche. Par défaut tu joues un drive. « Amortie » joue court dans la cuisine, « Lob » joue haut et long.", "To aim, take the ball on your right or your left. Your default shot is a drive. “Dink” plays short into the kitchen, “Lob” plays high and deep."),
+    ("Stick gauche : déplace ton joueur. Stick droit : choisis ton coup (vers l'avant lob, vers toi amortie, au centre drive, à gauche ou à droite pour viser). Touche le stick droit pour servir.", "Left stick: move your player. Right stick: pick your shot (forward for a lob, back for a dink, centre for a drive, left or right to aim). Touch the right stick to serve."),
+    ("La frappe part toute seule quand la balle est à portée. Ça marche en portrait comme en paysage.", "Your player swings automatically when the ball is in reach. Works in portrait and landscape."),
     ("Deux rebonds : le retour de service et le coup suivant doivent rebondir avant d'être frappés.", "Two-bounce rule: the return of serve and the shot after it must bounce before they are hit."),
     ("Cuisine : pas de volée dans la zone près du filet.", "Kitchen: no volleys in the zone next to the net."),
     ("Seul le serveur marque. Si tu perds l'échange au service, le service passe à l'ordi.", "Only the server scores. Lose the rally on your serve and the serve goes to the computer."),
@@ -292,7 +292,6 @@ GAME_EN = [
     ('<a class="lk" href="/">Le conseil du jour</a><a class="lk" href="/newsletter/">Les conseils chaque dimanche (gratuit)</a>', '<a class="lk" href="/en/">Tip of the day</a><a class="lk" href="/en/newsletter/">The weekly tips letter (free)</a>'),
     ('>Reprendre<', '>Resume<'), ('>Quitter la partie<', '>Quit the match<'),
     ('<a class="lk" href="/">← Retour au site</a>', '<a class="lk" href="/en/">← Back to the site</a>'),
-    ("toast('À toi de servir','Touche Servir')", "toast('Your serve','Tap Serve')"),
     ("res=w===0?'Point pour toi':\"Point pour l'ordi\"", "res=w===0?'Point to you':'Point to the computer'"),
     ("res=w===0?'Le service passe à toi':\"Le service passe à l'ordi\"", "res=w===0?'Side out: your serve':'Side out: computer serves'"),
     ("'La balle reste de son côté'", "'The ball stayed on its own side'"),
@@ -325,8 +324,8 @@ GAME_ES_MAP = {
     '>Dink<': '>Dink<', '>Serve<': '>Sacar<',
     'You against the computer. Games to 11, win by 2.': 'Tú contra la máquina. Partidos a 11 puntos, con 2 de diferencia.',
     'Opponent level': 'Nivel del rival', '>Easy<': '>Fácil<', '>How to play<': '>Cómo se juega<',
-    'Left thumb on the joystick to move (or slide your finger on the court), right thumb for your shots. Your player swings automatically when the ball is in reach. Works in landscape too.': 'Pulgar izquierdo en el joystick para moverte (o desliza el dedo por la pista), pulgar derecho para los golpes. Tu jugador golpea solo cuando la bola está a su alcance. También funciona en horizontal.',
-    'To aim, take the ball on your right or your left. Your default shot is a drive. “Dink” plays short into the kitchen, “Lob” plays high and deep.': 'Para apuntar, coge la bola por tu derecha o por tu izquierda. Por defecto juegas un drive. «Dink» juega corto en la cocina y «Lob» juega alto y profundo.',
+    'Left stick: move your player. Right stick: pick your shot (forward for a lob, back for a dink, centre for a drive, left or right to aim). Touch the right stick to serve.': 'Stick izquierdo: mueve a tu jugador. Stick derecho: elige tu golpe (hacia delante lob, hacia ti dink, al centro drive, a izquierda o derecha para apuntar). Toca el stick derecho para sacar.',
+    'Your player swings automatically when the ball is in reach. Works in portrait and landscape.': 'Tu jugador golpea solo cuando la bola está a su alcance. Funciona en vertical y en horizontal.',
     'Two-bounce rule: the return of serve and the shot after it must bounce before they are hit.': 'Regla del doble bote: el resto y el golpe siguiente deben botar antes de golpearse.',
     'Kitchen: no volleys in the zone next to the net.': 'Cocina: no se puede volear en la zona junto a la red.',
     'Only the server scores. Lose the rally on your serve and the serve goes to the computer.': 'Solo puntúa quien saca. Si pierdes el punto con tu saque, el saque pasa a la máquina.',
@@ -338,7 +337,6 @@ GAME_ES_MAP = {
     '>Pause</button>': '>Pausa</button>', '<h2>Pause</h2>': '<h2>Pausa</h2>',
     '>Resume<': '>Seguir<', '>Quit the match<': '>Salir del partido<',
     '<a class="lk" href="/en/">← Back to the site</a>': '<a class="lk" href="/es/">← Volver a la web</a>',
-    "toast('Your serve','Tap Serve')": "toast('Te toca sacar','Pulsa Sacar')",
     "res=w===0?'Point to you':'Point to the computer'": "res=w===0?'Punto para ti':'Punto para la máquina'",
     "res=w===0?'Side out: your serve':'Side out: computer serves'": "res=w===0?'Cambio de saque: sacas tú':'Cambio de saque: saca la máquina'",
     "'The ball stayed on its own side'": "'La bola se queda en su lado'",
@@ -391,8 +389,8 @@ def game_page_en():
 <div class="tipcard"><span class="k">Daily challenge</span><p class="tdate" id="jd-d"></p><h2 id="jd-t">Win a match on Easy</h2><p id="jd-s">The challenge changes at midnight. Pass or fail, a new one is waiting tomorrow.</p>
 <p class="herocta"><a class="btn" href="/en/game/play/" onclick="window.pbj&&pbj('clic_jeu','page-en')">Play now</a></p></div>
 <h2>How to play</h2>
-<ul><li>Slide your finger on the court to move your player. The swing is automatic when the ball is in reach.</li>
-<li>Take the ball on your right or your left to aim. Your normal shot is a drive; the “Dink” button plays short into the kitchen and “Lob” plays high and deep. A high ball taken on the volley becomes a smash.</li>
+<ul><li>Two sticks, like on a console controller: the left stick moves your player, the right stick picks your shot. It works in portrait and landscape.</li>
+<li>Push the right stick forward for a lob, back for a dink, left or right to aim; leave it centred for a drive. Touch it to serve. The swing is automatic when the ball is in reach, and a high ball taken on the volley becomes a smash.</li>
 <li>Three opponent levels: Easy, Normal and Pro. On Easy and Normal, a marker shows where the ball will bounce.</li>
 <li>On a computer: arrow keys to move, J for a dink, K for a lob, space to serve.</li></ul>
 </div><div><a href="/en/game/play/" onclick="window.pbj&&pbj('clic_jeu','image-en')"><img class="jeuimg" src="/img/game-preview.jpg" width="390" height="760" alt="The Pickleball du Jour game: top-down court view, your orange player facing the computer" loading="lazy"></a></div></div>
@@ -453,8 +451,8 @@ def jeu_page():
 <div class="tipcard"><span class="k">Défi du jour</span><p class="tdate" id="jd-d"></p><h2 id="jd-t">Gagne une partie en niveau Facile</h2><p id="jd-s">Le défi change à minuit. Réussi ou pas, il en revient un nouveau demain.</p>
 <p class="herocta"><a class="btn" href="/jeu/jouer/" onclick="window.pbj&&pbj('clic_jeu','page')">Jouer maintenant</a></p></div>
 <h2>Comment on joue</h2>
-<ul><li>Glissez le doigt sur le terrain pour déplacer votre joueur. La frappe part toute seule quand la balle est à portée.</li>
-<li>Prenez la balle sur votre droite ou sur votre gauche pour viser. Le coup normal est un drive&nbsp;; le bouton «&nbsp;Amortie&nbsp;» joue court dans la cuisine, «&nbsp;Lob&nbsp;» joue haut et long. Une balle haute prise de volée devient un smash.</li>
+<ul><li>Deux sticks, comme sur une manette de console&nbsp;: le stick gauche déplace votre joueur, le stick droit choisit le coup. Ça marche en portrait comme en paysage.</li>
+<li>Stick droit vers l'avant pour un lob, vers vous pour une amortie, à gauche ou à droite pour viser&nbsp;; au centre, c'est un drive. Touchez-le pour servir. La frappe part toute seule quand la balle est à portée, et une balle haute prise de volée devient un smash.</li>
 <li>Trois niveaux d'adversaire&nbsp;: Facile, Normal et Pro. En Facile et Normal, un repère montre où la balle va rebondir.</li>
 <li>Sur ordinateur&nbsp;: flèches pour bouger, J pour l'amortie, K pour le lob, espace pour servir.</li></ul>
 </div><div><a href="/jeu/jouer/" onclick="window.pbj&&pbj('clic_jeu','image')"><img class="jeuimg" src="/img/jeu-apercu.jpg" width="390" height="760" alt="Le jeu Pickleball du Jour : terrain vu de haut, votre joueur en orange face à l'ordinateur" loading="lazy"></a></div></div>
