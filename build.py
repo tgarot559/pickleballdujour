@@ -280,7 +280,7 @@ GAME_EN = [
     ("Toi contre l'ordi. Partie en 11 points, avec 2 points d'écart.", "You against the computer. Games to 11, win by 2."),
     ("Niveau de l'adversaire", "Opponent level"), ('>Facile<', '>Easy<'),
     ('>Comment jouer<', '>How to play<'),
-    ("Glisse le doigt sur le terrain pour bouger. La frappe part toute seule quand la balle est à portée.", "Slide your finger on the court to move. Your player swings automatically when the ball is in reach."),
+    ("Pouce gauche sur le joystick pour bouger (ou glisse le doigt sur le terrain), pouce droit pour les coups. La frappe part toute seule quand la balle est à portée. Ça marche aussi en mode paysage.", "Left thumb on the joystick to move (or slide your finger on the court), right thumb for your shots. Your player swings automatically when the ball is in reach. Works in landscape too."),
     ("Pour viser, prends la balle sur ta droite ou sur ta gauche. Par défaut tu joues un drive. « Amortie » joue court dans la cuisine, « Lob » joue haut et long.", "To aim, take the ball on your right or your left. Your default shot is a drive. “Dink” plays short into the kitchen, “Lob” plays high and deep."),
     ("Deux rebonds : le retour de service et le coup suivant doivent rebondir avant d'être frappés.", "Two-bounce rule: the return of serve and the shot after it must bounce before they are hit."),
     ("Cuisine : pas de volée dans la zone près du filet.", "Kitchen: no volleys in the zone next to the net."),

@@ -34,7 +34,12 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
 #toast.on{opacity:1}
 #tA{display:block;font:700 16px Inter,sans-serif}
 #tB{display:block;color:var(--ball);font:800 24px/1.1 Archivo,sans-serif}
-footer{display:flex;gap:10px;padding:10px 12px 12px;background:var(--navy)}
+footer{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;padding:10px 14px 14px;background:var(--navy)}
+#joy{position:relative;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.28);touch-action:none}
+#joy::before,#joy::after{content:'';position:absolute;left:50%;top:50%;background:rgba(255,255,255,.18);transform:translate(-50%,-50%)}
+#joy::before{width:70%;height:2px}#joy::after{width:2px;height:70%}
+#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--ball);box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:1;pointer-events:none}
+#btns{display:grid;gap:10px}
 footer button{flex:1;min-height:54px;border-radius:14px;border:2px solid rgba(255,255,255,.28);background:transparent;color:#fff;font:800 20px Archivo,sans-serif}
 footer button.sel{background:var(--ball);border-color:var(--ball);color:var(--deep)}
 footer button:focus-visible,.card button:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
@@ -62,6 +67,16 @@ footer button:focus-visible,.card button:focus-visible{outline:3px solid var(--b
 #dban{position:absolute;left:50%;top:8px;transform:translateX(-50%);max-width:94%;background:rgba(10,37,80,.88);color:#fff;font:700 13px Inter,sans-serif;padding:6px 12px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 #dban.ok{background:var(--ball);color:var(--deep)}
 .links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:15px}
+@media (orientation:landscape) and (max-height:600px){
+#app{max-width:none}
+header{padding:4px 14px}.sc{font-size:26px}#call{font-size:12px}#bPause{min-height:26px}
+footer{position:absolute;left:0;right:0;bottom:0;top:46px;display:flex;justify-content:space-between;align-items:flex-end;padding:16px max(18px,env(safe-area-inset-right)) 18px max(18px,env(safe-area-inset-left));background:transparent;pointer-events:none}
+#joy,#btns{pointer-events:auto}
+#dban{display:none}
+#joy{width:136px;height:136px;background:rgba(10,37,80,.45)}
+#btns{width:150px}
+footer button{background:rgba(10,37,80,.55)}
+}
 .ov [hidden],#app [hidden]{display:none!important}
 .seg.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
 .card .ladder{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
@@ -105,9 +120,12 @@ footer button:focus-visible,.card button:focus-visible{outline:3px solid var(--b
     <div id="toast"><span id="tA"></span><span id="tB"></span></div>
   </div>
   <footer>
+    <div id="joy" aria-label="Joystick"><div id="knob"></div></div>
+    <div id="btns">
     <button id="bDink" type="button">Dink</button>
     <button id="bLob" type="button">Lob</button>
     <button id="bServe" type="button">Serve</button>
+    </div>
   </footer>
 
   <div class="ov" id="menu">
@@ -126,7 +144,7 @@ footer button:focus-visible,.card button:focus-visible{outline:3px solid var(--b
       </div>
       <div class="lbl">How to play</div>
       <ul>
-        <li>Slide your finger on the court to move. Your player swings automatically when the ball is in reach.</li>
+        <li>Left thumb on the joystick to move (or slide your finger on the court), right thumb for your shots. Your player swings automatically when the ball is in reach. Works in landscape too.</li>
         <li>To aim, take the ball on your right or your left. Your default shot is a drive. “Dink” plays short into the kitchen, “Lob” plays high and deep.</li>
         <li>Two-bounce rule: the return of serve and the shot after it must bounce before they are hit.</li>
         <li>Kitchen: no volleys in the zone next to the net.</li>
@@ -249,7 +267,7 @@ function resize(){
   const r=cv.parentElement.getBoundingClientRect(), d=window.devicePixelRatio||1;
   cw=r.width; ch=r.height; cv.width=Math.round(cw*d); cv.height=Math.round(ch*d);
   ctx.setTransform(d,0,0,d,0,0);
-  sc=Math.min(cw/9.2, ch/17.4); ox=(cw-W_C*sc)/2; oy=(ch-L_C*sc)/2+sc*0.35;
+  const land=cw>ch*1.3; sc=Math.min(cw/9.2, ch/(land?15.2:17.4)); ox=(cw-W_C*sc)/2; oy=(ch-L_C*sc)/2+sc*(land?0.6:0.35);
 }
 const ro=new ResizeObserver(resize); ro.observe(cv.parentElement);
 
@@ -418,7 +436,7 @@ function cpuTarget(){
   return S.plan;
 }
 
-let touchT=null, down=false; const keys={};
+let touchT=null, down=false, joyV=null; const keys={};
 function movePlayer(dt){
   const p=P[0]; let mx=0,my=0;
   if(keys.arrowleft||keys.a||keys.q) mx-=1;
@@ -426,6 +444,7 @@ function movePlayer(dt){
   if(keys.arrowup||keys.w||keys.z) my+=1;
   if(keys.arrowdown||keys.s) my-=1;
   if(mx||my){ const l=Math.hypot(mx,my); p.vx=mx/l*PS; p.vy=my/l*PS; }
+  else if(joyV){ const m=Math.min(1,Math.hypot(joyV.x,joyV.y)); if(m>0.12){ p.vx=joyV.x*PS; p.vy=-joyV.y*PS; } else p.vx=p.vy=0; }
   else if(touchT){
     const dx=touchT.x-p.x, dy=touchT.y-p.y, d=Math.hypot(dx,dy);
     if(d>0.05){ const s=Math.min(PS,d*8); p.vx=dx/d*s; p.vy=dy/d*s; } else p.vx=p.vy=0;
@@ -714,6 +733,13 @@ function setT(e){
 cv.addEventListener('pointerdown',e=>{ down=true; try{cv.setPointerCapture(e.pointerId);}catch(_){} setT(e); });
 cv.addEventListener('pointermove',e=>{ if(down) setT(e); });
 const up=()=>{ down=false; touchT=null; };
+{ const J=$('joy'), K=$('knob'); let jid=null;
+  const setJ=e=>{ const r=J.getBoundingClientRect(), R0=r.width/2-14; let dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2); const d=Math.hypot(dx,dy); if(d>R0){ dx=dx/d*R0; dy=dy/d*R0; }
+    K.style.transform='translate('+dx+'px,'+dy+'px)'; joyV={x:dx/R0,y:dy/R0}; };
+  J.addEventListener('pointerdown',e=>{ e.preventDefault(); jid=e.pointerId; try{J.setPointerCapture(jid);}catch(_){} setJ(e); });
+  J.addEventListener('pointermove',e=>{ if(e.pointerId===jid) setJ(e); });
+  const jUp=e=>{ if(e.pointerId!==jid) return; jid=null; joyV=null; K.style.transform=''; };
+  J.addEventListener('pointerup',jUp); J.addEventListener('pointercancel',jUp); }
 cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
 
 addEventListener('keydown',e=>{
