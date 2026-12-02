@@ -22,6 +22,7 @@ from mapview import map_html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "docs")
 SITE = "https://pickleballdujour.fr"
+OG_IMG = {"fr": "/img/og.jpg", "en": "/img/og-en.jpg", "es": "/img/og-es.jpg"}  # images de partage : tools/og_image.py
 LAUNCH = datetime.date(2026, 11, 27)
 TODAY = datetime.date.today()
 import hashlib as _h
@@ -108,8 +109,9 @@ def tabbar(lang, path):
     return '<nav class="tabbar" aria-label="' + tr(lang, "Navigation rapide", "Quick navigation", "Navegación rápida") + '">' + "".join(out) + "</nav>"
 
 
-def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", og_img="/img/og.png"):
+def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", og_img=None):
     t = T[lang]
+    og_img = og_img or OG_IMG[lang]
     solo = alt_path is None
     REG[path] = (lang, None if solo else alt_path)
     if solo:
@@ -511,7 +513,7 @@ def pillar(lang, p, other_slug):
 <div class="drill"><b>{t["tip_of_day"]}{" :" if lang=="fr" else ":"}</b> <a href="{pre}/{t["tips"]}/">{t["all_tips"]} →</a></div>
 </div>
 <h2>{t["guides"]}</h2><div class="grid">{rel}</div></div>'''
-    write(path, layout(lang, path, p["title"], p["desc"], body, alt, lds, "article", f"/img/photos/{PHOTOS[p['slug']]}-1400.jpg" if p["slug"] in PHOTOS else "/img/og.png"))
+    write(path, layout(lang, path, p["title"], p["desc"], body, alt, lds, "article", f"/img/photos/{PHOTOS[p['slug']]}-1400.jpg" if p["slug"] in PHOTOS else OG_IMG[lang]))
     return path
 
 
@@ -586,7 +588,7 @@ def tip_pages(lang, tips, other):
 </div></div>'''
         if has_png:
             art["image"] = SITE + png
-        write(path, layout(lang, path, f"{title} · {t['tip_n']}{i+1}", summary, b, alt, [art, crld], "article", png if has_png else "/img/og.png"))
+        write(path, layout(lang, path, f"{title} · {t['tip_n']}{i+1}", summary, b, alt, [art, crld], "article", png if has_png else OG_IMG[lang]))
         paths.append(path)
     cats = sorted({x[1] for x in tips})
     chips = '<a class="on" href="#" data-c="">' + tr(lang, "Tous", "All", "Todos") + "</a>" + "".join(f'<a href="#" data-c="{esc(c)}">{esc(c)}</a>' for c in cats)
