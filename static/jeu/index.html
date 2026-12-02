@@ -264,6 +264,9 @@ html.rot #app{position:fixed;top:0;left:100vw;width:100vh;width:100dvh;height:10
 #moreB{margin-top:12px;min-height:46px;font-size:16px}
 .vpad{margin-bottom:30px}
 @media (orientation:landscape) and (max-height:600px){.vpad{width:50px;height:68px;margin:0 0 22px}.vpad::after{bottom:-22px;height:22px}.vcourt{width:90px;height:56px;margin:8px}.card.step .car{margin-top:6px}.card.step .wbt{margin-top:8px}.card.step .wbt .go,.card.step .wbt .alt{min-height:46px}.card.step .dots{margin-top:5px}}
+#mid .mrow{display:flex;gap:6px}
+#bOr{min-height:30px;padding:2px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 13px Inter,sans-serif;pointer-events:auto}
+.pc #bOr{display:none}
 </style>
 </head>
 <body>
@@ -1266,6 +1269,11 @@ $('bGo').addEventListener('click',start);
 $('bAgain').addEventListener('click',()=>{ start(); });
 $('bMenu').addEventListener('click',toMenu);
 $('bQuit').addEventListener('click',toMenu);
+{ const bp=$('bPause'), row=document.createElement('span'); row.className='mrow'; bp.before(row); row.appendChild(bp); const bo=document.createElement('button'); bo.type='button'; bo.id='bOr'; row.appendChild(bo);
+  const lab=()=>{ bo.textContent=isLand()?T('vert'):T('land'); }; lab(); addEventListener('resize',()=>setTimeout(lab,80));
+  bo.addEventListener('click',()=>{ setOr(!isLand()); setTimeout(lab,700); });
+  const pb=document.createElement('button'); pb.type='button'; pb.className='alt'; $('bResume').after(pb); const plab=()=>{ pb.textContent=isLand()?T('vert'):T('land'); }; plab();
+  pb.addEventListener('click',()=>{ setOr(!isLand()); setTimeout(()=>{ lab(); plab(); },700); }); $('bPause').addEventListener('click',plab); }
 $('bPause').addEventListener('click',()=>{ if(S.mode==='play'){ S.mode='pause'; $('pause').hidden=false; } });
 $('bResume').addEventListener('click',()=>{ S.mode='play'; $('pause').hidden=true; });
 const setShot=k=>{ if(S.mode!=='play') return; S.shot=S.shot===k?'drive':k; ui(); };
