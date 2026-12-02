@@ -207,7 +207,11 @@ const cv=$('c'), ctx=cv.getContext('2d');
 let sc=30, ox=0, oy=0, cw=0, ch=0;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-const SX=x=>ox+x*sc, SY=y=>oy+(L_C-y)*sc;
+let PV=false, PA=1/L_C, PB=1, PH=0, PCX=0;
+const K=y=>PV?1/(1+PA*y):1;
+const SX=(x,y)=>PV?PCX+(x-W_C/2)*sc*K(y||0):ox+x*sc;
+const SY=y=>PV?PH+PB*K(y):oy+(L_C-y)*sc;
+const U=y=>sc*K(y);
 
 const S={lk:['',''],streak:0,mode:'menu',diff:1,score:[0,0],server:0,phase:'idle',hits:0,last:-1,bounces:0,shot:'drive',st:0,land:null,plan:null,planFor:-1,cpuLeave:false,since:0,timer:0,serveX:0,
   ball:{x:4.6,y:0.2,z:0.8,vx:0,vy:0,vz:0,netHit:false}};
@@ -227,6 +231,7 @@ soon:['Bientôt','Coming soon','Muy pronto'],want:["Ça m'intéresse","I'd like 
 unlP:['Nouvelle raquette débloquée : ','New paddle unlocked: ','Nueva pala desbloqueada: '],unlC:['Nouveau terrain débloqué : ','New court unlocked: ','Nueva pista desbloqueada: '],
 winC:['Tu bats ','You beat ','¡Ganas a '],loseC:[' gagne',' wins',' gana'],champ:["Tu as battu tout le monde. Bravo, champion !","You beat everyone. Congratulations, champion!","Has ganado a todos. ¡Enhorabuena, campeón!"],cpu:['Ordi','CPU','CPU']};
 const T=k=>L(TX[k]);
+const KIT=LANG==='en'?'KITCHEN':LANG==='es'?'COCINA':'CUISINE';
 const CAREER=[
  {n:'Martine',d:['Club du quartier','Neighborhood club','Club del barrio'],c:'#14b8a6',spd:3.2,err:.95,miss:.15,pace:.76,react:.44,home:10.6,lv:0},
  {n:'Hugo',d:['Débutant motivé','Keen beginner','Principiante motivado'],c:'#8b5cf6',spd:3.6,err:.8,miss:.12,pace:.84,react:.36,home:10.4,lv:0},
@@ -287,7 +292,9 @@ function resize(){
   const r=cv.parentElement.getBoundingClientRect(), d=window.devicePixelRatio||1;
   cw=r.width; ch=r.height; cv.width=Math.round(cw*d); cv.height=Math.round(ch*d);
   ctx.setTransform(d,0,0,d,0,0);
-  const land=cw>ch*1.3; sc=Math.min(cw/9.2, ch/(land?16.2:17.4)); ox=(cw-W_C*sc)/2; oy=(ch-L_C*sc)/2+sc*(land?1.0:0.35);
+  const land=cw>ch*1.3; PV=land;
+  if(land){ const top=Math.min(96,ch*0.24), bot=ch-6, k0=K(-2.3), k1=K(15.6); PB=(bot-top)/(k0-k1); PH=top-PB*k1; sc=Math.min((cw-300)/(W_C+3.2), PB*PA*1.9); PCX=cw/2; ox=PCX-W_C/2*sc; oy=0; }
+  else { sc=Math.min(cw/9.2, ch/17.4); ox=(cw-W_C*sc)/2; oy=(ch-L_C*sc)/2+sc*0.35; }
 }
 const ro=new ResizeObserver(resize); ro.observe(cv.parentElement);
 
@@ -513,11 +520,12 @@ function step(dt){
 /* ---------- dessin ---------- */
 function rr(x,y,w,h,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h); ctx.fill(); }
 function circ(x,y,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
-function ln(x1,y1,x2,y2){ ctx.beginPath(); ctx.moveTo(SX(x1),SY(y1)); ctx.lineTo(SX(x2),SY(y2)); ctx.stroke(); }
+function ln(x1,y1,x2,y2){ ctx.beginPath(); ctx.moveTo(SX(x1,y1),SY(y1)); ctx.lineTo(SX(x2,y2),SY(y2)); ctx.stroke(); }
+function quad(x0,y0,x1,y1){ ctx.beginPath(); ctx.moveTo(SX(x0,y0),SY(y0)); ctx.lineTo(SX(x1,y0),SY(y0)); ctx.lineTo(SX(x1,y1),SY(y1)); ctx.lineTo(SX(x0,y1),SY(y1)); ctx.closePath(); }
 function shadow(x,y,rx,a){ ctx.fillStyle='rgba(8,20,45,'+a+')'; ctx.beginPath(); ctx.ellipse(x,y,rx,rx*0.45,0,0,Math.PI*2); ctx.fill(); }
 
 function drawP(i){
-  const p=P[i], X=SX(p.x), Y=SY(p.y), u=sc, b=S.ball;
+  const p=P[i], X=SX(p.x,p.y), Y=SY(p.y), u=U(p.y), b=S.ball;
   const shirt=i?(OPP.c||'#e11d48'):'#F97316', shorts=i?'#7f1d3a':'#1E3A5F', skin=i?'#c98b5e':'#f1c7a0';
   const dir=(b.x-p.x)>=0?1:-1;
   ctx.fillStyle=skin; ctx.fillRect(X-0.15*u,Y-0.42*u,0.1*u,0.42*u); ctx.fillRect(X+0.05*u,Y-0.42*u,0.1*u,0.42*u);
@@ -538,7 +546,7 @@ function drawP(i){
 }
 
 function drawNet(){
-  const y0=SY(NET), top=y0-NET_H*sc*0.9, x0=SX(-0.3), x1=SX(W_C+0.3);
+  const y0=SY(NET), top=y0-NET_H*U(NET)*0.9, x0=SX(-0.3,NET), x1=SX(W_C+0.3,NET);
   ctx.fillStyle='rgba(10,20,35,.42)'; ctx.fillRect(x0,top,x1-x0,y0-top);
   ctx.strokeStyle='rgba(255,255,255,.22)'; ctx.lineWidth=1;
   for(let x=x0;x<x1;x+=6){ ctx.beginPath(); ctx.moveTo(x,top); ctx.lineTo(x,y0); ctx.stroke(); }
@@ -548,7 +556,7 @@ function drawNet(){
 }
 
 function drawBall(){
-  const b=S.ball, r=Math.max(4.5,0.075*sc*1.45), X=SX(b.x), Y=SY(b.y)-b.z*sc*0.9;
+  const b=S.ball, r=Math.max(4.5,0.075*U(b.y)*1.45), X=SX(b.x,b.y), Y=SY(b.y)-b.z*U(b.y)*0.9;
   circ(X,Y,r,'#E4F04A'); ctx.strokeStyle='#9aa516'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(X,Y,r,0,Math.PI*2); ctx.stroke();
   circ(X-r*0.35,Y-r*0.2,r*0.18,'#9aa516'); circ(X+r*0.3,Y+r*0.25,r*0.18,'#9aa516'); circ(X+r*0.25,Y-r*0.4,r*0.15,'#9aa516');
 }
@@ -562,25 +570,26 @@ function draw(){
   const ct=CT(); ctx.fillStyle=ct.bg; ctx.fillRect(0,0,cw,ch);
   ctx.fillStyle='rgba(255,255,255,.04)';
   for(let x=-ch;x<cw;x+=46){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+18,0); ctx.lineTo(x+18+ch,ch); ctx.lineTo(x+ch,ch); ctx.fill(); }
-  ctx.fillStyle=ct.c; ctx.fillRect(SX(0),SY(L_C),W_C*sc,L_C*sc);
-  ctx.fillStyle=ct.k; ctx.fillRect(SX(0),SY(KC),W_C*sc,(KC-KP)*sc);
-  ctx.fillStyle='rgba(255,255,255,.2)'; ctx.font='800 '+Math.round(sc*0.5)+'px Archivo,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillText('CUISINE',SX(3.05),SY(NET-1.2)); ctx.fillText('CUISINE',SX(3.05),SY(NET+1.35));
+  if(PV){ ctx.fillStyle='rgba(0,0,0,.18)'; quad(-1.6,-2.2,W_C+1.6,L_C+2.2); ctx.fill(); }
+  ctx.fillStyle=ct.c; quad(0,0,W_C,L_C); ctx.fill();
+  ctx.fillStyle=ct.k; quad(0,KP,W_C,KC); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.2)'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font='800 '+Math.round(U(NET-1.2)*0.5)+'px Archivo,sans-serif'; ctx.fillText(KIT,SX(3.05,NET-1.2),SY(NET-1.2)); ctx.font='800 '+Math.round(U(NET+1.35)*0.5)+'px Archivo,sans-serif'; ctx.fillText(KIT,SX(3.05,NET+1.35),SY(NET+1.35));
   ctx.strokeStyle='#fff'; ctx.lineWidth=Math.max(2,0.05*sc);
-  ctx.strokeRect(SX(0),SY(L_C),W_C*sc,L_C*sc);
+  quad(0,0,W_C,L_C); ctx.stroke();
   ln(0,KP,W_C,KP); ln(0,KC,W_C,KC); ln(3.05,0,3.05,KP); ln(3.05,KC,3.05,L_C);
   const b=S.ball, play=S.mode==='play'||S.mode==='pause';
   if(play&&S.phase==='rally'&&S.last===1&&S.bounces===0&&S.land&&S.diff<2){
     ctx.strokeStyle='rgba(249,115,22,.9)'; ctx.lineWidth=2; ctx.setLineDash([4,4]);
-    ctx.beginPath(); ctx.ellipse(SX(S.land.x),SY(S.land.y),0.28*sc,0.14*sc,0,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.ellipse(SX(S.land.x,S.land.y),SY(S.land.y),0.28*U(S.land.y),0.14*U(S.land.y)*(PV?0.7:1),0,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
   }
   boards();
-  P.forEach(p=>shadow(SX(p.x),SY(p.y),0.32*sc,0.35));
-  shadow(SX(b.x),SY(b.y),Math.max(4,0.1*sc)/(1+b.z*0.25),0.4/(1+b.z*0.4));
+  P.forEach(p=>shadow(SX(p.x,p.y),SY(p.y),0.32*U(p.y),0.35));
+  shadow(SX(b.x,b.y),SY(b.y),Math.max(4,0.1*U(b.y))/(1+b.z*0.25),0.4/(1+b.z*0.4));
   const items=[{y:P[0].y,f:()=>drawP(0)},{y:P[1].y,f:()=>drawP(1)},{y:NET,f:drawNet},{y:b.y-0.01,f:drawBall}];
   items.sort((a,c)=>c.y-a.y).forEach(o=>o.f());
   if(play&&S.phase==='rally'&&S.last===1&&S.bounces===0&&S.ball.y<NET+3){
-    const p=P[0], X=SX(p.x), Y=SY(p.y)-1.42*sc;
+    const p=P[0], X=SX(p.x,p.y), Y=SY(p.y)-1.42*U(p.y);
     if(S.hits<3) pill(X,Y,'Laisse rebondir');
     else if(p.y>KP) pill(X,Y,'Cuisine : pas de volée');
   }
@@ -590,8 +599,20 @@ const ADT={fr:['UN CONSEIL PAR JOUR','LA LETTRE DU DIMANCHE'],en:['A TIP EVERY D
 const ADS=[['PICKLEBALLDUJOUR.FR','#0e3a78','#d6f03f'],[ADT[0],'#d6f03f','#0e3a78'],[ADT[1],'#F97316','#ffffff'],['PICKLEBALLDUJOUR.FR','#ffffff','#0e3a78']];
 let adT=0;
 function boards(){
-  const land=cw>ch*1.3, gap=land?1.9:0.95, bw=Math.max(14,0.5*sc);
   const ad=ADS[Math.floor(adT/7)%ADS.length];
+  if(PV){
+    // panneau du fond, face caméra, et panneaux latéraux en perspective
+    const yb=L_C+2.2, xb0=SX(-1.6,yb), xb1=SX(W_C+1.6,yb), hb=Math.max(16,0.85*U(yb)), y1=SY(yb);
+    rr(xb0,y1-hb,xb1-xb0,hb,4,ad[1]); ctx.save(); ctx.beginPath(); ctx.rect(xb0,y1-hb,xb1-xb0,hb); ctx.clip();
+    ctx.fillStyle=ad[2]; ctx.font='800 '+Math.round(hb*0.62)+'px Archivo,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    const w=xb1-xb0, off=((adT*40)%w); ctx.fillText(ad[0],xb0+off,y1-hb/2); ctx.fillText(ad[0],xb0+off-w,y1-hb/2); ctx.restore();
+    [[-1.6,-1.25],[W_C+1.25,W_C+1.6]].forEach(([a,c])=>{
+      ctx.fillStyle=ad[1]; ctx.beginPath(); ctx.moveTo(SX(a,-1.5),SY(-1.5)); ctx.lineTo(SX(c,-1.5),SY(-1.5)); ctx.lineTo(SX(c,yb),SY(yb)); ctx.lineTo(SX(a,yb),SY(yb)); ctx.closePath(); ctx.fill();
+      ctx.fillStyle=ad[2]; for(let y=-1;y<yb;y+=1.6){ ctx.beginPath(); ctx.moveTo(SX(a,y),SY(y)); ctx.lineTo(SX(c,y),SY(y)); ctx.lineTo(SX(c,y+0.5),SY(y+0.5)); ctx.lineTo(SX(a,y+0.5),SY(y+0.5)); ctx.closePath(); ctx.fill(); }
+    });
+    return;
+  }
+  const gap=0.95, bw=Math.max(14,0.5*sc);
   [[SX(-gap)-bw,1],[SX(W_C+gap),-1]].forEach(([x,rot])=>{
     const y0=SY(L_C)+sc*0.4, h=L_C*sc-sc*0.8;
     rr(x-2,y0+3,bw+4,h,4,'rgba(0,0,0,.25)'); rr(x,y0,bw,h,4,ad[1]);
@@ -783,7 +804,8 @@ $('bServe').addEventListener('pointerdown',e=>{e.preventDefault(); if(S.mode==='
 
 function setT(e){
   const r=cv.getBoundingClientRect(), off=e.pointerType==='mouse'?0:56;
-  touchT={x:(e.clientX-r.left-ox)/sc, y:L_C-(e.clientY-r.top-off-oy)/sc};
+  if(PV){ const k=Math.max(0.3,(e.clientY-r.top-off-PH)/PB); const y=(1/k-1)/PA; touchT={x:(e.clientX-r.left-PCX)/(sc*k)+W_C/2,y}; }
+  else touchT={x:(e.clientX-r.left-ox)/sc, y:L_C-(e.clientY-r.top-off-oy)/sc};
 }
 cv.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; down=true; try{cv.setPointerCapture(e.pointerId);}catch(_){} setT(e); });
 cv.addEventListener('pointermove',e=>{ if(down) setT(e); });
