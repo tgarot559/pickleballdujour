@@ -251,6 +251,10 @@ footer button{opacity:.95}
 .fmt3 button:active{background:var(--ball);color:#0a1d40}
 @media (orientation:landscape) and (max-height:600px){.fmt3{grid-template-columns:repeat(3,minmax(0,1fr))}.vsP .duo .vsA{width:56px;height:56px}}
 @media (orientation:landscape) and (max-height:380px){#joy,#joy2{width:112px;height:112px}}
+.mec{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;margin:2px 0 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;text-align:left;font:inherit}
+.mec .av{flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;border:2px solid #fff}.mec .av svg{display:block;width:100%;height:100%}
+.mec b{display:block;font:800 19px/1.1 Archivo,sans-serif}.mec small{display:block;font:600 12px Inter,sans-serif;opacity:.75;margin-top:2px}
+#joy2.pow{box-shadow:0 0 0 4px #F97316,0 0 26px #F97316}#joy2.pow #knob2{border-color:#ff3b1f}
 </style>
 </head>
 <body>
@@ -385,7 +389,7 @@ hl:['Stick gauche','Left stick','Stick izquierdo'],hlS:['Déplacer','Move','Move
 hr:['Stick droit','Right stick','Stick derecho'],hrS:['Frapper','Hit','Golpear'],
 h1:["Vers l'avant : lob","Forward: lob","Hacia delante: lob"],h2:['Vers toi : amortie','Back: dink','Hacia ti: dink'],h3:['À gauche ou à droite : viser','Left or right: aim','Izquierda o derecha: apuntar'],h4:['Au centre : drive','Centre: drive','Al centro: drive'],h5:['Touche-le pour servir','Touch it to serve','Tócalo para sacar'],
 hN:["Tiens le stick droit dans la direction voulue avant que la balle arrive : la frappe part toute seule quand elle est à portée.","Hold the right stick in the direction you want before the ball arrives: your player swings automatically when it is in reach.","Mantén el stick derecho en la dirección que quieras antes de que llegue la bola: tu jugador golpea solo cuando está a su alcance."],
-you:['Toi','You','Tú'],disp:['Affichage','Display','Pantalla'],vert:['Vertical','Portrait','Vertical'],land:['Paysage','Landscape','Horizontal'],rotHint:["Tourne ton téléphone à l'horizontale. Si l'écran ne tourne pas, désactive le verrouillage de la rotation (centre de contrôle).","Turn your phone sideways. If the screen doesn't rotate, turn off rotation lock in Control Center.",'Gira el teléfono. Si la pantalla no gira, desactiva el bloqueo de rotación en el centro de control.'],fmt:['Simple ou double ?','Singles or doubles?','¿Individual o dobles?'],fS:['Simple','Singles','Individual'],fD:['Double','Doubles','Dobles'],fM:['Double mixte','Mixed doubles','Dobles mixtos'],fSd:['Toi contre un adversaire','One against one','Uno contra uno'],fDd:['Toi et un partenaire contre deux adversaires','You and a partner against two','Tú y un compañero contra dos'],fMd:['Une femme et un homme dans chaque équipe','A woman and a man on each team','Una mujer y un hombre en cada equipo'],srv2:['Au tour du 2e serveur','Second server','Segundo sacador'],avT:['Ton avatar','Your avatar','Tu avatar'],nick:['Ton pseudo','Your nickname','Tu apodo'],nickPh:['Ex. : Thierry17','e.g. Smash_Pro','Ej.: Smash_Pro'],nickOk:['Enregistrer','Save','Guardar'],nickSaved:['Pseudo enregistré !','Nickname saved!','¡Apodo guardado!'],homeP:["Choisis ton adversaire et joue une partie en 11 points, avec 2 points d'écart.",'Pick your opponent and play a game to 11, win by 2.','Elige tu rival y juega un partido a 11 puntos, con 2 de diferencia.'],opp:['Choisis ton adversaire','Pick your opponent','Elige tu rival'],mikeD:['Tu choisis son niveau','You pick the level','Eliges su nivel'],lvT0:['Débutant','Beginner','Principiante'],lvT1:['Initié','Intermediate','Iniciado'],lvT2:['Confirmé','Advanced','Avanzado'],lvT3:['Expert','Expert','Experto'],back:['Retour','Back','Volver'],ok:['Valider','Confirm','Confirmar'],spdR:['Rapide','Fast','Rápida'],spdSd:['Pour découvrir en douceur','To learn gently','Para empezar con calma'],spdNd:['Le rythme du club','Club pace','El ritmo del club'],spdRd:['Pour les réflexes','For quick reflexes','Para buenos reflejos'],vsW:['Adversaire : ','Opponent: ','Rival: '],spd:['Vitesse du jeu','Game speed','Velocidad del juego'],spdS:['Lente','Slow','Lenta'],spdN:['Normale','Normal','Normal'],srvBtn:['Servir','Serve','Sacar'],srvKey:['ou barre Espace','or Space bar','o barra espaciadora'],callYou:['Tu annonces le score','You call the score','Cantas el marcador'],callOpp:[' annonce le score',' calls the score',' canta el marcador'],lost:['Balle perdue','Dead ball','Bola muerta'],goW:['JOUEZ !','PLAY!','¡A JUGAR!'],smash:['SMASH !','SMASH!','¡SMASH!'],ace:['ACE !','ACE!','¡ACE!'],rally:['ÉCHANGE','RALLY','PELOTEO'],strk:['SÉRIE','STREAK','RACHA'],mp:['BALLE DE MATCH','MATCH POINT','PUNTO DE PARTIDO'],srvK:['Espace pour servir','Space to serve','Espacio para sacar'],keys:['<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> bouger · <kbd>Espace</kbd> servir · <kbd>J</kbd> amortie · <kbd>K</kbd> lob','<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> move · <kbd>Space</kbd> serve · <kbd>J</kbd> dink · <kbd>K</kbd> lob','<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> moverse · <kbd>Espacio</kbd> sacar · <kbd>J</kbd> dink · <kbd>K</kbd> lob'],kbM:['Flèches (ou ZQSD)','Arrow keys (or WASD)','Flechas (o WASD)'],kbMp:['Déplace ton joueur avec les flèches du clavier.','Move your player with the arrow keys.','Mueve a tu jugador con las flechas del teclado.'],kbH:['Touches de frappe','Shot keys','Teclas de golpe'],kb1:['Espace : servir','Space: serve','Espacio: sacar'],kb2:['J : amortie au prochain coup','J: dink on the next shot','J: dink en el próximo golpe'],kb3:['K : lob au prochain coup','K: lob on the next shot','K: lob en el próximo golpe'],kb4:['Garde ← ou → au moment de frapper pour viser','Hold ← or → as you hit to aim','Mantén ← o → al golpear para apuntar'],kbN:['La frappe part toute seule quand la balle est à portée : concentre-toi sur ton placement.','Your player swings automatically when the ball is in reach: focus on your positioning.','Tu jugador golpea solo cuando la bola está a su alcance: céntrate en tu colocación.'],hNo:['Ne plus afficher avant chaque partie',"Don't show before every match",'No mostrar antes de cada partido'],hGo:["C'est parti !","Let's play!","¡Vamos!"]};
+you:['Toi','You','Tú'],prof:['Ton joueur','Your player','Tu jugador'],nickCh:['Choisis ton pseudo','Choose your nickname','Elige tu apodo'],meEdit:['Pseudo et avatar · modifier','Nickname and avatar · edit','Apodo y avatar · cambiar'],pow:['FRAPPE !','POWER!','¡FUERTE!'],h6:['À fond sur le côté : frappe forte','All the way to the side: power shot','A tope hacia un lado: golpe fuerte'],kb5:['L (ou Maj) : frappe forte','L (or Shift): power shot','L (o Mayús): golpe fuerte'],disp:['Affichage','Display','Pantalla'],vert:['Vertical','Portrait','Vertical'],land:['Paysage','Landscape','Horizontal'],rotHint:["Tourne ton téléphone à l'horizontale. Si l'écran ne tourne pas, désactive le verrouillage de la rotation (centre de contrôle).","Turn your phone sideways. If the screen doesn't rotate, turn off rotation lock in Control Center.",'Gira el teléfono. Si la pantalla no gira, desactiva el bloqueo de rotación en el centro de control.'],fmt:['Simple ou double ?','Singles or doubles?','¿Individual o dobles?'],fS:['Simple','Singles','Individual'],fD:['Double','Doubles','Dobles'],fM:['Double mixte','Mixed doubles','Dobles mixtos'],fSd:['Toi contre un adversaire','One against one','Uno contra uno'],fDd:['Toi et un partenaire contre deux adversaires','You and a partner against two','Tú y un compañero contra dos'],fMd:['Une femme et un homme dans chaque équipe','A woman and a man on each team','Una mujer y un hombre en cada equipo'],srv2:['Au tour du 2e serveur','Second server','Segundo sacador'],avT:['Ton avatar','Your avatar','Tu avatar'],nick:['Ton pseudo','Your nickname','Tu apodo'],nickPh:['Ex. : Thierry17','e.g. Smash_Pro','Ej.: Smash_Pro'],nickOk:['Enregistrer','Save','Guardar'],nickSaved:['Pseudo enregistré !','Nickname saved!','¡Apodo guardado!'],homeP:["Choisis ton adversaire et joue une partie en 11 points, avec 2 points d'écart.",'Pick your opponent and play a game to 11, win by 2.','Elige tu rival y juega un partido a 11 puntos, con 2 de diferencia.'],opp:['Choisis ton adversaire','Pick your opponent','Elige tu rival'],mikeD:['Tu choisis son niveau','You pick the level','Eliges su nivel'],lvT0:['Débutant','Beginner','Principiante'],lvT1:['Initié','Intermediate','Iniciado'],lvT2:['Confirmé','Advanced','Avanzado'],lvT3:['Expert','Expert','Experto'],back:['Retour','Back','Volver'],ok:['Valider','Confirm','Confirmar'],spdR:['Rapide','Fast','Rápida'],spdSd:['Pour découvrir en douceur','To learn gently','Para empezar con calma'],spdNd:['Le rythme du club','Club pace','El ritmo del club'],spdRd:['Pour les réflexes','For quick reflexes','Para buenos reflejos'],vsW:['Adversaire : ','Opponent: ','Rival: '],spd:['Vitesse du jeu','Game speed','Velocidad del juego'],spdS:['Lente','Slow','Lenta'],spdN:['Normale','Normal','Normal'],srvBtn:['Servir','Serve','Sacar'],srvKey:['ou barre Espace','or Space bar','o barra espaciadora'],callYou:['Tu annonces le score','You call the score','Cantas el marcador'],callOpp:[' annonce le score',' calls the score',' canta el marcador'],lost:['Balle perdue','Dead ball','Bola muerta'],goW:['JOUEZ !','PLAY!','¡A JUGAR!'],smash:['SMASH !','SMASH!','¡SMASH!'],ace:['ACE !','ACE!','¡ACE!'],rally:['ÉCHANGE','RALLY','PELOTEO'],strk:['SÉRIE','STREAK','RACHA'],mp:['BALLE DE MATCH','MATCH POINT','PUNTO DE PARTIDO'],srvK:['Espace pour servir','Space to serve','Espacio para sacar'],keys:['<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> bouger · <kbd>Espace</kbd> servir · <kbd>J</kbd> amortie · <kbd>K</kbd> lob','<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> move · <kbd>Space</kbd> serve · <kbd>J</kbd> dink · <kbd>K</kbd> lob','<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> moverse · <kbd>Espacio</kbd> sacar · <kbd>J</kbd> dink · <kbd>K</kbd> lob'],kbM:['Flèches (ou ZQSD)','Arrow keys (or WASD)','Flechas (o WASD)'],kbMp:['Déplace ton joueur avec les flèches du clavier.','Move your player with the arrow keys.','Mueve a tu jugador con las flechas del teclado.'],kbH:['Touches de frappe','Shot keys','Teclas de golpe'],kb1:['Espace : servir','Space: serve','Espacio: sacar'],kb2:['J : amortie au prochain coup','J: dink on the next shot','J: dink en el próximo golpe'],kb3:['K : lob au prochain coup','K: lob on the next shot','K: lob en el próximo golpe'],kb4:['Garde ← ou → au moment de frapper pour viser','Hold ← or → as you hit to aim','Mantén ← o → al golpear para apuntar'],kbN:['La frappe part toute seule quand la balle est à portée : concentre-toi sur ton placement.','Your player swings automatically when the ball is in reach: focus on your positioning.','Tu jugador golpea solo cuando la bola está a su alcance: céntrate en tu colocación.'],hNo:['Ne plus afficher avant chaque partie',"Don't show before every match",'No mostrar antes de cada partido'],hGo:["C'est parti !","Let's play!","¡Vamos!"]};
 const T=k=>L(TX[k]);
 const KIT=LANG==='en'?'KITCHEN':LANG==='es'?'COCINA':'CUISINE';
 const MIKE_AV={g:'m',s:'#f1c7a0',h:'#3b2314',st:'cap',cap:'#e11d48'};
@@ -546,10 +550,10 @@ function launch(who,tx,ty,kind,err,pi){
     else tx=tx<3.05?-rnd(0.3,0.9):W_C+rnd(0.3,0.9);
   }
   const dx=tx-b.x, dy=ty-b.y, d=Math.hypot(dx,dy);
-  const base={serve:10,drive:13,dink:5.5,lob:7.5,smash:18}[kind]*(who?D().pace:1);
+  const base={serve:10,drive:13,dink:5.5,lob:7.5,smash:18,power:19}[kind]*(who?D().pace:1);
   let T=d/base;
   if(kind==='dink') T=cl(T,0.85,1.45); else if(kind==='lob') T=cl(T,1.6,2.1); else T=Math.max(T,0.4);
-  const clr=kind==='dink'?0.1:kind==='smash'?0.12:0.28;
+  const clr=kind==='dink'?0.1:kind==='smash'?0.12:kind==='power'?0.16:0.28;
   let vz=0, tn=0;
   for(let i=0;i<40;i++){
     vz=(0.5*G*T*T-b.z)/T; tn=T*(NET-b.y)/dy;
@@ -558,11 +562,12 @@ function launch(who,tx,ty,kind,err,pi){
   }
   if(mode==='net'){ tn=T*(NET-b.y)/dy; vz=(NET_H*0.45-b.z+0.5*G*tn*tn)/tn; }
   b.vx=dx/T; b.vy=dy/T; b.vz=vz; b.netHit=false;
-  S.last=who; S.hits++; S.bounces=0; S.since=0; S.plan=null; S.lk[who]=kind; S.smash=kind==='smash'; S.pl=[null,null];
+  S.last=who; S.hits++; S.bounces=0; S.since=0; S.plan=null; S.lk[who]=kind; S.smash=kind==='smash'||kind==='power'; S.pl=[null,null];
   P[hi].swing=0.28;
-  { const [X,Y]=bScr(); if(kind==='smash'){ sparkAt(X,Y,26,['#F97316','#ffd166','#fff'],330); shake=hi===0?8:4; freeze=hi===0?0.075:0.04; fx.flash=hi===0?0.16:0.08; if(hi===0) callout(T('smash'),'#F97316',true); } else sparkAt(X,Y,9,['#eaff7a','#ffffff'],170);
+  { const [X,Y]=bScr(); if(kind==='power'){ sparkAt(X,Y,18,['#F97316','#ffd166','#fff'],280); shake=hi===0?5:3; if(hi===0) callout(T('pow'),'#F97316'); }
+    else if(kind==='smash'){ sparkAt(X,Y,26,['#F97316','#ffd166','#fff'],330); shake=hi===0?8:4; freeze=hi===0?0.075:0.04; fx.flash=hi===0?0.16:0.08; if(hi===0) callout(T('smash'),'#F97316',true); } else sparkAt(X,Y,9,['#eaff7a','#ffffff'],170);
     if(S.hits>=6&&[6,10,15,20,30,40,50].includes(S.hits+1)) callout(T('rally')+' x'+(S.hits+1)); }
-  pock(kind==='smash'); if(hi===0) buzz(kind==='smash'?30:14);
+  pock(kind==='smash'||kind==='power'); if(hi===0) buzz(kind==='smash'?30:14);
   if(mode==='net'){ S.land=null; S.cpuLeave=false; return; }
   const tl=(b.vz+Math.sqrt(b.vz*b.vz+2*G*b.z))/G;
   S.land={x:b.x+b.vx*tl,y:b.y+b.vy*tl};
@@ -639,13 +644,14 @@ function tryHits(){
 function hitPlayer(){
   const b=S.ball, p=P[0];
   let kind=S.shot;
-  if(shotV){ kind=shotV.y<-0.45?'lob':shotV.y>0.45?'dink':'drive'; }
-  if(S.bounces===0&&b.z>1.35&&kind==='drive') kind='smash';
+  if(shotV){ kind=shotV.y<-0.45?'lob':shotV.y>0.45?'dink':'drive'; if(kind==='drive'&&Math.hypot(shotV.x,shotV.y)>0.88) kind='power'; }
+  else if(kind==='drive'&&(keys.l||keys.shift)) kind='power';
+  if(S.bounces===0&&b.z>1.35&&(kind==='drive'||kind==='power')) kind='smash';
   const off=cl((b.x-p.x)/REACH,-1,1);
   let tx=cl(3.05+off*1.7+cl(p.vx,-5,5)*0.35,0.35,5.75)+rnd(-0.2,0.2);
   if(shotV&&Math.abs(shotV.x)>0.2) tx=cl(3.05+shotV.x*2.6,0.35,5.75)+rnd(-0.2,0.2);
   else if(!shotV){ const ax=(keys.arrowleft||keys.a||keys.q?-1:0)+(keys.arrowright||keys.d?1:0); if(ax) tx=cl(3.05+ax*2.3,0.35,5.75)+rnd(-0.2,0.2); }
-  const ty={drive:rnd(11.2,12.7),dink:rnd(7.2,8.4),lob:rnd(12.2,13),smash:rnd(9.5,12)}[kind]+rnd(-0.25,0.25);
+  const ty={drive:rnd(11.2,12.7),dink:rnd(7.2,8.4),lob:rnd(12.2,13),smash:rnd(9.5,12),power:rnd(11.6,12.9)}[kind]+rnd(-0.25,0.25);
   launch(0,tx,ty,kind,false);
   S.shot='drive'; ui();
 }
@@ -676,7 +682,7 @@ function cpuTarget(pi){
   const hy=(S.server===t&&S.hits<3)?13.3:(S.dbl?Math.min(dd.home,KC+1.1):dd.home);
   const home={x:mx(lane),y:my(hy)};
   if(S.last!==1-t||(t===1&&S.cpuLeave)) return home;
-  if(S.since<dd.react) return {x:c.x,y:c.y};
+  if(S.since<dd.react*(S.lk[1-t]==='power'?1.6:1)) return {x:c.x,y:c.y};
   if(!(S.plf[t]===S.hits&&S.pl[t])){
     const s={x:mx(b.x),y:my(b.y),z:b.z,vx:M?-b.vx:b.vx,vy:M?-b.vy:b.vy,vz:b.vz}, cx=mx(c.x), cy=my(c.y);
     let bo=S.bounces, tt2=0, best=null; const must=S.hits<3, h=0.02;
@@ -980,9 +986,9 @@ function howto(fromMenu){
     const h=document.createElement('b'); h.textContent=t+' · '+s2; d.appendChild(h);
     if(txt){ const p=document.createElement('p'); p.textContent=txt; d.appendChild(p); } else { const ul=document.createElement('ul'); items.forEach(x=>{ const li=document.createElement('li'); li.textContent=x; ul.appendChild(li); }); d.appendChild(ul); }
     b.appendChild(d); };
-  if(FINE){ col('#d6f03f',T('kbM'),T('hlS'),null,T('kbMp')); col('#F97316',T('kbH'),T('hrS'),[T('kb1'),T('kb2'),T('kb3'),T('kb4')]); }
+  if(FINE){ col('#d6f03f',T('kbM'),T('hlS'),null,T('kbMp')); col('#F97316',T('kbH'),T('hrS'),[T('kb1'),T('kb2'),T('kb3'),T('kb5'),T('kb4')]); }
   else { col('#d6f03f',T('hl'),T('hlS'),null,T('hlP'));
-  col('#F97316',T('hr'),T('hrS'),[T('h1'),T('h2'),T('h3'),T('h4'),T('h5')]); }
+  col('#F97316',T('hr'),T('hrS'),[T('h1'),T('h2'),T('h3'),T('h6'),T('h4'),T('h5')]); }
   $('htN').textContent=FINE?T('kbN'):T('hN'); $('htL').textContent=T('hNo'); $('htC').checked=ls('pbj-howto',0)===1;
   $('htGo').textContent=fromMenu?T('close'):T('hGo'); $('htGo').dataset.m=fromMenu?'1':'';
   $('menu').hidden=true; $('over').hidden=true; $('howto').hidden=false; $('htGo').focus();
@@ -1054,6 +1060,9 @@ function drawMenu(){
   wz.textContent=''; wb.textContent=''; wz.hidden=home;
   const m=$('modes'); m.textContent='';
   [['quick',T('quick')],['career',T('career')]].forEach(([k,t])=>m.appendChild(btn(t,'',()=>{ S.cmode=k; S.ms=k==='career'?'car':'fmt'; S.cv=S.pcv=k==='career'?Math.min(CP,CAREER.length-1):0; drawMenu(); })));
+  let mw=$('meW'); if(!mw){ mw=document.createElement('button'); mw.type='button'; mw.id='meW'; mw.className='mec'; $('modes').before(mw); mw.addEventListener('click',()=>panel('prof')); }
+  mw.hidden=!home; mw.innerHTML='<span class="av"></span><span><b></b><small></small></span>';
+  mw.querySelector('.av').innerHTML=avSVG(MY_AVS[MYAV],'#F97316','#F97316'); mw.querySelector('b').textContent=NICK||T('nickCh'); mw.querySelector('small').textContent=T('meEdit');
   let orw=$('orW'); if(!orw){ orw=document.createElement('div'); orw.id='orW'; $('modes').after(orw); }
   orw.hidden=!home||FINE; orw.textContent='';
   if(home&&!FINE){ const la=matchMedia('(orientation:landscape)').matches; const ol=document.createElement('div'); ol.className='lbl'; ol.textContent=T('disp'); orw.appendChild(ol);
@@ -1132,12 +1141,14 @@ function speedStep(wz,wb){
 function panel(k){
   const b=$('pBody'); b.textContent='';
   const h=document.createElement('h2'), add=(tag,txt,cls)=>{ const e=document.createElement(tag); if(txt!=null) e.textContent=txt; if(cls) e.className=cls; b.appendChild(e); return e; };
-  if(k==='vest'){
-    h.textContent=T('vest'); b.appendChild(h);
+  if(k==='prof'){
+    h.textContent=T('prof'); b.appendChild(h);
     add('div',T('nick'),'lbl'); const nw=add('div',null,'nickw'); const inp=document.createElement('input'); inp.type='text'; inp.maxLength=14; inp.value=NICK; inp.placeholder=T('nickPh'); inp.autocomplete='off'; nw.appendChild(inp);
     const nb=btn(T('nickOk'),'',()=>{ NICK=inp.value.replace(/[<>&"]/g,'').trim().slice(0,14); ss('pbj-nick',NICK); nb.textContent=T('nickSaved'); document.querySelector('.sc:not(.r) small').textContent=ME(); }); nw.appendChild(nb);
     add('div',T('avT'),'lbl'); const ag=add('div',null,'avs');
-    MY_AVS.forEach((a,k)=>{ const ab=document.createElement('button'); ab.type='button'; if(k===MYAV) ab.className='on'; ab.innerHTML=avSVG(a,'#F97316','#F97316'); ab.addEventListener('click',()=>{ MYAV=k; ss('pbj-av',k); panel('vest'); }); ag.appendChild(ab); });
+    MY_AVS.forEach((a,k)=>{ const ab=document.createElement('button'); ab.type='button'; if(k===MYAV) ab.className='on'; ab.innerHTML=avSVG(a,'#F97316','#F97316'); ab.addEventListener('click',()=>{ MYAV=k; ss('pbj-av',k); panel('prof'); }); ag.appendChild(ab); });
+  } else if(k==='vest'){
+    h.textContent=T('vest'); b.appendChild(h);
     add('p',T('vIntro'));
     [['paddles',PADS,'p'],['courts',COURTS,'c']].forEach(([lab,list,key])=>{
       add('div',T(lab),'lbl'); const g=add('div',null,'its');
@@ -1214,7 +1225,7 @@ const up=()=>{ down=false; touchT=null; };
   const jUp=e=>{ if(e.pointerId!==jid) return; jid=null; org=null; joyV=null; K.style.transform=''; J.classList.remove('live'); lit(); };
   addEventListener('pointerup',jUp); addEventListener('pointercancel',jUp); }
 { const J=$('joy2'), K=$('knob2'); let jid=null, org=null, jt=0;
-  const lit2=()=>{ const v=shotV||{x:0,y:0}; $('lbT').classList.toggle('on',v.y<-0.45); $('lbB').classList.toggle('on',v.y>0.45); $('bL').classList.toggle('on',v.x<-0.2); $('bR').classList.toggle('on',v.x>0.2); };
+  const lit2=()=>{ const v=shotV||{x:0,y:0}; $('joy2').classList.toggle('pow',Math.hypot(v.x,v.y)>0.88&&Math.abs(v.y)<=0.45); $('lbT').classList.toggle('on',v.y<-0.45); $('lbB').classList.toggle('on',v.y>0.45); $('bL').classList.toggle('on',v.x<-0.2); $('bR').classList.toggle('on',v.x>0.2); };
   const setJ=e=>{ jt=performance.now(); const r=J.getBoundingClientRect(), R0=r.width/2-34; const o=org||{x:r.left+r.width/2,y:r.top+r.height/2}; let dx=e.clientX-o.x, dy=e.clientY-o.y; const d=Math.hypot(dx,dy); if(d>R0){ dx=dx/d*R0; dy=dy/d*R0; }
     K.style.transform='translate('+dx+'px,'+dy+'px)'; shotV={x:dx/R0,y:dy/R0}; lit2(); };
   const zone=e=>{ if(S.mode!=='play'||e.target.closest('button,.ov,a')) return false;
