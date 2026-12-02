@@ -159,6 +159,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <div class="card"><h3>Parties par jour</h3><div class="sbars" id="jchart"></div><div class="axis"><span id="ja0"></span><span id="ja1"></span></div><div class="leg"><span><i style="background:#1f8a4c"></i>le joueur gagne</span><span><i style="background:#e8590c"></i>Mike gagne</span><span><i style="background:var(--line)"></i>abandonnée</span></div><p class="chd muted" id="jchd">Touchez une barre pour voir le détail du jour.</p></div>
 <div class="card"><h3>Qui gagne, par niveau</h3><div class="scroll"><table><thead><tr><th>Niveau</th><th class="r">Lancées</th><th class="r">Finies</th><th class="r">Le joueur gagne</th><th class="r">Mike gagne</th><th class="r">Victoires des joueurs</th></tr></thead><tbody id="jniv"></tbody></table></div></div>
 <div class="card"><h3>Clubs du jeu</h3><p class="muted" style="margin-top:-4px">Tous les clubs créés dans le jeu depuis le début, quelle que soit la période choisie. « Rejoint » : joueurs entrés dans le club par une invitation. « Invitations » : liens d'invitation partagés par les membres.</p><div class="scroll"><table><thead><tr><th>Club</th><th>Ville</th><th>Créé le</th><th class="r">Rejoint</th><th class="r">Invitations</th><th>Dernière activité</th></tr></thead><tbody id="jclubs"></tbody></table></div></div>
+<div class="two"><div class="card"><h3>Durée des parties</h3><div id="jdur" class="muted">Pas encore de données</div></div><div class="card"><h3>Simple, double ou mixte</h3><ul class="rank" id="jfmt"></ul></div><div class="card"><h3>Où jouent-ils</h3><ul class="rank" id="jvil"></ul></div></div>
+<div class="two"><div class="card"><h3>Adversaires choisis</h3><ul class="rank" id="jopp"></ul></div><div class="card"><h3>Vitesse, affichage, mode</h3><ul class="rank" id="jopt"></ul></div><div class="card"><h3>Téléphone ou ordinateur</h3><ul class="rank" id="japp"></ul></div></div>
 <div class="two"><div class="card"><h3>Scores les plus fréquents</h3><ul class="rank" id="jsc"></ul></div><div class="card"><h3>Défis du jour réussis</h3><ul class="rank" id="jdf"></ul></div><div class="card"><h3>Boutique du jeu : « ça m'intéresse »</h3><p class="muted" style="margin-top:-4px" id="jbq"></p><ul class="rank" id="jint"></ul></div></div>
 </section>
 <section id="rech"><h2>Recherches et actions</h2><p class="muted">Villes cherchées dans « Trouver un tournoi », clics « Autour de moi », clics vers la newsletter et vers les fiches d'inscription des tournois.</p><div class="card"><ul class="rank" id="rev"></ul></div></section>
@@ -232,6 +234,26 @@ else if(e==='jeu_fin'){const p=v.split('|');T.finies+=n;const o=nv(p[2]||'?');o.
 else if(e==='jeu_defi'){T.defis+=n;J.defis.push({k:v,n})}else if(e==='jeu_boutique')T.boutique+=n;else if(e==='jeu_interet'){T.interets+=n;J.interets.push({k:v,n})}
 else if(e==='jeu_club'){const p=v.split('|'),c=CL[p[1]]||(CL[p[1]]={k:p[1],ville:'',cree:null,creations:0,rejoints:0,invites:0,dernier:null});if(p[0]==='cree'){T.clubs_crees+=n;c.creations+=n;c.ville=p[2]||''}if(p[0]==='rejoint'){T.clubs_rejoints+=n;c.rejoints+=n}if(p[0]==='invite'){T.clubs_invites+=n;c.invites+=n}}});
 J.niveaux=Object.values(NV);J.clubs=Object.values(CL).filter(c=>c.k);J.tot.visiteurs=(d.pages||[]).filter(r=>['/jeu/jouer/','/en/game/play/','/es/juego/jugar/'].includes(r.k)).reduce((a,r)=>a+(r.u||0),0);return J}
+function jeuDetail(d,J){
+  // avant la mise à jour du service de comptage : reconstitué depuis la liste brute des actions (partielle)
+  let D=J.detail, V=J.villes||null, A=J.appareils||null;
+  if(!D){ const cnt={},inc=(g,k)=>{ if(k) (cnt[g]=cnt[g]||{})[k]=(cnt[g][k]||0)+1; },durs=[]; let ab=0;
+    (d.events||[]).forEach(r=>{ const s=String(r.k),i=s.indexOf(' · '),e=i<0?s:s.slice(0,i),v=i<0?'':s.slice(i+3); const p=v.split('|');
+      if(e==='jeu_fin'&&p.length>=9){ for(let t=0;t<r.n;t++){ inc('format',p[3]); const du=+p[4]; if(du>20&&du<7200) durs.push(du); inc('adversaire',p[5]); inc('vitesse',p[6]); inc('affichage',p[7]); inc('mode',p[8]); } }
+      if(e==='jeu_quit') ab+=r.n; });
+    const s=[...durs].sort((x,y)=>x-y); D={n:durs.length,duree_moy:durs.length?Math.round(durs.reduce((x,y)=>x+y,0)/durs.length):null,duree_med:s.length?s[Math.floor(s.length/2)]:null,abandons:ab,cnt}; }
+  const mm=sec=>sec==null?'–':Math.floor(sec/60)+' min '+String(sec%60).padStart(2,'0')+' s';
+  $('jdur').innerHTML=D.n?`<p style="margin:0 0 6px"><b style="font-size:26px">${mm(D.duree_moy)}</b> en moyenne pour une partie finie</p><p class="muted" style="margin:0">Médiane ${mm(D.duree_med)} · ${D.n} partie${D.n>1?'s':''} mesurée${D.n>1?'s':''}${D.abandons?` · ${D.abandons} abandon${D.abandons>1?'s':''}${D.abandon_duree_moy?' après '+mm(D.abandon_duree_moy)+' en moyenne':''}`:''}</p>`:'<span class="muted">Les durées s\'affichent à partir des parties jouées depuis le 2 décembre au soir.</span>';
+  const C=(D.cnt||{}), rows=g=>Object.entries(C[g]||{}).map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n);
+  const FL={simple:'Simple',double:'Double',mixte:'Double mixte'};
+  rank('jfmt',rows('format'),k=>FL[k]||k);
+  rank('jopp',rows('adversaire'),k=>k==='mike'?'Mike':k.charAt(0).toUpperCase()+k.slice(1));
+  const OL={lente:'Vitesse lente',normale:'Vitesse normale',rapide:'Vitesse rapide',vertical:'Écran vertical',paysage:'Écran paysage',competition:'Compétition'};
+  rank('jopt',[...rows('vitesse'),...rows('affichage'),...rows('mode').map(r=>({k:r.k==='rapide'?'Match rapide':r.k,n:r.n}))],k=>OL[k]||k);
+  if(V) rank('jvil',V.map(r=>({k:r.k+(r.joueurs?` (${r.joueurs} joueur${r.joueurs>1?'s':''})`:''),n:r.n}))); else $('jvil').innerHTML='<li class="muted">S\'affiche après la mise à jour du service de comptage.</li>';
+  const AL={mobile:'Téléphone',desktop:'Ordinateur',tablet:'Tablette'};
+  if(A) rank('japp',A,k=>AL[k]||k); else $('japp').innerHTML='<li class="muted">S\'affiche après la mise à jour du service de comptage.</li>';
+}
 function jeu(d){const J=d.jeu||jeuFallback(d),T=J.tot||{},P=J.prev||null,n=x=>x||0;
 $('jwarn').hidden=!!d.jeu;if(!d.jeu)$('jwarn').textContent="Chiffres provisoires et incomplets : le service de comptage n'a pas encore été mis à jour (voir la note de mise à jour). Les parties par jour, les joueurs différents et les dates des clubs s'afficheront après.";
 $('jp').textContent=n(T.parties);$('jpd').innerHTML=P?delta(n(T.parties),n(P.parties)):'';
@@ -256,6 +278,8 @@ $('jniv').innerHTML=NV.length?NV.map(r=>`<tr><td>${esc(JN[r.k]||'Inconnu')}</td>
 // clubs
 const dt=t=>t?new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
 $('jclubs').innerHTML=(J.clubs||[]).length?J.clubs.map(c=>`<tr><td><b>${esc(c.k)}</b></td><td>${esc(c.ville||'')}</td><td>${c.creations?dt(c.cree):'<span class="muted">avant le suivi</span>'}</td><td class="r">${n(c.rejoints)}</td><td class="r">${n(c.invites)}</td><td>${dt(c.dernier)}</td></tr>`).join(''):'<tr><td colspan="6" class="muted">Aucun club créé dans le jeu pour le moment.</td></tr>';
+{ const M={}; (J.scores||[]).forEach(r=>{ const k=String(r.k).split('|').slice(0,3).join('|'); M[k]=(M[k]||0)+r.n; }); J.scores=Object.entries(M).map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n).slice(0,20); }
+jeuDetail(d,J);
 rank('jsc',J.scores||[],k=>{const p=String(k).split('|');return `${p[0]==='gagne'?'Le joueur gagne':'Mike gagne'} ${p[1]||''}${p[2]?' · '+(JN[p[2]]||p[2]):''}`});
 rank('jdf',J.defis||[]);rank('jint',J.interets||[]);$('jbq').textContent=T.boutique?`${T.boutique} ouverture${T.boutique>1?'s':''} de la boutique du jeu sur la période.`:'';}
 function draw(d){D=d;const pvd=d.prev||null;

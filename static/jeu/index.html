@@ -1036,7 +1036,7 @@ function start2(){
     S.partner=pg==='m'?MATES.tom:MATES.lisa; S.mate=mg==='m'?MATES.max:MATES.emma; S.rs=[0,1]; S.sn=2; S.sp=0; }
   document.querySelector('.sc.r small').textContent=(OPP.n?L(OPP.n):T('cpu'))+(S.dbl?' & '+S.mate.n:''); document.querySelector('.sc:not(.r) small').textContent=ME()+(S.dbl?' & '+S.partner.n:'');
   $('app').style.background=CT().bg; S.unl0=unlSet();
-  beacon('jeu_partie',['facile','normal','pro'][S.diff]);
+  beacon('jeu_partie',['facile','normal','pro'][S.diff]); S.t0=Date.now(); S.ended=false;
   $('menu').hidden=true; $('over').hidden=true; $('pause').hidden=true;
   uiS=[0,0]; setupPoint(); intro();
 }
@@ -1053,12 +1053,20 @@ function intro(){
   const tick=()=>{ if(S.mode!=='intro') return; if(i<seq.length){ n.textContent=seq[i]; n.classList.remove('pp'); void n.offsetWidth; n.classList.add('pp'); snd(i<3?520:880,i<3?0.12:0.3,0.2,'square'); if(i===3){ crowdJ=1.2; cheer(); } i++; S.timer=setTimeout(tick,i<4?480:520); } else done(); };
   S.timer=setTimeout(tick,650); v.onclick=done;
 }
+function gameInfo(){
+  const fm=S.cmode==='career'||!S.dbl?'simple':S.mix?'mixte':'double';
+  const du=S.t0?Math.round((Date.now()-S.t0)/1000):0;
+  const op=S.cmode==='career'||S.qo>=0?(Array.isArray(OPP.n)?OPP.n[0]:OPP.n||'mike'):'mike';
+  return [fm,du,String(op).toLowerCase().replace(/[^a-zà-ÿ-]/g,'').slice(0,12),SPD<1?'lente':SPD>1?'rapide':'normale',isLand()?'paysage':'vertical',S.cmode==='career'?'competition':'rapide'].join('|');
+}
+function quitBeacon(){ if(S.t0&&!S.ended&&(S.mode==='play'||S.mode==='pause'||S.mode==='intro')){ S.ended=true; beacon('jeu_quit',S.score[0]+'-'+S.score[1]+'|'+gameInfo()); } }
+addEventListener('pagehide',quitBeacon);
 function over(){
   S.mode='over'; const a=S.score[0], c=S.score[1], won=a>c;
   if(won){ const w=stats(); w[S.diff]++; try{ localStorage.setItem('pbj-wins',JSON.stringify(w)); }catch(e){} }
   $('oT').innerHTML=won?'Tu <span>gagnes</span> !':"Mike gagne";
   if(S.cmode!=='career'&&OPP.n){ const on=L(OPP.n); $('oT').innerHTML=won?T('winC')+'<span>'+on+'</span> !':on+T('loseC'); }
-  beacon('jeu_fin',(won?'gagne':'perdu')+'|'+a+'-'+c+'|'+['facile','normal','pro'][S.diff]);
+  beacon('jeu_fin',(won?'gagne':'perdu')+'|'+a+'-'+c+'|'+['facile','normal','pro'][S.diff]+'|'+gameInfo()); S.ended=true;
   dstep('win',{won:won,diff:S.diff,c:c});
   $('oS').textContent=(won?'Belle partie : ':'Score final : ')+a+' – '+c+' en niveau '+['Facile','Normal','Pro'][S.diff]+'.';
   if(S.cmode==='career'){
@@ -1349,7 +1357,7 @@ $('seg').addEventListener('click',e=>{
 $('bGo').addEventListener('click',start);
 $('bAgain').addEventListener('click',()=>{ start(); });
 $('bMenu').addEventListener('click',toMenu);
-$('bQuit').addEventListener('click',()=>{ toMenu(); S.ms='home'; drawMenu(); });
+$('bQuit').addEventListener('click',()=>{ quitBeacon(); toMenu(); S.ms='home'; drawMenu(); });
 { const bp=$('bPause'), row=document.createElement('span'); row.className='mrow'; bp.before(row); row.appendChild(bp); const bo=document.createElement('button'); bo.type='button'; bo.id='bOr'; row.appendChild(bo);
   const lab=()=>{ bo.textContent=isLand()?T('vert'):T('land'); }; lab(); addEventListener('resize',()=>setTimeout(lab,80)); S.orLab=()=>{ lab(); if(S.plab) S.plab(); };
   bo.addEventListener('click',()=>{ setOr(!isLand()); setTimeout(lab,700); });

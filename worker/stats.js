@@ -134,7 +134,20 @@ async function jeuStats(q, since, prev) {
     q(`SELECT ev_val k, COUNT(*) n FROM hits WHERE day>=? AND ev='jeu_interet' GROUP BY ev_val ORDER BY n DESC LIMIT 30`),
     q(CLUBS),
   ]);
-  return { tot, prev: old, parjour, niveaux, scores, defis, interets, clubs };
+  // détail des parties : jeu_fin = résultat|score|niveau|format|durée(s)|adversaire|vitesse|affichage|mode ; jeu_quit = score|format|durée|…
+  const [fins, quits, villes, appareils] = await Promise.all([
+    q(`SELECT ev_val v FROM hits WHERE day>=? AND ev='jeu_fin' ORDER BY ts DESC LIMIT 5000`),
+    q(`SELECT ev_val v FROM hits WHERE day>=? AND ev='jeu_quit' ORDER BY ts DESC LIMIT 5000`),
+    q(`SELECT CASE WHEN city<>'' THEN city||' '||country ELSE country END k, COUNT(*) n, COUNT(DISTINCT vid) joueurs FROM hits WHERE day>=? AND ev='jeu_partie' GROUP BY k ORDER BY n DESC LIMIT 40`),
+    q(`SELECT dev k, COUNT(*) n FROM hits WHERE day>=? AND ev='jeu_partie' GROUP BY dev ORDER BY n DESC`),
+  ]);
+  const cnt = {}, inc = (g, k) => { if (!k) return; (cnt[g] = cnt[g] || {})[k] = (cnt[g][k] || 0) + 1; }, durs = [], qdurs = [];
+  fins.forEach(r => { const p = String(r.v).split("|"); if (p.length < 9) return; inc("format", p[3]); const d = +p[4]; if (d > 20 && d < 7200) durs.push(d); inc("adversaire", p[5]); inc("vitesse", p[6]); inc("affichage", p[7]); inc("mode", p[8]); });
+  quits.forEach(r => { const p = String(r.v).split("|"); const d = +p[2]; if (d > 0 && d < 7200) qdurs.push(d); inc("abandon_format", p[1]); });
+  const med = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+  const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
+  const detail = { n: durs.length, duree_moy: avg(durs), duree_med: med(durs), abandons: quits.length, abandon_duree_moy: avg(qdurs), cnt };
+  return { tot, prev: old, parjour, niveaux, scores, defis, interets, clubs, villes, appareils, detail };
 }
 
 async function stats(url, env) {
