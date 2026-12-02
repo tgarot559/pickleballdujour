@@ -12,25 +12,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 
 QUEUE = [
     {
-        "date": "2026-12-02",
-        "fr": (
-            "zone-transition-arret",
-            "Avancé",
-            "Dans la zone de transition, arrêtez-vous avant de frapper",
-            "Entre le fond et la cuisine, la zone de transition piège ceux qui frappent en courant. Marquez un temps d'arrêt quand l'adversaire touche la balle.",
-            "<p>Quand vous montez vers la cuisine, vous traversez la zone de transition, cette partie du terrain où les balles arrivent souvent dans les pieds. L'erreur fréquente, c'est de continuer à avancer au moment où l'adversaire frappe : vous êtes déséquilibré et le coup part trop haut ou dans le filet.</p><p>Prenez l'habitude d'un petit sautillement d'arrêt, pieds écartés, au moment exact où l'adversaire touche la balle. Vous voyez ainsi où elle part, vous jouez un reset propre, puis vous reprenez votre avancée. Mieux vaut trois avancées courtes et maîtrisées qu'une seule course qui se termine par une faute.</p>",
-            "Avec un partenaire au filet qui vous renvoie des balles dans les pieds, partez du fond et montez vers la cuisine en marquant un arrêt à chacune de ses frappes. Jouez 10 montées. Comptez celles où vous atteignez la cuisine sans faute. Objectif : 7 sur 10.",
-        ),
-        "en": (
-            "transition-zone-split-step",
-            "Advanced",
-            "In the transition zone, stop before you hit",
-            "Between the baseline and the kitchen, the transition zone punishes players who hit on the run. Pause as your opponent makes contact.",
-            "<p>On your way to the kitchen, you cross the transition zone, the part of the court where balls often land at your feet. The common mistake is to keep moving forward while your opponent hits: you are off balance, and the shot goes too high or into the net.</p><p>Get used to a small split step, feet apart, at the exact moment your opponent contacts the ball. You see where it is going, you play a clean reset, then you move in again. Three short, controlled steps forward beat one long run that ends in an error.</p>",
-            "With a partner at the net feeding balls at your feet, start at the baseline and work your way to the kitchen, split-stepping on each of their hits. Do 10 runs. Count the ones where you reach the kitchen without an error. Goal: 7 out of 10.",
-        ),
-    },
-    {
         "date": "2026-12-03",
         "fr": (
             "premier-tournoi-preparer",
