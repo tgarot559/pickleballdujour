@@ -273,3 +273,6 @@ code,pre{overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
 }
 .suite{margin:28px 0 8px}.suite h2{margin-bottom:12px}.suite .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.suite .card h3{font-size:1.02rem}
 @media(max-width:640px){.tph img{height:150px}.ghero{margin:4px 0 12px}.suite .grid{grid-template-columns:1fr}.suite .card.ph .cimg{height:150px}}
+.jeu .jeuimg{display:block;width:100%;max-width:340px;height:auto;margin-inline:auto;border-radius:22px;box-shadow:0 10px 0 var(--deep)}
+.jeulink{margin:0}
+@media(max-width:760px){.jeu{grid-template-columns:minmax(0,1fr)}}

@@ -32,7 +32,7 @@ AUTHOR = {"@type": "Person", "@id": "https://thierrygarot.fr/#person", "name": "
 
 T = {
  "fr": {"name": "Pickleball du Jour", "lang": "fr", "home": "/", "tips": "conseils", "tips_t": "Conseils", "tip_of_day": "Le conseil du jour",
-        "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Raquettes", "/choisir-raquette-pickleball/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Boutiques", "/boutique-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Carte", "/carte/"), ("Actus", "/actus/"), ("Avis", "/avis/")],
+        "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Raquettes", "/choisir-raquette-pickleball/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Boutiques", "/boutique-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Carte", "/carte/"), ("Actus", "/actus/"), ("Jeu", "/jeu/"), ("Avis", "/avis/")],
         "news": "/newsletter/", "news_t": "Newsletter", "other": "EN", "faq": "Questions fréquentes", "short": "En bref", "try": "À essayer",
         "read": "Lire le conseil", "all_tips": "Tous les conseils", "guides": "Les guides de fond", "updated": "Mis à jour le",
         "by": "Par <a href=\"https://thierrygarot.fr/\" rel=\"author\">Thierry Garot</a>, joueur de pickleball", "tip_n": "Conseil n°", "home_crumb": "Accueil",
@@ -243,6 +243,54 @@ def quizlink(lang):
     if lang != "fr":
         return ""
     return '<a class="quizlink" href="/progresser/" onclick="window.pbj&&pbj(\'clic_quiz\',\'conseil\')"><b>Quel conseil pour vous ?</b> Faites votre bilan en 2 minutes : niveau, axes de progrès et les conseils à travailler en premier →</a>'
+
+
+DEFIS = [
+    {"id": "win0", "t": "win", "d": 0, "n": 1, "txt": "Gagne une partie en niveau Facile"},
+    {"id": "rally12", "t": "rally", "n": 12, "txt": "Tiens un échange de 12 coups"},
+    {"id": "dink2", "t": "dink", "n": 2, "txt": "Gagne 2 échanges sur une amortie"},
+    {"id": "win1", "t": "win", "d": 1, "n": 1, "txt": "Gagne une partie en Normal (ou en Pro)"},
+    {"id": "smash3", "t": "smash", "n": 3, "txt": "Gagne 3 échanges au smash"},
+    {"id": "streak4", "t": "streak", "n": 4, "txt": "Marque 4 points d'affilée"},
+    {"id": "lob1", "t": "lob", "n": 1, "txt": "Gagne un échange sur un lob"},
+    {"id": "rally25", "t": "rally", "n": 25, "txt": "Tiens un échange de 25 coups"},
+    {"id": "shut5", "t": "win", "d": 1, "max": 5, "n": 1, "txt": "Gagne en Normal en laissant l'ordi à 5 points maximum"},
+    {"id": "dink4", "t": "dink", "n": 4, "txt": "Gagne 4 échanges sur une amortie"},
+    {"id": "streak6", "t": "streak", "n": 6, "txt": "Marque 6 points d'affilée"},
+    {"id": "win2", "t": "win", "d": 2, "n": 1, "txt": "Bats l'ordi en niveau Pro"},
+]
+
+
+def jeu_page():
+    path = "/jeu/"
+    cr, crld = crumbs("fr", [("Jeu", None)])
+    dj = json.dumps(DEFIS, ensure_ascii=False)
+    body = f'''<div class="wrap page">{cr}<h1>Jeu de pickleball gratuit&nbsp;: le défi du jour</h1>
+<p class="lead">Un vrai match de pickleball sur votre téléphone, contre l'ordinateur, avec les règles officielles&nbsp;: service en diagonale, cuisine, règle des deux rebonds, points marqués seulement au service. Chaque jour, un nouveau défi.</p>
+<div class="two jeu"><div>
+<div class="tipcard"><span class="k">Défi du jour</span><p class="tdate" id="jd-d"></p><h2 id="jd-t">Gagne une partie en niveau Facile</h2><p id="jd-s">Le défi change à minuit. Réussi ou pas, il en revient un nouveau demain.</p>
+<p class="herocta"><a class="btn" href="/jeu/jouer/" onclick="window.pbj&&pbj('clic_jeu','page')">Jouer maintenant</a></p></div>
+<h2>Comment on joue</h2>
+<ul><li>Glissez le doigt sur le terrain pour déplacer votre joueur. La frappe part toute seule quand la balle est à portée.</li>
+<li>Prenez la balle sur votre droite ou sur votre gauche pour viser. Le coup normal est un drive&nbsp;; le bouton «&nbsp;Amortie&nbsp;» joue court dans la cuisine, «&nbsp;Lob&nbsp;» joue haut et long. Une balle haute prise de volée devient un smash.</li>
+<li>Trois niveaux d'adversaire&nbsp;: Facile, Normal et Pro. En Facile et Normal, un repère montre où la balle va rebondir.</li>
+<li>Sur ordinateur&nbsp;: flèches pour bouger, J pour l'amortie, K pour le lob, espace pour servir.</li></ul>
+</div><div><a href="/jeu/jouer/" onclick="window.pbj&&pbj('clic_jeu','image')"><img class="jeuimg" src="/img/jeu-apercu.jpg" width="390" height="760" alt="Le jeu Pickleball du Jour : terrain vu de haut, votre joueur en orange face à l'ordinateur" loading="lazy"></a></div></div>
+<h2>Ce que le jeu vous apprend</h2>
+<p>Les fautes qui coûtent des points en vrai sont les mêmes ici. Volleyer dans la cuisine est interdit, alors votre joueur attend le rebond s'il se trouve dans la zone. Le retour de service et le coup suivant doivent rebondir&nbsp;: un message «&nbsp;Laisse rebondir&nbsp;» vous le rappelle. Et seul le serveur marque&nbsp;: l'annonce du score suit le format officiel. Pour tout revoir, lisez <a href="/regles-du-pickleball/">les règles du pickleball</a> ou faites <a href="/progresser/">votre bilan de niveau</a>.</p>
+<a class="quizlink" href="/newsletter/" onclick="window.pbj&&pbj('clic_newsletter','jeu')"><b>Passez du jeu au terrain</b> Recevez chaque dimanche les conseils de la semaine et le livret d'exercices offert. Gratuit →</a>
+</div>
+<script>{{const D={dj};const L=new Date(2026,10,27);const T=new Date();T.setHours(0,0,0,0);const n=Math.round((T-L)/864e5);const x=D[((n%D.length)+D.length)%D.length];document.getElementById('jd-t').textContent=x.txt;
+let ok=false;try{{const v=JSON.parse(localStorage.getItem('pbj-defi-'+T.getFullYear()+'-'+(T.getMonth()+1)+'-'+T.getDate()));ok=v&&v.d}}catch(e){{}}
+if(ok)document.getElementById('jd-s').textContent='Bravo, défi réussi aujourd\\'hui. Revenez demain pour le suivant.';
+const dd=T.toLocaleDateString('fr-FR',{{weekday:'long',day:'numeric',month:'long'}});document.getElementById('jd-d').textContent=dd.charAt(0).toUpperCase()+dd.slice(1);}}</script>'''
+    ld = {"@context": "https://schema.org", "@type": "VideoGame", "name": "Pickleball du Jour, le jeu", "url": SITE + path, "inLanguage": "fr", "genre": "Sport", "gamePlatform": "Navigateur web", "applicationCategory": "Game", "operatingSystem": "Tous", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": AUTHOR}
+    write(path, layout("fr", path, "Jeu de pickleball gratuit en ligne : le défi du jour", "Jouez au pickleball sur mobile contre l'ordinateur, avec les vraies règles (cuisine, deux rebonds, service) et un nouveau défi chaque jour. Gratuit, sans inscription.", body, "/en/", [crld, ld]))
+    game = open(os.path.join(ROOT, "static", "jeu", "index.html"), encoding="utf-8").read().replace("/*DEFIS*/[]", dj)
+    os.makedirs(os.path.join(OUT, "jeu", "jouer"), exist_ok=True)
+    with open(os.path.join(OUT, "jeu", "jouer", "index.html"), "w", encoding="utf-8") as f:
+        f.write(game)
+    return path
 
 
 def quiz_page():
@@ -764,6 +812,7 @@ def home(lang, pages, tips, otips):
 <section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid">{guides}</div></div></section>
 <section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
 {"" if lang == "es" else f'<section class="band"><div class="wrap"><h2 style="margin-top:0">{"Les actus du pickleball" if lang == "fr" else "Pickleball news"}</h2><div class="grid actus">{news_cards(lang, sorted(NEWS, key=lambda n: n["date"], reverse=True)[:3])}</div><p><a href="{NEWS_PATH[lang]}">{"Toutes les actus" if lang == "fr" else "All the news"} →</a></p></div></section>'}
+{'<section class="band tint"><div class="wrap"><a class="quizlink jeulink" href="/jeu/" onclick="window.pbj&&pbj(\'clic_jeu\',\'accueil\')"><b>Nouveau : le jeu de pickleball, avec un défi chaque jour</b> Un vrai match contre l\'ordinateur sur votre téléphone, avec les règles officielles. Gratuit, sans inscription →</a></div></section>' if lang == "fr" else ""}
 {avis_block("accueil") if lang == "fr" else ""}
 <section class="band"><div class="wrap two"><div><h2 style="margin-top:0">{t["events"]}</h2><div class="tbl"><table><tbody>{ev}</tbody></table></div><p><a href="{cal}">{t["see_cal"]} →</a></p></div>
 <div class="price best nlph"><h2 style="margin-top:0">{t["newsband_h"]}</h2><p>{t["newsband_p"]}</p><a class="btn" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil-bas')">{t["cta"]}</a></div></div></section>
@@ -914,6 +963,7 @@ def main():
         urls.append(map_page(lang))
         if lang == "fr":
             urls.append(quiz_page())
+            urls.append(jeu_page())
             urls.append(seances_page())
             urls += seance_pages()
             urls.append(avis_page())
@@ -989,6 +1039,7 @@ def main():
     llms += ["", "## Conseils du jour", f"- [Tous les conseils]({SITE}/conseils/): un conseil pratique publié chaque matin, avec un schéma de terrain et un exercice mesurable", f"- [All tips]({SITE}/en/tips/)", f"- [Todos los consejos]({SITE}/es/consejos/)"]
     llms += ["", "## Articles"] + [f"- [{x['h1']}]({SITE}/{x['slug']}/): {x['answer']}" for x in ARTICLES]
     llms += ["", "## Progresser", f"- [Bilan de niveau en 2 minutes]({SITE}/progresser/): 8 questions sans inscription ; niveau estimé (Découverte, Initié, Confirmé, Avancé), points forts, axes de progrès, conseils et séance vidéo recommandés"]
+    llms += ["", "## Jeu", f"- [Jeu de pickleball gratuit, défi du jour]({SITE}/jeu/): match contre l'ordinateur sur mobile avec les règles officielles (cuisine, deux rebonds, score au service), trois niveaux, un défi différent chaque jour"]
     llms += ["", "## Séances vidéo (30 secondes, par niveau)"] + [f"- [{x['title']}]({SITE}/seances/{x['slug']}/): niveau {dict(avance='Avancé', confirme='Confirmé', initie='Initié', decouverte='Découverte')[x['level']]}, {x['dur']} s. {x['desc']}" for x in SESSIONS]
     llms += ["", "## Tournois", f"- [Trouver un tournoi près de chez soi]({SITE}/tournois-pickleball/#recherche): tournois homologués FFT (K25 à K1000) et tournois de clubs, recherche par ville ou position, mis à jour chaque semaine"]
     llms += ["", "## Carte", f"- [Carte du pickleball en France]({SITE}/carte/): tournois à venir, clubs et cours de pickleball sur une carte interactive"]

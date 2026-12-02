@@ -56,6 +56,9 @@
 ## Progresser
 - [Bilan de niveau en 2 minutes](https://pickleballdujour.fr/progresser/): 8 questions sans inscription ; niveau estimé (Découverte, Initié, Confirmé, Avancé), points forts, axes de progrès, conseils et séance vidéo recommandés
 
+## Jeu
+- [Jeu de pickleball gratuit, défi du jour](https://pickleballdujour.fr/jeu/): match contre l'ordinateur sur mobile avec les règles officielles (cuisine, deux rebonds, score au service), trois niveaux, un défi différent chaque jour
+
 ## Séances vidéo (30 secondes, par niveau)
 - [Le service, simple et profond](https://pickleballdujour.fr/seances/d1-service-profond/): niveau Découverte, 33 s. Le service se fait à la cuillère, sous la taille, en diagonale. La balle doit passer la cuisine : si elle touche la ligne de la cuisine, c'est faute. Visez plutôt le fond du terrain, l'adversaire restera loin du filet.
 - [La règle des deux rebonds](https://pickleballdujour.fr/seances/d2-deux-rebonds/): niveau Découverte, 30 s. Le service doit rebondir avant d'être retourné. Le retour doit rebondir lui aussi, avant d'être joué. Ensuite seulement, vous avez le droit de volleyer.
