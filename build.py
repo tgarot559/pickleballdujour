@@ -423,7 +423,7 @@ def game_page_es():
 <h2>Cómo se juega</h2>
 <ul><li>Pulgar izquierdo en el joystick para moverte, pulgar derecho en los botones de golpe, como con un mando de consola. Funciona en vertical y en horizontal.</li>
 <li>Tu jugador golpea solo cuando la bola está a su alcance. Por defecto juegas un drive; «Dink» juega corto en la cocina y «Lob» juega alto y profundo.</li>
-<li>Modo carrera: vence a 8 rivales cada vez más fuertes y desbloquea palas y pistas nuevas.</li>
+<li>Modo competición: vence a 8 rivales cada vez más fuertes y desbloquea palas y pistas nuevas.</li>
 <li>En el ordenador: flechas para moverte, J para el dink, K para el lob, espacio para sacar.</li></ul>
 </div><div><a href="/es/juego/jugar/" onclick="window.pbj&&pbj('clic_jeu','image-es')"><img class="jeuimg" src="/img/game-preview.jpg" width="390" height="760" alt="El juego de Pickleball du Jour: pista vista desde arriba, tu jugador naranja frente a la máquina" loading="lazy"></a></div></div>
 <h2>Lo que te enseña el juego</h2>
@@ -434,7 +434,7 @@ let ok=false;try{{const v=JSON.parse(localStorage.getItem('pbj-defi-'+T.getFullY
 if(ok)document.getElementById('jd-s').textContent='¡Bien hecho, reto superado hoy! Vuelve mañana para el siguiente.';
 document.getElementById('jd-d').textContent=T.toLocaleDateString('es-ES',{{weekday:'long',day:'numeric',month:'long'}});}}</script>'''
     ld = {"@context": "https://schema.org", "@type": "VideoGame", "name": "Pickleball du Jour, el juego", "url": SITE + path, "inLanguage": "es", "genre": "Deportes", "gamePlatform": "Navegador web", "applicationCategory": "Game", "operatingSystem": "Cualquiera", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": AUTHOR}
-    write(path, layout("es", path, "Juego de pickleball gratis online: el reto del día", "Juega al pickleball en el móvil contra la máquina, con las reglas reales (cocina, doble bote, puntos al saque), modo carrera y un reto nuevo cada día. Gratis y sin registro.", body, "/en/game/", [crld, ld]))
+    write(path, layout("es", path, "Juego de pickleball gratis online: el reto del día", "Juega al pickleball en el móvil contra la máquina, con las reglas reales (cocina, doble bote, puntos al saque), modo competición y un reto nuevo cada día. Gratis y sin registro.", body, "/en/game/", [crld, ld]))
     os.makedirs(os.path.join(OUT, "es", "juego", "jugar"), exist_ok=True)
     with open(os.path.join(OUT, "es", "juego", "jugar", "index.html"), "w", encoding="utf-8") as f:
         f.write(game_file("es"))
