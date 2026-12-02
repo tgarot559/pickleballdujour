@@ -1349,7 +1349,7 @@ $('seg').addEventListener('click',e=>{
 $('bGo').addEventListener('click',start);
 $('bAgain').addEventListener('click',()=>{ start(); });
 $('bMenu').addEventListener('click',toMenu);
-$('bQuit').addEventListener('click',toMenu);
+$('bQuit').addEventListener('click',()=>{ toMenu(); S.ms='home'; drawMenu(); });
 { const bp=$('bPause'), row=document.createElement('span'); row.className='mrow'; bp.before(row); row.appendChild(bp); const bo=document.createElement('button'); bo.type='button'; bo.id='bOr'; row.appendChild(bo);
   const lab=()=>{ bo.textContent=isLand()?T('vert'):T('land'); }; lab(); addEventListener('resize',()=>setTimeout(lab,80)); S.orLab=()=>{ lab(); if(S.plab) S.plab(); };
   bo.addEventListener('click',()=>{ setOr(!isLand()); setTimeout(lab,700); });

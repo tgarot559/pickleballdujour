@@ -556,7 +556,7 @@ def avis_block(where, full=False):
     """Bloc avis : liste des avis publiés + formulaire. Reste caché tant que le service des avis ne répond pas."""
     return f'''<section class="band avisband" id="avis" hidden><div class="wrap">
 <h2 style="margin-top:0">Ce qu'en disent les joueurs</h2>
-<div class="avisstat" id="avstat"></div><div class="avisgrid" id="avlist"></div>
+<div class="avisstat" id="avstat"></div><div class="avisgrid{'' if full else ' swipe'}" id="avlist"></div>{'' if full else '<p class="swhint">Glissez pour voir les autres avis →</p>'}
 <details class="avisform"{' open' if full else ''}><summary>Donner mon avis</summary>
 <form id="avf" novalidate>
 <div class="avrow"><label>Prénom <input name="nom" maxlength="40" autocomplete="given-name" required></label><label>Ville <input name="ville" maxlength="40" autocomplete="address-level2"></label></div>

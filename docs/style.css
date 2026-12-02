@@ -276,3 +276,8 @@ code,pre{overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
 .jeu .jeuimg{display:block;width:100%;max-width:340px;height:auto;margin-inline:auto;border-radius:22px;box-shadow:0 10px 0 var(--deep)}
 .jeulink{margin:0}
 @media(max-width:760px){.jeu{grid-template-columns:minmax(0,1fr)}}
+
+.swhint{display:none}
+@media (max-width:700px){.avisgrid.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:2px 16px 10px;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.avisgrid.swipe::-webkit-scrollbar{display:none}
+.avisgrid.swipe .avis{flex:0 0 86%;scroll-snap-align:start}.avisgrid.swipe .avis blockquote{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.swhint{display:block;margin:2px 0 10px;font-size:14px;color:var(--soft);text-align:right}}
