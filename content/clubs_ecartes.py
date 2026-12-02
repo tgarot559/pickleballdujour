@@ -142,7 +142,6 @@ ECARTES = [
     ('94', 'A.a.s. Fresnes', 'publié sous « AAS Fresnes (tennis) »'),
     ('94', 'Passing Club Maisons Alfort', 'le club indique ne pas proposer le pickleball'),
     ('94', 'Red Star Club de Champigny', 'publié sous « Red Star Club Champigny (section tennis) »'),
-    ('94', 'TC Bry', 'publié sous « Tennis Club de Bry (TCB) »'),
     ('94', 'TC Cheminots et Villeneuvois', 'publié sous « Tennis Club des Cheminots et Villeneuvois »'),
     ('94', 'TC Nogent', 'publié sous « Tennis Club de Nogent »'),
     ('94', 'Vga Saint-Maur Omnisports', 'publié sous « VGA Saint-Maur (tennis) »'),
@@ -188,4 +187,5 @@ ECARTES = [
     ('13', 'Trets Tennis Club', 'aucune page propre au club ouverte ne le prouve'),
     ('13', 'Set Club', 'publié sous « Setclub »'),
     ('13', 'Tennis Club Gignacais', 'publié sous « Tennis Club (Gignac-la-Nerthe) »'),
+    ('94', 'TC Bry', 'le club indique ne pas proposer le pickleball'),
 ]

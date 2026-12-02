@@ -29,7 +29,6 @@ CONTACTS = [
     ('94', 'Chennevieres Tennis Club', '2026-12-02', 'envoyé'),
     ('94', 'CT du Plessis Trevise', '2026-12-02', 'envoyé'),
     ('94', 'Red Star Club de Champigny', '2026-12-02', 'envoyé'),
-    ('94', 'TC Bry', '2026-12-02', 'envoyé'),
     ('94', 'Passing Club Maisons Alfort', '2026-12-02', 'répondu'),
     ('13', 'Country Club Aixois', '2026-12-02', 'envoyé'),
     ('13', 'Gallia Tennis Club', '2026-12-02', 'envoyé'),
@@ -40,4 +39,5 @@ CONTACTS = [
     ('94', 'TC Cheminots et Villeneuvois', '2026-12-02', 'envoyé'),
     ('94', 'TC Nogent', '2026-12-02', 'envoyé'),
     ('94', 'Vga Saint-Maur Omnisports', '2026-12-02', 'envoyé'),
+    ('94', 'TC Bry', '2026-12-02', 'répondu'),
 ]
