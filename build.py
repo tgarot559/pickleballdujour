@@ -270,6 +270,7 @@ DEFIS_EN = {
 
 GAME_EN = [
     ('<html lang="fr">', '<html lang="en">'),
+    ("const LANG='fr';", "const LANG='en';"),
     ('<title>Le jeu · Pickleball du Jour</title>', '<title>The game · Pickleball du Jour</title>'),
     ("Jeu de pickleball gratuit sur mobile : toi contre l'ordi, avec les vraies règles et un défi chaque jour.", "Free pickleball game for your phone: you against the computer, with the real rules and a new challenge every day."),
     ('https://pickleballdujour.fr/jeu/"', 'https://pickleballdujour.fr/en/game/"'),
