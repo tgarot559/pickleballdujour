@@ -29,7 +29,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
 #call{font:600 13px Inter,sans-serif;opacity:.8;white-space:nowrap}
 #bPause{min-height:30px;padding:2px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 13px Inter,sans-serif}
 #stage{position:relative;flex:1}
-#joy{transition:transform .12s ease-out,opacity .12s}#joy.live{transition:none;opacity:.8}
+#joy{transition:transform .12s ease-out,opacity .12s}#joy.live{transition:none}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block}
 #toast{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);background:rgba(10,37,80,.94);border:2px solid var(--ball);padding:10px 18px;border-radius:14px;text-align:center;max-width:88%;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
@@ -810,8 +810,8 @@ function setT(e){
 cv.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; down=true; try{cv.setPointerCapture(e.pointerId);}catch(_){} setT(e); });
 cv.addEventListener('pointermove',e=>{ if(down) setT(e); });
 const up=()=>{ down=false; touchT=null; };
-{ const J=$('joy'), K=$('knob'); let jid=null;
-  const setJ=e=>{ const r=J.getBoundingClientRect(), R0=r.width/2-34; let dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2); const d=Math.hypot(dx,dy); if(d>R0){ dx=dx/d*R0; dy=dy/d*R0; }
+{ const J=$('joy'), K=$('knob'); let jid=null, org=null;
+  const setJ=e=>{ const r=J.getBoundingClientRect(), R0=r.width/2-34; const o=org||{x:r.left+r.width/2,y:r.top+r.height/2}; let dx=e.clientX-o.x, dy=e.clientY-o.y; const d=Math.hypot(dx,dy); if(d>R0){ dx=dx/d*R0; dy=dy/d*R0; }
     K.style.transform='translate('+dx+'px,'+dy+'px)'; joyV={x:dx/R0,y:dy/R0}; lit(); };
   const lit=()=>{ const v=joyV||{x:0,y:0}; $('aU').classList.toggle('on',v.y<-0.35); $('aD').classList.toggle('on',v.y>0.35); $('aL').classList.toggle('on',v.x<-0.35); $('aR').classList.toggle('on',v.x>0.35); };
   const zone=e=>{ if(e.pointerType==='mouse'&&e.target!==J&&!J.contains(e.target)) return false;
@@ -822,11 +822,11 @@ const up=()=>{ down=false; touchT=null; };
   addEventListener('pointerdown',e=>{
     if(jid!==null||!zone(e)) return;
     e.preventDefault(); jid=e.pointerId;
-    if(!J.contains(e.target)){ J.style.transform=''; const r=J.getBoundingClientRect(); J.classList.add('live'); J.style.transform='translate('+(e.clientX-(r.left+r.width/2))+'px,'+(e.clientY-(r.top+r.height/2))+'px)'; }
+    org=J.contains(e.target)?null:{x:e.clientX,y:e.clientY}; J.classList.add('live');
     setJ(e);
   },{passive:false});
   addEventListener('pointermove',e=>{ if(e.pointerId===jid){ e.preventDefault(); setJ(e); } },{passive:false});
-  const jUp=e=>{ if(e.pointerId!==jid) return; jid=null; joyV=null; K.style.transform=''; J.classList.remove('live'); J.style.transform=''; lit(); };
+  const jUp=e=>{ if(e.pointerId!==jid) return; jid=null; org=null; joyV=null; K.style.transform=''; J.classList.remove('live'); lit(); };
   addEventListener('pointerup',jUp); addEventListener('pointercancel',jUp); }
 cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
 
