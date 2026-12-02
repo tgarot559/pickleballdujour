@@ -113,7 +113,7 @@ ECARTES = [
     ('44', 'Tennis Padel Club Coueronnais', 'publié sous « Tennis Padel Club Couëronnais »'),
     ('69', 'Lou Tennis Parc', 'publié sous « LOU Tennis Parc »'),
     ('69', 'Tennis Club Municipal 5EME', 'publié sous « Tennis Club Municipal du 5ème »'),
-    ('33', 'Arcachon TC', "publié sous « Tennis Club d'Arcachon »"),
+    ('33', 'Arcachon TC', "publié sous « Tennis Padel Arcachon »"),
     ('33', 'Blanquefort ES', 'publié sous « ESB Tennis (Blanquefort) »'),
     ('33', 'Bruges ES', 'publié sous « ESB Tennis (Bruges) »'),
     ('33', 'Cenon US', 'publié sous « US Cenon Tennis »'),
