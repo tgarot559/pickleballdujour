@@ -109,6 +109,34 @@ async function hit(req, env, raw) {
   ).run();
 }
 
+// Le jeu (/jeu/jouer/, /en/game/play/, /es/juego/jugar/) : parties, victoires contre l'ordinateur, défis, clubs du jeu.
+// jeu_partie = niveau ; jeu_fin = gagne|perdu + '|' + score + '|' + niveau ; jeu_club = cree|nom|ville, rejoint|nom, invite|nom
+async function jeuStats(q, since, prev) {
+  const JP = "path IN ('/jeu/jouer/','/en/game/play/','/es/juego/jugar/')";
+  const NIV = "CASE WHEN ev_val LIKE '%facile' THEN 'facile' WHEN ev_val LIKE '%normal' THEN 'normal' WHEN ev_val LIKE '%pro' THEN 'pro' ELSE '?' END";
+  const TOT = `SELECT SUM(ev='jeu_partie') parties, COUNT(DISTINCT CASE WHEN ev='jeu_partie' THEN vid||day END) joueurs,
+      SUM(ev='jeu_fin') finies, SUM(ev='jeu_fin' AND ev_val LIKE 'gagne|%') gagnees, SUM(ev='jeu_fin' AND ev_val LIKE 'perdu|%') perdues,
+      COUNT(DISTINCT CASE WHEN ev='' AND ${JP} THEN vid||day END) visiteurs, SUM(ev='jeu_defi') defis, SUM(ev='jeu_boutique') boutique, SUM(ev='jeu_interet') interets,
+      SUM(ev='jeu_club' AND ev_val LIKE 'cree|%') clubs_crees, SUM(ev='jeu_club' AND ev_val LIKE 'rejoint|%') clubs_rejoints, SUM(ev='jeu_club' AND ev_val LIKE 'invite|%') clubs_invites
+    FROM hits WHERE day>=? AND day<? AND (ev LIKE 'jeu%' OR (ev='' AND ${JP}))`;
+  const CLUBS = `WITH c AS (SELECT ts, substr(ev_val,1,instr(ev_val,'|')-1) act, substr(ev_val,instr(ev_val,'|')+1) rest FROM hits WHERE ev='jeu_club' AND instr(ev_val,'|')>0),
+      d AS (SELECT ts, act, CASE WHEN instr(rest,'|')>0 THEN substr(rest,1,instr(rest,'|')-1) ELSE rest END nom, CASE WHEN instr(rest,'|')>0 THEN substr(rest,instr(rest,'|')+1) ELSE '' END ville FROM c)
+    SELECT nom k, MAX(CASE WHEN act='cree' THEN ville END) ville, MIN(CASE WHEN act='cree' THEN ts END) cree, SUM(act='cree') creations, SUM(act='rejoint') rejoints, SUM(act='invite') invites, MIN(ts) premier, MAX(ts) dernier
+    FROM d WHERE nom<>'' GROUP BY nom ORDER BY (SUM(act='rejoint')+SUM(act='invite')+SUM(act='cree')) DESC, MAX(ts) DESC LIMIT 200`;
+  const far = "9999-12-31";
+  const [[tot], [old], parjour, niveaux, scores, defis, interets, clubs] = await Promise.all([
+    q(TOT, since, far),
+    q(TOT, prev, since),
+    q(`SELECT day, SUM(ev='jeu_partie') parties, COUNT(DISTINCT CASE WHEN ev='jeu_partie' THEN vid END) joueurs, SUM(ev='jeu_fin' AND ev_val LIKE 'gagne|%') gagnees, SUM(ev='jeu_fin' AND ev_val LIKE 'perdu|%') perdues FROM hits WHERE day>=? AND ev IN ('jeu_partie','jeu_fin') GROUP BY day ORDER BY day`),
+    q(`SELECT ${NIV} k, SUM(ev='jeu_partie') parties, SUM(ev='jeu_fin') finies, SUM(ev='jeu_fin' AND ev_val LIKE 'gagne|%') gagnees, SUM(ev='jeu_fin' AND ev_val LIKE 'perdu|%') perdues FROM hits WHERE day>=? AND ev IN ('jeu_partie','jeu_fin') GROUP BY k`),
+    q(`SELECT ev_val k, COUNT(*) n FROM hits WHERE day>=? AND ev='jeu_fin' GROUP BY ev_val ORDER BY n DESC LIMIT 20`),
+    q(`SELECT ev_val k, COUNT(*) n FROM hits WHERE day>=? AND ev='jeu_defi' GROUP BY ev_val ORDER BY n DESC LIMIT 30`),
+    q(`SELECT ev_val k, COUNT(*) n FROM hits WHERE day>=? AND ev='jeu_interet' GROUP BY ev_val ORDER BY n DESC LIMIT 30`),
+    q(CLUBS),
+  ]);
+  return { tot, prev: old, parjour, niveaux, scores, defis, interets, clubs };
+}
+
 async function stats(url, env) {
   const days = Math.min(Math.max(+url.searchParams.get("days") || 30, 1), 365);
   const since = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10);
@@ -156,7 +184,8 @@ async function stats(url, env) {
     ]),
   ]);
   const [series, pages, sources, refs, utm, countries, cities, devices, langs, events, live, chan_day, channels, landing, [bn], hours, wdays, [dur], page_dur, goals, goals_prev, videos, [qb], landb, [totals]] = res;
-  return { v: 2, days, since, views: tot.views, visitors: tot.visitors, prev: old, series, pages, sources, refs, utm, countries, cities, devices, langs, events, live,
+  const jeu = await jeuStats(q, since, prev);
+  return { v: 2, jeu, days, since, views: tot.views, visitors: tot.visitors, prev: old, series, pages, sources, refs, utm, countries, cities, devices, langs, events, live,
     chan_day, channels, landing, bounce: bn && bn.n ? bn.one / bn.n : null, hours, wdays, dur: dur && dur.n ? Math.round(dur.s) : null, scroll: dur && dur.n ? Math.round(dur.sc) : null,
     page_dur, goals, goals_prev, videos, totals, quick: qb && qb.one ? { one: qb.one, quick: qb.quick || 0, mesure: qb.mesure || 0 } : null, landb };
 }

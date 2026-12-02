@@ -93,7 +93,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header><h1>Pickleball <span>du Jour</span> · console</h1><p id="hsub">Visites, origines, contenus et automatisations</p>
-<nav id="tabs"><button class="on" data-t="vue">Vue d'ensemble</button><button data-t="cal">Calendrier <span id="caln" class="cnt"></span></button><button data-t="nl">Newsletter <span id="nln" class="cnt"></span></button><button data-t="orig">Origines</button><button data-t="pages">Pages</button><button data-t="pub">Public</button><button data-t="vid">Vidéos</button><button data-t="rech">Recherches</button><button data-t="cont">Contenu</button><button data-t="avis">Avis <span id="avn"></span></button><button data-t="profs">Profs <span id="prn" class="cnt"></span></button><button data-t="evts">Événements <span id="evn" class="cnt"></span></button><button data-t="liens">Liens</button></nav></header>
+<nav id="tabs"><button class="on" data-t="vue">Vue d'ensemble</button><button data-t="cal">Calendrier <span id="caln" class="cnt"></span></button><button data-t="nl">Newsletter <span id="nln" class="cnt"></span></button><button data-t="orig">Origines</button><button data-t="pages">Pages</button><button data-t="pub">Public</button><button data-t="vid">Vidéos</button><button data-t="jeu">Jeu</button><button data-t="rech">Recherches</button><button data-t="cont">Contenu</button><button data-t="avis">Avis <span id="avn"></span></button><button data-t="profs">Profs <span id="prn" class="cnt"></span></button><button data-t="evts">Événements <span id="evn" class="cnt"></span></button><button data-t="liens">Liens</button></nav></header>
 <main>
 <div class="gate" id="gate" hidden><h2>Accès à la console</h2><p class="muted">Entrez le code d'accès. Il reste enregistré sur cet appareil.</p><form id="gf"><label for="gc" class="muted">Code d'accès</label><input id="gc" type="password" autocomplete="current-password"><button class="btn" type="submit">Ouvrir</button></form><p class="muted" id="gerr"></p></div>
 <div id="app">
@@ -144,6 +144,23 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <section id="vid"><h2>Séances vidéo</h2><p class="muted">Une lecture est comptée une seule fois par visite, même si la personne met pause puis reprend. « Jusqu'au bout » : la vidéo a été regardée jusqu'à la fin.</p>
 <div class="kpis"><div class="kpi"><b id="vl">–</b><span>lectures lancées</span></div><div class="kpi"><b id="vu">–</b><span>personnes différentes</span></div><div class="kpi"><b id="vf">–</b><span>vues jusqu'au bout</span></div><div class="kpi"><b id="vt">–</b><span>taux de vidéos finies</span></div></div>
 <div class="card"><h3>Séances regardées</h3><div id="vtab"></div></div><details class="card" id="vzero"><summary><b id="vzn"></b></summary><ul class="rank" id="vzl" style="margin-top:8px"></ul></details></section>
+<section id="jeu"><h2>Le jeu</h2><p class="muted">Parties jouées contre l'ordinateur (Mike) sur <a href="/jeu/jouer/" target="_blank" rel="noopener">pickleballdujour.fr/jeu/jouer/</a>, en français, anglais et espagnol. Une partie « lancée » qui n'arrive pas à « finie » a été abandonnée en cours de route. Les joueurs sont comptés une fois par jour, sans cookie.</p>
+<p class="warn" id="jwarn" hidden></p>
+<div class="kpis">
+<div class="kpi"><b id="jp">–</b><span>parties lancées</span><em id="jpd"></em></div>
+<div class="kpi"><b id="jj">–</b><span>joueurs différents</span><em id="jjd"></em></div>
+<div class="kpi"><b id="jpj">–</b><span>parties par joueur</span></div>
+<div class="kpi"><b id="jf">–</b><span>parties finies</span><small id="jfa"></small></div>
+<div class="kpi"><b id="jw">–</b><span>qui gagne : joueurs – Mike</span><small id="jwp"></small></div>
+<div class="kpi"><b id="jv">–</b><span>visiteurs de la page du jeu</span><small id="jvc"></small></div>
+<div class="kpi"><b id="jd">–</b><span>défis du jour réussis</span></div>
+<div class="kpi"><b id="jc">–</b><span>clubs du jeu créés</span><small id="jcr"></small></div>
+</div>
+<div class="card"><h3>Parties par jour</h3><div class="sbars" id="jchart"></div><div class="axis"><span id="ja0"></span><span id="ja1"></span></div><div class="leg"><span><i style="background:#1f8a4c"></i>le joueur gagne</span><span><i style="background:#e8590c"></i>Mike gagne</span><span><i style="background:var(--line)"></i>abandonnée</span></div><p class="chd muted" id="jchd">Touchez une barre pour voir le détail du jour.</p></div>
+<div class="card"><h3>Qui gagne, par niveau</h3><div class="scroll"><table><thead><tr><th>Niveau</th><th class="r">Lancées</th><th class="r">Finies</th><th class="r">Le joueur gagne</th><th class="r">Mike gagne</th><th class="r">Victoires des joueurs</th></tr></thead><tbody id="jniv"></tbody></table></div></div>
+<div class="card"><h3>Clubs du jeu</h3><p class="muted" style="margin-top:-4px">Tous les clubs créés dans le jeu depuis le début, quelle que soit la période choisie. « Rejoint » : joueurs entrés dans le club par une invitation. « Invitations » : liens d'invitation partagés par les membres.</p><div class="scroll"><table><thead><tr><th>Club</th><th>Ville</th><th>Créé le</th><th class="r">Rejoint</th><th class="r">Invitations</th><th>Dernière activité</th></tr></thead><tbody id="jclubs"></tbody></table></div></div>
+<div class="two"><div class="card"><h3>Scores les plus fréquents</h3><ul class="rank" id="jsc"></ul></div><div class="card"><h3>Défis du jour réussis</h3><ul class="rank" id="jdf"></ul></div><div class="card"><h3>Boutique du jeu : « ça m'intéresse »</h3><p class="muted" style="margin-top:-4px" id="jbq"></p><ul class="rank" id="jint"></ul></div></div>
+</section>
 <section id="rech"><h2>Recherches et actions</h2><p class="muted">Villes cherchées dans « Trouver un tournoi », clics « Autour de moi », clics vers la newsletter et vers les fiches d'inscription des tournois.</p><div class="card"><ul class="rank" id="rev"></ul></div></section>
 <section id="cont"><h2>Contenu et automatisations</h2>
 <div class="kpis"><div class="kpi"><b id="ctips">–</b><span>conseils en ligne</span></div><div class="kpi"><b id="ctour">–</b><span>tournois à venir</span></div><div class="kpi"><b id="clast">–</b><span>dernier conseil</span></div></div>
@@ -204,6 +221,43 @@ $('chart').onclick=e=>{const c=e.target.closest('.c');if(!c)return;SEL=+c.datase
 $('chd').innerHTML=o?`<b>${new Date(k).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</b> : ${o.t} visiteur${o.t>1?'s':''}, ${o.v} pages vues${Object.keys(o.c).length?' · '+order.filter(c=>o.c[c]).map(c=>`${CHL[c]} ${o.c[c]}`).join(', '):''}`:`${f(k)} : aucune visite`}}
 function mini(id,rows,n,lab,out,fmt){const v=Array(n).fill(0);rows.forEach(r=>{if(r.k>=0&&r.k<n)v[r.k]=r.n});const mx=Math.max(1,...v),top=v.indexOf(Math.max(...v));
 $(id).innerHTML=v.map((x,i)=>`<div class="${x&&i===top?'top':''}" title="${lab(i)} : ${x}" style="height:${Math.max(2,x/mx*100).toFixed(1)}%"></div>`).join('');$(out).textContent=Math.max(...v)?`Pic : ${fmt(top)}`:'Pas encore de données'}
+// ===== Le jeu
+const JN={facile:'Facile',normal:'Normal',pro:'Pro'};
+function jeuFallback(d){// ancien service de comptage : reconstitué à partir de la liste brute des actions (coupée à 60 lignes)
+const J={tot:{parties:0,joueurs:null,finies:0,gagnees:0,perdues:0,visiteurs:null,defis:0,boutique:0,interets:0,clubs_crees:0,clubs_rejoints:0,clubs_invites:0},prev:null,parjour:null,niveaux:[],scores:[],defis:[],interets:[],clubs:[]},NV={},CL={};
+const nv=k=>NV[k]||(NV[k]={k,parties:0,finies:0,gagnees:0,perdues:0});
+(d.events||[]).forEach(r=>{const s=String(r.k),i=s.indexOf(' · '),e=i<0?s:s.slice(0,i),v=i<0?'':s.slice(i+3),n=r.n,T=J.tot;
+if(e==='jeu_partie'){T.parties+=n;nv(v||'?').parties+=n}
+else if(e==='jeu_fin'){const p=v.split('|');T.finies+=n;const o=nv(p[2]||'?');o.finies+=n;if(p[0]==='gagne'){T.gagnees+=n;o.gagnees+=n}else{T.perdues+=n;o.perdues+=n}J.scores.push({k:v,n})}
+else if(e==='jeu_defi'){T.defis+=n;J.defis.push({k:v,n})}else if(e==='jeu_boutique')T.boutique+=n;else if(e==='jeu_interet'){T.interets+=n;J.interets.push({k:v,n})}
+else if(e==='jeu_club'){const p=v.split('|'),c=CL[p[1]]||(CL[p[1]]={k:p[1],ville:'',cree:null,creations:0,rejoints:0,invites:0,dernier:null});if(p[0]==='cree'){T.clubs_crees+=n;c.creations+=n;c.ville=p[2]||''}if(p[0]==='rejoint'){T.clubs_rejoints+=n;c.rejoints+=n}if(p[0]==='invite'){T.clubs_invites+=n;c.invites+=n}}});
+J.niveaux=Object.values(NV);J.clubs=Object.values(CL).filter(c=>c.k);J.tot.visiteurs=(d.pages||[]).filter(r=>['/jeu/jouer/','/en/game/play/','/es/juego/jugar/'].includes(r.k)).reduce((a,r)=>a+(r.u||0),0);return J}
+function jeu(d){const J=d.jeu||jeuFallback(d),T=J.tot||{},P=J.prev||null,n=x=>x||0;
+$('jwarn').hidden=!!d.jeu;if(!d.jeu)$('jwarn').textContent="Chiffres provisoires et incomplets : le service de comptage n'a pas encore été mis à jour (voir la note de mise à jour). Les parties par jour, les joueurs différents et les dates des clubs s'afficheront après.";
+$('jp').textContent=n(T.parties);$('jpd').innerHTML=P?delta(n(T.parties),n(P.parties)):'';
+$('jj').textContent=T.joueurs==null?'–':T.joueurs;$('jjd').innerHTML=P?delta(n(T.joueurs),n(P.joueurs)):'';
+$('jpj').textContent=T.joueurs?(T.parties/T.joueurs).toFixed(1):'–';
+$('jf').textContent=n(T.finies);$('jfa').textContent=T.parties?`${Math.round(n(T.finies)/T.parties*100)} % des parties lancées vont au bout`:'';
+$('jw').textContent=`${n(T.gagnees)} – ${n(T.perdues)}`;$('jwp').textContent=T.finies?`les joueurs gagnent ${Math.round(n(T.gagnees)/T.finies*100)} % des parties finies`:'';
+$('jv').textContent=T.visiteurs==null?'–':T.visiteurs;$('jvc').textContent=T.visiteurs&&T.joueurs!=null?`${Math.min(100,Math.round(T.joueurs/T.visiteurs*100))} % lancent au moins une partie`:'';
+$('jd').textContent=n(T.defis);$('jc').textContent=n(T.clubs_crees);$('jcr').textContent=(T.clubs_rejoints||T.clubs_invites)?`${n(T.clubs_rejoints)} entrée${n(T.clubs_rejoints)>1?'s':''} dans un club · ${n(T.clubs_invites)} invitation${n(T.clubs_invites)>1?'s':''}`:'';
+// parties par jour
+const days=[];const s0=new Date(d.since);for(let i=0;i<d.days;i++)days.push(new Date(s0.getTime()+i*864e5).toISOString().slice(0,10));
+const by={};(J.parjour||[]).forEach(x=>by[x.day]=x);const mx=Math.max(1,...days.map(k=>by[k]?.parties||0));const f=k=>new Date(k).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+if(!J.parjour){$('jchart').innerHTML='<p class="muted">Disponible après la mise à jour du service de comptage.</p>';$('ja0').textContent=$('ja1').textContent=''}else{
+$('jchart').innerHTML=days.map((k,i)=>{const o=by[k];if(!o||!o.parties)return `<div class="c" data-i="${i}" style="height:2%"><i style="height:100%;background:var(--line)"></i></div>`;const t=Math.max(o.parties,o.gagnees+o.perdues),ab=Math.max(0,t-o.gagnees-o.perdues);
+return `<div class="c" data-i="${i}" title="${k} : ${o.parties} parties" style="height:${Math.max(2,o.parties/mx*100).toFixed(1)}%"><i style="height:${(o.gagnees/t*100).toFixed(1)}%;background:#1f8a4c"></i><i style="height:${(o.perdues/t*100).toFixed(1)}%;background:#e8590c"></i><i style="height:${(ab/t*100).toFixed(1)}%;background:var(--line)"></i></div>`}).join('');
+$('ja0').textContent=days.length>1?f(days[0]):'';$('ja1').textContent=f(days[days.length-1]);
+$('jchart').onclick=e=>{const c=e.target.closest('.c');if(!c)return;const k=days[+c.dataset.i],o=by[k];document.querySelectorAll('#jchart .c').forEach(x=>x.classList.toggle('sel',x===c));
+$('jchd').innerHTML=o&&o.parties?`<b>${new Date(k).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</b> : ${o.parties} partie${o.parties>1?'s':''} lancée${o.parties>1?'s':''} par ${o.joueurs} joueur${o.joueurs>1?'s':''} · le joueur gagne ${o.gagnees}, Mike gagne ${o.perdues}`:`${f(k)} : aucune partie`}}
+// par niveau
+const NV=(J.niveaux||[]).filter(r=>r.parties||r.finies).sort((a,b)=>['facile','normal','pro','?'].indexOf(a.k)-['facile','normal','pro','?'].indexOf(b.k));
+$('jniv').innerHTML=NV.length?NV.map(r=>`<tr><td>${esc(JN[r.k]||'Inconnu')}</td><td class="r">${n(r.parties)}</td><td class="r">${n(r.finies)}</td><td class="r">${n(r.gagnees)}</td><td class="r">${n(r.perdues)}</td><td class="r">${r.finies?Math.round(n(r.gagnees)/r.finies*100)+' %':'–'}</td></tr>`).join(''):'<tr><td colspan="6" class="muted">Pas encore de partie sur la période.</td></tr>';
+// clubs
+const dt=t=>t?new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
+$('jclubs').innerHTML=(J.clubs||[]).length?J.clubs.map(c=>`<tr><td><b>${esc(c.k)}</b></td><td>${esc(c.ville||'')}</td><td>${c.creations?dt(c.cree):'<span class="muted">avant le suivi</span>'}</td><td class="r">${n(c.rejoints)}</td><td class="r">${n(c.invites)}</td><td>${dt(c.dernier)}</td></tr>`).join(''):'<tr><td colspan="6" class="muted">Aucun club créé dans le jeu pour le moment.</td></tr>';
+rank('jsc',J.scores||[],k=>{const p=String(k).split('|');return `${p[0]==='gagne'?'Le joueur gagne':'Mike gagne'} ${p[1]||''}${p[2]?' · '+(JN[p[2]]||p[2]):''}`});
+rank('jdf',J.defis||[]);rank('jint',J.interets||[]);$('jbq').textContent=T.boutique?`${T.boutique} ouverture${T.boutique>1?'s':''} de la boutique du jeu sur la période.`:'';}
 function draw(d){D=d;const pvd=d.prev||null;
 $('kv').textContent=d.visitors;$('kp').textContent=d.views;$('kpv').textContent=d.visitors?(d.views/d.visitors).toFixed(1):'–';
 $('dv').innerHTML=pvd?delta(d.visitors,pvd.visitors):'';$('dp').innerHTML=pvd?delta(d.views,pvd.views):'';
@@ -225,7 +279,7 @@ rank('vland',(d.landing||[]).slice(0,8),pl);rank('pland',d.landing||[],pl);
 const PD={};(d.page_dur||[]).forEach(r=>PD[r.k]=r);
 $('ptab').innerHTML=d.pages.map(r=>`<tr><td>${esc(pl(r.k))}</td><td class="r">${r.n}</td><td class="r">${r.u??'–'}</td><td class="r">${PD[r.k]?fmtd(PD[r.k].s):'–'}</td><td class="r">${PD[r.k]?PD[r.k].sc+' %':'–'}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Pas encore de données</td></tr>';
 $('pg_n').textContent=d.pages.length;$('pg_se').textContent=d.pages.filter(r=>/^\/(en\/)?seances\//.test(r.k)).reduce((a,r)=>a+r.n,0);$('pg_en').textContent=d.pages.filter(r=>/^\/en\//.test(r.k)).reduce((a,r)=>a+r.n,0);
-let RN=null;try{RN=new Intl.DisplayNames(['fr'],{type:'region'})}catch(e){}rank('pc',d.countries,k=>{try{return k&&RN?RN.of(k):k}catch(e){return k}});rank('pv',d.cities);rank('pd',d.devices);rank('pl',d.langs);rank('rev',(d.events||[]).filter(r=>!String(r.k).startsWith('_')));
+let RN=null;try{RN=new Intl.DisplayNames(['fr'],{type:'region'})}catch(e){}rank('pc',d.countries,k=>{try{return k&&RN?RN.of(k):k}catch(e){return k}});rank('pv',d.cities);rank('pd',d.devices);rank('pl',d.langs);rank('rev',(d.events||[]).filter(r=>!String(r.k).startsWith('_')));try{jeu(d)}catch(e){console.error(e)}
 const WD=['lun','mar','mer','jeu','ven','sam','dim'];
 if(d.hours){mini('hrs',d.hours,24,i=>i+' h','hrsb',i=>`vers ${i} h`)}else{$('hrsb').textContent='Disponible après la mise à jour du service de comptage.'}
 if(d.wdays){mini('wds',d.wdays.map(r=>({k:(r.k+6)%7,n:r.n})),7,i=>WD[i],'wdsb',i=>['le lundi','le mardi','le mercredi','le jeudi','le vendredi','le samedi','le dimanche'][i])}else{$('wdsb').textContent='Disponible après la mise à jour du service de comptage.'}
