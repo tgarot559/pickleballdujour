@@ -53,4 +53,13 @@ CONTACTS = [
     ('33', 'Bruges ES', '2026-12-02', 'adresse non valide'),
     ('33', 'MY Padel', '2026-12-02', 'adresse non valide'),
     ('94', 'A.a.s. Fresnes', '2026-12-02', 'adresse non valide'),
+    ('13', 'Win Win Padel Cabriès', '2026-12-02', 'envoyé'),
+    ('31', 'ACE Padel Club', '2026-12-02', 'envoyé'),
+    ('35', 'Breizh Padel AS', '2026-12-02', 'envoyé'),
+    ('59', 'Club Tulipe Noire Hazebrouck', '2026-12-02', 'envoyé'),
+    ('59', 'Hem TC', '2026-12-02', 'envoyé'),
+    ('59', 'TC Douai', '2026-12-02', 'envoyé'),
+    ('59', 'TC Merville', '2026-12-02', 'envoyé'),
+    ('69', 'All in Country Club', '2026-12-02', 'envoyé'),
+    ('92', 'Tennis Club du Menil', '2026-12-02', 'envoyé'),
 ]
