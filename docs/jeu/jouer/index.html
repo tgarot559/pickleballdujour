@@ -181,9 +181,7 @@ footer button{opacity:.95}
 .pc #app{max-width:none}.pc footer{display:none!important}
 .pc header{padding:10px 28px}.pc .sc{font-size:38px}
 .pc .card{max-width:460px}
-#toast{top:17%}
-@media (orientation:landscape) and (max-height:600px){#toast{top:27%}}
-.pc #toast{top:22%}
+#toast{top:46%}
 #bGoSrv{position:absolute;left:50%;top:63%;transform:translate(-50%,-50%);z-index:4;min-height:64px;padding:0 38px;border:0;border-radius:99px;background:linear-gradient(#e9ff66,#c3dc22);color:#0a1d40;font:800 26px Archivo,sans-serif;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 6px 0 #7f9410,0 0 0 0 rgba(214,240,63,.6);animation:srvp 1.1s infinite;touch-action:manipulation}
 #bGoSrv:active{transform:translate(-50%,calc(-50% + 5px));box-shadow:0 1px 0 #7f9410}
 #bGoSrv small{display:block;font:700 11px Inter,sans-serif;letter-spacing:0;text-transform:none;opacity:.75}
@@ -238,6 +236,9 @@ footer button{opacity:.95}
 #menu .card.step #bGo{position:static}
 .wbt.spdrow{grid-template-columns:1fr 1.5fr}
 }
+.nickw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:6px}
+.nickw input{min-height:46px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:700 17px Inter,sans-serif;padding:0 12px;user-select:text;-webkit-user-select:text;touch-action:auto}
+.nickw button{min-height:46px;padding:0 14px;border-radius:12px;border:0;background:var(--ball);color:#0a1d40;font:800 15px Inter,sans-serif}
 </style>
 </head>
 <body>
@@ -369,7 +370,7 @@ hl:['Stick gauche','Left stick','Stick izquierdo'],hlS:['Déplacer','Move','Move
 hr:['Stick droit','Right stick','Stick derecho'],hrS:['Frapper','Hit','Golpear'],
 h1:["Vers l'avant : lob","Forward: lob","Hacia delante: lob"],h2:['Vers toi : amortie','Back: dink','Hacia ti: dink'],h3:['À gauche ou à droite : viser','Left or right: aim','Izquierda o derecha: apuntar'],h4:['Au centre : drive','Centre: drive','Al centro: drive'],h5:['Touche-le pour servir','Touch it to serve','Tócalo para sacar'],
 hN:["Tiens le stick droit dans la direction voulue avant que la balle arrive : la frappe part toute seule quand elle est à portée.","Hold the right stick in the direction you want before the ball arrives: your player swings automatically when it is in reach.","Mantén el stick derecho en la dirección que quieras antes de que llegue la bola: tu jugador golpea solo cuando está a su alcance."],
-you:['Toi','You','Tú'],homeP:["Choisis ton adversaire et joue une partie en 11 points, avec 2 points d'écart.",'Pick your opponent and play a game to 11, win by 2.','Elige tu rival y juega un partido a 11 puntos, con 2 de diferencia.'],opp:['Choisis ton adversaire','Pick your opponent','Elige tu rival'],mikeD:['Tu choisis son niveau','You pick the level','Eliges su nivel'],lvT0:['Débutant','Beginner','Principiante'],lvT1:['Initié','Intermediate','Iniciado'],lvT2:['Confirmé','Advanced','Avanzado'],lvT3:['Expert','Expert','Experto'],back:['Retour','Back','Volver'],ok:['Valider','Confirm','Confirmar'],spdR:['Rapide','Fast','Rápida'],spdSd:['Pour découvrir en douceur','To learn gently','Para empezar con calma'],spdNd:['Le rythme du club','Club pace','El ritmo del club'],spdRd:['Pour les réflexes','For quick reflexes','Para buenos reflejos'],vsW:['Adversaire : ','Opponent: ','Rival: '],spd:['Vitesse du jeu','Game speed','Velocidad del juego'],spdS:['Lente','Slow','Lenta'],spdN:['Normale','Normal','Normal'],srvBtn:['Servir','Serve','Sacar'],srvKey:['ou barre Espace','or Space bar','o barra espaciadora'],callYou:['Tu annonces le score','You call the score','Cantas el marcador'],callOpp:[' annonce le score',' calls the score',' canta el marcador'],lost:['Balle perdue','Dead ball','Bola muerta'],goW:['JOUEZ !','PLAY!','¡A JUGAR!'],smash:['SMASH !','SMASH!','¡SMASH!'],ace:['ACE !','ACE!','¡ACE!'],rally:['ÉCHANGE','RALLY','PELOTEO'],strk:['SÉRIE','STREAK','RACHA'],mp:['BALLE DE MATCH','MATCH POINT','PUNTO DE PARTIDO'],srvK:['Espace pour servir','Space to serve','Espacio para sacar'],keys:['<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> bouger · <kbd>Espace</kbd> servir · <kbd>J</kbd> amortie · <kbd>K</kbd> lob','<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> move · <kbd>Space</kbd> serve · <kbd>J</kbd> dink · <kbd>K</kbd> lob','<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> moverse · <kbd>Espacio</kbd> sacar · <kbd>J</kbd> dink · <kbd>K</kbd> lob'],kbM:['Flèches (ou ZQSD)','Arrow keys (or WASD)','Flechas (o WASD)'],kbMp:['Déplace ton joueur avec les flèches du clavier.','Move your player with the arrow keys.','Mueve a tu jugador con las flechas del teclado.'],kbH:['Touches de frappe','Shot keys','Teclas de golpe'],kb1:['Espace : servir','Space: serve','Espacio: sacar'],kb2:['J : amortie au prochain coup','J: dink on the next shot','J: dink en el próximo golpe'],kb3:['K : lob au prochain coup','K: lob on the next shot','K: lob en el próximo golpe'],kb4:['Garde ← ou → au moment de frapper pour viser','Hold ← or → as you hit to aim','Mantén ← o → al golpear para apuntar'],kbN:['La frappe part toute seule quand la balle est à portée : concentre-toi sur ton placement.','Your player swings automatically when the ball is in reach: focus on your positioning.','Tu jugador golpea solo cuando la bola está a su alcance: céntrate en tu colocación.'],hNo:['Ne plus afficher avant chaque partie',"Don't show before every match",'No mostrar antes de cada partido'],hGo:["C'est parti !","Let's play!","¡Vamos!"]};
+you:['Toi','You','Tú'],nick:['Ton pseudo','Your nickname','Tu apodo'],nickPh:['Ex. : Thierry17','e.g. Smash_Pro','Ej.: Smash_Pro'],nickOk:['Enregistrer','Save','Guardar'],nickSaved:['Pseudo enregistré !','Nickname saved!','¡Apodo guardado!'],homeP:["Choisis ton adversaire et joue une partie en 11 points, avec 2 points d'écart.",'Pick your opponent and play a game to 11, win by 2.','Elige tu rival y juega un partido a 11 puntos, con 2 de diferencia.'],opp:['Choisis ton adversaire','Pick your opponent','Elige tu rival'],mikeD:['Tu choisis son niveau','You pick the level','Eliges su nivel'],lvT0:['Débutant','Beginner','Principiante'],lvT1:['Initié','Intermediate','Iniciado'],lvT2:['Confirmé','Advanced','Avanzado'],lvT3:['Expert','Expert','Experto'],back:['Retour','Back','Volver'],ok:['Valider','Confirm','Confirmar'],spdR:['Rapide','Fast','Rápida'],spdSd:['Pour découvrir en douceur','To learn gently','Para empezar con calma'],spdNd:['Le rythme du club','Club pace','El ritmo del club'],spdRd:['Pour les réflexes','For quick reflexes','Para buenos reflejos'],vsW:['Adversaire : ','Opponent: ','Rival: '],spd:['Vitesse du jeu','Game speed','Velocidad del juego'],spdS:['Lente','Slow','Lenta'],spdN:['Normale','Normal','Normal'],srvBtn:['Servir','Serve','Sacar'],srvKey:['ou barre Espace','or Space bar','o barra espaciadora'],callYou:['Tu annonces le score','You call the score','Cantas el marcador'],callOpp:[' annonce le score',' calls the score',' canta el marcador'],lost:['Balle perdue','Dead ball','Bola muerta'],goW:['JOUEZ !','PLAY!','¡A JUGAR!'],smash:['SMASH !','SMASH!','¡SMASH!'],ace:['ACE !','ACE!','¡ACE!'],rally:['ÉCHANGE','RALLY','PELOTEO'],strk:['SÉRIE','STREAK','RACHA'],mp:['BALLE DE MATCH','MATCH POINT','PUNTO DE PARTIDO'],srvK:['Espace pour servir','Space to serve','Espacio para sacar'],keys:['<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> bouger · <kbd>Espace</kbd> servir · <kbd>J</kbd> amortie · <kbd>K</kbd> lob','<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> move · <kbd>Space</kbd> serve · <kbd>J</kbd> dink · <kbd>K</kbd> lob','<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> moverse · <kbd>Espacio</kbd> sacar · <kbd>J</kbd> dink · <kbd>K</kbd> lob'],kbM:['Flèches (ou ZQSD)','Arrow keys (or WASD)','Flechas (o WASD)'],kbMp:['Déplace ton joueur avec les flèches du clavier.','Move your player with the arrow keys.','Mueve a tu jugador con las flechas del teclado.'],kbH:['Touches de frappe','Shot keys','Teclas de golpe'],kb1:['Espace : servir','Space: serve','Espacio: sacar'],kb2:['J : amortie au prochain coup','J: dink on the next shot','J: dink en el próximo golpe'],kb3:['K : lob au prochain coup','K: lob on the next shot','K: lob en el próximo golpe'],kb4:['Garde ← ou → au moment de frapper pour viser','Hold ← or → as you hit to aim','Mantén ← o → al golpear para apuntar'],kbN:['La frappe part toute seule quand la balle est à portée : concentre-toi sur ton placement.','Your player swings automatically when the ball is in reach: focus on your positioning.','Tu jugador golpea solo cuando la bola está a su alcance: céntrate en tu colocación.'],hNo:['Ne plus afficher avant chaque partie',"Don't show before every match",'No mostrar antes de cada partido'],hGo:["C'est parti !","Let's play!","¡Vamos!"]};
 const T=k=>L(TX[k]);
 const KIT=LANG==='en'?'KITCHEN':LANG==='es'?'COCINA':'CUISINE';
 const CAREER=[
@@ -397,6 +398,8 @@ let CP=ls('pbj-cp',0), EQ=ls('pbj-eq',{p:'bleu',c:'bleu'}), REC=ls('pbj-rec',{ra
 let SPD=[0.68,1,1.25].includes(ls('pbj-spd',1))?ls('pbj-spd',1):1;
 S.ms='home'; S.cv=0; S.pcv=0;
 S.qo=ls('pbj-qo',-1); S.md=1;
+let NICK=ls('pbj-nick','');
+const ME=()=>NICK||T('you');
 let OPP=DIFF[1]; S.cmode='quick'; S.ci=0;
 const D=()=>OPP;
 function isUnl(u){const w=stats();return u==='free'||(u==='win1'&&w[0]+w[1]+w[2]>0)||(u==='n'&&w[1]>0)||(u==='p'&&w[2]>0)||(u==='d3'&&DT>=3)||(u[0]==='c'&&u!=='prem'&&CP>=+u.slice(1));}
@@ -926,7 +929,7 @@ function start2(){
   clearTimeout(S.timer);
   S.score=[0,0]; S.server=0; S.shot='drive'; S.mode='play'; S.streak=0;
   if(S.cmode==='career'){ OPP=CAREER[S.ci]; S.diff=OPP.lv; } else if(S.qo>=0){ OPP=CAREER[S.qo]; S.diff=OPP.lv; } else { S.diff=S.md; OPP=DIFF[S.diff]; }
-  document.querySelector('.sc.r small').textContent=OPP.n?L(OPP.n):T('cpu');
+  document.querySelector('.sc.r small').textContent=OPP.n?L(OPP.n):T('cpu'); document.querySelector('.sc:not(.r) small').textContent=ME();
   $('app').style.background=CT().bg; S.unl0=unlSet();
   beacon('jeu_partie',['facile','normal','pro'][S.diff]);
   $('menu').hidden=true; $('over').hidden=true; $('pause').hidden=true;
@@ -935,7 +938,7 @@ function start2(){
 function intro(){
   S.mode='intro'; $('bGoSrv').hidden=true; $('toast').classList.remove('on'); const car=S.cmode==='career';
   const lvs=LANG==='en'?['Easy','Normal','Pro']:LANG==='es'?['Fácil','Normal','Pro']:['Facile','Normal','Pro'];
-  $('vsP').textContent=T('you'); $('vsPd').textContent=''; $('vsAp').textContent=T('you')[0];
+  $('vsP').textContent=ME(); $('vsPd').textContent=''; $('vsAp').textContent=ME()[0].toUpperCase();
   const nm=OPP.n?L(OPP.n):T('cpu'); $('vsC').textContent=nm; $('vsAc').textContent=nm[0]; $('vsAc').style.background=OPP.c||'#e11d48';
   $('vsD').textContent=OPP.d?L(OPP.d)+' · '+T('lvT'+OPP.t):T('lvT'+S.diff);
   const v=$('vs'), n=$('vsN'); n.textContent=''; v.hidden=false; v.classList.remove('run'); void v.offsetWidth; v.classList.add('run'); snd(220,0.35,0.12,'sawtooth');
@@ -1038,7 +1041,10 @@ function panel(k){
   const b=$('pBody'); b.textContent='';
   const h=document.createElement('h2'), add=(tag,txt,cls)=>{ const e=document.createElement(tag); if(txt!=null) e.textContent=txt; if(cls) e.className=cls; b.appendChild(e); return e; };
   if(k==='vest'){
-    h.textContent=T('vest'); b.appendChild(h); add('p',T('vIntro'));
+    h.textContent=T('vest'); b.appendChild(h);
+    add('div',T('nick'),'lbl'); const nw=add('div',null,'nickw'); const inp=document.createElement('input'); inp.type='text'; inp.maxLength=14; inp.value=NICK; inp.placeholder=T('nickPh'); inp.autocomplete='off'; nw.appendChild(inp);
+    const nb=btn(T('nickOk'),'',()=>{ NICK=inp.value.replace(/[<>&"]/g,'').trim().slice(0,14); ss('pbj-nick',NICK); nb.textContent=T('nickSaved'); document.querySelector('.sc:not(.r) small').textContent=ME(); }); nw.appendChild(nb);
+    add('p',T('vIntro'));
     [['paddles',PADS,'p'],['courts',COURTS,'c']].forEach(([lab,list,key])=>{
       add('div',T(lab),'lbl'); const g=add('div',null,'its');
       list.forEach(o=>{ const ok=isUnl(o.u), on=EQ[key]===o.id&&ok;
@@ -1059,6 +1065,8 @@ function panel(k){
     h.textContent=T('shopT'); b.appendChild(h); add('p',T('shopI'));
     [['pack',['Pack Pro','Pro Pack','Pack Pro'],['Toutes les raquettes et tous les terrains tout de suite, plus les modèles premium.','Every paddle and court right away, plus the premium designs.','Todas las palas y pistas al instante, más los modelos premium.']],
      ['double',['Mode double','Doubles mode','Modo dobles'],["Joue à deux contre deux, avec un partenaire géré par l'ordi.",'Play two against two, with a computer-controlled partner.','Juega dos contra dos, con un compañero controlado por la máquina.']],
+     ['club',['Ton club virtuel','Your virtual club','Tu club virtual'],["Crée ton club, invite tes amis et grimpe au classement des clubs.",'Create your club, invite your friends and climb the club rankings.','Crea tu club, invita a tus amigos y sube en la clasificación de clubes.']],
+     ['online',['Jouer en ligne à plusieurs','Online multiplayer','Juego en línea'],["Affronte de vrais joueurs en réseau, en simple ou en double, avec ton pseudo.",'Play real people online, singles or doubles, under your nickname.','Juega contra personas reales en línea, en individual o dobles, con tu apodo.']],
      ['noads',['Sans publicité','Ad-free','Sin publicidad'],["L'application sans aucune publicité, pour toujours.",'The app with no ads, forever.','La app sin publicidad, para siempre.']]].forEach(([id,n,d])=>{
       const o=add('div',null,'offer'); const t=document.createElement('b'); t.textContent=L(n); const sp=document.createElement('span'); sp.textContent=T('soon'); t.appendChild(sp); o.appendChild(t);
       const p=document.createElement('p'); p.textContent=L(d); o.appendChild(p);
@@ -1131,7 +1139,7 @@ const up=()=>{ down=false; touchT=null; };
   addEventListener('pointerup',jUp); addEventListener('pointercancel',jUp); }
 cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
 
-addEventListener('keydown',e=>{
+addEventListener('keydown',e=>{ if(e.target&&e.target.tagName==='INPUT') return;
   const k=e.key.toLowerCase(); keys[k]=true;
   if(k.startsWith('arrow')||k===' ') e.preventDefault();
   if((k===' '||k==='enter')&&S.mode==='play'&&S.phase==='serve'&&S.server===0) serve(0);
