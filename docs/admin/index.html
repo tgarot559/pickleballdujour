@@ -127,6 +127,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <div class="kpi"><b id="n_bv">–</b><span>e-mail de bienvenue reçu</span></div>
 </div>
 <div class="card"><h3>Inscrits cumulés, jour après jour</h3><div class="sbars" id="nlchart"></div><div class="axis"><span id="na0"></span><span id="na1"></span></div><p class="chd muted" id="nlchd">Touchez une barre pour voir le détail du jour.</p></div>
+<div class="card"><h3>Carte des abonnés à la lettre</h3><p class="muted" style="margin-top:-4px">Un rond par pays, selon le pays d'inscription. Plus il est gros, plus il y a d'abonnés actifs. Touchez un rond pour voir le détail.</p><div id="nlmap" style="height:380px;border-radius:12px;overflow:hidden;background:#eef2f6"></div><p class="muted chd" id="nlmapb"></p></div>
 <div class="two"><div class="card"><h3>Boutons qui envoient vers l'inscription</h3><p class="muted" style="margin-top:-4px">Clics sur la période choisie, selon l'endroit du site.</p><ul class="rank" id="nlbtn"></ul></div><div class="card"><h3>Pays des inscrits</h3><ul class="rank" id="nlpays"></ul></div></div>
 <div class="card"><h3>Liste des inscrits</h3><div class="scroll"><table><thead><tr><th>Inscrit le</th><th>Prénom</th><th>E-mail</th><th>Pays</th><th>Bienvenue</th></tr></thead><tbody id="nltab"></tbody></table></div><p style="margin-top:10px"><button class="ghost" id="nlcsv" type="button">Exporter la liste (tableur)</button></p></div>
 </section>
@@ -374,6 +375,19 @@ async function drawVmap(rows){const q=++VQ;await vmapLib();if(q!==VQ)return;
   if(g===null)break;const H=vgeo();H[r.k]=g;try{localStorage.setItem('pbgeo',JSON.stringify(H))}catch(e){}
   todo.splice(todo.indexOf(r),1);if(q!==VQ)return;if(g)put(r,g);else manque++;fit();info();await new Promise(z=>setTimeout(z,1100))}
  info()}
+let NM=null,NLY=null,NQ=0;
+async function drawNlMap(pc,RN){const q=++NQ;await vmapLib();if(q!==NQ)return;
+ if(!NM){NM=L.map('nlmap',{scrollWheelZoom:false}).setView([46.6,2.4],4);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(NM);NLY=L.layerGroup().addTo(NM)}
+ NLY.clearLayers();const nom=k=>{try{return RN?RN.of(k):k}catch(e){return k}};
+ const rows=Object.entries(pc).filter(([k])=>k!=='?'&&/^[A-Z]{2}$/.test(k)).map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n);
+ const sans=pc['?']||0,tot=rows.reduce((a,r)=>a+r.n,0),mx=Math.max(1,...rows.map(r=>r.n)),pts=[];
+ const put=(r,g)=>{NLY.addLayer(L.circleMarker(g,{radius:7+24*Math.sqrt(r.n/mx),color:'#1E3A5F',weight:1.5,fillColor:'#F97316',fillOpacity:.6}).bindTooltip(`<b>${esc(nom(r.k))}</b><br>${r.n} abonné${r.n>1?'s':''}`));pts.push(g)};
+ const fit=()=>{if(pts.length>1)NM.fitBounds(pts,{padding:[40,40],maxZoom:5});else if(pts.length)NM.setView(pts[0],5)};
+ const info=t=>$('nlmapb').textContent=(rows.length?`${tot} abonné${tot>1?'s':''} actif${tot>1?'s':''} dans ${rows.length} pays`:'Pas encore d\'abonné localisé.')+(sans?` · ${sans} sans pays connu`:'')+(t||'');
+ const G=vgeo(),todo=[];rows.forEach(r=>{const g=G['pays:'+r.k];if(g)put(r,g);else if(g!==0)todo.push(r)});fit();info(todo.length?' · localisation en cours…':'');
+ for(const r of todo){if(q!==NQ)return;let g=0;try{const j=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&featuretype=country&country='+encodeURIComponent(r.k)).then(x=>x.json());if(j[0])g=[+(+j[0].lat).toFixed(2),+(+j[0].lon).toFixed(2)]}catch(e){break}
+  const H=vgeo();H['pays:'+r.k]=g;try{localStorage.setItem('pbgeo',JSON.stringify(H))}catch(e){}if(q!==NQ)return;if(g)put(r,g);fit();await new Promise(z=>setTimeout(z,1100))}
+ info()}
 function drawPubs(d){window.__lastStats=d;const T=$('pubs');if(!T)return;if(!PUBS||!(PUBS.pubs||[]).length){T.innerHTML='<tr><td colspan="8" class="muted">Aucune publicité pour le moment.</td></tr>';return}const fb=(d.sources||[]).filter(x=>/facebook|instagram|meta/i.test(x.k)).reduce((a,b)=>a+b.n,0);const uv=k=>((d.utm||[]).find(x=>x.k===k)||{}).n||0;const e=v=>v==null||v===''?'–':v;const eur=v=>v==null?'–':(+v).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});const fd=t=>t?new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'}):'';let tot=0;
 T.innerHTML=PUBS.pubs.map(p=>{const v=p.utm?uv(p.utm):null;if(v)tot+=v;return `<tr><td><b>${esc(p.nom)}</b><br><span class="muted">${esc(p.objectif||'')}${p.statut?' · '+esc(p.statut):''}</span></td><td>${fd(p.debut)} → ${fd(p.fin)}</td><td>${eur(p.depense)}${p.budget?`<br><span class="muted">sur ${eur(p.budget)}</span>`:''}</td><td>${e(p.impressions)}</td><td>${e(p.clics)}</td><td>${e(p.resultats)}${p.libelle?`<br><span class="muted">${esc(p.libelle)}</span>`:''}</td><td>${eur(p.cout_resultat)}</td><td>${p.utm?`<b>${v}</b> pages vues<br><span class="muted">lien marqué « ${esc(p.utm)} »</span>`:'<span class="muted">pas de lien marqué : voir ci-dessous</span>'}</td></tr>`}).join('');
 $('pubsb').innerHTML=`Sur la période : <b>${fb}</b> visiteurs venus de Facebook ou d'Instagram (pubs et publications normales confondues)${tot?`, dont <b>${tot}</b> pages vues via un lien de pub marqué`:''}. Chiffres Facebook mis à jour le ${PUBS.maj?new Date(PUBS.maj).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'–'}.`}
@@ -426,7 +440,7 @@ $('n_tx').textContent=clics?Math.min(100,Math.round(np/clics*100))+' %':'–';$(
 const WH={accueil:'Accueil, haut de page','accueil-bas':'Accueil, bas de page',fr:'Page newsletter',en:'Page newsletter (EN)'};
 rank('nlbtn',ev.map(r=>({k:String(r.k).split(' · ')[1]||'(autre)',n:r.n})).sort((a,b)=>b.n-a.n),k=>WH[k]||('Fin d\'article : '+k));
 const pc={};A.forEach(x=>pc[x.pays||'?']=(pc[x.pays||'?']||0)+1);let RN=null;try{RN=new Intl.DisplayNames(['fr'],{type:'region'})}catch(e){}
-rank('nlpays',Object.entries(pc).map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n),k=>{try{return k!=='?'&&RN?RN.of(k):'Inconnu'}catch(e){return k}});
+try{drawNlMap(pc,RN)}catch(e){console.error(e)}rank('nlpays',Object.entries(pc).map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n),k=>{try{return k!=='?'&&RN?RN.of(k):'Inconnu'}catch(e){return k}});
 // courbe cumulée sur la période (au moins 14 jours)
 const nd=Math.max(14,Math.min(days,365)),t0=new Date();t0.setHours(0,0,0,0);const dd=[];for(let i=nd-1;i>=0;i--)dd.push(new Date(t0.getTime()-i*864e5));
 const cum=dd.map(d=>{const e=d.getTime()+864e5;return {d,c:A.filter(x=>new Date(x.le).getTime()<e).length,n:A.filter(x=>{const t=new Date(x.le).getTime();return t>=d.getTime()&&t<e}).length}});
@@ -484,7 +498,7 @@ let QS={};async function qLoad(){if(!code)return;try{const r=await fetch(`${API}
 const qst=(kind,a)=>{const q=QS[kind+a.id];if(a.mail_ts)return `<span style="color:#1f8a4c;font-weight:700">✓ E-mail envoyé automatiquement le ${new Date(a.mail_ts).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span>`;if(q&&!q.sent_ts)return '<span style="color:#1f5fbf;font-weight:700">⏳ E-mail programmé : il part tout seul de votre Gmail dans l\'heure (entre 7 h et 23 h)</span>';return ''};
 async function sendPro(a){if(!a||!a.email)return;await queue('profs',a.id,mailPro(a));drawProfs()}
 const mailed=a=>a.mail_ts||MS[a.id];
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));if(b.dataset.t==='pub'&&VM)setTimeout(()=>{VM.invalidateSize();if(VL){const p=[];VL.eachLayer(l=>p.push(l.getLatLng()));if(p.length>1)VM.fitBounds(p,{padding:[30,30],maxZoom:7})}},50)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));if(NM)setTimeout(()=>{NM.invalidateSize();if(NLY){const p=[];NLY.eachLayer(l=>p.push(l.getLatLng()));if(p.length>1)NM.fitBounds(p,{padding:[40,40],maxZoom:5})}},50);if(b.dataset.t==='pub'&&VM)setTimeout(()=>{VM.invalidateSize();if(VL){const p=[];VL.eachLayer(l=>p.push(l.getLatLng()));if(p.length>1)VM.fitBounds(p,{padding:[30,30],maxZoom:7})}},50)});
 $('per').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;days=+b.dataset.d;document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x===b));load()});
 $('gf').addEventListener('submit',e=>{e.preventDefault();code=$('gc').value.trim();try{localStorage.setItem('pbjk',code)}catch(e){}$('gerr').textContent='';load();avis();profs();evLoad();nlLoad();cal()});
 
