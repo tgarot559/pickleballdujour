@@ -127,7 +127,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <div class="kpi"><b id="n_bv">–</b><span>e-mail de bienvenue reçu</span></div>
 </div>
 <div class="card"><h3>Inscrits cumulés, jour après jour</h3><div class="sbars" id="nlchart"></div><div class="axis"><span id="na0"></span><span id="na1"></span></div><p class="chd muted" id="nlchd">Touchez une barre pour voir le détail du jour.</p></div>
-<div class="card"><h3>Carte des abonnés à la lettre</h3><p class="muted" style="margin-top:-4px">Un rond par pays, selon le pays d'inscription. Plus il est gros, plus il y a d'abonnés actifs. Touchez un rond pour voir le détail.</p><div id="nlmap" style="height:380px;border-radius:12px;overflow:hidden;background:#eef2f6"></div><p class="muted chd" id="nlmapb"></p></div>
+<div class="card"><h3>Carte des abonnés à la lettre</h3><p class="muted" style="margin-top:-4px">Un rond par ville d'inscription. Plus il est gros, plus il y a d'inscrits. Touchez un rond pour voir le détail.</p><div id="nlmap" style="height:380px;border-radius:12px;overflow:hidden;background:#eef2f6"></div><p class="muted chd" id="nlmapb"></p></div>
 <div class="two"><div class="card"><h3>Boutons qui envoient vers l'inscription</h3><p class="muted" style="margin-top:-4px">Clics sur la période choisie, selon l'endroit du site.</p><ul class="rank" id="nlbtn"></ul></div><div class="card"><h3>Pays des inscrits</h3><ul class="rank" id="nlpays"></ul></div></div>
 <div class="card"><h3>Liste des inscrits</h3><div class="scroll"><table><thead><tr><th>Inscrit le</th><th>Prénom</th><th>E-mail</th><th>Pays</th><th>Bienvenue</th></tr></thead><tbody id="nltab"></tbody></table></div><p style="margin-top:10px"><button class="ghost" id="nlcsv" type="button">Exporter la liste (tableur)</button></p></div>
 </section>
@@ -376,18 +376,21 @@ async function drawVmap(rows){VP=[rows];if(!$('vmap').offsetWidth)return;const q
   if(g===null)break;const H=vgeo();H[r.k]=g;try{localStorage.setItem('pbgeo',JSON.stringify(H))}catch(e){}
   todo.splice(todo.indexOf(r),1);if(q!==VQ)return;if(g)put(r,g);else manque++;fit();info();await new Promise(z=>setTimeout(z,1100))}
  info()}
-let NM=null,NLY=null,NQ=0;
+let NM=null,NLY=null,NQ=0,NV;
 async function drawNlMap(pc,RN){NP=[pc,RN];if(!$('nlmap').offsetWidth)return;const q=++NQ;await vmapLib();if(q!==NQ)return;
- if(!NM){NM=L.map('nlmap',{scrollWheelZoom:false}).setView([46.6,2.4],4);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(NM);NLY=L.layerGroup().addTo(NM)}
+ if(NV===undefined){try{const r=await fetch(`${API}/nlvilles?k=${encodeURIComponent(code)}`,{cache:'no-store'});NV=r.ok?((await r.json()).villes||[]):null}catch(e){NV=null}if(q!==NQ)return}
+ if(!NM){NM=L.map('nlmap',{scrollWheelZoom:false}).setView([46.6,2.4],5);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(NM);NLY=L.layerGroup().addTo(NM)}
  NLY.clearLayers();const nom=k=>{try{return RN?RN.of(k):k}catch(e){return k}};
- const rows=Object.entries(pc).filter(([k])=>k!=='?'&&/^[A-Z]{2}$/.test(k)).map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n);
- const sans=pc['?']||0,tot=rows.reduce((a,r)=>a+r.n,0),mx=Math.max(1,...rows.map(r=>r.n)),pts=[];
- const put=(r,g)=>{NLY.addLayer(L.circleMarker(g,{radius:7+24*Math.sqrt(r.n/mx),color:'#1E3A5F',weight:1.5,fillColor:'#F97316',fillOpacity:.6}).bindTooltip(`<b>${esc(nom(r.k))}</b><br>${r.n} abonné${r.n>1?'s':''}`));pts.push(g)};
- const fit=()=>{if(pts.length>1)NM.fitBounds(pts,{padding:[40,40],maxZoom:5});else if(pts.length)NM.setView(pts[0],5)};
- const info=t=>$('nlmapb').textContent=(rows.length?`${tot} abonné${tot>1?'s':''} actif${tot>1?'s':''} dans ${rows.length} pays`:'Pas encore d\'abonné localisé.')+(sans?` · ${sans} sans pays connu`:'')+(t||'');
- const G=vgeo(),todo=[];rows.forEach(r=>{const g=G['pays:'+r.k];if(g)put(r,g);else if(g!==0)todo.push(r)});fit();info(todo.length?' · localisation en cours…':'');
- for(const r of todo){if(q!==NQ)return;let g=0;try{const j=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&featuretype=country&country='+encodeURIComponent(r.k)).then(x=>x.json());if(j[0])g=[+(+j[0].lat).toFixed(2),+(+j[0].lon).toFixed(2)]}catch(e){break}
-  const H=vgeo();H['pays:'+r.k]=g;try{localStorage.setItem('pbgeo',JSON.stringify(H))}catch(e){}if(q!==NQ)return;if(g)put(r,g);fit();await new Promise(z=>setTimeout(z,1100))}
+ const ab=Object.values(pc).reduce((a,n)=>a+n,0);let rows,par;
+ if(NV&&NV.length){par='ville';rows=NV.map(v=>({k:`${v.city} (${v.country})`,lab:`${v.city} (${nom(v.country)})`,n:v.n,g:`${v.city} (${v.country})`,u:'&city='+encodeURIComponent(v.city)+'&countrycodes='+String(v.country).toLowerCase()}))}
+ else{par='pays';rows=Object.entries(pc).filter(([k])=>/^[A-Z]{2}$/.test(k)).map(([k,n])=>({k,lab:nom(k),n,g:'pays:'+k,u:'&featuretype=country&country='+encodeURIComponent(k)}))}
+ rows.sort((a,b)=>b.n-a.n);const tot=rows.reduce((a,r)=>a+r.n,0),mx=Math.max(1,...rows.map(r=>r.n)),pts=[];
+ const put=(r,g)=>{NLY.addLayer(L.circleMarker(g,{radius:6+(par==='ville'?18:24)*Math.sqrt(r.n/mx),color:'#1E3A5F',weight:1.5,fillColor:'#F97316',fillOpacity:.6}).bindTooltip(`<b>${esc(r.lab)}</b><br>${r.n} ${par==='ville'?'inscription':'abonné'}${r.n>1?'s':''}`));pts.push(g)};
+ const fit=()=>{if(pts.length>1)NM.fitBounds(pts,{padding:[40,40],maxZoom:par==='ville'?8:5});else if(pts.length)NM.setView(pts[0],par==='ville'?8:5)};
+ const info=t=>$('nlmapb').textContent=(par==='ville'?`${tot} inscription${tot>1?'s':''} localisée${tot>1?'s':''} dans ${rows.length} ville${rows.length>1?'s':''}, d'après la connexion internet au moment de l'inscription (à quelques dizaines de kilomètres près ; les désinscrits restent sur la carte). ${ab} abonné${ab>1?'s':''} actif${ab>1?'s':''} au total.`:`${tot} abonné${tot>1?'s':''} actif${tot>1?'s':''} dans ${rows.length} pays.`)+(t||'');
+ const G=vgeo(),todo=[];rows.forEach(r=>{const g=G[r.g];if(g)put(r,g);else if(g!==0)todo.push(r)});fit();info(todo.length?' Localisation en cours…':'');
+ for(const r of todo){if(q!==NQ)return;let g=0;try{const j=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=fr'+r.u).then(x=>x.json());if(j[0])g=[+(+j[0].lat).toFixed(3),+(+j[0].lon).toFixed(3)]}catch(e){break}
+  const H=vgeo();H[r.g]=g;try{localStorage.setItem('pbgeo',JSON.stringify(H))}catch(e){}if(q!==NQ)return;if(g)put(r,g);fit();await new Promise(z=>setTimeout(z,1100))}
  info()}
 function drawPubs(d){window.__lastStats=d;const T=$('pubs');if(!T)return;if(!PUBS||!(PUBS.pubs||[]).length){T.innerHTML='<tr><td colspan="8" class="muted">Aucune publicité pour le moment.</td></tr>';return}const fb=(d.sources||[]).filter(x=>/facebook|instagram|meta/i.test(x.k)).reduce((a,b)=>a+b.n,0);const uv=k=>((d.utm||[]).find(x=>x.k===k)||{}).n||0;const e=v=>v==null||v===''?'–':v;const eur=v=>v==null?'–':(+v).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});const fd=t=>t?new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'}):'';let tot=0;
 T.innerHTML=PUBS.pubs.map(p=>{const v=p.utm?uv(p.utm):null;if(v)tot+=v;return `<tr><td><b>${esc(p.nom)}</b><br><span class="muted">${esc(p.objectif||'')}${p.statut?' · '+esc(p.statut):''}</span></td><td>${fd(p.debut)} → ${fd(p.fin)}</td><td>${eur(p.depense)}${p.budget?`<br><span class="muted">sur ${eur(p.budget)}</span>`:''}</td><td>${e(p.impressions)}</td><td>${e(p.clics)}</td><td>${e(p.resultats)}${p.libelle?`<br><span class="muted">${esc(p.libelle)}</span>`:''}</td><td>${eur(p.cout_resultat)}</td><td>${p.utm?`<b>${v}</b> pages vues<br><span class="muted">lien marqué « ${esc(p.utm)} »</span>`:'<span class="muted">pas de lien marqué : voir ci-dessous</span>'}</td></tr>`}).join('');

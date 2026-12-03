@@ -298,6 +298,7 @@ export default {
       return json({ abonnes: n }, h);
     }
     if (url.pathname === "/avis" && req.method === "POST") { const [st, d] = await avisDepot(req, env); return json(d, h, st); }
+    if (url.pathname === "/nlvilles") { const k = url.searchParams.get("k") || ""; if (!k || (await sha(k)) !== ADMIN_HASH) return json({ error: "code" }, h, 401); const r = await env.DB.prepare("SELECT city, country, COUNT(DISTINCT vid||day) n FROM hits WHERE ev='inscription_newsletter' AND city<>'' GROUP BY city, country ORDER BY n DESC LIMIT 200").all().catch(() => ({ results: [] })); return json({ villes: r.results }, { ...h, "Cache-Control": "no-store" }); }
     if (url.pathname === "/compteur") { const since = new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10); const r = await env.DB.prepare("SELECT COUNT(DISTINCT vid) n FROM hits WHERE day>=? AND ev=''").bind(since).first().catch(() => null); return json({ visiteurs_uniques_30j: r ? r.n : null }, { ...h, "Cache-Control": "no-store" }); }
     if (url.pathname === "/avis/publics") {
       const r = await env.DB.prepare("SELECT id, ts, nom, ville, niveau, note, texte FROM avis WHERE statut='publie' ORDER BY ts DESC LIMIT 60").all();
