@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1080px;overflow:hidden}
+#s{position:relative;width:1080px;height:1080px;background:#fff;font-family:Montserrat}
+#head{position:absolute;top:60px;left:0;right:0;text-align:center;font:800 36px Montserrat;color:#1e3a5f}#head span,.o{color:#f97316}
+#k{position:absolute;left:80px;top:180px;background:#f97316;color:#fff;font:800 34px Montserrat;padding:12px 28px;border-radius:999px;letter-spacing:1px;text-transform:uppercase}
+#t{position:absolute;left:80px;right:70px;top:280px;font:800 104px/1.04 Montserrat;color:#1e3a5f;letter-spacing:-2px}
+#ball{position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:#d6f03f}
+#ball i{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(30,58,95,.15)}
+#f{position:absolute;left:0;right:0;bottom:0;height:200px;background:#fef5ee;display:flex;align-items:center;justify-content:space-between;padding:0 80px;box-sizing:border-box}
+#f .by{display:flex;align-items:center;gap:22px;font:800 48px Montserrat;color:#1e3a5f}
+#f img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:6px solid #f97316}
+#f .u{background:#f97316;color:#fff;font:800 38px Montserrat;padding:18px 34px;border-radius:999px}
+</style></head><body><div id="s"><div id="ball"><i style="left:90px;top:200px"></i><i style="left:180px;top:250px"></i><i style="left:60px;top:290px"></i></div>
+<div id="head">Pickleball <span>du Jour</span></div><div id="k"></div><div id="t"></div>
+<div id="f"><div class="by"><img src="photo.jpg">Thierry</div><div class="u">pickleballdujour.fr</div></div></div>
+<script>const p=new URLSearchParams(location.search);document.getElementById('k').textContent=p.get('k');document.getElementById('t').innerHTML=p.get('t');</script></body></html>
