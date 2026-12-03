@@ -501,6 +501,7 @@ const dec=s=>{ try{ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s
 { const q=new URLSearchParams(location.search).get('club'); if(q){ const o=dec(q); if(o&&o.n){ const inv={n:clean(o.n,30),v:clean(o.v,30),c:CCOLS.includes(o.c)?o.c:CCOLS[0],f:clean(o.f,14)}; if(!CLUB||CLUB.n!==inv.n){ S.inv=inv; S.ms='club'; } }
   try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} } }
 let OPP=DIFF[1]; S.cmode='quick'; S.ci=0;
+function ON(){ return OPP&&OPP.n?L(OPP.n):T('cpu'); }
 const D=()=>OPP;
 function isUnl(u){const w=stats();return u==='free'||(u==='win1'&&w[0]+w[1]+w[2]>0)||(u==='n'&&w[1]>0)||(u==='p'&&w[2]>0)||(u==='d3'&&DT>=3)||(u[0]==='c'&&u!=='prem'&&CP>=+u.slice(1));}
 const PAD=()=>PADS.find(x=>x.id===EQ.p&&isUnl(x.u))||PADS[0];
@@ -660,6 +661,7 @@ function fault(loser,why){
     if(S.hits===1&&S.last===0) callout(T('ace'),'#d6f03f',true); else if(w===S.server&&S.streak>=3) callout(T('strk')+' x'+S.streak,'#F97316',true); }
   else { snd(200,0.25,0.18,'sine'); shake=Math.max(shake,2.5); crowdJ=0.5; }
   if(S.hits>REC.rally||S.streak>REC.streak){ REC.rally=Math.max(REC.rally,S.hits); REC.streak=Math.max(REC.streak,S.streak); ss('pbj-rec',REC); }
+  { const on=ON(); why=String(why).replace(/Mike/g,on); res=String(res).replace(/Mike/g,on); }
   toast(why,res); ui();
   const a=S.score[0], c=S.score[1];
   clearTimeout(S.timer);
@@ -1097,6 +1099,7 @@ function over(){
   if(won){ const w=stats(); w[S.diff]++; try{ localStorage.setItem('pbj-wins',JSON.stringify(w)); }catch(e){} }
   $('oT').innerHTML=won?'¡<span>Ganas</span>!':'Gana Mike';
   if(S.cmode!=='career'&&OPP.n){ const on=L(OPP.n); $('oT').innerHTML=won?T('winC')+'<span>'+on+'</span> !':on+T('loseC'); }
+  $('oT').innerHTML=$('oT').innerHTML.replace(/Mike/g,ON());
   beacon('jeu_fin',(won?'gagne':'perdu')+'|'+a+'-'+c+'|'+['facile','normal','pro'][S.diff]+'|'+gameInfo()); S.ended=true;
   dstep('win',{won:won,diff:S.diff,c:c});
   $('oS').textContent=(won?'Buen partido: ':'Resultado final: ')+a+' – '+c+' en nivel '+['Fácil','Normal','Pro'][S.diff]+'.';
