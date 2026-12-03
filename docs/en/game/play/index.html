@@ -303,7 +303,7 @@ html.rot.rotl #app{left:0;top:100vh;top:100dvh;transform:rotate(-90deg)}
   <div class="ov" id="menu">
     <div class="card">
       <h1>Pickle<span>ball</span></h1>
-      <p>You against Mike. Games to 11, win by 2.</p>
+      <p>You against your opponent. Games to 11, win by 2.</p>
       <div class="dfc" id="mDef"></div>
       <div class="seg two" id="modes"></div>
       <div id="cIntro" class="note" hidden></div>
@@ -320,7 +320,7 @@ html.rot.rotl #app{left:0;top:100vh;top:100dvh;transform:rotate(-90deg)}
         <li>Your player swings automatically when the ball is in reach. Works in portrait and landscape.</li>
         <li>Two-bounce rule: the return of serve and the shot after it must bounce before they are hit.</li>
         <li>Kitchen: no volleys in the zone next to the net.</li>
-        <li>Only the server scores. Lose the rally on your serve and the serve goes to Mike.</li>
+        <li>Only the server scores. Lose the rally on your serve and the serve goes to your opponent.</li>
       </ul>
       <button class="go" id="bGo" type="button">Play</button>
       <div class="ex" id="extras"></div>
@@ -1009,7 +1009,7 @@ function beacon(e,v){
   try{ const d=JSON.stringify({p:'/en/game/play/',r:e?'':document.referrer,l:navigator.language,w:innerWidth,u:new URLSearchParams(location.search).get('utm_source')||'',e:e||'',v:v||''});
     if(navigator.sendBeacon) navigator.sendBeacon('https://pickleballdujour-stats.thierry-garot-17.workers.dev/hit',d); }catch(x){}
 }
-const DEFIS=[{"id": "win0", "t": "win", "d": 0, "n": 1, "txt": "Win a match on Easy"}, {"id": "rally12", "t": "rally", "n": 12, "txt": "Keep a 12-shot rally going"}, {"id": "dink2", "t": "dink", "n": 2, "txt": "Win 2 rallies with a dink"}, {"id": "win1", "t": "win", "d": 1, "n": 1, "txt": "Win a match on Normal (or Pro)"}, {"id": "smash3", "t": "smash", "n": 3, "txt": "Win 3 rallies with a smash"}, {"id": "streak4", "t": "streak", "n": 4, "txt": "Score 4 points in a row"}, {"id": "lob1", "t": "lob", "n": 1, "txt": "Win a rally with a lob"}, {"id": "rally25", "t": "rally", "n": 25, "txt": "Keep a 25-shot rally going"}, {"id": "shut5", "t": "win", "d": 1, "max": 5, "n": 1, "txt": "Win on Normal and hold Mike to 5 points or fewer"}, {"id": "dink4", "t": "dink", "n": 4, "txt": "Win 4 rallies with a dink"}, {"id": "streak6", "t": "streak", "n": 6, "txt": "Score 6 points in a row"}, {"id": "win2", "t": "win", "d": 2, "n": 1, "txt": "Beat Mike on Pro"}];
+const DEFIS=[{"id": "win0", "t": "win", "d": 0, "n": 1, "txt": "Win a match on Easy"}, {"id": "rally12", "t": "rally", "n": 12, "txt": "Keep a 12-shot rally going"}, {"id": "dink2", "t": "dink", "n": 2, "txt": "Win 2 rallies with a dink"}, {"id": "win1", "t": "win", "d": 1, "n": 1, "txt": "Win a match on Normal (or Pro)"}, {"id": "smash3", "t": "smash", "n": 3, "txt": "Win 3 rallies with a smash"}, {"id": "streak4", "t": "streak", "n": 4, "txt": "Score 4 points in a row"}, {"id": "lob1", "t": "lob", "n": 1, "txt": "Win a rally with a lob"}, {"id": "rally25", "t": "rally", "n": 25, "txt": "Keep a 25-shot rally going"}, {"id": "shut5", "t": "win", "d": 1, "max": 5, "n": 1, "txt": "Win on Normal and hold your opponent to 5 points or fewer"}, {"id": "dink4", "t": "dink", "n": 4, "txt": "Win 4 rallies with a dink"}, {"id": "streak6", "t": "streak", "n": 6, "txt": "Score 6 points in a row"}, {"id": "win2", "t": "win", "d": 2, "n": 1, "txt": "Beat your opponent on Pro"}];
 const T0=new Date(); T0.setHours(0,0,0,0);
 const dn=Math.round((T0-new Date(2026,10,27))/864e5);
 const DF=DEFIS.length?DEFIS[((dn%DEFIS.length)+DEFIS.length)%DEFIS.length]:null;

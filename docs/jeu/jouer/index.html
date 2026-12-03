@@ -303,7 +303,7 @@ html.rot.rotl #app{left:0;top:100vh;top:100dvh;transform:rotate(-90deg)}
   <div class="ov" id="menu">
     <div class="card">
       <h1>Pickle<span>ball</span></h1>
-      <p>Toi contre Mike. Partie en 11 points, avec 2 points d'écart.</p>
+      <p>Toi contre ton adversaire. Partie en 11 points, avec 2 points d'écart.</p>
       <div class="dfc" id="mDef"></div>
       <div class="seg two" id="modes"></div>
       <div id="cIntro" class="note" hidden></div>
@@ -320,7 +320,7 @@ html.rot.rotl #app{left:0;top:100vh;top:100dvh;transform:rotate(-90deg)}
         <li>La frappe part toute seule quand la balle est à portée. Ça marche en portrait comme en paysage.</li>
         <li>Deux rebonds : le retour de service et le coup suivant doivent rebondir avant d'être frappés.</li>
         <li>Cuisine : pas de volée dans la zone près du filet.</li>
-        <li>Seul le serveur marque. Si tu perds l'échange au service, le service passe à Mike.</li>
+        <li>Seul le serveur marque. Si tu perds l'échange au service, le service passe à ton adversaire.</li>
       </ul>
       <button class="go" id="bGo" type="button">Jouer</button>
       <div class="ex" id="extras"></div>
@@ -1009,7 +1009,7 @@ function beacon(e,v){
   try{ const d=JSON.stringify({p:'/jeu/jouer/',r:e?'':document.referrer,l:navigator.language,w:innerWidth,u:new URLSearchParams(location.search).get('utm_source')||'',e:e||'',v:v||''});
     if(navigator.sendBeacon) navigator.sendBeacon('https://pickleballdujour-stats.thierry-garot-17.workers.dev/hit',d); }catch(x){}
 }
-const DEFIS=[{"id": "win0", "t": "win", "d": 0, "n": 1, "txt": "Gagne une partie en niveau Facile"}, {"id": "rally12", "t": "rally", "n": 12, "txt": "Tiens un échange de 12 coups"}, {"id": "dink2", "t": "dink", "n": 2, "txt": "Gagne 2 échanges sur une amortie"}, {"id": "win1", "t": "win", "d": 1, "n": 1, "txt": "Gagne une partie en Normal (ou en Pro)"}, {"id": "smash3", "t": "smash", "n": 3, "txt": "Gagne 3 échanges au smash"}, {"id": "streak4", "t": "streak", "n": 4, "txt": "Marque 4 points d'affilée"}, {"id": "lob1", "t": "lob", "n": 1, "txt": "Gagne un échange sur un lob"}, {"id": "rally25", "t": "rally", "n": 25, "txt": "Tiens un échange de 25 coups"}, {"id": "shut5", "t": "win", "d": 1, "max": 5, "n": 1, "txt": "Gagne en Normal en laissant Mike à 5 points maximum"}, {"id": "dink4", "t": "dink", "n": 4, "txt": "Gagne 4 échanges sur une amortie"}, {"id": "streak6", "t": "streak", "n": 6, "txt": "Marque 6 points d'affilée"}, {"id": "win2", "t": "win", "d": 2, "n": 1, "txt": "Bats Mike en niveau Pro"}];
+const DEFIS=[{"id": "win0", "t": "win", "d": 0, "n": 1, "txt": "Gagne une partie en niveau Facile"}, {"id": "rally12", "t": "rally", "n": 12, "txt": "Tiens un échange de 12 coups"}, {"id": "dink2", "t": "dink", "n": 2, "txt": "Gagne 2 échanges sur une amortie"}, {"id": "win1", "t": "win", "d": 1, "n": 1, "txt": "Gagne une partie en Normal (ou en Pro)"}, {"id": "smash3", "t": "smash", "n": 3, "txt": "Gagne 3 échanges au smash"}, {"id": "streak4", "t": "streak", "n": 4, "txt": "Marque 4 points d'affilée"}, {"id": "lob1", "t": "lob", "n": 1, "txt": "Gagne un échange sur un lob"}, {"id": "rally25", "t": "rally", "n": 25, "txt": "Tiens un échange de 25 coups"}, {"id": "shut5", "t": "win", "d": 1, "max": 5, "n": 1, "txt": "Gagne en Normal en laissant ton adversaire à 5 points maximum"}, {"id": "dink4", "t": "dink", "n": 4, "txt": "Gagne 4 échanges sur une amortie"}, {"id": "streak6", "t": "streak", "n": 6, "txt": "Marque 6 points d'affilée"}, {"id": "win2", "t": "win", "d": 2, "n": 1, "txt": "Bats ton adversaire en niveau Pro"}];
 const T0=new Date(); T0.setHours(0,0,0,0);
 const dn=Math.round((T0-new Date(2026,10,27))/864e5);
 const DF=DEFIS.length?DEFIS[((dn%DEFIS.length)+DEFIS.length)%DEFIS.length]:null;

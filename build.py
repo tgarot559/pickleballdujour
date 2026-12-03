@@ -254,18 +254,18 @@ DEFIS = [
     {"id": "streak4", "t": "streak", "n": 4, "txt": "Marque 4 points d'affilée"},
     {"id": "lob1", "t": "lob", "n": 1, "txt": "Gagne un échange sur un lob"},
     {"id": "rally25", "t": "rally", "n": 25, "txt": "Tiens un échange de 25 coups"},
-    {"id": "shut5", "t": "win", "d": 1, "max": 5, "n": 1, "txt": "Gagne en Normal en laissant Mike à 5 points maximum"},
+    {"id": "shut5", "t": "win", "d": 1, "max": 5, "n": 1, "txt": "Gagne en Normal en laissant ton adversaire à 5 points maximum"},
     {"id": "dink4", "t": "dink", "n": 4, "txt": "Gagne 4 échanges sur une amortie"},
     {"id": "streak6", "t": "streak", "n": 6, "txt": "Marque 6 points d'affilée"},
-    {"id": "win2", "t": "win", "d": 2, "n": 1, "txt": "Bats Mike en niveau Pro"},
+    {"id": "win2", "t": "win", "d": 2, "n": 1, "txt": "Bats ton adversaire en niveau Pro"},
 ]
 
 
 DEFIS_EN = {
     "win0": "Win a match on Easy", "rally12": "Keep a 12-shot rally going", "dink2": "Win 2 rallies with a dink",
     "win1": "Win a match on Normal (or Pro)", "smash3": "Win 3 rallies with a smash", "streak4": "Score 4 points in a row",
-    "lob1": "Win a rally with a lob", "rally25": "Keep a 25-shot rally going", "shut5": "Win on Normal and hold Mike to 5 points or fewer",
-    "dink4": "Win 4 rallies with a dink", "streak6": "Score 6 points in a row", "win2": "Beat Mike on Pro",
+    "lob1": "Win a rally with a lob", "rally25": "Keep a 25-shot rally going", "shut5": "Win on Normal and hold your opponent to 5 points or fewer",
+    "dink4": "Win 4 rallies with a dink", "streak6": "Score 6 points in a row", "win2": "Beat your opponent on Pro",
 }
 
 GAME_EN = [
@@ -277,14 +277,14 @@ GAME_EN = [
     ('<small>Toi</small>', '<small>You</small>'), ('<small>Mike</small>', '<small>Mike</small>'),
     ('>Annonce 0 – 0<', '>Score call 0 – 0<'), ("'Annonce '+", "'Score call '+"),
     ('>Amortie<', '>Dink<'), ('>Servir<', '>Serve<'),
-    ("Toi contre Mike. Partie en 11 points, avec 2 points d'écart.", "You against Mike. Games to 11, win by 2."),
+    ("Toi contre ton adversaire. Partie en 11 points, avec 2 points d'écart.", "You against your opponent. Games to 11, win by 2."),
     ("Niveau de l'adversaire", "Opponent level"), ('>Facile<', '>Easy<'),
     ('>Comment jouer<', '>How to play<'),
     ("Stick gauche : déplace ton joueur. Stick droit : choisis ton coup (vers l'avant lob, vers toi amortie, au centre drive, à gauche ou à droite pour viser). Touche le stick droit pour servir.", "Left stick: move your player. Right stick: pick your shot (forward for a lob, back for a dink, centre for a drive, left or right to aim). Touch the right stick to serve."),
     ("La frappe part toute seule quand la balle est à portée. Ça marche en portrait comme en paysage.", "Your player swings automatically when the ball is in reach. Works in portrait and landscape."),
     ("Deux rebonds : le retour de service et le coup suivant doivent rebondir avant d'être frappés.", "Two-bounce rule: the return of serve and the shot after it must bounce before they are hit."),
     ("Cuisine : pas de volée dans la zone près du filet.", "Kitchen: no volleys in the zone next to the net."),
-    ("Seul le serveur marque. Si tu perds l'échange au service, le service passe à Mike.", "Only the server scores. Lose the rally on your serve and the serve goes to Mike."),
+    ("Seul le serveur marque. Si tu perds l'échange au service, le service passe à ton adversaire.", "Only the server scores. Lose the rally on your serve and the serve goes to your opponent."),
     ('>Jouer<', '>Play<'),
     ("Sur ordinateur : flèches pour bouger, J amortie, K lob, espace pour servir.", "On a computer: arrow keys to move, J for a dink, K for a lob, space to serve."),
     ('<a class="lk" href="/">← Retour à Pickleball du Jour</a><a class="lk" href="/regles-du-pickleball/">Les règles complètes</a>', '<a class="lk" href="/en/">← Back to Pickleball du Jour</a><a class="lk" href="/en/pickleball-rules/">The full rules</a>'),
@@ -322,13 +322,13 @@ GAME_ES_MAP = {
     '<small>You</small>': '<small>Tú</small>', '<small>Mike</small>': '<small>Mike</small>',
     '>Score call 0 – 0<': '>Marcador 0 – 0<', "'Score call '+": "'Marcador '+",
     '>Dink<': '>Dink<', '>Serve<': '>Sacar<',
-    'You against Mike. Games to 11, win by 2.': 'Tú contra Mike. Partidos a 11 puntos, con 2 de diferencia.',
+    'You against your opponent. Games to 11, win by 2.': 'Tú contra tu rival. Partidos a 11 puntos, con 2 de diferencia.',
     'Opponent level': 'Nivel del rival', '>Easy<': '>Fácil<', '>How to play<': '>Cómo se juega<',
     'Left stick: move your player. Right stick: pick your shot (forward for a lob, back for a dink, centre for a drive, left or right to aim). Touch the right stick to serve.': 'Stick izquierdo: mueve a tu jugador. Stick derecho: elige tu golpe (hacia delante lob, hacia ti dink, al centro drive, a izquierda o derecha para apuntar). Toca el stick derecho para sacar.',
     'Your player swings automatically when the ball is in reach. Works in portrait and landscape.': 'Tu jugador golpea solo cuando la bola está a su alcance. Funciona en vertical y en horizontal.',
     'Two-bounce rule: the return of serve and the shot after it must bounce before they are hit.': 'Regla del doble bote: el resto y el golpe siguiente deben botar antes de golpearse.',
     'Kitchen: no volleys in the zone next to the net.': 'Cocina: no se puede volear en la zona junto a la red.',
-    'Only the server scores. Lose the rally on your serve and the serve goes to Mike.': 'Solo puntúa quien saca. Si pierdes el punto con tu saque, el saque pasa a Mike.',
+    'Only the server scores. Lose the rally on your serve and the serve goes to your opponent.': 'Solo puntúa quien saca. Si pierdes el punto con tu saque, el saque pasa a tu rival.',
     '>Play<': '>Jugar<',
     'On a computer: arrow keys to move, J for a dink, K for a lob, space to serve.': 'En el ordenador: flechas para moverte, J para el dink, K para el lob, espacio para sacar.',
     '<a class="lk" href="/en/">← Back to Pickleball du Jour</a><a class="lk" href="/en/pickleball-rules/">The full rules</a>': '<a class="lk" href="/es/">← Volver a Pickleball du Jour</a><a class="lk" href="/es/reglas-del-pickleball/">Las reglas completas</a>',
@@ -359,8 +359,8 @@ GAME_ES_MAP = {
 DEFIS_ES = {
     "win0": "Gana un partido en Fácil", "rally12": "Aguanta un peloteo de 12 golpes", "dink2": "Gana 2 puntos con un dink",
     "win1": "Gana un partido en Normal (o en Pro)", "smash3": "Gana 3 puntos con un remate", "streak4": "Haz 4 puntos seguidos",
-    "lob1": "Gana un punto con un lob", "rally25": "Aguanta un peloteo de 25 golpes", "shut5": "Gana en Normal dejando a Mike en 5 puntos o menos",
-    "dink4": "Gana 4 puntos con un dink", "streak6": "Haz 6 puntos seguidos", "win2": "Gana a Mike en nivel Pro",
+    "lob1": "Gana un punto con un lob", "rally25": "Aguanta un peloteo de 25 golpes", "shut5": "Gana en Normal dejando a tu rival en 5 puntos o menos",
+    "dink4": "Gana 4 puntos con un dink", "streak6": "Haz 6 puntos seguidos", "win2": "Gana a tu rival en nivel Pro",
 }
 
 
