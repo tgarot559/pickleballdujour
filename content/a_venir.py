@@ -12,25 +12,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 
 QUEUE = [
     {
-        "date": "2026-12-03",
-        "fr": (
-            "premier-tournoi-preparer",
-            "Compétition",
-            "Votre premier tournoi : préparez-le une semaine avant",
-            "Un premier tournoi se joue aussi avant d'arriver au club. Une semaine de préparation simple évite la plupart des mauvaises surprises.",
-            "<p>Commencez par lire la fiche du tournoi en entier : catégorie, format (poules puis tableau, ou élimination directe), balle utilisée, horaires de convocation et conditions d'inscription, comme une licence si elle est demandée. Si la balle n'est pas celle de votre club, essayez de vous entraîner avec au moins une fois avant.</p><p>Calez ensuite deux séances de matchs complets avec votre partenaire, en comptant les points à voix haute comme en compétition. Décidez à l'avance qui prend les balles du milieu et sur quel côté chacun joue. La veille, préparez votre sac : deux raquettes si possible, de l'eau, de quoi manger, un sweat. Le jour J, arrivez en avance pour vous échauffer sur place.</p>",
-            "Cette semaine, jouez deux matchs complets à 11 points avec votre partenaire de tournoi, score annoncé à chaque service. Notez qui a pris les balles du milieu et combien sont passées entre vous deux. Objectif : 2 balles du milieu perdues au maximum par match.",
-        ),
-        "en": (
-            "first-tournament-prepare",
-            "Competition",
-            "Your first tournament: start preparing a week ahead",
-            "A first tournament is also won before you get to the venue. One week of simple preparation avoids most bad surprises.",
-            "<p>Start by reading the tournament page in full: category, format (pool play then a bracket, or straight elimination), the ball used, check-in times and entry requirements, such as a membership if one is required. If the ball is not the one your club uses, try to practice with it at least once beforehand.</p><p>Then book two sessions of full games with your partner, calling the score out loud as in competition. Decide in advance who takes the balls down the middle and which side each of you plays. The day before, pack your bag: two paddles if possible, water, food and a sweatshirt. On the day, arrive early to warm up on site.</p>",
-            "This week, play two full games to 11 with your tournament partner, calling the score before every serve. Note who took the balls down the middle and how many went between you. Goal: no more than 2 middle balls lost per game.",
-        ),
-    },
-    {
         "date": "2026-12-04",
         "fr": (
             "bloquer-acceleration",
