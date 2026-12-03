@@ -316,5 +316,5 @@ ECARTES = [
     ('38', 'AS Fontaine Tennis club', 'aucune page du club trouvée'),
     ('38', 'Barraux Tennis Club', 'aucune page du club trouvée'),
     ('06', 'TC Monaco', "publié sous « Tennis Club Cap d'Ail »"),
-    ('67', 'TC Barr', 'publié sous « Tennis Club de Barr »'),
+    ('67', 'TC Barr', 'ne propose plus le pickleball (info du Pickleball Kitchen Club, 03/12/2026)'),
 ]

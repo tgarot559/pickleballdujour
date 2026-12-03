@@ -64,6 +64,6 @@ CONTACTS = [
     ('34', 'TC du Barrou', '2026-12-02', 'confirmé'),
     ('06', 'Monte Carlo Country Club', '2026-12-03', 'envoyé'),
     ('06', 'TC Monaco', '2026-12-03', 'envoyé'),
-    ('67', 'Pickleball Kitchen Club', '2026-12-03', 'envoyé'),
+    ('67', 'Pickleball Kitchen Club', '2026-12-03', 'répondu'),
     ('67', 'TC Barr', '2026-12-03', 'envoyé'),
 ]
