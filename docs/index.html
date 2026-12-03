@@ -46,6 +46,7 @@ const E=document.getElementById('hav');E.setAttribute('aria-label','Note moyenne
 <section class="band avisband" id="avis" hidden><div class="wrap">
 <h2 style="margin-top:0">Ce qu'en disent les joueurs</h2>
 <div class="avisstat" id="avstat"></div><div class="avisgrid swipe" id="avlist"></div><p class="swhint">Glissez pour voir les autres avis →</p>
+<p class="avhello" id="avhello" hidden style="background:#fff7ed;border-left:4px solid #f97316;padding:12px 16px;border-radius:10px;margin:14px 0"></p>
 <details class="avisform"><summary>Donner mon avis</summary>
 <form id="avf" novalidate>
 <div class="avrow"><label>Prénom <input name="nom" maxlength="40" autocomplete="given-name" required></label><label>Ville <input name="ville" maxlength="40" autocomplete="address-level2"></label></div>
@@ -62,11 +63,13 @@ const E=document.getElementById('hav');E.setAttribute('aria-label','Note moyenne
 <script>{const A='https://pickleballdujour-stats.thierry-garot-17.workers.dev',S=document.getElementById('avis'),F=document.getElementById('avf'),M=document.getElementById('avmsg'),ST='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.6l2.85 6.05 6.65.82-4.9 4.58 1.28 6.6L12 17.4l-5.88 3.25 1.28-6.6-4.9-4.58 6.65-.82z"/></svg>';
 {const W=['','1 sur 5, décevant','2 sur 5, moyen','3 sur 5, correct','4 sur 5, très bien','5 sur 5, excellent'],T=document.getElementById('stxt');F.addEventListener('change',e=>{if(e.target.name==='note'&&T)T.textContent=W[+e.target.value]})}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PID=(new URLSearchParams(location.search).get('prof')||'').replace(/\D/g,'').slice(0,6);
+if(PID){fetch(A+'/profs/publics').then(r=>r.json()).then(d=>{const p=(d.profs||[]).find(x=>String(x.id)===PID);const H=document.getElementById('avhello');if(!H)return;H.innerHTML='Merci d’être passé'+(p?', <b>'+esc(p.nom)+'</b>':'')+' ! Votre avis, même en une phrase, aide les joueurs qui découvrent le site et me dit ce qui manque. Le formulaire est juste en dessous.';H.hidden=false;const D=F.closest('details');if(D)D.open=true;setTimeout(()=>H.scrollIntoView({behavior:'smooth',block:'center'}),400)}).catch(()=>{})}
 fetch(A+'/avis/publics').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{S.hidden=false;const a=d.avis||[];
 if(a.length){const m=a.reduce((x,y)=>x+y.note,0)/a.length;document.getElementById('avstat').innerHTML='<b>'+m.toFixed(1).replace('.',',')+' / 5</b> · '+a.length+' avis';}
 else document.getElementById('avstat').textContent='Soyez le premier à donner votre avis.';
 document.getElementById('avlist').innerHTML=a.slice(0,6).map(x=>'<figure class="avis"><div class="st" role="img" aria-label="'+x.note+' sur 5">'+ST.repeat(x.note)+'<span>'+ST.repeat(5-x.note)+'</span></div><blockquote>'+esc(x.texte)+'</blockquote><figcaption>'+esc(x.nom)+(x.ville?', '+esc(x.ville):'')+(x.niveau?' · '+esc(x.niveau):'')+'</figcaption></figure>').join('')}).catch(()=>{});
-F.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(F);const d={nom:f.get('nom'),email:(f.get('email')||'').trim(),ville:f.get('ville'),niveau:f.get('niveau'),note:+f.get('note'),texte:f.get('texte'),site:f.get('site'),accord:!!f.get('accord'),page:location.pathname};
+F.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(F);const d={nom:f.get('nom'),email:(f.get('email')||'').trim(),ville:f.get('ville'),niveau:f.get('niveau'),note:+f.get('note'),texte:f.get('texte'),site:f.get('site'),accord:!!f.get('accord'),page:location.pathname+(PID?'?prof='+PID:'')};
 if((d.nom||'').trim().length<2){M.textContent='Indiquez votre prénom.';return}if((d.texte||'').trim().length<20){M.textContent='Votre avis doit faire au moins 20 caractères.';return}if(d.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){M.textContent='L’adresse e-mail semble incomplète (ou laissez le champ vide).';return}if(!d.accord){M.textContent='Cochez la case d’accord pour la publication.';return}
 M.textContent='Envoi…';try{const r=await fetch(A+'/avis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
 if(r.status===429){M.textContent='Vous avez déjà envoyé plusieurs avis aujourd’hui. Merci !';return}if(!r.ok)throw 0;F.reset();M.textContent='Merci ! Votre avis sera publié après relecture.';window.pbj&&pbj('avis_envoye','accueil')}catch(x){M.textContent='L’envoi n’a pas fonctionné. Réessayez dans un instant.'}})}</script>
