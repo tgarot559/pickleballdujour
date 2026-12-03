@@ -41,7 +41,6 @@ CONTACTS = [
     ('94', 'Vga Saint-Maur Omnisports', '2026-12-02', 'envoyé'),
     ('94', 'TC Bry', '2026-12-02', 'répondu'),
     ('13', 'TC Carry-le-Rouet', '2026-12-02', 'envoyé'),
-    ('34', 'TC du Barrou', '2026-12-02', 'envoyé'),
     ('34', 'Tennis Padel Club Palavas', '2026-12-02', 'envoyé'),
     ('34', 'Valras Tennis/Padel', '2026-12-02', 'envoyé'),
     ('35', 'Rennes ASPTT', '2026-12-02', 'envoyé'),
@@ -62,4 +61,5 @@ CONTACTS = [
     ('69', 'All in Country Club', '2026-12-02', 'envoyé'),
     ('92', 'Tennis Club du Menil', '2026-12-02', 'envoyé'),
     ('59', 'Hem TC', '2026-12-02', 'répondu'),
+    ('34', 'TC du Barrou', '2026-12-02', 'confirmé'),
 ]
