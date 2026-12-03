@@ -316,6 +316,14 @@ export default {
       return json({ avis: r.results }, h);
     }
     // ---------- File d'e-mails de confirmation (fiches et événements publiés), envoyés par la tâche Gmail horaire ----------
+    // ---------- Lecture réservée à la tâche « demande d'avis aux profs » (clé de la file d'e-mails) ----------
+    if (url.pathname === "/avisprofs") {
+      const k = url.searchParams.get("k") || "";
+      if (!k || (await sha(k)) !== MAILQ_HASH) return json({ error: "code" }, h, 401);
+      const p = await env.DB.prepare("SELECT * FROM profs WHERE statut='publie' ORDER BY id").all().catch(() => ({ results: [] }));
+      const a = await env.DB.prepare("SELECT id, ts, nom, note, statut, page, email FROM avis ORDER BY ts DESC LIMIT 500").all().catch(() => ({ results: [] }));
+      return json({ profs: p.results.map((x) => ({ id: x.id, nom: x.nom, type: x.type, statut: x.statut, email: x.email, mail_ts: x.mail_ts || null })), avis: a.results }, { ...h, "Cache-Control": "no-store" });
+    }
     if (url.pathname.startsWith("/mailq")) {
       await env.DB.prepare("CREATE TABLE IF NOT EXISTS mailq (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, kind TEXT, ref INTEGER, dest TEXT, su TEXT, body TEXT, sent_ts INTEGER)").run();
       const k = url.searchParams.get("k") || "", hk = k ? await sha(k) : "";
