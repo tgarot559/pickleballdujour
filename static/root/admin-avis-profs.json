@@ -1,1 +1,91 @@
-{"maj": "", "note": "Suivi de la demande d'avis aux profs et clubs publiés (aucune adresse e-mail ici). Mis à jour par la tâche programmée.", "profs": {}}
+{
+ "maj": "2026-12-03",
+ "note": "Suivi de la demande d'avis aux profs et clubs publiés (aucune adresse e-mail ici). Mis à jour par la tâche programmée « demande d'avis aux profs ».",
+ "profs": {
+  "11": {
+   "e1": "2026-12-03",
+   "r1": null,
+   "r2": null,
+   "fin": null,
+   "fil": "1a23bbe5eec4c8b0"
+  },
+  "10": {
+   "e1": "2026-12-03",
+   "r1": null,
+   "r2": null,
+   "fin": null,
+   "fil": "1a23bbe77d8aba64"
+  },
+  "9": {
+   "e1": "2026-12-03",
+   "r1": null,
+   "r2": null,
+   "fin": null,
+   "fil": "1a23bbe9082bb521"
+  },
+  "6": {
+   "e1": "2026-12-03",
+   "r1": null,
+   "r2": null,
+   "fin": null,
+   "fil": "1a23bbeab3907733"
+  },
+  "5": {
+   "e1": "2026-12-03",
+   "r1": null,
+   "r2": null,
+   "fin": null,
+   "fil": "1a23bbec3cdffd86"
+  },
+  "1": {
+   "e1": "2026-12-03",
+   "r1": null,
+   "r2": null,
+   "fin": null,
+   "fil": "1a23bbedbca7f8b3"
+  },
+  "8": {
+   "e1": "2026-12-03",
+   "r1": null,
+   "r2": null,
+   "fin": null,
+   "fil": "1a23bbe77d8aba64",
+   "doublon_de": 10
+  },
+  "12": {
+   "e1": null,
+   "r1": null,
+   "r2": null,
+   "fin": "avis déjà déposé avant la demande",
+   "fil": null
+  },
+  "7": {
+   "e1": null,
+   "r1": null,
+   "r2": null,
+   "fin": "avis déjà déposé avant la demande",
+   "fil": null
+  },
+  "3": {
+   "e1": null,
+   "r1": null,
+   "r2": null,
+   "fin": "avis déjà déposé avant la demande",
+   "fil": null
+  },
+  "4": {
+   "e1": null,
+   "r1": null,
+   "r2": null,
+   "fin": "avis déjà déposé avant la demande",
+   "fil": null
+  },
+  "2": {
+   "e1": null,
+   "r1": null,
+   "r2": null,
+   "fin": "boutique : déjà suivie par la séquence boutiques",
+   "fil": null
+  }
+ }
+}
