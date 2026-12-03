@@ -66,4 +66,11 @@ CONTACTS = [
     ('06', 'TC Monaco', '2026-12-03', 'envoyé'),
     ('67', 'Pickleball Kitchen Club', '2026-12-03', 'répondu'),
     ('67', 'TC Barr', '2026-12-03', 'envoyé'),
+    ('01', 'Tennis Club Ambarrois', '2026-12-03', 'envoyé'),
+    ('06', 'Agasc TC Montaleigne', '2026-12-03', 'envoyé'),
+    ('37', 'Athletic Club Amboisien Tennis', '2026-12-03', 'envoyé'),
+    ('37', 'BØ Padel Sports Social Club', '2026-12-03', 'envoyé'),
+    ('37', 'Skin UP Academy', '2026-12-03', 'envoyé'),
+    ('38', 'Sas Kyph Mooving Arena', '2026-12-03', 'envoyé'),
+    ('67', 'TC Molsheim Mutzig', '2026-12-03', 'envoyé'),
 ]
