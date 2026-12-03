@@ -1,7 +1,7 @@
 # Tournois locaux (K25, K100, K250, clubs) en France.
 # Champs : debut, fin, nom, ville, departement, region, niveau, lat, lon, source
 # Mis à jour chaque lundi par la tâche programmée. Ne garder que les tournois à venir, vérifiés.
-CHECKED = "2026-11-30"
+CHECKED = "2026-12-03"
 SRC_PD = "https://pickledeck.com/tournois"
 SRC_TP = "https://tournoipickleball.fr/tournois"
 SRC_BJ = "https://www.bonjourpickleball.fr/tournois-pickleball/"
@@ -12,12 +12,14 @@ LOCAL = [
  ("2026-12-05", "2026-12-05", "K25 Givré", "Le Quesnoy", "59", "Hauts-de-France", "K25", 50.248, 3.637, SRC_BJ),
  ("2026-12-05", "2026-12-05", "K25 Perros-Guirec", "Perros-Guirec", "22", "Bretagne", "K25", 48.815, -3.444, SRC_BJ),
  ("2026-12-05", "2026-12-05", "K25 Saint-Gervais-d'Auvergne", "Saint-Gervais-d'Auvergne", "63", "Auvergne-Rhône-Alpes", "K25", 46.030, 2.816, SRC_BJ),
+ ("2026-12-05", "2026-12-05", "K25 Téléthon Aucamville", "Aucamville", "31", "Occitanie", "K25", 43.670, 1.431, SRC_BJ),
  ("2026-12-05", "2026-12-06", "K100 Pickleball Time", "Nîmes", "30", "Occitanie", "K100", 43.837, 4.360, SRC_PD),
  ("2026-12-05", "2026-12-06", "K250 Comité Seine-Saint-Denis", "Aulnay-sous-Bois", "93", "Île-de-France", "K250", 48.938, 2.497, SRC_BJ),
  ("2026-12-06", "2026-12-06", "K100 Saint-Maurice-de-Gourdans", "Saint-Maurice-de-Gourdans", "01", "Auvergne-Rhône-Alpes", "K100", 45.823, 5.193, SRC_TP),
  ("2026-12-06", "2026-12-06", "K25 Frévent", "Frévent", "62", "Hauts-de-France", "K25", 50.276, 2.288, SRC_BJ),
  ("2026-12-12", "2026-12-12", "Tournoi Pickleball Iroise", "Le Conquet", "29", "Bretagne", "K25", 48.360, -4.771, SRC_PD),
  ("2026-12-12", "2026-12-12", "Tournoi des familles", "La Chapelle-des-Fougeretz", "35", "Bretagne", "Club", 48.177, -1.733, SRC_PD),
+ ("2026-12-12", "2026-12-12", "Circuit PACA K100, épisode 2, Tennis des Baous", "Saint-Jeannet", "06", "Provence-Alpes-Côte d'Azur", "K100", 43.747, 7.144, SRC_TP),
  ("2026-12-12", "2026-12-13", "CPC Tour, étape 8, Master Lyon", "Lyon", "69", "Auvergne-Rhône-Alpes", "Circuit", 45.764, 4.836, SRC_PD),
  ("2026-12-12", "2026-12-13", "K100 Moulin à Vent", "Vénissieux", "69", "Auvergne-Rhône-Alpes", "K100", 45.697, 4.886, SRC_BJ),
  ("2026-12-12", "2026-12-13", "K100 SKINUP Academy", "Azay-le-Rideau", "37", "Centre-Val de Loire", "K100", 47.262, 0.466, SRC_PD),
@@ -41,8 +43,10 @@ LOCAL = [
  ("2026-12-27", "2026-12-27", "Tournoi de Noël K100", "La Rivière-de-Corps", "10", "Grand Est", "K100", 48.290, 4.027, SRC_PD),
  ("2026-12-30", "2027-01-03", "Tournoi Nouvel An 2027", "Ville-d'Avray", "92", "Île-de-France", "Club", 48.825, 2.193, SRC_PD),
  ("2027-01-02", "2027-01-03", "Tournoi de la Bonne année", "Saint-Hilaire-Saint-Mesmin", "45", "Centre-Val de Loire", "K100", 47.866, 1.836, SRC_PD),
+ ("2027-01-02", "2027-01-03", "K100 d'hiver du TC Dunois", "Châteaudun", "28", "Centre-Val de Loire", "K100", 48.072, 1.339, SRC_BJ),
  ("2027-01-08", "2027-01-10", "K100 Pickleball Time", "Nîmes", "30", "Occitanie", "K100", 43.837, 4.360, SRC_PD),
  ("2027-01-08", "2027-01-10", "K250 TC Riez Océan", "Saint-Hilaire-de-Riez", "85", "Pays de la Loire", "K250", 46.721, -1.946, SRC_PD),
+ ("2027-01-10", "2027-01-10", "K25 Cires-lès-Mello", "Cires-lès-Mello", "60", "Hauts-de-France", "K25", 49.274, 2.358, SRC_BJ),
  ("2027-01-16", "2027-01-17", "K100 ECAC Chaumont", "Chaumont", "52", "Grand Est", "K100", 48.111, 5.139, SRC_PD),
  ("2027-01-17", "2027-01-17", "Circuit PACA K100, épisode 3, TC Antibes", "Antibes", "06", "Provence-Alpes-Côte d'Azur", "K100", 43.580, 7.125, SRC_TP),
  ("2027-01-17", "2027-01-17", "K100 Étang-sur-Arroux", "Étang-sur-Arroux", "71", "Bourgogne-Franche-Comté", "K100", 46.866, 4.190, SRC_PD),
@@ -52,6 +56,7 @@ LOCAL = [
  ("2027-02-07", "2027-02-07", "Circuit PACA K100, épisode 4, Tennis municipal ollioulais", "Ollioules", "83", "Provence-Alpes-Côte d'Azur", "K100", 43.140, 5.847, SRC_TP),
  ("2027-02-26", "2027-02-28", "K100 d'hiver du TC de Falck", "Falck", "57", "Grand Est", "K100", 49.226, 6.635, SRC_TP),
  ("2027-03-05", "2027-03-07", "K100 Pickleball Time", "Nîmes", "30", "Occitanie", "K100", 43.837, 4.360, SRC_PD),
+ ("2027-03-14", "2027-03-14", "K100 mixte Saint-Maurice-de-Gourdans", "Saint-Maurice-de-Gourdans", "01", "Auvergne-Rhône-Alpes", "K100", 45.823, 5.193, SRC_TP),
  ("2027-03-19", "2027-03-21", "K100 Pickleball Time", "Nîmes", "30", "Occitanie", "K100", 43.837, 4.360, SRC_PD),
  ("2027-03-20", "2027-03-21", "Circuit PACA K100, épisode 5, Taradeau TC", "Taradeau", "83", "Provence-Alpes-Côte d'Azur", "K100", 43.455, 6.426, SRC_TP),
  ("2027-03-27", "2027-03-28", "K100 de printemps de Foulain", "Foulain", "52", "Grand Est", "K100", 48.036, 5.207, SRC_PD),
