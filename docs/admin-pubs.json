@@ -1,0 +1,8 @@
+{
+ "maj": "2026-12-03T15:20:00+01:00",
+ "note": "Performances des publicités Facebook, relevées chaque soir dans le Gestionnaire de publicités par la tâche programmée. Aucune donnée personnelle.",
+ "pubs": [
+  {"nom": "Reel « La règle des deux rebonds »", "objectif": "Abonnés et visites du profil", "statut": "active", "debut": "2026-12-03", "fin": "2026-12-10", "budget": 35, "depense": null, "impressions": null, "clics": null, "resultats": null, "libelle": "abonnés gagnés", "cout_resultat": null, "utm": null},
+  {"nom": "Lettre du dimanche (newsletter)", "objectif": "Visites de la page newsletter", "statut": "active", "debut": "2026-12-03", "fin": "2026-12-10", "budget": 35, "depense": null, "impressions": null, "clics": null, "resultats": null, "libelle": "vues de la page", "cout_resultat": null, "utm": "pubnl"}
+ ]
+}
