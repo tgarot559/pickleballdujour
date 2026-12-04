@@ -4,6 +4,61 @@ Ajouter un article EN TÊTE de la liste, puis python3 build.py."""
 
 ARTICLES = [
  {
+  "slug": "jouer-au-pickleball-seul",
+  "date": "2026-12-04",
+  "kicker": "Débuter",
+  "title": "Peut-on jouer au pickleball seul ? Simple et entraînement",
+  "h1": "Peut-on jouer au pickleball seul ?",
+  "desc": "Jouer en simple, s'entraîner contre un mur, travailler son service, trouver des partenaires : comment pratiquer le pickleball quand on est seul.",
+  "answer": "Pour un match, il faut au moins deux joueurs : le pickleball se joue en simple (un contre un) ou en double. Seul, vous pouvez en revanche très bien vous entraîner : contre un mur, au service avec un panier de balles ou avec une machine lance-balles. Et pour trouver un adversaire, le jeu libre des clubs est fait pour ça.",
+  "body": """
+<h2>Un match demande au moins deux joueurs</h2>
+<p>Le pickleball n'a pas de version en solitaire comme le squash contre un mur. Le règlement officiel prévoit deux formats : le <strong>double</strong>, de loin le plus joué en club, et le <strong>simple</strong>, un contre un. Si vous êtes seul, la vraie question est donc double : comment progresser sans partenaire, et comment en trouver un rapidement.</p>
+<p>La bonne nouvelle, c'est que le pickleball est l'un des sports de raquette où l'on trouve le plus facilement avec qui jouer. La plupart des clubs organisent des créneaux de jeu libre où l'on arrive seul et où l'on tourne entre les terrains, avec des partenaires différents à chaque partie.</p>
+
+<h2>Le simple : un contre un, mêmes règles</h2>
+<p>Le simple se joue sur le même terrain que le double, 13,41 m sur 6,10 m, avec le même filet et la même cuisine. Les grandes règles ne changent pas : service à la cuillère en diagonale, rebond obligatoire de chaque côté avant de volleyer, interdiction de volleyer dans la cuisine, partie en 11 points avec 2 points d'écart.</p>
+<p>Deux différences à connaître :</p>
+<ul>
+<li><strong>Le score n'a que deux chiffres</strong> : vos points, puis ceux de l'adversaire. Il n'y a pas de deuxième serveur.</li>
+<li><strong>Le côté du service dépend de votre score</strong> : vous servez du côté droit quand votre score est pair (0, 2, 4…), du côté gauche quand il est impair.</li>
+</ul>
+<p>Sur le terrain, le simple est beaucoup plus physique. Vous couvrez seul toute la largeur, les échanges de fond comptent plus et le jeu au filet moins. Deux réflexes aident beaucoup : <a href="/conseils/simple-retour-profond/">retourner profond pour monter</a> et <a href="/conseils/simple-servir-rester-fond/">rester au fond après le service</a>. Le simple est aussi une bonne option quand vous n'êtes que deux, par exemple avec un ami ou en famille.</p>
+
+<h2>S'entraîner seul contre un mur</h2>
+<p>Un mur lisse, un sol plat et une balle suffisent pour un vrai entraînement. Le mur renvoie vite, ce qui oblige à préparer la raquette tôt et à frapper au bon moment. Quelques idées simples :</p>
+<ul>
+<li><strong>Tracez un repère à la hauteur du filet</strong>, environ 86 cm, avec du ruban adhésif ou de la craie. Visez juste au-dessus pour travailler des balles basses.</li>
+<li><strong>Les dinks</strong> : placez-vous à environ 2 m du mur, la distance de la ligne de cuisine au filet, et enchaînez des petites balles douces qui touchent le mur juste au-dessus du repère.</li>
+<li><strong>Les volées</strong> : rapprochez-vous et enchaînez sans laisser rebondir, raquette haute devant vous. C'est l'exercice le plus efficace pour les réflexes au filet.</li>
+<li><strong>Coup droit et revers</strong> : reculez de quelques mètres, laissez rebondir et alternez les deux côtés pour ne pas négliger le revers.</li>
+</ul>
+<p>Prenez une balle outdoor si vous jouez dehors contre un mur en béton : elle résiste mieux à l'usure et au vent. La différence entre les deux balles est expliquée dans l'article <a href="/balle-pickleball-indoor-ou-outdoor/">balle indoor ou outdoor</a>.</p>
+
+<h2>Sur un terrain, sans partenaire</h2>
+<p>Si vous avez accès à un terrain libre, le service est le coup idéal à travailler seul. C'est le seul coup du jeu que vous contrôlez entièrement. Prenez un panier de balles, posez des cibles au fond du carré de service adverse (un cône, une serviette, un plot) et servez en visant la profondeur. Changez de côté régulièrement, comme en match. Le conseil <a href="/conseils/service-profond/">servir profond</a> détaille pourquoi la longueur compte plus que la vitesse.</p>
+<p>Vous pouvez aussi travailler le troisième coup en vous lançant la balle à la main depuis le fond, puis en jouant un amorti qui doit retomber dans la cuisine adverse. C'est un exercice répétitif, mais c'est le coup qui fait le plus progresser en double : voir le conseil sur le <a href="/conseils/troisieme-coup-drop/">troisième coup amorti</a>.</p>
+<p>Certains clubs et complexes disposent de machines lance-balles, qui envoient des balles à la vitesse et à l'endroit voulus. Renseignez-vous auprès de votre club avant d'en acheter une : c'est un investissement important pour un usage personnel.</p>
+
+<h2>Trouver des partenaires quand on est seul</h2>
+<p>Pour jouer de vrais matchs, le plus simple est de rejoindre un club. Arriver seul est la norme : les créneaux de jeu libre fonctionnent par rotation, et les joueurs habitués accueillent volontiers les nouveaux. Beaucoup de clubs prêtent une raquette pour une première séance.</p>
+<ul>
+<li>Repérez les clubs près de chez vous sur la <a href="/carte/">carte du pickleball</a>.</li>
+<li>Pour progresser vite avec un encadrant, consultez la liste des clubs qui donnent des cours sur la page <a href="/prof-de-pickleball/">trouver un prof de pickleball</a>.</li>
+<li>Les tournois sont aussi un bon moyen de rencontrer des joueurs de votre niveau : voir la <a href="/tournois-pickleball/#recherche">recherche de tournois par ville</a>.</li>
+</ul>
+<p>Si vous découvrez tout juste le sport, le guide <a href="/debuter-au-pickleball/">débuter au pickleball</a> récapitule le matériel, les règles de base et les formats à deux, à trois ou à quatre.</p>
+
+<p class="note">Sources : <a href="https://usapickleball.org/what-is-pickleball/official-rules/" rel="nofollow">règlement officiel USA Pickleball</a>, repris par la FFT pour le pickleball en France (formats simple et double, dimensions du terrain et du filet, règles de service et de score en simple). Une info à corriger ? Écrivez-moi sur <a href="https://www.linkedin.com/in/thierry-garot">LinkedIn</a>, je mets à jour.</p>
+""",
+  "faq": [
+   ("Peut-on jouer au pickleball à deux ?", "Oui, c'est le simple : un joueur de chaque côté, sur le même terrain qu'en double. C'est plus physique, car chacun couvre toute la largeur."),
+   ("Comment compte-t-on les points en simple ?", "Avec deux chiffres : le score du serveur, puis celui du receveur. Le serveur sert à droite quand son score est pair et à gauche quand il est impair."),
+   ("Comment s'entraîner au pickleball sans partenaire ?", "Contre un mur avec un repère à 86 cm pour les dinks et les volées, ou sur un terrain avec un panier de balles pour travailler le service et le troisième coup."),
+   ("Peut-on aller dans un club sans partenaire ?", "Oui. Les créneaux de jeu libre fonctionnent par rotation : on arrive seul et on change de partenaire à chaque partie."),
+  ],
+ },
+ {
   "slug": "balle-pickleball-indoor-ou-outdoor",
   "date": "2026-12-01",
   "kicker": "Matériel",
