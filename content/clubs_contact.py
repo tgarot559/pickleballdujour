@@ -82,4 +82,6 @@ CONTACTS = [
     ('37', 'Tennis Club du Lochois', '2026-12-04', 'envoyé'),
     ('37', 'Tennis Club Gâtine-Choisilles', '2026-12-04', 'envoyé'),
     ('37', 'Tennis Club Jocondien', '2026-12-04', 'envoyé'),
+    ('21', 'AG Montbard Tennis', '2026-12-04', 'envoyé'),
+    ('21', 'Marsannay-la-Côte TC', '2026-12-04', 'envoyé'),
 ]
