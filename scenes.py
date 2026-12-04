@@ -29,7 +29,7 @@ ES = {"You": "Tú", "Partner": "Compañero", "Opponent": "Rival", "Target": "Obj
       "Indoor": "Interior", "Outdoor": "Exterior", "big holes, softer": "agujeros grandes, blanda", "40 small holes, harder": "40 agujeros, dura",
       "Hammer grip": "Empuñadura martillo", "edge pointing at the target": "el canto hacia el objetivo", "forehand, backhand, volley": "derecha, revés, volea",
       "Beginner": "Principiante", "Experienced": "Jugador avanzado", "forgiving, easy on the elbow": "perdona, cuida el codo", "more power": "más potencia",
-      "Let it bounce": "Deja que bote", "Split step": "¡Parada!", "Too far in": "Demasiado adelantado"}
+      "Let it bounce": "Deja que bote", "Speed-up": "Aceleración", "Short block": "Bloqueo corto", "Paddle out front, no swing": "Pala delante, sin armar", "Split step": "¡Parada!", "Too far in": "Demasiado adelantado"}
 
 
 def tr(v, lang):
@@ -298,6 +298,14 @@ def scene(i, lang):
         o += arrow(1.7, KT, 3.6, KB + 1.6, "ball", 0.05)
         o += bounce(3.6, KB + 1.6)
         o += bubble(1.7, KB + 2.6, ("Arrêt !", "Split step"), lang, LIME)
+    elif i == 28:  # bloquer une accélération
+        o += kitchen4(lang)
+        o += arrow(4.5, KT + 0.1, 1.8, KB, "fast", 0.0, "#ff8a3d")
+        o += label(4.3, NET + 0.9, ("Accélération", "Speed-up"), lang, 11, "#ffd9b8")
+        o += arrow(1.4, KB - 0.1, 2.4, KT + 1.0, "ball", -0.3)
+        o += bounce(2.4, KT + 1.0)
+        o += label(2.0, KT + 0.4, ("Bloc court", "Short block"), lang, 11.5, LIME)
+        o += bubble(CW / 2, KB + 2.6, ("Raquette devant, sans armer", "Paddle out front, no swing"), lang, LIME)
     else:
         return None
     return o
@@ -367,7 +375,7 @@ ORDER = ["service-profond", "retour-et-monter", "troisieme-coup-drop", "raquette
          "pieds-cuisine", "viser-pieds", "echauffement", "score-annonce", "revers-dink", "lob-prudence", "reset",
          "balles-interieur-exterieur", "grip-continental", "milieu-terrain", "partenaire-ensemble", "speed-up", "vent-exterieur",
          "mental-point", "ernes", "raquette-legere", "cible-centre", "chaussures", "simple-retour-profond", "stacking-double",
-         "simple-servir-rester-fond", "zone-transition-arret"]
+         "simple-servir-rester-fond", "zone-transition-arret", "bloquer-acceleration"]
 INDEX = {k: n for n, k in enumerate(ORDER)}
 
 FALLBACK = {  # used for new tips without a dedicated drawing, by category

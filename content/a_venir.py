@@ -12,25 +12,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 
 QUEUE = [
     {
-        "date": "2026-12-04",
-        "fr": (
-            "bloquer-acceleration",
-            "Avancé",
-            "Contre une accélération, bloquez sans frapper",
-            "Face à une balle accélérée au filet, le réflexe de frapper fort fait souvent la faute. Un petit bloc, raquette devant soi, suffit.",
-            "<p>Quand l'adversaire accélère depuis la cuisine, vous avez très peu de temps. Si vous essayez de répondre par un grand geste, la balle part dans le filet ou très loin. Gardez la raquette devant la poitrine, face de raquette légèrement ouverte, et contentez-vous d'opposer la raquette à la balle, sans armer.</p><p>Le bloc absorbe la vitesse et renvoie une balle courte et basse, souvent dans la cuisine adverse. C'est ce qui remet l'échange à zéro. Pour y arriver, il faut des genoux un peu fléchis et la raquette déjà haute avant l'accélération, pas une fois la balle partie.</p>",
-            "Face à un partenaire qui accélère vers votre poitrine depuis la cuisine, à vitesse moyenne, bloquez 20 balles en visant sa cuisine. Comptez les blocs qui retombent dans la cuisine. Objectif : 12 sur 20, puis augmentez la vitesse.",
-        ),
-        "en": (
-            "block-the-speed-up",
-            "Advanced",
-            "Against a speed-up, block instead of swinging",
-            "When a ball is sped up at you at the net, the reflex to hit hard often ends in an error. A small block, paddle in front, is enough.",
-            "<p>When your opponent speeds the ball up from the kitchen, you have very little time. If you try to answer with a big swing, the ball goes into the net or long. Keep your paddle in front of your chest, face slightly open, and simply put the paddle in the ball's path without a backswing.</p><p>The block absorbs the pace and sends back a short, low ball, often into the opponent's kitchen. That resets the rally. To make it work, your knees need to be slightly bent and your paddle already up before the speed-up, not after the ball has left.</p>",
-            "With a partner speeding balls at your chest from the kitchen at medium pace, block 20 balls aiming at their kitchen. Count the blocks that land in the kitchen. Goal: 12 out of 20, then increase the pace.",
-        ),
-    },
-    {
         "date": "2026-12-05",
         "fr": (
             "flechir-jambes-dink",
@@ -199,6 +180,25 @@ QUEUE = [
             "An error only costs one point, unless it follows you into the next one. A short, fixed routine helps you start fresh.",
             "<p>After a missed ball, many players replay the point in their head during the next one. That is often when errors pile up. A short routine, always the same, breaks the chain: turn around, breathe out slowly once, look at your paddle, then get back into position.</p><p>Also pick a single cue for the next point, simple and positive: \"deep ball\", \"paddle up\", \"dink to the middle\". Not three cues, just one. In doubles, a look or a word to your partner is part of the routine: you start again together.</p>",
             "During your next match, use the routine after every unforced error (turn around, breathe, one cue). Note how many times you made two errors in a row. Compare with a match played without the routine. Goal: half as many back-to-back errors.",
+        ),
+    },
+    {
+        "date": "2026-12-14",
+        "fr": (
+            "poach-double",
+            "Avancé",
+            "En double, le poach : traversez sur la bonne balle",
+            "Le poach consiste à traverser au filet pour volleyer une balle destinée à votre partenaire. Sur la bonne balle, il surprend. Mal préparé, il ouvre un trou.",
+            "<p>Quand vous êtes tous les deux à la cuisine, une balle jouée en diagonale vers votre partenaire passe parfois devant vous, à portée de raquette. Si elle arrive au-dessus de la hauteur du filet, vous pouvez traverser et la volleyer vers le bas, au milieu ou dans les pieds de l'adversaire le plus proche. C'est le poach. Il prend l'adversaire de vitesse, parce qu'il attendait la réponse de votre partenaire.</p><p>Ne partez pas sur une balle basse : si vous devez la remonter, la surprise ne sert à rien et votre côté reste ouvert. Partez au moment où l'adversaire s'engage dans sa frappe, pas avant, sinon il vous voit venir et joue le long de la ligne que vous venez de quitter. Mettez-vous d'accord avant le point : quand vous traversez, votre partenaire glisse de l'autre côté pour couvrir votre place.</p>",
+            "À trois joueurs : votre partenaire dinke en diagonale avec un joueur d'en face, vous êtes à la cuisine à côté de lui. Toutes les 4 ou 5 balles, le joueur d'en face remonte volontairement un dink un peu haut. Traversez et volleyez-le vers le bas, au milieu. Sur 20 balles hautes, comptez les volées qui retombent dans le terrain adverse. Objectif : 12 sur 20, avec votre partenaire qui change de côté à chaque fois.",
+        ),
+        "en": (
+            "doubles-poach",
+            "Advanced",
+            "In doubles, the poach: cross over on the right ball",
+            "Poaching means crossing at the net to volley a ball meant for your partner. On the right ball it catches opponents off guard. Badly prepared, it leaves a hole.",
+            "<p>When you are both at the kitchen, a cross-court ball played toward your partner sometimes passes in front of you, within reach of your paddle. If it arrives above net height, you can cross over and volley it down, to the middle or at the feet of the nearest opponent. That is a poach. It beats your opponent for time, because they were expecting your partner's reply.</p><p>Don't go on a low ball: if you have to lift it, the surprise is wasted and your side is still open. Leave as your opponent commits to their shot, not before, otherwise they see you coming and play down the line you just left. Agree on it before the point: when you cross, your partner slides over to cover your spot.</p>",
+            "With three players: your partner dinks cross-court with a player on the other side, and you stand at the kitchen next to your partner. Every 4 or 5 balls, the opposing player deliberately pops a dink up a little. Cross over and volley it down, to the middle. Out of 20 high balls, count the volleys that land in the opponents' court. Goal: 12 out of 20, with your partner switching sides every time.",
         ),
     },
 ]
