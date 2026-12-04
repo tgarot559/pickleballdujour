@@ -364,7 +364,7 @@ html.rot.rotl #app{left:0;top:100vh;top:100dvh;transform:rotate(-90deg)}
 
 <script>
 {
-const W_C=6.1, L_C=13.41, NET=6.705, NET_H=0.86, G=9.8, REACH=0.9, PS=5.2;
+const W_C=6.1, L_C=13.41, NET=6.705, NET_H=0.86, G=9.8, REACH=0.9, REACH_P=1.2, PS=5.2;
 const KP=NET-2.13, KC=NET+2.13;
 const DIFF=[
   {spd:3.0,err:1.0,miss:0.18,pace:0.74,react:0.46,home:10.6},
@@ -403,7 +403,7 @@ unlP:['Nouvelle raquette débloquée : ','New paddle unlocked: ','Nueva pala des
 winC:['Tu bats ','You beat ','¡Ganas a '],loseC:[' gagne',' wins',' gana'],champ:["Tu as battu tout le monde. Bravo, champion !","You beat everyone. Congratulations, champion!","Has ganado a todos. ¡Enhorabuena, campeón!"],cpu:['Mike','Mike','Mike'],
 srvA:['À toi de servir','Your serve','Te toca sacar'],srvB:['Touche le stick droit','Touch the right stick','Toca el stick derecho'],
 lob:['LOB','LOB','LOB'],dk:['AMORTIE','DINK','DINK'],htT:['Les manettes','The controls','Los mandos'],htBtn:['Manettes','Controls','Mandos'],
-hl:['Stick gauche','Left stick','Stick izquierdo'],hlS:['Déplacer','Move','Moverse'],hlP:["Glisse le pouce pour bouger ton joueur. Tu peux poser le pouce n'importe où sur la moitié gauche de l'écran.","Slide your thumb to move your player. You can put your thumb anywhere on the left half of the screen.","Desliza el pulgar para mover a tu jugador. Puedes poner el pulgar en cualquier punto de la mitad izquierda de la pantalla."],
+hl:['Stick gauche','Left stick','Stick izquierdo'],hlS:['Déplacer','Move','Moverse'],hlP:["Glisse le pouce pour bouger ton joueur. Tu peux poser le pouce n'importe où sur la moitié gauche de l'écran. Si tu lâches le stick, ton joueur court tout seul vers la balle : tu n'as plus qu'à viser avec le stick droit.","Slide your thumb to move your player. You can put your thumb anywhere on the left half of the screen. Let go of the stick and your player runs to the ball on his own: you just aim with the right stick.","Desliza el pulgar para mover a tu jugador. Puedes poner el pulgar en cualquier punto de la mitad izquierda de la pantalla. Si sueltas el stick, tu jugador corre solo hacia la bola: solo tienes que apuntar con el stick derecho."],
 hr:['Stick droit','Right stick','Stick derecho'],hrS:['Frapper','Hit','Golpear'],
 h1:["Vers l'avant : lob","Forward: lob","Hacia delante: lob"],h2:['Vers toi : amortie','Back: dink','Hacia ti: dink'],h3:['À gauche ou à droite : viser','Left or right: aim','Izquierda o derecha: apuntar'],h4:['Au centre : drive','Centre: drive','Al centro: drive'],h5:['Touche-le pour servir','Touch it to serve','Tócalo para sacar'],
 hN:["Tiens le stick droit dans la direction voulue avant que la balle arrive : la frappe part toute seule quand elle est à portée.","Hold the right stick in the direction you want before the ball arrives: your player swings automatically when it is in reach.","Mantén el stick derecho en la dirección que quieras antes de que llegue la bola: tu jugador golpea solo cuando está a su alcance."],
@@ -689,7 +689,7 @@ function canHit(pi){
   const who=pi%2, b=S.ball, side=b.y<NET?0:1;
   if(side!==who||who===S.last||S.bounces>=2) return false;
   const p=P[pi];
-  if(Math.hypot(b.x-p.x,b.y-p.y)>REACH||b.z>2.3) return false;
+  if(Math.hypot(b.x-p.x,b.y-p.y)>(pi===0?REACH_P:REACH)||b.z>2.3) return false;
   const must=S.hits<3, inK=who===0?p.y>KP:p.y<KC;
   if(S.bounces===0&&(must||inK)) return false;
   if(who===1&&S.bounces===0&&S.cpuLeave) return false;
@@ -706,7 +706,7 @@ function hitPlayer(){
   if(shotV){ kind=shotV.y<-0.45?'lob':shotV.y>0.45?'dink':'drive'; if(kind==='drive'&&Math.hypot(shotV.x,shotV.y)>0.88) kind='power'; }
   else if(kind==='drive'&&(keys.l||keys.shift)) kind='power';
   if(S.bounces===0&&b.z>1.35&&(kind==='drive'||kind==='power')) kind='smash';
-  const off=cl((b.x-p.x)/REACH,-1,1);
+  const off=cl((b.x-p.x)/REACH_P,-1,1);
   let tx=cl(3.05+off*1.7+cl(p.vx,-5,5)*0.35,0.35,5.75)+rnd(-0.2,0.2);
   if(shotV&&Math.abs(shotV.x)>0.2) tx=cl(3.05+shotV.x*2.6,0.35,5.75)+rnd(-0.2,0.2);
   else if(!shotV){ const ax=(keys.arrowleft||keys.a||keys.q?-1:0)+(keys.arrowright||keys.d?1:0); if(ax) tx=cl(3.05+ax*2.3,0.35,5.75)+rnd(-0.2,0.2); }
@@ -777,6 +777,10 @@ function movePlayer(dt){
   else if(touchT){
     const dx=touchT.x-p.x, dy=touchT.y-p.y, d=Math.hypot(dx,dy);
     if(d>0.05){ const s=Math.min(PS,d*8); p.vx=dx/d*s; p.vy=dy/d*s; } else p.vx=p.vy=0;
+  } else if(S.phase==='rally'&&S.last!==0){
+    // aide au placement : sans action du joueur, il court seul vers la balle
+    const t=cpuTarget(0), dx=t.x-p.x, dy=t.y-p.y, d=Math.hypot(dx,dy);
+    if(d>0.06){ const s=Math.min(PS,d*7); p.vx=dx/d*s; p.vy=dy/d*s; } else p.vx=p.vy=0;
   } else p.vx=p.vy=0;
   p.x=cl(p.x+p.vx*dt,-0.9,7.0); p.y=cl(p.y+p.vy*dt,-2.4,NET-0.25);
   if(S.phase==='serve'&&S.server===0&&srvPI()===0){
