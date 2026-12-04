@@ -84,4 +84,8 @@ CONTACTS = [
     ('37', 'Tennis Club Jocondien', '2026-12-04', 'envoyé'),
     ('21', 'AG Montbard Tennis', '2026-12-04', 'envoyé'),
     ('21', 'Marsannay-la-Côte TC', '2026-12-04', 'envoyé'),
+    ('04', 'TC Manosque', '2026-12-04', 'envoyé'),
+    ('05', 'TC Briançon', '2026-12-04', 'envoyé'),
+    ('06', "Dynamic'sport", '2026-12-04', 'envoyé'),
+    ('38', 'Tronche (la) Tennis Club', '2026-12-04', 'envoyé'),
 ]
