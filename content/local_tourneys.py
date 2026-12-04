@@ -5,6 +5,7 @@ CHECKED = "2026-12-03"
 SRC_PD = "https://pickledeck.com/tournois"
 SRC_TP = "https://tournoipickleball.fr/tournois"
 SRC_BJ = "https://www.bonjourpickleball.fr/tournois-pickleball/"
+SRC_SKU = "https://open.skinupacademy.com"
 
 LOCAL = [
  ("2026-12-04", "2026-12-04", "Tournoi du Téléthon, TC Rochefort-sur-Nenon", "Rochefort-sur-Nenon", "39", "Bourgogne-Franche-Comté", "Club", 47.122, 5.555, SRC_BJ),
@@ -63,4 +64,5 @@ LOCAL = [
  ("2027-04-23", "2027-04-25", "Championnats de France 3.0 et 4.0", "Chevigny-Saint-Sauveur", "21", "Bourgogne-Franche-Comté", "K1000", 47.302, 5.135, "https://www.fft.fr/nos-sports/pickleball/competitions-pickleball"),
  ("2027-05-07", "2027-05-09", "Championnats de France 5.0", "Chambéry", "73", "Auvergne-Rhône-Alpes", "K1000", 45.564, 5.917, "https://www.fft.fr/nos-sports/pickleball/competitions-pickleball"),
  ("2027-05-29", "2027-05-30", "K100 de la Semaine du pickleball", "Niort", "79", "Nouvelle-Aquitaine", "K100", 46.323, -0.459, "https://tenup.fft.fr"),
+ ("2027-02-19", "2027-02-21", "K500 OPEN SKINUP (tournoi international)", "Azay-le-Rideau", "37", "Centre-Val de Loire", "K500", 47.262, 0.466, SRC_SKU),
 ]

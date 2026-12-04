@@ -2,6 +2,7 @@
 # Clé : "<debut>|<nom du tournoi tel qu'écrit dans local_tourneys.py>"
 # Valeur : (date du contact, canal "email" | "facebook" | "deja_contacte" | "sans_contact", note courte)
 CONTACTS = {
+    '2027-02-19|K500 OPEN SKINUP (tournoi international)': ('2026-12-04', 'deja_repondu', 'SKINUP Academy, annoncé par le club lui-même'),
     '2026-12-12|Tournoi Pickleball Iroise': ('2026-12-03', 'email', 'Pickleball Iroise Le Conquet'),
     '2026-12-12|Tournoi des familles': ('2026-12-03', 'email', "Dink'it Pickleball"),
     '2026-12-12|CPC Tour, étape 8, Master Lyon': ('2026-12-03', 'email', 'CPC Tour'),
