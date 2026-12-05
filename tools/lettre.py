@@ -109,4 +109,8 @@ if __name__ == "__main__":
     accroche = opt.get("accroche") or L.get("accroche", "")
     conseils, avantages, tournois = donnees(date)
     h, t = render(objet, accroche, conseils, avantages, tournois, premier_avantage=(date == "2026-12-06"))
-    print(json.dumps({"objet": objet, "html": h, "texte": t, "conseils": [c["slug"] for c in conseils]}, ensure_ascii=False))
+    manquants = [c["slug"] for c in conseils if not c.get("img") or c["img"] == "__attente__"]
+    print(json.dumps({"objet": objet, "html": h, "texte": t, "conseils": [c["slug"] for c in conseils],
+                      "images_manquantes": manquants, "bloque": bool(manquants)}, ensure_ascii=False))
+    if manquants:
+        sys.exit(2)  # une lettre ne part jamais avec un schéma manquant

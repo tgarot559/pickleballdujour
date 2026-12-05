@@ -18,7 +18,7 @@ def X(x): return OX + x * S
 def Y(y): return OY + y * S
 
 
-ES = {"You": "Tú", "Partner": "Compañero", "Opponent": "Rival", "Target": "Objetivo", "Short = attacked": "Corta = atacada", "Move up!": "¡Sube!",
+ES = {'Down the line': 'Paralelo', '1 m inside the line': '1 m dentro de la línea', 'Close to the net': 'Cerca de la red', 'Deep': 'Profundo', 'Middle': 'Al centro', '3 the same, then 1 different': '3 iguales y luego 1 distinto', 'Feet here': 'Pies aquí', 'Foot on the line = fault': 'Pie en la línea = falta', 'Possible returns': 'Devoluciones posibles', 'Middle of the possible returns': 'En medio de las devoluciones posibles', 'Recover': 'Recupera', 'Easy win vs weaker': 'Victoria fácil ante alguien más débil', 'Close loss vs stronger': 'Derrota ajustada ante alguien más fuerte', 'rating barely moves': 'el nivel apenas cambia', 'rating can go up': 'el nivel puede subir', 'Play close matches': 'Juega partidos igualados', 'Turn around': 'Date la vuelta', 'One slow breath': 'Respira lento una vez', 'Look at your paddle': 'Mira tu pala', 'One cue: “deep”': 'Una consigna: «al fondo»', '5 seconds after an error': '5 segundos tras un fallo', "You": "Tú", "Partner": "Compañero", "Opponent": "Rival", "Target": "Objetivo", "Short = attacked": "Corta = atacada", "Move up!": "¡Sube!",
       "Their kitchen": "Su cocina", "Paddle up, chest high": "Pala arriba, al pecho", "Wait for the high ball": "Espera la pelota alta",
       "“Mine!”": "«¡Mía!»", "“Yours!”": "«¡Tuya!»", "Kitchen": "Cocina", "Volley then step in = fault": "Volea y luego pisar = falta", "At the feet": "A los pies",
       "Shuffles · lunges · shoulders": "Laterales · zancadas · hombros", "5 minutes": "5 minutos", "“4 – 2 – 1”": "«4 – 2 – 1»", "us · them · server": "nosotros · ellos · sacador",
@@ -314,6 +314,47 @@ def scene(i, lang):
         o += arrow(1.5, KB + 0.1, 4.3, KT + 0.8, "ball", 0.2)
         o += bounce(4.3, KT + 0.8)
         o += bubble(CW / 2, KB + 2.6, ("Genoux fléchis, dos droit", "Bend your knees, back straight"), lang, LIME)
+    elif i == 30:  # simple : passing le long de la ligne
+        o += zone(4.6, 0.3, 5.6, 2.2, LIME, ("Cible", "Target"), lang, 0.3, at=(4.1, 0.75))
+        o += player(3.05, KT - 0.4, OPP, "them", lang)
+        o += player(5.3, CL + 0.6, YOU, "us", lang)
+        o += arrow(5.3, CL + 0.2, 5.1, 1.4, "ball", 0.0)
+        o += bounce(5.1, 1.4)
+        o += arrow(3.05, KT - 0.1, 4.2, KT + 0.4, "move")
+        o += label(4.2, NET + 1.6, ("Long de la ligne", "Down the line"), lang, 12, LIME)
+        o += bubble(2.4, CL - 1.6, ("1 m à l'intérieur de la ligne", "1 m inside the line"), lang, LIME)
+    elif i == 31:  # varier le rythme des dinks
+        o += kitchen4(lang)
+        o += arrow(1.5, KB - 0.1, 1.8, NET - 0.5, "ball", -0.25)
+        o += bounce(1.8, NET - 0.5)
+        o += label(0.9, NET - 0.9, ("Près du filet", "Close to the net"), lang, 11, LIME)
+        o += arrow(1.6, KB - 0.1, 2.6, KT + 0.35, "ball", -0.2)
+        o += bounce(2.6, KT + 0.35)
+        o += label(3.75, KT + 0.2, ("Fond de cuisine", "Deep"), lang, 11, LIME)
+        o += arrow(1.7, KB - 0.1, 3.5, NET - 1.2, "ball", -0.2)
+        o += bounce(3.5, NET - 1.2)
+        o += label(4.45, NET - 0.85, ("Au milieu", "Middle"), lang, 11, LIME)
+        o += bubble(CW / 2, KB + 2.6, ("3 pareils, puis 1 différent", "3 the same, then 1 different"), lang, LIME)
+    elif i == 32:  # service : position des pieds
+        o += zone(3.05, CL + 0.05, CW, CL + 1.3, LIME, ("Pieds ici", "Feet here"), lang, 0.3, at=(5.3, CL + 0.75))
+        o += [f'<line x1="{X(3.05)}" y1="{Y(CL)}" x2="{X(3.05)}" y2="{Y(CL + 1.35)}" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>']
+        o += player(3.9, CL + 0.55, YOU, "us", lang)
+        o += player(1.5, -0.6, OPP, "them", lang)
+        o += arrow(3.9, CL + 0.25, 1.5, 2.3, "ball", 0.12)
+        o += bounce(1.5, 2.3)
+        o += cross(5.6, CL)
+        o += label(4.6, CL - 0.45, ("Pied sur la ligne = faute", "Foot on the line = fault"), lang, 11, "#ffd0d0")
+    elif i == 33:  # simple : se replacer après chaque coup
+        o += player(5.1, 0.6, OPP, "them", lang)
+        o += arrow(5.5, CL - 0.3, 5.1, 1.0, "ball", 0.0)
+        o += bounce(5.1, 1.0)
+        o += player(5.5, CL - 0.1, "", "us", lang)
+        o += arrow(5.2, CL - 0.15, 2.85, CL - 0.15, "move")
+        o += player(2.6, CL - 0.15, YOU, "us", lang)
+        o += arrow(4.9, 1.0, 0.8, CL - 2.2, "bad", 0.05, "#ffffff")
+        o += arrow(5.2, 1.0, 5.3, CL - 2.6, "bad", 0.0, "#ffffff")
+        o += label(1.4, NET + 1.5, ("Retours possibles", "Possible returns"), lang, 11, "#ffffff")
+        o += bubble(CW / 2, CL - 1.3, ("Au milieu des retours possibles", "Middle of the possible returns"), lang, LIME)
     else:
         return None
     return o
@@ -377,13 +418,49 @@ def weight(lang):
     return o, 300
 
 
-SPECIAL = {13: balls, 14: grip, 21: weight}
+def dupr(lang):
+    t = [tr(x, lang) for x in (("Victoire large contre plus faible", "Easy win vs weaker"), ("Défaite serrée contre plus fort", "Close loss vs stronger"),
+                                ("le niveau bouge peu", "rating barely moves"), ("le niveau peut monter", "rating can go up"), ("Jouez des matchs serrés", "Play close matches"))]
+    o = [f'<rect x="0" y="0" width="{W}" height="320" rx="18" fill="{BLUE}"/>',
+         f'<text x="{W/2}" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">DUPR</text>']
+    for cx, score, name, sub, up in ((W * 0.27, "11 – 2", t[0], t[2], False), (W * 0.73, "9 – 11", t[1], t[3], True)):
+        o.append(f'<rect x="{cx-58}" y="58" width="116" height="70" rx="14" fill="#ffffff" stroke="#0f1c2e" stroke-width="3"/>')
+        o.append(f'<text x="{cx}" y="106" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1c2e">{score}</text>')
+        if up:
+            o.append(f'<path d="M{cx} 150 l22 30 h-12 v34 h-20 v-34 h-12z" fill="{LIME}" stroke="#0f1c2e" stroke-width="2.5"/>')
+        else:
+            o.append(f'<rect x="{cx-26}" y="176" width="52" height="14" rx="7" fill="#dbe6ff" stroke="#0f1c2e" stroke-width="2.5"/>')
+        a, b = name.rsplit(" ", 2)[0], " ".join(name.rsplit(" ", 2)[1:])
+        o.append(f'<text x="{cx}" y="232" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">{esc(a)}</text>')
+        o.append(f'<text x="{cx}" y="247" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">{esc(b)}</text>')
+        o.append(f'<text x="{cx}" y="266" text-anchor="middle" font-size="11" fill="#dbe6ff">{esc(sub)}</text>')
+    o.append(f'<text x="{W/2}" y="300" text-anchor="middle" font-size="13" font-weight="800" fill="{LIME}">{esc(t[4])}</text>')
+    return o, 320
+
+
+def routine(lang):
+    steps = [tr(x, lang) for x in (("Se retourner", "Turn around"), ("Souffler une fois, lentement", "One slow breath"),
+                                    ("Regarder sa raquette", "Look at your paddle"), ("Une consigne : « au fond »", "One cue: “deep”"))]
+    title = tr(("5 secondes après une faute", "5 seconds after an error"), lang)
+    o = [f'<rect x="0" y="0" width="{W}" height="330" rx="18" fill="{BLUE}"/>',
+         f'<text x="{W/2}" y="36" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">{esc(title)}</text>']
+    for k, st in enumerate(steps):
+        y = 62 + k * 64
+        o.append(f'<rect x="26" y="{y}" width="{W-52}" height="50" rx="14" fill="#ffffff" stroke="#0f1c2e" stroke-width="2.5"/>')
+        o.append(f'<circle cx="56" cy="{y+25}" r="16" fill="{LIME}" stroke="#0f1c2e" stroke-width="2.5"/>')
+        o.append(f'<text x="56" y="{y+31}" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1c2e">{k+1}</text>')
+        o.append(f'<text x="84" y="{y+30}" font-size="13.5" font-weight="800" fill="#0f1c2e">{esc(st)}</text>')
+    return o, 330
+
+
+SPECIAL = {13: balls, 14: grip, 21: weight, 34: dupr, 35: routine}
 
 ORDER = ["service-profond", "retour-et-monter", "troisieme-coup-drop", "raquette-haute", "patience-dink", "communiquer-double",
          "pieds-cuisine", "viser-pieds", "echauffement", "score-annonce", "revers-dink", "lob-prudence", "reset",
          "balles-interieur-exterieur", "grip-continental", "milieu-terrain", "partenaire-ensemble", "speed-up", "vent-exterieur",
          "mental-point", "ernes", "raquette-legere", "cible-centre", "chaussures", "simple-retour-profond", "stacking-double",
-         "simple-servir-rester-fond", "zone-transition-arret", "bloquer-acceleration", "flechir-jambes-dink"]
+         "simple-servir-rester-fond", "zone-transition-arret", "bloquer-acceleration", "flechir-jambes-dink",
+         "simple-passing-ligne", "varier-rythme-dink", "service-position-pieds", "simple-replacement", "dupr-progresser", "routine-apres-faute"]
 INDEX = {k: n for n, k in enumerate(ORDER)}
 
 FALLBACK = {  # used for new tips without a dedicated drawing, by category
