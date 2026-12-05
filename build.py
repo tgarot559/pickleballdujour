@@ -222,10 +222,11 @@ def fill(body, lang):
 
 NL_URL = "https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour"
 NL_URL_ES = "/es/newsletter/"
+NL_URL_EN = "/en/newsletter/"
 
 
 def nl_url(lang):
-    return NL_URL_ES if lang == "es" else NL_URL
+    return NL_URL_ES if lang == "es" else (NL_URL_EN if lang == "en" else NL_URL)
 
 
 def signup(lang, where):
@@ -234,7 +235,7 @@ def signup(lang, where):
     elif lang == "es":
         h, txt, btn = "Recibe los consejos cada domingo", "Los consejos de la semana con sus esquemas, los próximos torneos y el cuaderno de ejercicios de regalo al apuntarte. Gratis.", "Me apunto gratis"
     else:
-        h, txt, btn = "Get the tips every Sunday", "The week's tips with their diagrams, upcoming tournaments, and the drill booklet free when you sign up. Written in French for now.", "Sign up for free"
+        h, txt, btn = "Get the tips every Sunday", "The week's tips with their diagrams, upcoming tournaments, and the drill booklet free when you sign up. Free.", "Sign up for free"
     return (f'<aside class="signup"><div><b>{h}</b><p>{txt}</p></div>'
             f'<a class="btn" href="{nl_url(lang)}" onclick="window.pbj&&pbj(\'clic_inscription\',\'{where}\')">{btn} →</a></aside>')
 
@@ -1172,10 +1173,10 @@ def main():
     os.makedirs(os.path.join(OUT, "admin"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "static", "admin.html"), os.path.join(OUT, "admin", "index.html"))
     calendrier_admin()
-    for short in ("inscription", "en/signup"):
+    for short, _u in (("inscription", NL_URL), ("en/signup", NL_URL + "-en"), ("es/apuntarse", NL_URL + "-es")):
         os.makedirs(os.path.join(OUT, short), exist_ok=True)
         with open(os.path.join(OUT, short, "index.html"), "w") as f:
-            f.write(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={NL_URL}"><link rel="canonical" href="{SITE}/newsletter/"><title>Inscription · Pickleball du Jour</title></head><body><script>location.replace("{NL_URL}")</script><p><a href="{NL_URL}">Continuer vers l\'inscription</a></p></body></html>')
+            f.write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={_u}"><title>Pickleball du Jour</title></head><body><script>location.replace("{_u}")</script><p><a href="{_u}">→</a></p></body></html>')
     shutil.copytree(os.path.join(ROOT, "static", "img"), os.path.join(OUT, "img"))
     shutil.copytree(os.path.join(ROOT, "static", "fonts"), os.path.join(OUT, "fonts"), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(ROOT, "static", "seances")):

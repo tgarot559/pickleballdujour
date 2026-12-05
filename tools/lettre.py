@@ -104,10 +104,96 @@ def donnees(date, extra_conseils=()):
     return conseils, avantages, tournois
 
 
+# ---------- Versions anglaise et espagnole (demande de Thierry du 05/12/2026) ----------
+TXT = {
+    "en": {"sub": "The Sunday letter", "hello": "Hi {prenom},", "try": "Try this:", "read": "Read the tip", "diagram": "Diagram",
+           "objet": "Pickleball du Jour · this week's tips",
+           "accroche": "Here are this week's five tips, each with its court diagram and a drill to try at your next game.",
+           "booklet": "The drill booklet, always up to date:", "dl": "download the PDF", "bye": "Have a great game,",
+           "more": "A new tip every morning on", "foot": "You are receiving this letter because you signed up on pickleballdujour.fr. To stop receiving it, just reply \u201cstop\u201d.",
+           "tips": "/en/tips/", "home": "/en/"},
+    "es": {"sub": "La carta del domingo", "hello": "Hola {prenom}:", "try": "Para probar:", "read": "Leer el consejo", "diagram": "Esquema",
+           "objet": "Pickleball du Jour · los consejos de la semana",
+           "accroche": "Aquí tienes los cinco consejos de la semana, cada uno con su esquema de pista y un ejercicio para probar en tu próximo partido.",
+           "booklet": "El cuaderno de ejercicios, siempre al día:", "dl": "descargar el PDF", "bye": "¡Buen juego!",
+           "more": "Un consejo nuevo cada mañana en", "foot": "Recibes esta carta porque te apuntaste en pickleballdujour.fr. Para darte de baja, responde simplemente \u00abstop\u00bb.",
+           "tips": "/es/consejos/", "home": "/es/"},
+}
+
+
+def donnees_lang(date, lang):
+    """Les 5 derniers conseils publiés au plus tard à cette date, dans la langue demandée (en ou es)."""
+    sys.path.insert(0, ROOT)
+    from content.tips_fr import TIPS
+    from content.tips_en import TIPS as TEN
+    from content.tips_es import TIPS as TES
+    pool = []
+    for i, t in enumerate(TIPS):
+        d = t[6] if len(t) > 6 else ""
+        if not d or d > date:
+            continue
+        if lang == "en":
+            x = TEN[i]
+        elif t[0] in TES:
+            x = TES[t[0]]
+        else:
+            continue
+        pool.append({"date": d, "slug": t[0], "slug_l": x[0], "titre": x[2], "resume": x[3], "exercice": x[5]})
+    pool.sort(key=lambda c: c["date"], reverse=True)
+    conseils = pool[:5]
+    for c in conseils:
+        img = ""
+        for l in ([lang, "en"] if lang == "es" else [lang]):
+            if os.path.exists(os.path.join(ROOT, "static", "img", "scenes", f"{c['slug']}-{l}.png")):
+                img = f"{SITE}/img/scenes/{c['slug']}-{l}.png"
+                break
+        c["img"] = img
+    return conseils
+
+
+def render_lang(lang, conseils, objet="", accroche=""):
+    T = TXT[lang]
+    p = 'style="margin:0 0 14px;font:16px/1.55 Arial,Helvetica,sans-serif;color:#1c2a3a"'
+    objet = objet or T["objet"]
+    accroche = accroche or T["accroche"]
+    out = [f'<div style="max-width:600px;margin:0 auto;background:#ffffff">',
+           f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BLUE};border-radius:14px 14px 0 0"><tr><td style="padding:18px 22px">'
+           f'<img src="{SITE}/img/icon-192.png" width="40" height="40" alt="" style="vertical-align:middle;border-radius:8px">'
+           f'<span style="font:700 20px Arial,Helvetica,sans-serif;color:#ffffff;vertical-align:middle;margin-left:10px">Pickleball <span style="color:{LIME}">du Jour</span></span>'
+           f'<div style="font:13px Arial,Helvetica,sans-serif;color:#dfe8f7;margin-top:6px">{T["sub"]}</div></td></tr></table>',
+           '<div style="padding:22px 22px 8px">',
+           f'<p {p}>{T["hello"]}</p>', f'<p {p}>{e(accroche)}</p>']
+    txt = [T["hello"], "", accroche, ""]
+    for c in conseils:
+        u = f"{SITE}{T['tips']}{c['slug_l']}/"
+        out.append('<div style="border-top:1px solid #e3e8ef;padding-top:16px;margin-top:6px">')
+        out.append(f'<p style="margin:0 0 10px;font:700 18px/1.3 Arial,Helvetica,sans-serif;color:{NAVY}">{e(c["titre"])}</p>')
+        if c.get("img"):
+            out.append(f'<p style="margin:0 0 12px"><img src="{e(c["img"])}" width="300" alt="{T["diagram"]}: {e(c["titre"])}" style="max-width:100%;height:auto;border-radius:12px"></p>')
+        out.append(f'<p {p}>{e(c["resume"])}</p>')
+        out.append(f'<p {p}><b>{T["try"]}</b> {e(c["exercice"])}</p>')
+        out.append(f'<p {p}><a href="{u}" style="color:{BLUE};font-weight:700">{T["read"]}</a></p></div>')
+        txt += [c["titre"].upper(), c["resume"], T["try"] + " " + c["exercice"], T["read"] + ": " + u, ""]
+    out.append(f'<p {p}>{T["more"]} <a href="{SITE}{T["home"]}" style="color:{BLUE}">pickleballdujour.fr</a></p>')
+    out.append(f'<p {p}>{T["booklet"]} <a href="{SITE}/livret/pickleball-drills.pdf" style="color:{BLUE}">{T["dl"]}</a></p>')
+    out.append(f'<p {p}>{T["bye"]}<br>Thierry · Pickleball du Jour</p></div>')
+    out.append(f'<p style="margin:0;padding:14px 22px 22px;font:12px/1.5 Arial,Helvetica,sans-serif;color:{GREY}">{T["foot"]}</p></div>')
+    txt += [f"{T['more']} {SITE}{T['home']}", f"{T['booklet']} {SITE}/livret/pickleball-drills.pdf", "", T["bye"], "Thierry · Pickleball du Jour", "", T["foot"]]
+    return objet, "".join(out), "\n".join(txt)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     date = a[0]
     opt = {a[i][2:]: a[i + 1] for i in range(1, len(a) - 1) if a[i].startswith("--")}
+    if opt.get("langue") in ("en", "es"):
+        lg = opt["langue"]
+        conseils = donnees_lang(date, lg)
+        objet, h, t = render_lang(lg, conseils, opt.get("objet", ""), opt.get("accroche", ""))
+        manquants = [c["slug"] for c in conseils if not c.get("img")]
+        print(json.dumps({"objet": objet, "html": h, "texte": t, "conseils": [c["slug_l"] for c in conseils],
+                          "images_manquantes": manquants, "bloque": bool(manquants) or not conseils}, ensure_ascii=False))
+        sys.exit(2 if (manquants or not conseils) else 0)
     sys.path.insert(0, ROOT)
     from content.a_venir import LETTRES
     L = next((x for x in LETTRES if x["date"] == date), {})
