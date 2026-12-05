@@ -271,6 +271,8 @@ PAGES = [
 <li><strong>Votre club de tennis ou de padel</strong> : même s'il n'affiche rien, demandez. Beaucoup ont ouvert des créneaux pickleball sans le crier sur les toits.</li>
 <li><strong>La mairie</strong> : de plus en plus de villes tracent des terrains dans les gymnases et les plateaux sportifs.</li>
 </ol>
+<h2>Par ville</h2>
+<p>Les guides détaillés, avec les clubs, les cours et les prochains tournois autour de chaque ville : {{VILLES}}. D'autres villes arrivent chaque semaine.</p>
 <h2>Les lieux qui comptent</h2>
 <ul>
 <li><strong>Pickle Arena, Bordeaux</strong> : inaugurée en août 2024, c'est le premier complexe de France entièrement consacré au pickleball, avec trois terrains couverts en résine. Un autre centre du même type a depuis ouvert à Lyon.</li>
@@ -292,8 +294,8 @@ PAGES = [
 {
 "slug": "tournois-pickleball",
 "en": "pickleball-tournaments",
-"title": "Tournois de pickleball 2026-2027 : calendrier France et monde",
-"h1": "Tournois de pickleball : le calendrier 2026-2027",
+"title": "Tournois de pickleball en France 2026-2027 : calendrier et inscriptions",
+"h1": "Tournois de pickleball en France : le calendrier 2026-2027",
 "desc": "Championnats de France 2027, Open d'hiver, Open de France, US Open : dates, lieux, catégories K25 à K1000 et comment s'inscrire à un tournoi de pickleball.",
 "kicker": "Compétition",
 "answer": "Les grands rendez-vous français de la saison 2026-2027 : l'Open d'hiver à Marcq-en-Barœul du 22 au 24 janvier 2027, les championnats de France à Chevigny (23-25 avril) et Chambéry (7-9 mai), et l'Open de France du 18 au 20 juin 2027. Tous les tournois homologués se trouvent sur Ten'Up.",
@@ -358,8 +360,8 @@ PAGES = [
 {
 "slug": "prof-de-pickleball",
 "en": "find-a-pickleball-coach",
-"title": "Prof de pickleball : trouver un cours ou un entraîneur près de chez vous",
-"h1": "Trouver un prof ou un cours de pickleball",
+"title": "Cours de pickleball près de chez vous : profs, clubs et entraîneurs",
+"h1": "Cours de pickleball : trouver un prof ou un club près de chez vous",
 "desc": "Annuaire des cours de pickleball en France : clubs, salles et entraîneurs, recherche par ville ou autour de vous. Profs et clubs : inscription gratuite.",
 "kicker": "Apprendre",
 "answer": "Pour prendre des cours de pickleball, cherchez votre ville dans l'annuaire ci-dessous : il distingue les structures qui annoncent des cours de celles où l'on peut simplement jouer. Sinon, demandez au club de tennis le plus proche : plus de 1 000 clubs FFT proposent le pickleball, souvent avec des séances d'initiation.",

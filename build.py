@@ -215,7 +215,16 @@ def crumbs(lang, items):
     return f'<p class="crumbs">{" › ".join(parts)}</p>', ld
 
 
+def villes_html():
+    """Liens vers tous les guides « Où jouer au pickleball à <ville> » (content/articles.py)."""
+    from content.articles import ARTICLES
+    v = [a for a in ARTICLES if str(a.get("slug", "")).startswith("ou-jouer-au-pickleball-")]
+    return ", ".join(f'<a href="/{a["slug"]}/">{esc(a["h1"].replace("Où jouer au pickleball à ", "pickleball à ").rstrip(" ?"))}</a>' for a in v) or "bientôt en ligne"
+
+
 def fill(body, lang):
+    if "{{VILLES}}" in body:
+        body = body.replace("{{VILLES}}", villes_html())
     body = body.replace("{{FINDER}}", finder_html(lang) + maplink(lang)).replace("{{PROFS}}", profs_html(lang, STATS_API) + maplink(lang)).replace("{{BOUTIQUES}}", boutiques_html(lang, STATS_API))
     return body.replace("{{COURT}}", court_svg(lang)).replace("{{PADDLE}}", paddle_svg(lang)).replace("{{SERVE}}", serve_svg(lang))
 

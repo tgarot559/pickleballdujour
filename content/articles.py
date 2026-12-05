@@ -118,7 +118,7 @@ ARTICLES = [
   "slug": "ou-jouer-au-pickleball-la-rochelle",
   "date": "2026-11-30",
   "kicker": "Où jouer",
-  "title": "Où jouer au pickleball à La Rochelle : clubs et tournois",
+  "title": "Pickleball à La Rochelle : où jouer, clubs, cours et tournois",
   "h1": "Où jouer au pickleball à La Rochelle ?",
   "desc": "Les clubs de pickleball autour de La Rochelle (Lagord, Périgny, Châtelaillon, île de Ré, Rochefort), où prendre des cours et les prochains tournois en Charente-Maritime.",
   "answer": "À La Rochelle même, il n'y a pas encore de club de pickleball recensé. Les plus proches sont à Lagord et à Périgny, à 10 minutes du centre, puis à Châtelaillon-Plage, sur l'île de Ré et à Rochefort. La Charente-Maritime compte une trentaine de clubs.",
