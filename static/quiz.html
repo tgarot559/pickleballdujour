@@ -59,6 +59,12 @@
     <h2 id="rLevel"></h2>
     <p id="rLevelTxt"></p>
   </div>
+  <div class="qcard" id="rPlanBox" style="border:3px solid #d6f03f;background:#f4f9d9">
+    <h3 style="margin-top:0">📩 Recevez votre plan de progression sur 4 semaines</h3>
+    <p style="margin:0 0 12px">Un e-mail par semaine, calé sur <b>votre niveau</b> : le bon conseil, son schéma, l'exercice à faire à la séance suivante et le repère pour savoir que c'est acquis. Plus le livret d'exercices offert.</p>
+    <a class="btn" id="rPlan" href="/inscription/" onclick="window.pbj&&pbj('plan_bilan',this.dataset.lv||'')">Recevoir mon plan gratuit</a>
+    <p style="font-size:13px;color:#5b6b80;margin:10px 0 0">Gratuit. Ensuite, la lettre du dimanche. Pour arrêter, il suffit de répondre « stop ».</p>
+  </div>
   <div class="qcard"><h3>Vos points forts</h3><ul id="rStrengths"></ul></div>
   <div class="qcard"><h3>Vos axes de progrès</h3><ul id="rAxes"></ul></div>
   <div class="qcard"><h3>Vos trois conseils à travailler</h3><p class="qhint" style="margin:0">Chacun a son schéma de terrain et un exercice à faire à la prochaine séance.</p><div id="rTips"></div></div>
@@ -189,6 +195,8 @@ function result(){
   const tips = (lv < 3 ? picks.filter(s => s !== 'ernes') : picks).slice(0, 3);
 
   $('rLevel').textContent = L.n;
+  const PT = {'Découverte':'c8acc2b5-592c-45eb-9766-e3a450311803','Initié':'422044e1-d531-472c-866f-2711ec0b0302','Confirmé':'40b5cd6d-4ccc-44a6-a9d0-219171359fab','Avancé':'7a3cbac4-9569-4503-baf5-e2e01b59dbaf'};
+  if (PT[L.n]) { $('rPlan').href = 'https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour?tagIds=1a7f13a6-d24f-4029-bf85-b32f39a9ea9a,' + PT[L.n]; $('rPlan').dataset.lv = L.n; }
   $('rLevelTxt').textContent = L.d;
   const st = can.map(k => STRENGTH.at(k)).slice(0, 2);
   $('rStrengths').innerHTML = st.length ? st.map(s => `<li>${esc(s)}</li>`).join('') : '<li>Vous avez déjà le plus important : vous jouez et vous voulez progresser. Les points forts viendront vite avec les conseils ci-dessous.</li>';

@@ -961,6 +961,35 @@ def ville_pages():
     return out
 
 
+def kit_club_page():
+    """Kit à destination des clubs : message à transférer aux adhérents + affiche avec QR code (05/12/2026)."""
+    path = "/kit-club/"
+    msg = ("Bonjour à toutes et à tous,\n\nPour celles et ceux qui veulent progresser au pickleball, on vous recommande Pickleball du Jour, un site gratuit fait par un joueur : "
+           "un conseil par jour avec son schéma de terrain, les règles expliquées simplement, et les tournois près de chez nous.\n\n"
+           "Chaque dimanche, une lettre gratuite reprend les conseils de la semaine avec un exercice à faire à la séance suivante, et un livret d'exercices est offert à l'inscription :\n"
+           "https://pickleballdujour.fr/newsletter/?utm_source=club&utm_medium=email\n\nBon jeu à tous,\nLe bureau du club")
+    body = f'''<div class="wrap page"><div class="read">
+<p class="kicker">Pour les clubs</p>
+<h1>Le kit Pickleball du Jour pour vos adhérents</h1>
+<p class="lead">Tout est gratuit et prêt à l\'emploi : un message à transférer à vos adhérents, une affiche à imprimer, et le widget du conseil du jour pour votre site.</p>
+<h2>1. Le message à transférer</h2>
+<p>Copiez-le tel quel dans votre e-mail aux adhérents, ou adaptez-le à votre club.</p>
+<pre id="kmsg" style="white-space:pre-wrap;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:inherit;font-size:15px;line-height:1.55">{esc(msg)}</pre>
+<p><button class="btn" data-copy="kmsg" data-ok="Copié ✓">Copier le message</button></p>
+<h2>2. L\'affiche à imprimer</h2>
+<p>Format A4, avec un QR code qui mène directement à l\'inscription. À afficher au club-house ou près des terrains.</p>
+<p><img src="/img/kit-club-affiche.png" alt="Affiche Pickleball du Jour avec QR code d\'inscription à la lettre gratuite" width="420" style="max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px"></p>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/img/kit-club-affiche.pdf" download onclick="window.pbj&&pbj('kit_club','pdf')">Télécharger l\'affiche (PDF)</a><a class="btn ghost" href="/img/kit-club-affiche.png" download onclick="window.pbj&&pbj('kit_club','png')">Image (PNG)</a></p>
+<h2>3. Le conseil du jour sur votre site</h2>
+<p>Un petit encadré qui affiche un conseil nouveau chaque matin, sans publicité ni cookie : <a href="/widget/">récupérer le code du widget</a>.</p>
+<p class="note">Une info à corriger sur la fiche de votre club ? <a href="/declarer-un-club/">C\'est ici</a>, en deux minutes.</p>
+</div></div>
+<script>document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{{const t=document.getElementById(b.dataset.copy).innerText;navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{{b.textContent=b.dataset.ok}})}}))</script>'''
+    write(path, layout("fr", path, "Kit pour les clubs de pickleball : message aux adhérents et affiche | Pickleball du Jour",
+                       "Un kit gratuit pour les clubs de pickleball : message prêt à transférer aux adhérents, affiche A4 avec QR code et widget du conseil du jour.", body, None, []))
+    return path
+
+
 def region_pages():
     """Pages /bienvenue/<région>/ pour les visiteurs venus des groupes Facebook (français uniquement)."""
     from content.regions import REGIONS
@@ -1221,6 +1250,7 @@ def main():
         urls.append(event_page(lang))
         if lang == "fr":
             urls.extend(region_pages())
+            urls.append(kit_club_page())
             urls.extend(ville_pages())
         if lang == "en":
             urls.append(game_page_en())
@@ -1245,6 +1275,24 @@ def main():
     os.makedirs(os.path.join(OUT, "admin"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "static", "admin.html"), os.path.join(OUT, "admin", "index.html"))
     calendrier_admin()
+    try:
+        from tools.plan_bilan import render as _pr, slug as _ps
+        from content.plan_bilan import PLAN as _PP
+        os.makedirs(os.path.join(OUT, "admin", "plan"), exist_ok=True)
+        _idx = []
+        for _lv in _PP:
+            _idx.append(f"<h2>{esc(_lv)}</h2><ol>")
+            for _n in range(1, 5):
+                _r = _pr(_lv, _n)
+                _f = f"{_ps(_lv)}-{_n}.html"
+                with open(os.path.join(OUT, "admin", "plan", _f), "w", encoding="utf-8") as _o:
+                    _o.write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(_r["objet"]) + '</title></head><body style="background:#eef2f7;margin:0;padding:16px"><p style="font:14px Arial;max-width:600px;margin:0 auto 10px"><b>Objet :</b> ' + esc(_r["objet"]) + '</p>' + _r["html"].replace("{prenom}", "Thierry") + "</body></html>")
+                _idx.append(f'<li><a href="{_f}">Semaine {_n} : {esc(_r["objet"].split(" : ", 1)[1])}</a></li>')
+            _idx.append("</ol>")
+        with open(os.path.join(OUT, "admin", "plan", "index.html"), "w", encoding="utf-8") as _o:
+            _o.write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plan de progression · aperçus</title></head><body style="font:16px/1.5 Arial;max-width:640px;margin:20px auto;padding:0 16px"><h1>Plan de progression du bilan : les 16 e-mails</h1><p>Un e-mail par semaine pendant 4 semaines, selon le niveau trouvé par le bilan.</p>' + "".join(_idx) + "</body></html>")
+    except Exception as _x:
+        print("Aperçus du plan : erreur", _x)
     for short, _u in (("inscription", NL_URL), ("en/signup", NL_URL + "-en"), ("es/apuntarse", NL_URL + "-es")):
         os.makedirs(os.path.join(OUT, short), exist_ok=True)
         with open(os.path.join(OUT, short, "index.html"), "w") as f:
