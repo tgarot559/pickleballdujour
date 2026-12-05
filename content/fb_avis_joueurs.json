@@ -1,0 +1,21 @@
+{
+  "objet": "Demande d'avis sur le site aux meilleurs joueurs (France, Europe francophone, USA). Demande de Thierry du 05/12/2026. 5 messages Messenger par jour maximum.",
+  "regles": "Envoyer seulement si le profil est clairement le bon (club, ville, amis ou mentions pickleball). Avis sincere, rien en echange. Ne jamais relancer plus d'une fois. Ne pas reecrire a quelqu'un qui a repondu.",
+  "france": [
+    {"nom": "Cyril Peltier", "rang": "n1 double et mixte messieurs FFT", "statut": "envoye", "date": "2026-12-05"},
+    {"nom": "Valentine Vernaz", "rang": "n1 simple et double dames FFT", "statut": "envoye", "date": "2026-12-05"},
+    {"nom": "Anais Geslin", "rang": "n2 double dames FFT", "statut": "envoye", "date": "2026-12-05"},
+    {"nom": "Myriam Enmer", "rang": "n2 simple dames FFT", "statut": "envoye", "date": "2026-12-05"},
+    {"nom": "Anne Loriot", "rang": "n3 double dames FFT", "statut": "envoye", "date": "2026-12-05"},
+    {"nom": "Maxence Schirrecker", "rang": "n1 simple messieurs FFT", "statut": "introuvable_facebook", "date": "2026-12-05"},
+    {"nom": "Theo Platel", "rang": "n2 double messieurs FFT (GSEM Tennis)", "statut": "a_verifier_homonymes", "date": "2026-12-05"},
+    {"nom": "Mathilde Sarcelet", "rang": "n1 mixte dames FFT (TC Menehildien)", "statut": "profil_verrouille_non_confirme", "date": "2026-12-05"},
+    {"nom": "Mathieu Roy", "rang": "n3 double messieurs FFT (Cugnaux JS TC)", "statut": "a_faire"},
+    {"nom": "Alexis Aubry", "rang": "n4 double messieurs FFT (TC Ivry)", "statut": "a_faire"},
+    {"nom": "Julien Platel", "rang": "n5 double messieurs FFT (GSEM Tennis)", "statut": "a_faire"},
+    {"nom": "Adeline N'Guyen", "rang": "n5 double dames FFT (St Julien en Genevois TC)", "statut": "a_faire"}
+  ],
+  "europe_francophone": [],
+  "usa_coachs": [],
+  "journal": [{"date": "2026-12-05", "envoyes": 5}]
+}
