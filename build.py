@@ -959,6 +959,12 @@ def credits_page(lang):
     write(path, layout(lang, path, h1 + " · Pickleball du Jour", intro[:150], body, CREDIT_PATH["fr" if lang == "en" else "en"], [crld]))
     return path
 
+# 40e Téléthon (4 et 5/12/2026, dons au 3637 jusqu'au 11/12) : encart sur l'accueil, masqué automatiquement après le 11/12
+TELETHON = '''<section class="wrap" id="tlt" style="margin:22px auto;text-align:center"><a href="https://www.telethon.fr/" target="_blank" rel="noopener" onclick="window.pbj&&pbj('clic_telethon','accueil')"><img src="/img/telethon-2026.png" width="600" height="240" alt="40e Téléthon : Pickleball du Jour soutient la recherche sur les maladies rares. Je donne sur telethon.fr" style="max-width:100%;height:auto;border-radius:14px"></a></section>
+<script>if(new Date()>new Date("2026-12-12T00:00:00+01:00")){var _t=document.getElementById("tlt");if(_t)_t.remove()}</script>
+'''
+
+
 def home(lang, pages, tips, otips):
     t = T[lang]
     pre = PRE[lang]
@@ -992,7 +998,7 @@ def home(lang, pages, tips, otips):
 </div>
 <div class="todimg"><a id="tod-ia" href="{base}{tip[0]}/"><img id="tod-img" src="/img/scenes/{fk(idx)}-{il}.png" width="300" height="{scenes.H}" alt="{esc(tip[2])}"></a></div>
 </div></section>
-<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid">{guides}</div></div></section>
+{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid">{guides}</div></div></section>
 <section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
 {"" if lang == "es" else f'<section class="band"><div class="wrap"><h2 style="margin-top:0">{"Les actus du pickleball" if lang == "fr" else "Pickleball news"}</h2><div class="grid actus">{news_cards(lang, sorted(NEWS, key=lambda n: n["date"], reverse=True)[:3])}</div><p><a href="{NEWS_PATH[lang]}">{"Toutes les actus" if lang == "fr" else "All the news"} →</a></p></div></section>'}
 {'<section class="band tint"><div class="wrap"><a class="quizlink jeulink" href="/jeu/" onclick="window.pbj&&pbj(\'clic_jeu\',\'accueil\')"><b>Nouveau : le jeu de pickleball, avec un défi chaque jour</b> Un vrai match contre l\'ordinateur sur votre téléphone, avec les règles officielles. Gratuit, sans inscription →</a></div></section>' if lang == "fr" else ""}
@@ -1266,7 +1272,7 @@ def calendrier_admin():
         from tools.lettre import donnees as _ld, render as _lr
         _extra = [{"date": q["date"], "slug": q["fr"][0], "titre": q["fr"][2], "resume": q["fr"][3], "exercice": q["fr"][5], "a_venir": True} for q in QUEUE]
         _c, _a, _t = _ld(d, _extra)
-        _h, _ = _lr(L["objet"], L["accroche"], _c, _a, _t, premier_avantage=(d == "2026-12-06"))
+        _h, _ = _lr(L["objet"], L["accroche"], _c, _a, _t, premier_avantage=(d == "2026-12-06"), date=d)
         os.makedirs(os.path.join(OUT, "admin", "lettres"), exist_ok=True)
         with open(os.path.join(OUT, "admin", "lettres", d + ".html"), "w", encoding="utf-8") as f:
             f.write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aperçu de la lettre</title></head><body style="margin:0;padding:16px;background:#eef2f7">' + _h.replace("{prenom}", "Thierry") + "</body></html>")

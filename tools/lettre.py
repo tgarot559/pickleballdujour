@@ -23,7 +23,7 @@ def jour(d):
     return f"{d.day} {MOIS[d.month - 1]}"
 
 
-def render(objet, accroche, conseils, avantages, tournois, premier_avantage=False):
+def render(objet, accroche, conseils, avantages, tournois, premier_avantage=False, date=""):
     """conseils : [{slug, titre, resume, exercice, img (url ou '')}] ; renvoie (html, texte)."""
     p = 'style="margin:0 0 14px;font:16px/1.55 Arial,Helvetica,sans-serif;color:#1c2a3a"'
     out = [f'<div style="max-width:600px;margin:0 auto;background:#ffffff">',
@@ -47,6 +47,12 @@ def render(objet, accroche, conseils, avantages, tournois, premier_avantage=Fals
         out.append(f'<p {p}><b>À essayer :</b> <span data-k="exercice-{e(c["slug"])}">{e(c["exercice"])}</span></p>')
         out.append(f'<p {p}><a href="{u}" style="color:{BLUE};font-weight:700">Lire le conseil</a></p></div>')
         txt += [c["titre"].upper(), c["resume"], "À essayer : " + c["exercice"], "Lire le conseil : " + u, ""]
+    if "2026-12-01" <= date <= "2026-12-11":  # 40e Téléthon, dons ouverts jusqu'au 11/12
+        tl = "https://www.telethon.fr/"
+        out.append(f'<div style="border-top:1px solid #e3e8ef;padding-top:16px;margin-top:6px">'
+                   f'<p style="margin:0 0 12px"><a href="{tl}"><img src="{SITE}/img/telethon-2026.png" width="560" alt="40e Téléthon : je donne sur telethon.fr" style="max-width:100%;height:auto;border-radius:12px"></a></p>'
+                   f'<p {p}>Cette semaine, une pensée pour le 40e Téléthon. La recherche sur les maladies rares a besoin de tout le monde, sur le terrain comme ailleurs. Les dons restent ouverts au 3637 jusqu\'au 11 décembre, et sur <a href="{tl}" style="color:{BLUE};font-weight:700">telethon.fr</a>.</p></div>')
+        txt += ["40E TÉLÉTHON", "Cette semaine, une pensée pour le 40e Téléthon. La recherche sur les maladies rares a besoin de tout le monde, sur le terrain comme ailleurs. Les dons restent ouverts au 3637 jusqu'au 11 décembre, et sur " + tl, ""]
     if avantages:
         out.append(f'<div style="background:#f4f9d9;border-radius:12px;padding:14px 16px;margin:18px 0 6px">')
         intro = "Pour la première fois, un avantage réservé aux lecteurs de la lettre." if premier_avantage else "Réservé aux lecteurs de la lettre."
@@ -108,7 +114,7 @@ if __name__ == "__main__":
     objet = opt.get("objet") or L.get("objet", "La lettre du dimanche")
     accroche = opt.get("accroche") or L.get("accroche", "")
     conseils, avantages, tournois = donnees(date)
-    h, t = render(objet, accroche, conseils, avantages, tournois, premier_avantage=(date == "2026-12-06"))
+    h, t = render(objet, accroche, conseils, avantages, tournois, premier_avantage=(date == "2026-12-06"), date=date)
     manquants = [c["slug"] for c in conseils if not c.get("img") or c["img"] == "__attente__"]
     print(json.dumps({"objet": objet, "html": h, "texte": t, "conseils": [c["slug"] for c in conseils],
                       "images_manquantes": manquants, "bloque": bool(manquants)}, ensure_ascii=False))
