@@ -899,6 +899,68 @@ def photo_alt(k, lang):
 CREDIT_PATH = {"fr": "/credits-photos/", "en": "/en/photo-credits/", "es": "/es/creditos-fotos/"}
 
 
+def ville_pages():
+    """Pages /ou-jouer-au-pickleball-<ville>/ générées depuis la carte (content/villes.py), avec carte centrée et « Autour de moi »."""
+    import math, datetime as _dt
+    from content.villes import VILLES, MIN_LIEUX
+    from content.local_tourneys import LOCAL
+    from mapview import points, map_html, club_id
+    def km(a, b, c, d):
+        return 6371 * 2 * math.asin(math.sqrt(math.sin(math.radians(c - a) / 2) ** 2 + math.cos(math.radians(a)) * math.cos(math.radians(c)) * math.sin(math.radians(d - b) / 2) ** 2))
+    today = _dt.date.today().isoformat()
+    def fr_jour(d):
+        return T["fr"]["date_fmt"](_dt.date.fromisoformat(d)).rsplit(" ", 1)[0]
+    out = []
+    for slug, nom, a_v, la, lo, rayon, z, pub in VILLES:
+        if pub > today:
+            continue
+        lieux = sorted(((km(la, lo, p["la"], p["lo"]), p) for p in points("fr") if p["k"] in ("c", "p")), key=lambda x: x[0])
+        lieux = [(d, p) for d, p in lieux if d <= rayon]
+        if len(lieux) < MIN_LIEUX:
+            continue
+        cours = [p for d, p in lieux if p["k"] == "p"]
+        tours = [t for t in sorted(LOCAL) if t[0] >= today and t[0] <= (_dt.date.today() + _dt.timedelta(days=120)).isoformat() and km(la, lo, t[7], t[8]) <= max(rayon * 3, 60)]
+        def li(d, p):
+            dans = p["c"].startswith(nom)
+            lieu = esc(p["c"]) if dans else f'{esc(p["c"])} · à {d:.0f} km'
+            return (f'<li><a href="/carte/?club={p["i"]}"><b>{esc(p["n"])}</b></a> <span class="muted">· {lieu}{" · cours" if p["k"] == "p" else ""}</span>'
+                    f'<br><span style="font-size:15px">{esc(p.get("x", ""))}</span></li>')
+        lis = "".join(li(d, p) for d, p in lieux)
+        tl = "".join(f'<li>{fr_jour(t[0])} : {esc(t[2])}, {esc(t[3])} ({esc(t[4])})</li>' for t in tours[:8])
+        n = len(lieux)
+        answer = (f"{n} lieux où jouer au pickleball dans un rayon de {rayon} km autour de {nom}, dont {len(cours)} qui annoncent des cours ou des séances encadrées. "
+                  f"Le plus proche du centre : {lieux[0][1]['n']} ({lieux[0][1]['c']}).")
+        faq = [(f"Où jouer au pickleball {a_v} ?", f"Pickleball du Jour recense {n} clubs et salles dans un rayon de {rayon} km. La carte ci-dessus les montre tous ; le bouton « Autour de moi » trie les plus proches de vous."),
+               (f"Où prendre des cours de pickleball {a_v} ?", (f"{len(cours)} lieux annoncent des cours ou des séances encadrées, par exemple {', '.join(p['n'] for p in cours[:3])}." if cours else "Aucun lieu n'annonce encore de cours encadrés publiquement : demandez directement aux clubs de la liste, beaucoup proposent des séances découverte.")),
+               ("Faut-il avoir sa raquette pour essayer ?", "Non. La plupart des clubs prêtent une raquette pour une séance découverte. Demandez-le au club avant de venir."),
+               (f"Y a-t-il des tournois de pickleball près de {nom} ?", (f"Oui, {len(tours)} dans les quatre prochains mois, le prochain le {fr_jour(tours[0][0])} : {tours[0][2]}." if tours else "Aucun tournoi n'est annoncé dans les quatre prochains mois autour de la ville. L'agenda complet est sur la page des tournois."))]
+        faqh = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>" for q, r in faq)
+        path = f"/ou-jouer-au-pickleball-{slug}/"
+        body = f'''<div class="wrap page"><div class="read">
+<p class="kicker">Où jouer</p>
+<h1>Où jouer au pickleball {esc(a_v)} ?</h1>
+<div class="answer"><strong>En bref</strong>{esc(answer)}</div>
+</div>
+{map_html("fr", STATS_API, (la, lo, z))}
+<div class="read">
+<h2>Les {n} clubs et salles autour de {esc(nom)}</h2>
+<p class="muted">Classés du plus proche au plus éloigné du centre de {esc(nom)}, à vol d\'oiseau. Un clic ouvre la fiche sur la carte, et le bouton Autour de moi les montre depuis l\'endroit où vous êtes.</p>
+<ul class="reglist" style="padding-left:18px">{lis}</ul>
+<h2>Les prochains tournois autour de {esc(nom)}</h2>
+{f'<ul>{tl}</ul>' if tl else '<p>Aucun tournoi annoncé dans les quatre prochains mois autour de la ville.</p>'}
+<p><a href="/tournois-pickleball/#recherche">Tout l\'agenda des tournois</a></p>
+<h2>Questions fréquentes</h2>
+{faqh}
+<p class="note">Votre club n'y est pas, ou une info est fausse ? <a href="/declarer-un-club/">Ajoutez-le ou corrigez sa fiche</a> en deux minutes. Liste établie à partir des pages des clubs, de la FFT et des communes, mise à jour le {fr_jour(today)}.</p>
+{signup("fr", "ville")}
+</div></div>'''
+        ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq]}
+        write(path, layout("fr", path, f"Pickleball {a_v} : {n} clubs, cours et tournois | Pickleball du Jour",
+                           f"Où jouer au pickleball {a_v} : {n} clubs et salles sur la carte, {len(cours)} avec des cours, les prochains tournois et un bouton « Autour de moi ».", body, None, [ld]))
+        out.append(path)
+    return out
+
+
 def region_pages():
     """Pages /bienvenue/<région>/ pour les visiteurs venus des groupes Facebook (français uniquement)."""
     from content.regions import REGIONS
@@ -1159,6 +1221,7 @@ def main():
         urls.append(event_page(lang))
         if lang == "fr":
             urls.extend(region_pages())
+            urls.extend(ville_pages())
         if lang == "en":
             urls.append(game_page_en())
         if lang == "es":

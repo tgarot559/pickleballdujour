@@ -41,7 +41,7 @@ def points(lang):
     return pts
 
 
-def map_html(lang, api):
+def map_html(lang, api, center=None):
     t = TXT[lang]
     D = json.dumps(points(lang), ensure_ascii=False)
     loc = {"fr": "fr-FR", "es": "es-ES"}.get(lang, "en-GB")
@@ -58,7 +58,7 @@ const safe=u=>/^https?:\\/\\//i.test(u||'')?u:'';
 const fd=s=>new Date(s+'T12:00:00').toLocaleDateString('{loc}',{{day:'numeric',month:'short'}});
 const COL={{t:'#d6f03f',c:'#1f5fbf',p:'#e8590c'}};
 if(!window.L){{document.getElementById('map').textContent='';return}}
-const m=L.map('map',{{scrollWheelZoom:false}}).setView([46.6,2.4],5);
+const m=L.map('map',{{scrollWheelZoom:false}}).setView({json.dumps(list(center[:2])) if center else '[46.6,2.4]'},{center[2] if center else 5});
 L.tileLayer('https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}}).addTo(m);
 const QS=new URLSearchParams(location.search),FOC=QS.get('club');try{{const r=(QS.get('r')||'').split(',').map(Number);if(r.length===3&&r.every(isFinite))m.setView([r[0],r[1]],r[2])}}catch(x){{}}
 const G={{t:L.layerGroup().addTo(m),c:L.layerGroup().addTo(m),p:L.layerGroup().addTo(m)}};

@@ -14,11 +14,15 @@ def norm(s):
     return ' '.join(w)
 def dep(d): d=d.strip(); return d.zfill(2) if d.isdigit() else d
 seen={(dep(x[3]),norm(x[0])) for x in CLUBS}|{(dep(x[0]),norm(x[1])) for x in ECARTES}|{(dep(x[3]),norm(x[0])) for x in LIST}
+PUB=[(dep(x[3]),norm(x[2]).replace(' ',''),norm(x[0])) for x in list(CLUBS)]
+def deja(k,commune):
+    c=norm(commune).replace(' ','')
+    return any(d==k[0] and (cc[:6]==c[:6]) and difflib.SequenceMatcher(None,n,k[1]).ratio()>0.6 for d,cc,n in PUB)
 rows=list(csv.DictReader(open(sys.argv[1],encoding='utf-8-sig'),delimiter=';'))
 out=[];keys=set()
 for r in rows:
     k=(dep(r['dep']),norm(r['club']))
-    if k in seen or k in keys: continue
+    if k in seen or k in keys or deja(k,r['commune']): continue
     dupe=False
     for o in out:
         if o[0]==k[0] and o[2].lower()==r['commune'].strip().lower() and difflib.SequenceMatcher(None,o[3],k[1]).ratio()>0.85: dupe=True;break
