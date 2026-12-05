@@ -71,4 +71,4 @@ PLAN = {
     ],
 }
 
-VALIDE = False  # passe à True quand Thierry a relu les 16 e-mails (aperçus : /admin/plan/)
+VALIDE = True  # validé par Thierry le 05/12/2026 (« On y va »)
