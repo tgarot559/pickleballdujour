@@ -1,0 +1,10 @@
+{
+  "regles": "Prospection Facebook anglophone (USA, puis Europe en anglais et en espagnol) validée par Thierry le 05/12/2026 : rythme prudent, au plus 5 demandes d'adhésion et 3 publications par jour ; lien vers la version anglaise ou espagnole du site seulement si le règlement du groupe l'autorise ; jamais de lien si l'autopromotion est interdite.",
+  "groupes": [
+    {"nom": "Pickleball Rules", "url": "https://www.facebook.com/groups/pickleballrules", "zone": "USA", "langue": "en", "statut": "publie_en_attente", "date": "2026-12-05", "lien": false, "note": "questionnaire d'adhésion à remplir par Thierry"},
+    {"nom": "Pickleball for Seniors", "url": "https://www.facebook.com/groups/3343506059285380", "zone": "USA", "langue": "en", "statut": "publie_en_attente", "date": "2026-12-05", "lien": false},
+    {"nom": "Senior Pickleball TIPS", "url": "https://www.facebook.com/groups/315147621275194", "zone": "USA", "langue": "en", "statut": "publie", "date": "2026-12-05", "lien": false, "note": "autopromotion interdite"},
+    {"nom": "Planet Pickleball Liège", "url": "https://www.facebook.com/groups/1545457862928722", "zone": "Europe", "langue": "fr", "statut": "publie", "date": "2026-12-04", "lien": false},
+    {"nom": "Pickleball Forum Europe", "url": "", "zone": "Europe", "langue": "en", "statut": "publie", "date": "2026-12-05", "lien": false}
+  ]
+}
