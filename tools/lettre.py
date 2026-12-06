@@ -75,9 +75,11 @@ def render(objet, accroche, conseils, avantages, tournois, premier_avantage=Fals
     out.append(f'<p {p}><a href="{SITE}/tournois-pickleball/" style="color:{BLUE}">Trouver un tournoi près de chez vous</a></p>')
     txt += [f"Trouver un tournoi près de chez vous : {SITE}/tournois-pickleball/", ""]
     out.append(f'<p {p}>Le livret d\'exercices, toujours à jour : <a href="{SITE}/livret/exercices-pickleball.pdf" style="color:{BLUE}">télécharger le PDF</a></p>')
+    out.append(f'<p style="margin:16px 0;padding:12px 16px;background:#fff7ed;border-left:4px solid #f97316;border-radius:8px;font:15px/1.55 Arial,Helvetica,sans-serif;color:#1c2a3a">Le site vous rend service ? Votre avis, même en une phrase, aide d\'autres joueurs à le découvrir : <a href="{SITE}/avis/#avis" style="color:{BLUE};font-weight:700">donner mon avis</a> (30 secondes).</p>')
     out.append(f'<p {p}>Bon jeu,<br>Pickleball du Jour</p></div>')
     out.append(f'<p style="margin:0;padding:14px 22px 22px;font:12px/1.5 Arial,Helvetica,sans-serif;color:{GREY}">Vous recevez cette lettre parce que vous vous êtes inscrit sur pickleballdujour.fr. Pour ne plus la recevoir, répondez simplement « stop ».</p></div>')
-    txt += [f"Le livret d'exercices : {SITE}/livret/exercices-pickleball.pdf", "", "Bon jeu,", "Pickleball du Jour", "",
+    txt += [f"Le livret d'exercices : {SITE}/livret/exercices-pickleball.pdf", "",
+            f"Le site vous rend service ? Votre avis, même en une phrase, aide d'autres joueurs à le découvrir : {SITE}/avis/#avis (30 secondes).", "", "Bon jeu,", "Pickleball du Jour", "",
             "Vous recevez cette lettre parce que vous vous êtes inscrit sur pickleballdujour.fr. Pour ne plus la recevoir, répondez simplement « stop »."]
     return "".join(out), "\n".join(txt)
 
