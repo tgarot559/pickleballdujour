@@ -42,6 +42,7 @@ LOCAL = [
  ("2026-12-20", "2026-12-20", "Tournoi en simple DUPR", "Lure", "70", "Bourgogne-Franche-Comté", "DUPR", 47.683, 6.497, SRC_PD),
  ("2026-12-27", "2026-12-27", "Open K100 de Noël", "Niort", "79", "Nouvelle-Aquitaine", "K100", 46.323, -0.459, SRC_PD),
  ("2026-12-27", "2026-12-27", "Tournoi de Noël K100", "La Rivière-de-Corps", "10", "Grand Est", "K100", 48.290, 4.027, SRC_PD),
+ ("2026-12-30", "2026-12-30", "K25 de Mirecourt", "Mirecourt", "88", "Grand Est", "K25", 48.294, 6.119, "https://www.facebook.com/groups/1775789737035305/posts/1807284557219156/"),
  ("2026-12-30", "2027-01-03", "Tournoi Nouvel An 2027", "Ville-d'Avray", "92", "Île-de-France", "Club", 48.825, 2.193, SRC_PD),
  ("2027-01-02", "2027-01-03", "Tournoi de la Bonne année", "Saint-Hilaire-Saint-Mesmin", "45", "Centre-Val de Loire", "K100", 47.866, 1.836, SRC_PD),
  ("2027-01-02", "2027-01-03", "K100 d'hiver du TC Dunois", "Châteaudun", "28", "Centre-Val de Loire", "K100", 48.072, 1.339, SRC_BJ),
