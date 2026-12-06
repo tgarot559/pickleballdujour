@@ -328,7 +328,7 @@ const VIDEOS={
  ]},
 'transition':{
  hook:[['Monter au filet :',0],['quand s\'arrêter ?',1]],
- thumb:{title:'Monter<br>au filet :<br><span class="o">quand<br>s\'arrêter ?</span>',scene:1,t:1.5,dy:110},
+ thumb:{title:'Au filet :<br><span class="o">quand<br>s\'arrêter ?</span>',scene:1,t:1.5,dy:110},
  scenes:[
  {dur:3.4,title:[['Le principe :',0],['stop quand il frappe',1]],
   players:[{kf:[[0,-1.4,12.8],[.9,-1.4,11.1]]},{kf:[[0,1.4,12.8],[.9,1.4,11.1]]},{far:1,kf:[[0,-1.4,4.3]]},{far:1,kf:[[0,1.4,4.3]],sw:[1.0]}],
