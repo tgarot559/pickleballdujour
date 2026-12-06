@@ -28,6 +28,7 @@ CONTACTS = {
     '2026-12-19|K25 Trégunc Pickleball': ('2026-12-03', 'sans_contact', 'aucune adresse publique'),
     '2026-12-20|TC Nevers K100': ('2026-12-03', 'sans_contact', 'aucune adresse publique'),
     '2026-12-20|Tournoi en simple DUPR': ('2026-12-06', 'facebook', 'commentaire Facebook'),
+    '2026-12-30|Tournoi mixte de Noël de Guissény (Hockey Club Pagan)': ('2026-12-06', 'facebook', 'commentaire Facebook'),
     '2026-12-30|K25 de Mirecourt': ('2026-12-06', 'facebook', 'commentaire Facebook'),
     "2027-01-22|Open d'hiver FFT": ('2026-12-03', 'sans_contact', 'événement fédéral FFT'),
     '2027-04-23|Championnats de France 3.0 et 4.0': ('2026-12-03', 'sans_contact', 'événement fédéral FFT'),
