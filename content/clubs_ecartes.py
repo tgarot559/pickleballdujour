@@ -658,4 +658,7 @@ ECARTES = [
     ('41', 'Tennis Club Coeur de Sologne', 'publié sous « Tennis Club Cœur de Sologne »'),
     ('41', 'Uscf les Montils', 'publié sous « USCF Les Montils Section Tennis »'),
     ('41', 'Vineuil Sport Tennis', 'publié sous « Vineuil Sports Tennis »'),
+    ('50', 'Isigny-le-Buat TC', 'publié sous « TC Isigny-le-Buat »'),
+    ('50', 'Siouville Tennis Band', 'doublon de « Siouville Hague Tennis Band »'),
+    ('57', 'Pickleball Falck', 'déjà sur la carte (Ten\'Up)'),
 ]
