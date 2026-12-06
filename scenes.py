@@ -29,7 +29,10 @@ ES = {'Down the line': 'Paralelo', '1 m inside the line': '1 m dentro de la lín
       "Indoor": "Interior", "Outdoor": "Exterior", "big holes, softer": "agujeros grandes, blanda", "40 small holes, harder": "40 agujeros, dura",
       "Hammer grip": "Empuñadura martillo", "edge pointing at the target": "el canto hacia el objetivo", "forehand, backhand, volley": "derecha, revés, volea",
       "Beginner": "Principiante", "Experienced": "Jugador avanzado", "forgiving, easy on the elbow": "perdona, cuida el codo", "more power": "más potencia",
-      "Let it bounce": "Deja que bote", "Speed-up": "Aceleración", "Short block": "Bloqueo corto", "Paddle out front, no swing": "Pala delante, sin armar", "Split step": "¡Parada!", "Too far in": "Demasiado adelantado", "Low ball": "Pelota baja", "Bend your knees, back straight": "Rodillas flexionadas, espalda recta"}
+      "Let it bounce": "Deja que bote", "Speed-up": "Aceleración", "Short block": "Bloqueo corto", "Paddle out front, no swing": "Pala delante, sin armar", "Split step": "¡Parada!", "Too far in": "Demasiado adelantado", "Low ball": "Pelota baja", "Bend your knees, back straight": "Rodillas flexionadas, espalda recta",
+      "Fast ball": "Pelota rápida", "Out front": "Delante de ti", "Feet, hip": "Pies, cadera", "Short punch, no backswing": "Golpe corto, sin armar",
+      "Slides over": "Se desliza", "Volley down": "Volea hacia abajo", "Pool play: every point counts": "Grupos: cada punto cuenta", "Lost 11 – 9": "Perdido 11 – 9", "Lost 11 – 2": "Perdido 11 – 2",
+      "differential": "diferencia", "Tied? Often the differential": "¿Empate? A menudo, la diferencia"}
 
 
 def tr(v, lang):
@@ -355,6 +358,28 @@ def scene(i, lang):
         o += arrow(5.2, 1.0, 5.3, CL - 2.6, "bad", 0.0, "#ffffff")
         o += label(1.4, NET + 1.5, ("Retours possibles", "Possible returns"), lang, 11, "#ffffff")
         o += bubble(CW / 2, CL - 1.3, ("Au milieu des retours possibles", "Middle of the possible returns"), lang, LIME)
+    elif i == 37:  # contre-attaque au filet, devant soi
+        o += kitchen4(lang)
+        o += arrow(4.5, KT + 0.1, 2.0, KB - 1.0, "fast", 0.0, "#ff8a3d")
+        o += label(4.25, NET + 0.75, ("Balle rapide", "Fast ball"), lang, 11, "#ffd9b8")
+        o += zone(0.9, KB - 1.15, 2.4, KB - 0.35, LIME, None, lang, 0.3)
+        o += label(3.35, KB - 0.5, ("Devant vous", "Out front"), lang, 10.5, LIME)
+        o += arrow(1.6, KB - 1.0, 1.4, KT - 0.05, "fast", 0.0)
+        o += bounce(1.4, KT - 0.05)
+        o += label(2.95, KT + 0.65, ("Pieds, hanche", "Feet, hip"), lang, 11, LIME)
+        o += bubble(CW / 2, KB + 2.6, ("Geste court, sans armer", "Short punch, no backswing"), lang, LIME)
+    elif i == 38:  # poach en double
+        o += kitchen4(lang)
+        o += arrow(1.5, KT - 0.1, 3.5, KB - 0.35, "ball", 0.12)
+        o += label(0.95, NET - 0.75, ("Balle haute", "High ball"), lang, 11, LIME)
+        o += arrow(1.65, KB + 0.4, 3.0, KB + 0.4, "move")
+        o += player(3.25, KB + 0.4, "", "us", lang)
+        o += arrow(3.0, KB - 0.9, 2.85, KT - 0.05, "fast", 0.0)
+        o += bounce(2.85, KT - 0.05)
+        o += label(4.3, KT + 0.7, ("Volée vers le bas", "Volley down"), lang, 10.5, LIME)
+        o += arrow(4.1, KB + 1.65, 2.0, KB + 1.65, "move")
+        o += label(3.05, KB + 2.15, ("Il glisse", "Slides over"), lang, 11, "#ffffff")
+        o += bubble(CW / 2, KB + 3.0, ("Vous traversez", "You cross"), lang, LIME)
     else:
         return None
     return o
@@ -453,14 +478,31 @@ def routine(lang):
     return o, 330
 
 
-SPECIAL = {13: balls, 14: grip, 21: weight, 34: dupr, 35: routine}
+def poules(lang):
+    t = [tr(x, lang) for x in (("Poules : chaque point compte", "Pool play: every point counts"), ("Perdu 11 – 9", "Lost 11 – 9"), ("Perdu 11 – 2", "Lost 11 – 2"),
+                                ("différence", "differential"), ("Égalité ? Souvent la différence", "Tied? Often the differential"))]
+    o = [f'<rect x="0" y="0" width="{W}" height="320" rx="18" fill="{BLUE}"/>',
+         f'<text x="{W/2}" y="36" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">{esc(t[0])}</text>']
+    for cx, sc, diff, good in ((W * 0.27, t[1], "−2", True), (W * 0.73, t[2], "−9", False)):
+        o.append(f'<rect x="{cx-62}" y="64" width="124" height="70" rx="14" fill="#ffffff" stroke="#0f1c2e" stroke-width="3"/>')
+        o.append(f'<text x="{cx}" y="107" text-anchor="middle" font-size="19" font-weight="800" fill="#0f1c2e">{esc(sc)}</text>')
+        col = LIME if good else "#ff8a8a"
+        o.append(f'<circle cx="{cx}" cy="190" r="36" fill="{col}" stroke="#0f1c2e" stroke-width="3"/>')
+        o.append(f'<text x="{cx}" y="199" text-anchor="middle" font-size="24" font-weight="800" fill="#0f1c2e">{diff}</text>')
+        o.append(f'<text x="{cx}" y="248" text-anchor="middle" font-size="11.5" fill="#dbe6ff">{esc(t[3])}</text>')
+    o.append(f'<text x="{W/2}" y="295" text-anchor="middle" font-size="13" font-weight="800" fill="{LIME}">{esc(t[4])}</text>')
+    return o, 320
+
+
+SPECIAL = {13: balls, 14: grip, 21: weight, 34: dupr, 35: routine, 36: poules}
 
 ORDER = ["service-profond", "retour-et-monter", "troisieme-coup-drop", "raquette-haute", "patience-dink", "communiquer-double",
          "pieds-cuisine", "viser-pieds", "echauffement", "score-annonce", "revers-dink", "lob-prudence", "reset",
          "balles-interieur-exterieur", "grip-continental", "milieu-terrain", "partenaire-ensemble", "speed-up", "vent-exterieur",
          "mental-point", "ernes", "raquette-legere", "cible-centre", "chaussures", "simple-retour-profond", "stacking-double",
          "simple-servir-rester-fond", "zone-transition-arret", "bloquer-acceleration", "flechir-jambes-dink",
-         "simple-passing-ligne", "varier-rythme-dink", "service-position-pieds", "simple-replacement", "dupr-progresser", "routine-apres-faute"]
+         "simple-passing-ligne", "varier-rythme-dink", "service-position-pieds", "simple-replacement", "dupr-progresser", "routine-apres-faute",
+         "tournoi-poules-tableau", "contre-attaque-filet", "poach-double"]
 INDEX = {k: n for n, k in enumerate(ORDER)}
 
 FALLBACK = {  # used for new tips without a dedicated drawing, by category

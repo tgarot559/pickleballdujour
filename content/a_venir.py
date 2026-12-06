@@ -12,25 +12,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 
 QUEUE = [
     {
-        "date": "2026-12-06",
-        "fr": (
-            "simple-passing-ligne",
-            "Simple",
-            "En simple, le passing le long de la ligne",
-            "Quand l'adversaire monte au filet en simple, le passing le long de la ligne est souvent le coup le plus sûr pour le déborder.",
-            "<p>En simple, un seul joueur doit couvrir toute la largeur du terrain au filet. S'il monte au centre, les deux couloirs sont ouverts. Le passing le long de la ligne prend le chemin le plus court : l'adversaire a moins de temps pour réagir. En revanche, le filet y est un peu plus haut qu'au centre (91 cm près des poteaux, 86 cm au milieu), donc la marge est plus faible : ce coup demande de la précision.</p><p>Visez un mètre à l'intérieur de la ligne de côté, pas la ligne elle-même, et frappez à hauteur de hanche, une balle qui descend en passant le filet. Si l'adversaire couvre bien la ligne, la diagonale s'ouvre au coup suivant. Variez, mais gardez le long de la ligne comme coup de base.</p>",
-            "Placez un plot à un mètre de la ligne de côté, près de la ligne de fond adverse. Un partenaire au filet, au centre, vous envoie 20 balles moyennes. Jouez le long de la ligne. Comptez les balles qui passent le partenaire et restent dans le terrain. Objectif : 10 sur 20.",
-        ),
-        "en": (
-            "singles-down-the-line-pass",
-            "Singles",
-            "In singles, the down-the-line passing shot",
-            "When your opponent comes to the net in singles, a down-the-line pass is often the safest way to get past them.",
-            "<p>In singles, one player has to cover the whole width of the court at the net. If they come in through the middle, both lines are open. The down-the-line pass takes the shortest path, so your opponent has less time to react. On the other hand, the net is slightly higher there than in the middle (36 inches near the posts, 34 in the center), so the margin is smaller: this shot requires accuracy.</p><p>Aim one meter inside the sideline, not at the line itself, and hit at hip height with a ball that dips as it crosses the net. If your opponent covers the line well, the cross-court opens on the next shot. Mix it up, but keep down the line as your base shot.</p>",
-            "Put a cone one meter inside the sideline, near your opponent's baseline. A partner at the net, in the middle, feeds you 20 medium balls. Play them down the line. Count the balls that get past your partner and land in. Goal: 10 out of 20.",
-        ),
-    },
-    {
         "date": "2026-12-07",
         "fr": (
             "tournoi-poules-tableau",
@@ -199,6 +180,25 @@ QUEUE = [
             'A ball does not have to go over the net. On a sharp cross-court dink that pulls you off the court, you can send it back around the post.',
             '<p>The rules allow it: when the ball has bounced in your court and then left it over the sideline, you can return it by sending it past the net post, even lower than the top of the net. It just has to land in your opponents\' court. Players call this shot an ATP, for "around the post". It comes up when your opponent plays a very sharp cross-court dink that takes you well outside the sideline.</p><p>Let the ball bounce and move away, follow it while staying behind it, then hit it flat, almost parallel to the net, with a forehand or a backhand. Aim low, into the opponents\' court. Don\'t touch the post or the net during the rally. If the ball has not pulled you far enough off the court, don\'t force it: a cross-court dink back is still the safer choice.</p>',
             "With a partner at the kitchen line diagonally across from you: they feed you 20 short, very sharp cross-court dinks that leave over the sideline after the bounce. Chase them outside the court and send them back around the post, without touching it. Count the balls that land in the opponents' court. Goal: 6 out of 20.",
+        ),
+    },
+    {
+        "date": "2026-12-16",
+        "fr": (
+            "simple-centre-profond",
+            "Simple",
+            "En simple, jouez profond au centre pour fermer les angles",
+            "En simple, une balle profonde au milieu du terrain prive l'adversaire d'angles. Il a moins de choix, et vous avez moins de terrain à couvrir.",
+            "<p>Quand vous jouez près d'une ligne de côté, vous offrez un angle à l'adversaire : il peut renvoyer la balle de l'autre côté, loin de vous. Une balle profonde au centre fait l'inverse. Depuis le milieu de sa ligne de fond, l'adversaire n'a pas d'angle marqué, et ses retours possibles partent dans un éventail plus étroit. Quelques pas suffisent alors pour couvrir les deux côtés.</p><p>C'est le coup à jouer quand vous êtes en difficulté, ou quand vous montez au filet sans être encore bien placé. Visez entre un et deux mètres devant la ligne de fond, au milieu. La profondeur compte plus que la vitesse : une balle courte au centre laisse à l'adversaire le temps d'avancer et de choisir son côté. Gardez les lignes pour la balle que vous pouvez vraiment attaquer.</p>",
+            "Avec quatre plots, délimitez un carré de 2 m sur 2 m au milieu du terrain adverse, collé à la ligne de fond. Échangez en simple avec un partenaire, en jouant chaque balle vers ce carré. Faites 3 séries de 20 coups et comptez les balles qui y tombent. Objectif : 8 sur 20, puis 10 sur 20 la semaine suivante.",
+        ),
+        "en": (
+            "singles-deep-middle",
+            "Singles",
+            "In singles, play deep to the middle to take away angles",
+            "In singles, a deep ball to the middle of the court takes angles away from your opponent. They have fewer options, and you have less court to cover.",
+            "<p>When you play near a sideline, you give your opponent an angle: they can send the ball to the other side, far from you. A deep ball to the middle does the opposite. From the middle of their baseline, your opponent has no sharp angle, and their possible returns go out in a narrower fan. A few steps are then enough to cover both sides.</p><p>This is the shot to play when you are in trouble, or when you move up to the net before you are well placed. Aim between one and two meters inside the baseline, in the middle. Depth matters more than pace: a short ball to the middle gives your opponent time to move in and pick a side. Keep the lines for the ball you can really attack.</p>",
+            "With four cones, mark a 2 m by 2 m square in the middle of your opponent's court, against the baseline. Rally singles with a partner, playing every ball toward that square. Do 3 sets of 20 shots and count the balls that land in it. Goal: 8 out of 20, then 10 out of 20 the following week.",
         ),
     },
 ]

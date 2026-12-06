@@ -2,6 +2,10 @@
 Cada valor: (slug ES, categoría, título, resumen, cuerpo HTML, ejercicio). La fecha se toma del consejo FR.
 Al añadir un consejo nuevo en FR y EN, añade también su entrada aquí (misma clave = slug FR)."""
 TIPS = {
+"simple-passing-ligne": ("individuales-passing-paralelo", "Individuales", "En individuales, el passing paralelo",
+ "Cuando tu rival sube a la red en individuales, el passing paralelo suele ser el golpe más seguro para superarlo.",
+ "<p>En individuales, un solo jugador tiene que cubrir todo el ancho de la pista en la red. Si sube por el centro, los dos pasillos quedan abiertos. El passing paralelo toma el camino más corto: el rival tiene menos tiempo para reaccionar. En cambio, la red es un poco más alta ahí que en el centro (91 cm junto a los postes, 86 cm en el medio), así que el margen es menor: este golpe exige precisión.</p><p>Apunta a un metro dentro de la línea lateral, no a la línea misma, y golpea a la altura de la cadera, con una bola que baje al pasar la red. Si el rival cubre bien la línea, el cruzado se abre en el golpe siguiente. Varía, pero mantén el paralelo como golpe base.</p>",
+ "Pon un cono a un metro de la línea lateral, cerca de la línea de fondo rival. Un compañero en la red, en el centro, te envía 20 bolas a media altura. Juégalas en paralelo. Cuenta las bolas que superan a tu compañero y caen dentro. Objetivo: 10 de 20."),
 "flechir-jambes-dink": ("flexionar-piernas-dink", "Técnica", "En el dink, flexiona las piernas, no la espalda",
  "Para alcanzar una bola baja en el dink, baja con las piernas. La espalda se queda recta y la bola va donde quieres.",
  "<p>Los dinks se juegan a menudo sobre bolas que botan bajo, justo delante de ti. El reflejo natural es inclinarse hacia delante y doblar la cintura. Resultado: la cabeza se mueve, la pala llega tarde y la bola sube o se queda en la red.</p><p>Flexiona las rodillas para acercar los ojos y la pala a la bola. Mantén el tronco más o menos recto y el golpe corto, empujado desde el hombro. Ganas precisión, y tu espalda te lo agradecerá después de dos horas de juego.</p>",
