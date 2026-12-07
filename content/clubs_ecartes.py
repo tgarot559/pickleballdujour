@@ -787,4 +787,5 @@ ECARTES = [
     ('52', 'Pole Sports Loisirs Biesles', 'aucune page propre au club'),
     ('64', 'Padel Ground', 'club dédié exclusivement au padel'),
     ('83', 'Pickleball Pays de Fayence', "adresse d'un club de basket, sans lien avec le pickleball (réponse du 07/12/2026)"),
+    ('94', 'Maisons Alfort TC', "même club que le Passing Club, qui ne propose pas le pickleball (retiré le 07/12/2026)"),
 ]
