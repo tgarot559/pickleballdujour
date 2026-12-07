@@ -5,9 +5,21 @@ titre et résumé rédigés par nous (fr / en, jamais copiés), uniquement des f
 Ajouter les nouvelles actus EN TÊTE. Mise à jour chaque semaine. Garder au maximum 40 actus.
 """
 
-UPDATED = "2026-11-30"
+UPDATED = "2026-12-07"
 
 NEWS = [
+ {"date": "2026-12-05", "region": "Monde", "source": "The Dink",
+  "url": "https://www.thedinkpickleball.com/app-tour-postpones-its-first-two-u-s-stops-of-2027/",
+  "title": {"fr": "APP Tour : les deux premières étapes américaines de 2027 reportées",
+            "en": "APP Tour postpones its first two US stops of 2027"},
+  "summary": {"fr": "Les tournois de Boca Raton (janvier) et de Palm Beach Gardens (février) sont retirés du calendrier, sans nouvelles dates. La première étape américaine devient le Seattle Open, du 1er au 4 avril 2027.",
+              "en": "The Boca Raton (January) and Palm Beach Gardens (February) events are off the schedule, with no new dates yet. The first US stop is now the Seattle Open, April 1-4, 2027."}},
+ {"date": "2026-12-02", "region": "Europe", "source": "Pickleball 52",
+  "url": "https://www.pickleball52.com/dream-ing-big-how-pickleball-is-booming-in-south-wales/",
+  "title": {"fr": "Pays de Galles : la ligue des clubs revient pour une deuxième saison",
+            "en": "Wales: the club league returns for a second season"},
+  "summary": {"fr": "La Welsh Pickleball Club League se jouera du 1er février au 30 juin 2027, avec des inscriptions ouvertes jusqu'au 1er janvier. La saison passée avait réuni plus de 50 équipes.",
+              "en": "The Welsh Pickleball Club League runs from February 1 to June 30, 2027, with team registration open until January 1. Last season drew more than 50 teams."}},
  {"date": "2026-11-22", "region": "Monde", "source": "Pickleball.com",
   "url": "https://pickleball.com/news/augie-ge-and-jw-johnson-deliver-daytonas-biggest-surprise-with-back-to-back-titles",
   "title": {"fr": "Daytona Beach Open : Ge et Johnson conservent leur titre en double",
