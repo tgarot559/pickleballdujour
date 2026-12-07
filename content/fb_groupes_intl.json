@@ -9,7 +9,8 @@
    "statut": "publie_en_attente",
    "date": "2026-12-05",
    "lien": false,
-   "note": "questionnaire d'adhésion à remplir par Thierry"
+   "note": "questionnaire d'adhésion à remplir par Thierry",
+   "url_publication": ""
   },
   {
    "nom": "Pickleball for Seniors",
@@ -28,7 +29,8 @@
    "statut": "publie",
    "date": "2026-12-05",
    "lien": false,
-   "note": "autopromotion interdite"
+   "note": "autopromotion interdite ; conversations suivies avec Frank Maier, Jay Readinger, Nick Hopton (lettre du dimanche évoquée à Frank et Nick, lien via le profil)",
+   "url_publication": "https://www.facebook.com/groups/315147621275194/permalink/1172110532245561/"
   },
   {
    "nom": "Planet Pickleball Liège",
@@ -41,57 +43,179 @@
   },
   {
    "nom": "Pickleball Forum Europe",
-   "url": "",
+   "url": "https://www.facebook.com/groups/230730335298027",
    "zone": "Europe",
    "langue": "en",
    "statut": "publie",
    "date": "2026-12-05",
-   "lien": false
+   "lien": false,
+   "url_publication": "https://www.facebook.com/groups/230730335298027/permalink/1671834767854236/",
+   "note": "conversations suivies : Roma Pickleball, Sheelagh Foy, Dan Doyle, Jacquie Cozens, Evelyne Burridge, Terry Murphy, Diane Thompson, Birgit Klyssek (toutes répondues au 07/12)"
   },
   {
    "nom": "How to Play Better Pickleball",
-   "url": "",
+   "url": "https://www.facebook.com/groups/bitesizepickleball",
    "zone": "USA",
    "langue": "en",
-   "statut": "rejoint",
-   "date": "2026-12-05",
-   "lien": null
+   "statut": "refuse",
+   "date": "2026-12-06",
+   "lien": false,
+   "note": "publié le 06/12 (journal d'activité) mais introuvable le 07/12 dans publiées et en attente : refusé ou supprimé par les admins"
   },
   {
    "nom": "Pickleball Connections",
-   "url": "",
+   "url": "https://www.facebook.com/groups/pickleballconnections",
    "zone": "USA",
    "langue": "en",
-   "statut": "rejoint",
-   "date": "2026-12-05",
-   "lien": null
+   "statut": "publie",
+   "date": "2026-12-06",
+   "lien": false,
+   "url_publication": "https://www.facebook.com/groups/pickleballconnections/permalink/2124662178196978/",
+   "note": "conseil 'bloquer l'accélération' ; conversation suivie avec DCHÉ (répondu le 07/12 à 16:04)"
   },
   {
    "nom": "Pickleball U.S.A.!!!",
-   "url": "",
+   "url": "https://www.facebook.com/groups/324325151686406",
    "zone": "USA",
    "langue": "en",
-   "statut": "rejoint",
-   "date": "2026-12-05",
-   "lien": null
+   "statut": "publie_en_attente",
+   "date": "2026-12-07",
+   "lien": false,
+   "url_publication": "",
+   "note": "règlement sans mention des liens ; conseil 'fléchir les jambes au dink' ; en attente de validation"
   },
   {
    "nom": "Pickleball UK Tournaments and Tour",
-   "url": "",
+   "url": "https://www.facebook.com/groups/1838963449980183",
    "zone": "Europe",
    "langue": "en",
-   "statut": "rejoint",
-   "date": "2026-12-05",
-   "lien": null
+   "statut": "publie",
+   "date": "2026-12-06",
+   "lien": false,
+   "url_publication": "https://www.facebook.com/groups/1838963449980183/permalink/2299646563911867/",
+   "note": "conseil 'pause entre les matchs' ; 4 réactions, pas encore de commentaire"
   },
   {
    "nom": "Seniors 50+ PickleBall Group",
-   "url": "",
+   "url": "https://www.facebook.com/groups/2099559567187435",
    "zone": "USA",
    "langue": "en",
    "statut": "rejoint",
    "date": "2026-12-05",
+   "lien": null,
+   "note": "règle : No SALES ; pas encore publié (prochaine publication possible)"
+  },
+  {
+   "nom": "Pickleball Bilbao",
+   "url": "https://www.facebook.com/groups/1632978771070795",
+   "zone": "Europe",
+   "langue": "es",
+   "statut": "rejoint",
+   "date": "2026-12-07",
+   "lien": null,
+   "note": "74 membres, aucune publication depuis un mois : faible priorité"
+  },
+  {
+   "nom": "Pickleball Algarve Portugal",
+   "url": "https://www.facebook.com/groups/3501257833422240",
+   "zone": "Europe",
+   "langue": "en",
+   "statut": "rejoint",
+   "date": "2026-12-06",
    "lien": null
+  },
+  {
+   "nom": "Pickleball Players",
+   "url": "https://www.facebook.com/groups/1047387309630443",
+   "zone": "International",
+   "langue": "en",
+   "statut": "rejoint",
+   "date": "2026-12-06",
+   "lien": null,
+   "note": "43 K membres ; commentaire spontané le 07/12 sur la question 'How is your serve?' de Coach-Gary Heinlein"
+  },
+  {
+   "nom": "London Pickleball (England)",
+   "url": "https://www.facebook.com/groups/3249930625122406",
+   "zone": "Europe",
+   "langue": "en",
+   "statut": "publie_en_attente",
+   "date": "2026-12-07",
+   "lien": false,
+   "url_publication": "",
+   "note": "7,9 K membres ; règlement sans mention des liens ; conseil 'bougez ensemble en double' ; en attente de validation"
+  },
+  {
+   "nom": "South Florida Pickleball Group",
+   "url": "https://www.facebook.com/groups/901803207335529",
+   "zone": "USA",
+   "langue": "en",
+   "statut": "publie_en_attente",
+   "date": "2026-12-07",
+   "lien": false,
+   "url_publication": "",
+   "note": "12,6 K membres ; pas de règlement ; conseil 'servir long plutôt que fort' ; en attente de validation"
+  },
+  {
+   "nom": "Arizona Pickleball Players Group",
+   "url": "https://www.facebook.com/groups/arizonapickleball",
+   "zone": "USA",
+   "langue": "en",
+   "statut": "rejoint",
+   "date": "2026-12-06",
+   "lien": null,
+   "note": "surtout annonces locales"
+  },
+  {
+   "nom": "Houston Pickleball Association",
+   "url": "https://www.facebook.com/search/groups/?q=Houston%20Pickleball%20Association",
+   "zone": "USA",
+   "langue": "en",
+   "statut": "en_attente_adhesion",
+   "date": "2026-12-07",
+   "lien": null,
+   "note": "questionnaire à remplir par Thierry (club, niveau) avant de pouvoir publier ou commenter"
+  },
+  {
+   "nom": "Beginner Pickleball Community",
+   "url": "https://www.facebook.com/groups/new2pickleball",
+   "zone": "USA",
+   "langue": "en",
+   "statut": "en_attente_adhesion",
+   "date": "2026-12-07",
+   "lien": null,
+   "note": "groupe privé 5,4 K membres ; questionnaire à remplir par Thierry (demande son e-mail)"
+  },
+  {
+   "nom": "Fort Myers Pickleball",
+   "url": "https://www.facebook.com/groups/699852014209519",
+   "zone": "USA",
+   "langue": "en",
+   "statut": "rejoint",
+   "date": "2026-12-07",
+   "lien": null,
+   "note": "8,3 K membres, 10 publications par jour"
+  },
+  {
+   "nom": "West Midlands Pickleball",
+   "url": "https://www.facebook.com/groups/westmidlandspickleball",
+   "zone": "Europe",
+   "langue": "en",
+   "statut": "en_attente_adhesion",
+   "date": "2026-12-07",
+   "lien": null,
+   "note": "questionnaire : demande le comté de résidence dans les West Midlands, les non-résidents risquent d'être retirés ; à Thierry de voir"
+  }
+ ],
+ "journal": [
+  {
+   "date": "2026-12-07",
+   "publications": 3,
+   "commentaires": 6,
+   "commentaires_detail": "5 réponses déjà faites plus tôt dans la journée (Diane Thompson, Frank Maier, DCHÉ x2, Jay Readinger) + 1 commentaire spontané (Pickleball Players)",
+   "adhesions": 4,
+   "interesses_lettre_ou_avis": "aucun nouveau ; Frank Maier et Nick Hopton ont reçu la mention de la lettre du dimanche (lien sur le profil) les 06-07/12",
+   "note": "le suivi n'avait pas été mis à jour les 06/12 et 07/12 midi : groupes et publications rattrapés depuis le journal d'activité Facebook"
   }
  ]
 }
