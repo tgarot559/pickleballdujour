@@ -179,14 +179,14 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="{t['home']}">{ICON}<span>Pickleball <b>du Jour</b></span></a>
+<a class="logo" href="{t['home']}">{ICON}<span><span class="lname">Pickleball <b>du Jour</b></span>{'<small class="baseline">Le seul rendez-vous quotidien du pickleball en français</small>' if lang == "fr" else ''}</span></a>
 <!--LANGTOP-->
 <button class="menubtn" id="mb" aria-expanded="false" aria-controls="nv"><span></span><span></span><span></span><b>Menu</b></button>
 <nav class="nav" id="nv" aria-label="Menu">{nav}<a href="{t['news']}"><strong>{t['news_t']}</strong></a><!--LANGNAV--></nav>
 </div></header>
 <main>{body}</main>
 <footer class="foot"><div class="wrap cols">
-<div><h4>Pickleball du Jour</h4><p>{t['foot_p']}</p></div>
+<div><h4>Pickleball du Jour</h4>{'<p class="baseline-f">Le seul rendez-vous quotidien du pickleball en français.</p>' if lang == "fr" else ''}<p>{t['foot_p']}</p></div>
 <div><h4>{t['guides']}</h4><ul>{''.join(f'<li><a href="{h}">{esc(n)}</a></li>' for n,h in [x for x in t['nav'] if x[1] not in ('/progresser/', '/seances/')][:5])}</ul></div>
 <div><h4>{t['name']}</h4><ul><li><a href="{t['news']}">{t['news_t']}</a></li><li><a href="{t['about']}">{t['about_t']}</a></li>{'<li><a href="/avis/">Avis des joueurs</a></li>' if lang == "fr" else ('<li><a href="/en/reviews/">Player reviews</a></li>' if lang == "en" else "")}<li><a href="{PRE[lang]}/widget/">{tr(lang, 'Widget pour les clubs', 'Widget for clubs', 'Widget para clubes')}</a></li><li><a href="{t['legal']}">{t['legal_t']}</a></li><li><a href="{CREDIT_PATH[lang]}">{tr(lang, 'Crédits photos', 'Photo credits', 'Créditos fotográficos')}</a></li><!--LANGFOOT--></ul></div>
 </div><div class="wrap"><p class="note" style="color:#a9bcd8;margin-top:24px">© {TODAY.year} Pickleball du Jour</p></div></footer>

@@ -30,7 +30,7 @@ def render(objet, accroche, conseils, avantages, tournois, premier_avantage=Fals
            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BLUE};border-radius:14px 14px 0 0"><tr><td style="padding:18px 22px">'
            f'<img src="{SITE}/img/icon-192.png" width="40" height="40" alt="" style="vertical-align:middle;border-radius:8px">'
            f'<span style="font:700 20px Arial,Helvetica,sans-serif;color:#ffffff;vertical-align:middle;margin-left:10px">Pickleball <span style="color:{LIME}">du Jour</span></span>'
-           f'<div style="font:13px Arial,Helvetica,sans-serif;color:#dfe8f7;margin-top:6px">La lettre du dimanche</div></td></tr></table>',
+           f'<div style="font:13px Arial,Helvetica,sans-serif;color:#dfe8f7;margin-top:6px">La lettre du dimanche · le seul rendez-vous quotidien du pickleball en français</div></td></tr></table>',
            '<div style="padding:22px 22px 8px">',
            f'<p {p}>Bonjour {{prenom}},</p>',
            f'<p {p} data-k="accroche">{e(accroche)}</p>']
