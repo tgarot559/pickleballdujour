@@ -785,4 +785,5 @@ ECARTES = [
     ('52', 'Club Tennis Châteauvillain', 'page de la commune : aucun club cité'),
     ('52', 'ECAC', 'aucune section tennis ou pickleball trouvée'),
     ('52', 'Pole Sports Loisirs Biesles', 'aucune page propre au club'),
+    ('64', 'Padel Ground', 'club dédié exclusivement au padel'),
 ]
