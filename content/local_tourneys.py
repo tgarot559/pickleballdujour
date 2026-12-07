@@ -5,6 +5,7 @@ CHECKED = "2026-12-03"
 SRC_PD = "https://pickledeck.com/tournois"
 SRC_TP = "https://tournoipickleball.fr/tournois"
 SRC_BJ = "https://www.bonjourpickleball.fr/tournois-pickleball/"
+SRC_CA17 = "https://carnetpickle.fr"
 SRC_SKU = "https://open.skinupacademy.com"
 
 LOCAL = [
@@ -24,7 +25,7 @@ LOCAL = [
  ("2026-12-12", "2026-12-13", "CPC Tour, étape 8, Master Lyon", "Lyon", "69", "Auvergne-Rhône-Alpes", "Circuit", 45.764, 4.836, SRC_PD),
  ("2026-12-12", "2026-12-13", "K100 Moulin à Vent", "Vénissieux", "69", "Auvergne-Rhône-Alpes", "K100", 45.697, 4.886, SRC_BJ),
  ("2026-12-12", "2026-12-13", "K100 SKINUP Academy", "Azay-le-Rideau", "37", "Centre-Val de Loire", "K100", 47.262, 0.466, SRC_PD),
- ("2026-12-12", "2026-12-13", "Open K100 de Noël Aulnay", "Aulnay", "17", "Nouvelle-Aquitaine", "K100", 46.023, -0.348, SRC_PD),
+ ("2026-12-12", "2026-12-13", "Crédit Agricole Pickleball Challenge K100, étape 1 (Open de Noël, Aulnay Loulay TC)", "Aulnay", "17", "Nouvelle-Aquitaine", "K100", 46.023, -0.348, SRC_CA17),
  ("2026-12-12", "2026-12-13", "Viriat Pickleball K100", "Viriat", "01", "Auvergne-Rhône-Alpes", "K100", 46.254, 5.215, SRC_PD),
  ("2026-12-13", "2026-12-13", "K25 de Creissels", "Creissels", "12", "Occitanie", "K25", 44.087, 3.062, SRC_PD),
  ("2026-12-13", "2026-12-13", "K25 de Noël du Bruay Pickleball", "Bruay-la-Buissière", "62", "Hauts-de-France", "K25", 50.483, 2.550, SRC_TP),
@@ -67,4 +68,14 @@ LOCAL = [
  ("2027-05-07", "2027-05-09", "Championnats de France 5.0", "Chambéry", "73", "Auvergne-Rhône-Alpes", "K1000", 45.564, 5.917, "https://www.fft.fr/nos-sports/pickleball/competitions-pickleball"),
  ("2027-05-29", "2027-05-30", "K100 de la Semaine du pickleball", "Niort", "79", "Nouvelle-Aquitaine", "K100", 46.323, -0.459, "https://tenup.fft.fr"),
  ("2027-02-19", "2027-02-21", "K500 OPEN SKINUP (tournoi international)", "Azay-le-Rideau", "37", "Centre-Val de Loire", "K500", 47.262, 0.466, SRC_SKU),
+ ("2027-01-29", "2027-01-31", "Crédit Agricole Pickleball Challenge K100, étape 2 (Semussac TC)", "Semussac", "17", "Nouvelle-Aquitaine", "K100", 45.602, -0.915, SRC_CA17),
+ ("2027-03-06", "2027-03-07", "Crédit Agricole Pickleball Challenge K100, étape 3 (Aulnay Loulay TC)", "Aulnay", "17", "Nouvelle-Aquitaine", "K100", 46.023, -0.348, SRC_CA17),
+ ("2027-03-20", "2027-03-21", "Crédit Agricole Pickleball Challenge K100, étape 4 (Pickleball and Co)", "Vaux-sur-Mer", "17", "Nouvelle-Aquitaine", "K100", 45.646, -1.058, SRC_CA17),
+ ("2027-04-04", "2027-04-04", "Crédit Agricole Pickleball Challenge K100, étape 5 (Châtelaillon TC)", "Châtelaillon-Plage", "17", "Nouvelle-Aquitaine", "K100", 46.074, -1.088, SRC_CA17),
+ ("2027-04-24", "2027-04-25", "Crédit Agricole Pickleball Challenge K100, étape 6 (Port d'Envaux Pickleball)", "Port-d'Envaux", "17", "Nouvelle-Aquitaine", "K100", 45.815, -0.674, SRC_CA17),
+ ("2027-05-01", "2027-05-02", "Crédit Agricole Pickleball Challenge K100, étape 7 (Saint-Georges-des-Coteaux TC)", "Saint-Georges-des-Coteaux", "17", "Nouvelle-Aquitaine", "K100", 45.765, -0.719, SRC_CA17),
+ ("2027-05-15", "2027-05-16", "Crédit Agricole Pickleball Challenge K100, étape 8 (Médis TC)", "Médis", "17", "Nouvelle-Aquitaine", "K100", 45.645, -0.965, SRC_CA17),
+ ("2027-05-22", "2027-05-23", "Crédit Agricole Pickleball Challenge K100, étape 9 (Loix Tennis Couardais)", "Loix", "17", "Nouvelle-Aquitaine", "K100", 46.225, -1.433, SRC_CA17),
+ ("2027-06-05", "2027-06-06", "Crédit Agricole Pickleball Challenge K100, étape 10 (Port d'Envaux Pickleball)", "Port-d'Envaux", "17", "Nouvelle-Aquitaine", "K100", 45.815, -0.674, SRC_CA17),
+ ("2027-06-18", "2027-06-20", "Crédit Agricole Pickleball Challenge, Master final (qualifiés du circuit K100), Impact Stadium", "La Rochelle", "17", "Nouvelle-Aquitaine", "Master", 46.160, -1.151, SRC_CA17),
 ]

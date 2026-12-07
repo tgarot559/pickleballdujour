@@ -12,7 +12,7 @@ CONTACTS = {
     '2026-12-20|CD 68 K25, 1re édition': ('2026-12-03', 'email', 'Comité départemental de tennis du Haut-Rhin'),
     '2026-12-20|K25 double mixte TC Auray': ('2026-12-03', 'email', "Tennis Club d'Auray"),
     "2026-12-18|K100 de Noël Dink'it": ('2026-12-03', 'deja_contacte', 'même club que le Tournoi des familles'),
-    '2026-12-12|Open K100 de Noël Aulnay': ('2026-12-03', 'deja_contacte', 'écrit il y a moins de 14 jours'),
+    '2026-12-12|Crédit Agricole Pickleball Challenge K100, étape 1 (Open de Noël, Aulnay Loulay TC)': ('2026-12-03', 'deja_contacte', 'écrit il y a moins de 14 jours'),
     '2026-12-12|Viriat Pickleball K100': ('2026-12-03', 'deja_contacte', 'écrit il y a moins de 14 jours'),
     '2026-12-13|K25 de Creissels': ('2026-12-03', 'deja_contacte', 'écrit il y a moins de 14 jours'),
     '2026-12-13|K25 de Noël du Bruay Pickleball': ('2026-12-03', 'deja_contacte', 'écrit il y a moins de 14 jours'),
