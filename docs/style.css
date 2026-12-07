@@ -281,3 +281,10 @@ code,pre{overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
 @media (max-width:700px){.avisgrid.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:2px 16px 10px;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.avisgrid.swipe::-webkit-scrollbar{display:none}
 .avisgrid.swipe .avis{flex:0 0 86%;scroll-snap-align:start}.avisgrid.swipe .avis blockquote{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .swhint{display:block;margin:2px 0 10px;font-size:14px;color:var(--soft);text-align:right}}
+.antoast{position:fixed;left:16px;bottom:20px;z-index:59;max-width:360px;background:#fff;border:1px solid #e1e7f0;border-left:4px solid #f97316;border-radius:14px;box-shadow:0 12px 32px rgba(14,58,120,.18);transform:translateY(20px);opacity:0;transition:transform .35s ease,opacity .35s ease}
+.antoast.in{transform:none;opacity:1}
+.antoast a{display:flex;flex-direction:column;gap:2px;padding:12px 44px 12px 14px;color:#0f1c2e;text-decoration:none}
+.antoast b{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#c2410c}.antoast span{font-size:15px;font-weight:600;line-height:1.35}.antoast em{font-style:normal;font-size:13px;color:#1f5fbf;font-weight:700}
+.antoast .anx{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;background:none;font-size:22px;line-height:1;color:#55657c;cursor:pointer}
+@media(max-width:820px){.antoast{left:12px;right:12px;max-width:none;bottom:calc(78px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.antoast{transition:none}}

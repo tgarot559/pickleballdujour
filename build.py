@@ -199,6 +199,7 @@ const mobile=matchMedia('(hover:none)').matches;
 if(!mobile)document.addEventListener('mouseout',e=>{{if(!e.relatedTarget&&e.clientY<=0)show()}});
 setTimeout(function tick(){{if(ok)show();else setTimeout(tick,5000)}},mobile?25000:60000);
 }})()}}</script>
+<script src="/annonces.js" defer></script>
 <script>(()=>{{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 document.addEventListener('click',e=>{{const a=e.target.closest('a.btn,button.btn');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
 const r=a.getBoundingClientRect(),b=document.createElement('span');b.className='pbball';b.style.left=(r.left+r.width/2-9)+'px';b.style.top=(r.top-4)+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),900);
@@ -1226,6 +1227,31 @@ def langlinks(urls):
             f.write(h)
 
 
+def annonces_json():
+    """Bulle « Nouveau sur la carte » / « Bientôt » (static/annonces.js) : clubs ajoutés ces 14 derniers jours
+    et tournois des 15 prochains jours. Choix de Thierry du 07/12/2026 (formule 2 : petite bulle, une fois par visite)."""
+    import datetime as _dt, json as _json
+    from content.clubs import CLUBS
+    from content.local_tourneys import LOCAL
+    from mapview import club_id
+    MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+    today = _dt.date.today()
+    items = []
+    recent = [c for c in CLUBS if len(c) > 10 and c[10] and c[10] >= (today - _dt.timedelta(days=14)).isoformat()]
+    recent.sort(key=lambda c: c[10], reverse=True)
+    for c in recent[:60]:
+        items.append({"id": "c-" + club_id(c[0], c[3]), "k": "Nouveau sur la carte",
+                      "t": f"{c[0]}, à {c[2]} ({c[3]})", "c": "Voir la fiche", "u": "/carte/?club=" + club_id(c[0], c[3])})
+    fin = (today + _dt.timedelta(days=15)).isoformat()
+    for t in sorted(LOCAL, key=lambda t: t[0]):
+        if today.isoformat() <= t[0] <= fin:
+            d = _dt.date.fromisoformat(t[0])
+            quand = "aujourd'hui" if d == today else ("demain" if d == today + _dt.timedelta(days=1) else f"le {d.day if d.day > 1 else '1er'} {MOIS[d.month - 1]}")
+            items.append({"id": "t-" + t[0] + "-" + club_id(t[2], t[4]), "k": "Tournoi " + quand,
+                          "t": (f"{t[2]} ({t[4]})" if t[3].lower() in t[2].lower() else f"{t[2]}, {t[3]} ({t[4]})"), "c": "Tous les tournois", "u": "/tournois-pickleball/#recherche"})
+    write("/annonces.json", _json.dumps({"maj": today.isoformat(), "items": items}, ensure_ascii=False))
+
+
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -1268,6 +1294,8 @@ def main():
         rss(lang, tips, otips)
     shutil.copy(os.path.join(ROOT, "static", "style.css"), os.path.join(OUT, "style.css"))
     shutil.copy(os.path.join(ROOT, "static", "widget.js"), os.path.join(OUT, "widget.js"))
+    shutil.copy(os.path.join(ROOT, "static", "annonces.js"), os.path.join(OUT, "annonces.js"))
+    annonces_json()
     shutil.copy(os.path.join(ROOT, "static", "img", "icone.svg"), os.path.join(OUT, "favicon.svg"))
     os.makedirs(os.path.join(OUT, "admin"), exist_ok=True)
     with open(os.path.join(OUT, "admin", "seances.json"), "w", encoding="utf-8") as _f:
