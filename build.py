@@ -1159,7 +1159,7 @@ def chiffres_cles():
         "play": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
         "bulb": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
     }
-    items = [(len(CLUBS), "clubs où jouer", "/carte/", "pin"), (nt, "tournois à venir", "/tournois-pickleball/", "cup"),
+    items = [(len(CLUBS), "clubs vérifiés", "/carte/", "pin"), (nt, "tournois à venir", "/tournois-pickleball/", "cup"),
              (30000, "joueurs en France*", "/le-pickleball-cest-quoi/", "people")]
     li = "".join(f'<a class="kpi" href="{u}" onclick="window.pbj&&pbj(\'clic_kpi\',\'{k}\')"><svg viewBox="0 0 24 24" aria-hidden="true">{ic[k]}</svg><b data-n="{v}">{f'{v:,}'.replace(',', ' ')}</b><span>{esc(l)}</span>{f'<em class="kpiup">{esc(prog[k])}</em>' if prog.get(k) else ""}</a>' for v, l, u, k in items)
     js = ("<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;"
