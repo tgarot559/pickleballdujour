@@ -87,6 +87,8 @@ def esc(s):
 
 
 def write(path, content):
+    if "<html" in content[:200]:
+        content = content.replace(" →</a>", "</a>").replace(" →</span>", "</span>").replace(" →<", "<")
     full = os.path.join(OUT, path.lstrip("/"))
     if full.endswith("/"):
         full += "index.html"
@@ -105,7 +107,7 @@ def tabbar(lang, path):
              (PLUS_PATH[lang], tr(lang, "Plus", "More", "Más"), '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>')]
     out = []
     for href, lab, ic in items:
-        on = (path == href) if href in ("/", "/en/", "/es/") else path.startswith(href)
+        on = (path == href) if href in ("/", "/en/", "/es/") else (path.startswith(href) or (href == "/progresser/" and path.startswith("/seances/")))
         out.append(f'<a href="{href}"{' class="on" aria-current="page"' if on else ''}><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg><span>{lab}</span></a>')
     return '<nav class="tabbar" aria-label="' + tr(lang, "Navigation principale", "Main navigation", "Navegación principal") + '">' + "".join(out) + "</nav>"
 
@@ -529,10 +531,10 @@ def quiz_page():
     return path
 
 
-LEVEL_NAMES = [("avance", "Avancé", "#c8371e", "Pour les joueurs de tournoi qui gagnent sur les détails."),
-               ("confirme", "Confirmé", "#0e3a78", "On construit le point : patience, reset, accélérations."),
-               ("initie", "Initié", "#1f5fbf", "On joue des matchs : monter au filet et s'organiser en double."),
-               ("decouverte", "Découverte", "#2a8a57", "Les bases pour bien commencer : service et règles.")]
+LEVEL_NAMES = [("avance", "Avancé", "#c2410c", "Pour les joueurs de tournoi qui gagnent sur les détails."),
+               ("confirme", "Confirmé", "#142A4C", "On construit le point : patience, reset, accélérations."),
+               ("initie", "Initié", "#1F5FBF", "On joue des matchs : monter au filet et s'organiser en double."),
+               ("decouverte", "Découverte", "#2F7D57", "Les bases pour bien commencer : service et règles.")]
 
 
 def ucf(s): return s[:1].upper() + s[1:]
