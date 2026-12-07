@@ -1,5 +1,29 @@
 // x: -3.05 (gauche) .. 3.05 (droite) ; y: 0 = fond adverse (haut) .. 13.41 = notre fond (bas). Filet 6.705, cuisines 4.575 / 8.835.
 const VIDEOS={
+'balle-basse':{
+ hook:[['Balle basse :',0],['on attaque ?',1]],
+ thumb:{title:'Balle basse :<br><span class="o">on attaque ?</span>',scene:1,t:1.75,dy:110},
+ scenes:[
+ {dur:3.4,title:[['Attaquer ou pas :',0],['regardez la hauteur',1]],
+  players:[{kf:[[0,0.5,9.3]]},{far:1,kf:[[0,-0.6,4.3]],sw:[.3]}],
+  ball:[[.3,-0.6,4.6],[.95,0.4,8.0,'b'],[1.4,0.5,8.8]],
+  cap:[[.2,'Tout dépend de la balle au moment de frapper'],[1.5,'Sous le haut du filet : <b>on patiente</b>']]},
+ {dur:3.3,title:[['Cas 1 :',0],['il tape fort',1]],
+  players:[{kf:[[0,0.5,9.3],[.9,0.5,9.0]],sw:[1.3]},{far:1,kf:[[0,-0.6,4.3]],sw:[.3]}],
+  ball:[[.3,-0.6,4.6],[.95,0.4,8.0,'b'],[1.3,0.5,8.7],[1.65,0.3,7.0],[2.4,0.3,7.05]],
+  stamps:[[1.8,1.6,10.6,0]],
+  cap:[[.2,'Balle basse, il tape fort…'],[1.8,'<b>Dans le filet !</b> Elle devait monter']]},
+ {dur:3.5,title:[['Cas 2 :',0],['il la dinke',1]],
+  players:[{kf:[[0,0.5,9.3],[.9,0.5,9.0]],sw:[1.3]},{far:1,kf:[[0,-0.6,4.3],[1.6,-0.4,4.4]],sw:[.3]}],
+  ball:[[.3,-0.6,4.6],[.95,0.4,8.0,'b'],[1.3,0.5,8.7],[1.95,-0.3,5.6,'b'],[2.3,-0.4,4.7]],
+  stamps:[[2.1,1.6,10.6,1]],
+  cap:[[.2,'Même balle, il la dinke en douceur…'],[2.1,'<span class="g">Bien joué !</span> L\'échange continue']]},
+ {dur:3.4,title:[['Cas 3 :',0],['la balle arrive haute',1]],
+  players:[{kf:[[0,0.5,9.3]],sw:[1.0]},{far:1,kf:[[0,-0.6,4.3]],sw:[.3]}],
+  ball:[[.3,-0.6,4.6],[1.0,0.6,9.0],[1.45,-0.5,4.6,'b'],[1.8,-0.4,3.0]],
+  stamps:[[1.9,1.6,10.6,1]],
+  cap:[[.2,'Son dink est trop haut…'],[1.9,'<span class="g">On attaque !</span> Dans les pieds']]}
+ ]},
 'poteau':{
  hook:[['Autour du poteau :',0],['faute ou pas ?',1]],
  thumb:{title:'Autour<br>du poteau :<br><span class="o">faute ou pas ?</span>',scene:0,t:1.9},
