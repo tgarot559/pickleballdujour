@@ -278,7 +278,7 @@ PAGES = [
 <li><strong>Pickle Arena, Bordeaux</strong> : inaugurée en août 2024, c'est le premier complexe de France entièrement consacré au pickleball, avec trois terrains couverts en résine. Un autre centre du même type a depuis ouvert à Lyon.</li>
 <li><strong>Pikkel, Chambéry</strong> : il accueille les championnats de France niveau 5.0 du 7 au 9 mai 2027.</li>
 <li><strong>Chevigny Tennis Club (Côte-d'Or)</strong> : il accueille les championnats de France niveaux 3.0 et 4.0 du 23 au 25 avril 2027.</li>
-<li><strong>Amicale Pickleball Châtelaillon (Charente-Maritime)</strong> : née en 2026, elle joue au Tennis Club de Châtelaillon-Plage plusieurs fois par semaine et organise des challenges amicaux avec les clubs voisins. Horaires et adhésion sur <a href="https://pickledeck.com/c/pickleballchatel" rel="noopener" target="_blank">sa page</a>.</li>
+<li><strong>Amicale Pickleball Châtelaillon (Charente-Maritime)</strong> : née en 2026, elle joue au Tennis Club de Châtelaillon-Plage plusieurs fois par semaine et organise des challenges amicaux avec les clubs voisins. Horaires et adhésion sur <a href="https://pickledeck.com/c/pickleballchatel" rel="noopener" target="_blank">sa page</a>. Les autres clubs du secteur sont dans le guide <a href="/ou-jouer-au-pickleball-la-rochelle/">pickleball à La Rochelle</a>.</li>
 <li><strong>Niort</strong> : le comité FFT des Deux-Sèvres organise une semaine du pickleball du 25 au 30 mai 2027, avec un tournoi K100 les 29 et 30 mai.</li>
 </ul>
 <h2>Les villes où ça bouge</h2>
@@ -324,7 +324,7 @@ PAGES = [
 <li><strong>Conditions</strong> : licence FFT, nationalité française et un classement pickleball en février 2027. En double, les deux partenaires doivent être du même niveau.</li>
 </ul>
 <h2>S'inscrire à un tournoi</h2>
-<p>Tous les tournois homologués sont listés sur Ten'Up, l'outil de la FFT. Il faut une licence FFT. Pour un premier tournoi, visez un K25 ou un K100 près de chez vous : l'ambiance est conviviale et on y apprend énormément.</p>
+<p>Tous les tournois homologués sont listés sur Ten'Up, l'outil de la FFT. Il faut une licence FFT. Pour un premier tournoi, visez un K25 ou un K100 près de chez vous : l'ambiance est conviviale et on y apprend énormément. Nos guides par ville listent aussi les prochains tournois du secteur, par exemple <a href="/ou-jouer-au-pickleball-la-rochelle/">autour de La Rochelle</a>.</p>
 <h2>Les grands tournois dans le monde</h2>
 <p>Le circuit professionnel PPA se joue désormais d'août à mai, avec des finales en mai, tandis que la ligue par équipes MLP occupe l'été. Le US Open de Naples, en Floride, se présente comme le plus grand tournoi du monde avec environ 4 000 participants. Plus de détails sur <a href="/pickleball-dans-le-monde/">le pickleball dans le monde</a>.</p>
 """,
@@ -373,6 +373,7 @@ PAGES = [
 <ul><li>Il vous fait jouer beaucoup, avec peu d'explications au début.</li><li>Il commence par le placement et la cuisine, pas par la puissance.</li><li>Il adapte les exercices à votre niveau et vous dit quoi travailler seul entre deux séances.</li></ul>
 <h2>Qui a le droit d'enseigner ?</h2>
 <p>En France, enseigner un sport <b>contre rémunération</b> demande un diplôme reconnu (par exemple un diplôme d'État de tennis) et une carte professionnelle d'éducateur sportif. Depuis que la Fédération française de tennis gère le pickleball, les enseignants de tennis peuvent suivre des modules pickleball dans les ligues régionales. Les bénévoles peuvent animer des séances dans leur club sans être payés.</p>
+<p>Nos guides par ville détaillent aussi où prendre des cours, par exemple <a href="/ou-jouer-au-pickleball-la-rochelle/">les cours de pickleball autour de La Rochelle</a>.</p>
 <p>Entre deux cours, nos <a href="/seances/">séances vidéo</a> et le <a href="/progresser/">bilan « Progresser »</a> vous disent quoi travailler.</p>
 """,
 "faq": [

@@ -1,0 +1,271 @@
+{
+ "description": "Points SEO hebdomadaires (Search Console, 28 derniers jours).",
+ "points": [
+  {
+   "date": "2026-12-07",
+   "periode": "28 derniers jours (données disponibles depuis le 26/11/2026)",
+   "totaux": {
+    "clics": 14,
+    "impressions": 748,
+    "ctr_pct": 1.9,
+    "position_moyenne": 47.4,
+    "nb_requetes": 148,
+    "nb_pages": 88
+   },
+   "top_requetes": [
+    {
+     "requete": "pickleball",
+     "clics": 0,
+     "impressions": 137,
+     "position": 61.0
+    },
+    {
+     "requete": "what is pickleball",
+     "clics": 0,
+     "impressions": 15,
+     "position": 58.5
+    },
+    {
+     "requete": "pickle ball",
+     "clics": 0,
+     "impressions": 12,
+     "position": 67.2
+    },
+    {
+     "requete": "pickleball vs padel",
+     "clics": 0,
+     "impressions": 7,
+     "position": 88.0
+    },
+    {
+     "requete": "pickeball",
+     "clics": 0,
+     "impressions": 6,
+     "position": 61.8
+    },
+    {
+     "requete": "pickleball la rochelle",
+     "clics": 0,
+     "impressions": 5,
+     "position": 10.0
+    },
+    {
+     "requete": "medidas pista pickleball",
+     "clics": 0,
+     "impressions": 5,
+     "position": 67.2
+    },
+    {
+     "requete": "ou jouer au pickleball",
+     "clics": 0,
+     "impressions": 5,
+     "position": 72.2
+    },
+    {
+     "requete": "padel vs pickleball",
+     "clics": 0,
+     "impressions": 5,
+     "position": 82.8
+    },
+    {
+     "requete": "pickelball",
+     "clics": 0,
+     "impressions": 4,
+     "position": 57.5
+    },
+    {
+     "requete": "pickleball court dimensions",
+     "clics": 0,
+     "impressions": 4,
+     "position": 70.5
+    },
+    {
+     "requete": "dimensions pickleball",
+     "clics": 0,
+     "impressions": 4,
+     "position": 73.0
+    },
+    {
+     "requete": "pickleball meaning",
+     "clics": 0,
+     "impressions": 4,
+     "position": 85.8
+    },
+    {
+     "requete": "serve deep",
+     "clics": 0,
+     "impressions": 3,
+     "position": 9.3
+    },
+    {
+     "requete": "pickleball tournament",
+     "clics": 0,
+     "impressions": 3,
+     "position": 12.0
+    },
+    {
+     "requete": "cours de pickleball",
+     "clics": 0,
+     "impressions": 3,
+     "position": 14.0
+    },
+    {
+     "requete": "pickleball france",
+     "clics": 0,
+     "impressions": 3,
+     "position": 56.7
+    },
+    {
+     "requete": "pickleball club",
+     "clics": 0,
+     "impressions": 3,
+     "position": 76.3
+    },
+    {
+     "requete": "pickleball what is it",
+     "clics": 0,
+     "impressions": 3,
+     "position": 76.7
+    },
+    {
+     "requete": "boutique de pickleball en ligne",
+     "clics": 0,
+     "impressions": 3,
+     "position": 77.3
+    },
+    {
+     "requete": "pickleball dimension",
+     "clics": 0,
+     "impressions": 3,
+     "position": 78.3
+    },
+    {
+     "requete": "what's pickleball",
+     "clics": 0,
+     "impressions": 3,
+     "position": 82.7
+    },
+    {
+     "requete": "what is picklenall",
+     "clics": 0,
+     "impressions": 3,
+     "position": 83.0
+    },
+    {
+     "requete": "que es el pickleball",
+     "clics": 0,
+     "impressions": 3,
+     "position": 83.7
+    },
+    {
+     "requete": "pickleball court size in meters with allowance",
+     "clics": 0,
+     "impressions": 3,
+     "position": 87.3
+    },
+    {
+     "requete": "pickleball tournaments",
+     "clics": 0,
+     "impressions": 2,
+     "position": 6.0
+    },
+    {
+     "requete": "pickleball public courts near me",
+     "clics": 0,
+     "impressions": 2,
+     "position": 23.0
+    },
+    {
+     "requete": "tournoi pickleball fr",
+     "clics": 0,
+     "impressions": 2,
+     "position": 27.5
+    },
+    {
+     "requete": "pickleball wiki",
+     "clics": 0,
+     "impressions": 2,
+     "position": 48.0
+    },
+    {
+     "requete": "around the world pickleball game",
+     "clics": 0,
+     "impressions": 2,
+     "position": 54.0
+    }
+   ],
+   "top_pages": [
+    {
+     "page": "/",
+     "clics": 9,
+     "impressions": 25,
+     "position": 13.2
+    },
+    {
+     "page": "/en/pickleball-tournaments/",
+     "clics": 2,
+     "impressions": 49,
+     "position": 19.8
+    },
+    {
+     "page": "/ou-jouer-au-pickleball-la-rochelle/",
+     "clics": 2,
+     "impressions": 12,
+     "position": 12.2
+    },
+    {
+     "page": "/en/pickleball-shops-france/",
+     "clics": 1,
+     "impressions": 11,
+     "position": 7.3
+    },
+    {
+     "page": "/en/what-is-pickleball/",
+     "clics": 0,
+     "impressions": 175,
+     "position": 61.8
+    },
+    {
+     "page": "/en/pickleball-court-dimensions/",
+     "clics": 0,
+     "impressions": 57,
+     "position": 76.0
+    },
+    {
+     "page": "/es/que-es-el-pickleball/",
+     "clics": 0,
+     "impressions": 49,
+     "position": 53.2
+    },
+    {
+     "page": "/en/pickleball-rules/",
+     "clics": 0,
+     "impressions": 42,
+     "position": 64.0
+    },
+    {
+     "page": "/le-pickleball-cest-quoi/",
+     "clics": 0,
+     "impressions": 38,
+     "position": 59.3
+    },
+    {
+     "page": "/en/where-to-play-pickleball/",
+     "clics": 0,
+     "impressions": 35,
+     "position": 34.1
+    }
+   ],
+   "optimisations": [
+    {
+     "page": "/ou-jouer-au-pickleball-la-rochelle/",
+     "requete": "pickleball la rochelle",
+     "impressions": 5,
+     "position": 10.0,
+     "actions": "description SEO commencant par la requete ; liens internes depuis /ou-jouer-au-pickleball/, /tournois-pickleball/, /prof-de-pickleball/"
+    }
+   ],
+   "comparaison": "aucune : pas de donnees sur les 28 jours precedents (site suivi depuis le 26/11/2026)"
+  }
+ ]
+}
