@@ -5,7 +5,7 @@ CHECKED = "2026-12-03"
 SRC_PD = "https://pickledeck.com/tournois"
 SRC_TP = "https://tournoipickleball.fr/tournois"
 SRC_BJ = "https://www.bonjourpickleball.fr/tournois-pickleball/"
-SRC_CA17 = "https://carnetpickle.fr"
+SRC_CA17 = "https://pickleballdujour.fr/tournois-pickleball/"
 SRC_SKU = "https://open.skinupacademy.com"
 
 LOCAL = [

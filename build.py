@@ -769,9 +769,15 @@ def news_cards(lang, items):
         d = datetime.date.fromisoformat(n["date"])
         reg = REG[n["region"]][0 if lang == "fr" else 1]
         lire = "Lire sur" if lang == "fr" else "Read on"
+        own = n["url"].startswith(SITE)
+        url = n["url"].replace(SITE, "") if own else n["url"]
+        if own and lang != "fr":
+            url = {"en": "/en/pickleball-tournaments/", "es": "/es/torneos-pickleball/"}.get(lang, url) if "tournois" in url else url
+        tgt = "" if own else ' target="_blank" rel="noopener"'
+        src = (tr(lang, "Voir le calendrier des tournois", "See the tournament calendar", "Ver el calendario de torneos") if own else f'{lire} {esc(n["source"])} <span aria-hidden="true">↗</span>')
         out.append(f'<article class="card actu" data-r="{n["region"]}"><span class="k">{esc(reg)} · <time datetime="{n["date"]}">{T[lang]["date_fmt"](d)}</time></span>'
-                   f'<h3><a href="{esc(n["url"])}" target="_blank" rel="noopener" onclick="window.pbj&&pbj(\'clic_actu\',{json.dumps(n["source"])})">{esc(n["title"][lang])}</a></h3>'
-                   f'<p>{esc(n["summary"][lang])}</p><p class="src">{lire} {esc(n["source"])} <span aria-hidden="true">↗</span></p></article>')
+                   f'<h3><a href="{esc(url)}"{tgt} onclick="window.pbj&&pbj(\'clic_actu\',{json.dumps(n["source"])})">{esc(n["title"][lang])}</a></h3>'
+                   f'<p>{esc(n["summary"][lang])}</p><p class="src">{src}</p></article>')
     return "".join(out)
 
 

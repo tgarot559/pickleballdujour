@@ -8,12 +8,12 @@ Ajouter les nouvelles actus EN TÊTE. Mise à jour chaque semaine. Garder au max
 UPDATED = "2026-12-07"
 
 NEWS = [
- {"date": "2026-12-07", "region": "France", "source": "Comité de Charente-Maritime de tennis",
-  "url": "https://carnetpickle.fr",
+ {"date": "2026-12-07", "region": "France", "source": "Pickleball du Jour",
+  "url": "https://pickleballdujour.fr/tournois-pickleball/",
   "title": {"fr": "Charente-Maritime : un circuit K100 en 10 étapes et un Master final à La Rochelle",
             "en": "Charente-Maritime: a 10-stage K100 circuit and a Master final in La Rochelle"},
-  "summary": {"fr": "Le Crédit Agricole Pickleball Challenge passe par dix clubs du département, d'Aulnay (12-13 décembre) à Port-d'Envaux (5-6 juin), en double dames, messieurs et mixte, niveaux 3.0, 4.0 et 5.0, catégories +19 et +50 ans. Les qualifiés jouent le Master final du 18 au 20 juin 2027 à l'Impact Stadium de La Rochelle. Inscriptions sur Ten'Up, classement en direct sur carnetpickle.fr.",
-              "en": "The Crédit Agricole Pickleball Challenge visits ten clubs in the department, from Aulnay (Dec 12-13) to Port-d'Envaux (June 5-6), with women's, men's and mixed doubles at 3.0, 4.0 and 5.0, in 19+ and 50+ categories. Qualified players meet at the Master final, June 18-20, 2027, at the Impact Stadium in La Rochelle. Entries on Ten'Up, live standings on carnetpickle.fr."}},
+  "summary": {"fr": "Le Crédit Agricole Pickleball Challenge passe par dix clubs du département, d'Aulnay (12-13 décembre) à Port-d'Envaux (5-6 juin), en double dames, messieurs et mixte, niveaux 3.0, 4.0 et 5.0, catégories +19 et +50 ans. Les qualifiés jouent le Master final du 18 au 20 juin 2027 à l'Impact Stadium de La Rochelle. Inscriptions sur Ten'Up, toutes les étapes sont dans le calendrier des tournois de Pickleball du Jour.",
+              "en": "The Crédit Agricole Pickleball Challenge visits ten clubs in the department, from Aulnay (Dec 12-13) to Port-d'Envaux (June 5-6), with women's, men's and mixed doubles at 3.0, 4.0 and 5.0, in 19+ and 50+ categories. Qualified players meet at the Master final, June 18-20, 2027, at the Impact Stadium in La Rochelle. Entries on Ten'Up; every stage is listed in the Pickleball du Jour tournament calendar."}},
  {"date": "2026-12-05", "region": "Monde", "source": "The Dink",
   "url": "https://www.thedinkpickleball.com/app-tour-postpones-its-first-two-u-s-stops-of-2027/",
   "title": {"fr": "APP Tour : les deux premières étapes américaines de 2027 reportées",
