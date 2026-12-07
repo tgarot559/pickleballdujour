@@ -698,7 +698,7 @@ def news_page(lang):
     cr, crld = crumbs(lang, [(crumb, None)])
     chip = "".join(f'<button type="button" class="chip{" on" if k == "all" else ""}" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{esc(v)}</button>' for k, v in chips)
     body = (f'<div class="wrap page">{cr}<h1>{h1}</h1><p class="lead">{lead}</p><div class="chips" role="group">{chip}</div>'
-            f'<div class="grid actus">{news_cards(lang, items)}</div><p class="small">{note}</p>{signup(lang, "actus")}</div>'
+            f'<div class="grid actus">{news_cards(lang, items)}</div><p class="small">{note}</p>{prochains_tournois(4) if lang == "fr" else ""}{signup(lang, "actus")}</div>'
             '<script>(()=>{const b=document.querySelectorAll(".chips .chip"),c=document.querySelectorAll(".actu");b.forEach(x=>x.onclick=()=>{b.forEach(y=>{y.classList.toggle("on",y===x);y.setAttribute("aria-pressed",y===x)});const f=x.dataset.f;c.forEach(a=>a.hidden=!(f==="all"||a.dataset.r===f))})})()</script>')
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": SITE + path, "inLanguage": lang, "dateModified": NEWS_UPDATED,
           "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": n["url"], "name": n["title"][lang]} for i, n in enumerate(items)]}}
@@ -1067,6 +1067,34 @@ TELETHON = '''<section class="wrap" id="tlt" style="margin:22px auto;text-align:
 '''
 
 
+def prochains_tournois(n=3):
+    """Encart FR : les n prochains tournois locaux (content/local_tourneys.py)."""
+    from content.local_tourneys import LOCAL
+    today = TODAY.isoformat()
+    nx = [t for t in sorted(LOCAL, key=lambda t: t[0]) if t[1] >= today][:n]
+    if not nx:
+        return ""
+    def quand(t):
+        a, b = datetime.date.fromisoformat(t[0]), datetime.date.fromisoformat(t[1])
+        f = T["fr"]["date_fmt"]
+        return f(a).rsplit(" ", 1)[0] if a == b else (f"{a.day} au {f(b).rsplit(' ', 1)[0]}" if a.month == b.month else f"{f(a).rsplit(' ', 1)[0]} au {f(b).rsplit(' ', 1)[0]}")
+    li = "".join(f'<li><span class="pt-d">{esc(quand(t))}</span><b>{esc(t[2])}</b><span class="pt-l">{esc(t[3])} ({esc(t[4])}) · {esc(t[6])}</span></li>' for t in nx)
+    return (f'<aside class="ptourn" aria-label="Prochains tournois"><h2>Prochains tournois</h2><ul>{li}</ul>'
+            f'<a href="/tournois-pickleball/#recherche" onclick="window.pbj&&pbj(\'clic_tournois\',\'encart\')">Trouver un tournoi près de chez vous →</a></aside>')
+
+
+def chiffres_cles():
+    """Bandeau de chiffres clés sur l'accueil FR (calculé à chaque build)."""
+    from content.clubs import CLUBS
+    from content.local_tourneys import LOCAL
+    today = TODAY.isoformat()
+    nt = sum(1 for t in LOCAL if t[1] >= today)
+    items = [(len(CLUBS), "clubs sur la carte", "/carte/"), (nt, "tournois à venir", "/tournois-pickleball/"),
+             (len(SESSIONS), "séances vidéo", "/seances/"), (len(TFR), "conseils publiés", "/conseils/")]
+    li = "".join(f'<a class="kpi" href="{u}"><b>{v}</b><span>{esc(l)}</span></a>' for v, l, u in items)
+    return f'<section class="band kpis"><div class="wrap"><div class="kpirow">{li}</div></div></section>'
+
+
 def home(lang, pages, tips, otips):
     t = T[lang]
     pre = PRE[lang]
@@ -1100,7 +1128,7 @@ def home(lang, pages, tips, otips):
 </div>
 <div class="todimg"><a id="tod-ia" href="{base}{tip[0]}/"><img id="tod-img" src="/img/scenes/{fk(idx)}-{il}.png" width="300" height="{scenes.H}" alt="{esc(tip[2])}"></a></div>
 </div></section>
-{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid">{guides}</div></div></section>
+{chiffres_cles() if lang == "fr" else ""}{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid">{guides}</div></div></section>
 <section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
 {"" if lang == "es" else f'<section class="band"><div class="wrap"><h2 style="margin-top:0">{"Les actus du pickleball" if lang == "fr" else "Pickleball news"}</h2><div class="grid actus">{news_cards(lang, sorted(NEWS, key=lambda n: n["date"], reverse=True)[:3])}</div><p><a href="{NEWS_PATH[lang]}">{"Toutes les actus" if lang == "fr" else "All the news"} →</a></p></div></section>'}
 {'<section class="band tint"><div class="wrap"><a class="quizlink jeulink" href="/jeu/" onclick="window.pbj&&pbj(\'clic_jeu\',\'accueil\')"><b>Nouveau : le jeu de pickleball, avec un défi chaque jour</b> Un vrai match contre l\'ordinateur sur votre téléphone, avec les règles officielles. Gratuit, sans inscription →</a></div></section>' if lang == "fr" else ""}
@@ -1134,6 +1162,7 @@ def article_pages():
 <h1>{esc(a["h1"])}</h1>
 <div class="answer"><strong>{t["short"]}</strong>{esc(a["answer"])}</div>
 {fill(a["body"], lang)}
+{prochains_tournois()}
 {signup(lang, "article")}
 {fq}
 <p class="meta byline">{esc(a["kicker"])} · {t["updated"]} <time datetime="{a["date"]}">{t["date_fmt"](d)}</time> · {t["by"]}</p>
