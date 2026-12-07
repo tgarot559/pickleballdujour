@@ -109,28 +109,6 @@ def tabbar(lang, path):
     return '<nav class="tabbar" aria-label="' + tr(lang, "Navigation rapide", "Quick navigation", "Navegación rápida") + '">' + "".join(out) + "</nav>"
 
 
-# Pixel Meta : chargé seulement après accord du visiteur (CNIL). Vide = rien n'est ajouté au site.
-PIXEL_ID = ""
-
-
-def pixel_html(lang, path):
-    if not PIXEL_ID:
-        return ""
-    txt = {"fr": ("Nous utilisons un cookie de mesure Facebook pour savoir si nos publicités vous ont amené ici. Vous êtes d'accord ?", "Accepter", "Refuser", "Cookies"),
-           "en": ("We use a Facebook measurement cookie to know whether our ads brought you here. Is that OK?", "Accept", "Decline", "Cookies"),
-           "es": ("Usamos una cookie de medición de Facebook para saber si nuestros anuncios te trajeron aquí. ¿Estás de acuerdo?", "Aceptar", "Rechazar", "Cookies")}[lang]
-    lead = "true" if path in (MERCI["fr"][0], MERCI["en"][0], MERCI["es"][0]) else "false"
-    return ("<div id=\"ckb\" hidden style=\"position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;max-width:520px;margin:auto;background:#fff;border:1px solid #d6dde8;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:14px 16px;font-size:15px\">"
-            f"<p style=\"margin:0 0 10px\">{txt[0]}</p><div style=\"display:flex;gap:10px\">"
-            f"<button type=\"button\" id=\"cka\" class=\"btn\" style=\"flex:1\">{txt[1]}</button><button type=\"button\" id=\"ckr\" class=\"btn\" style=\"flex:1\">{txt[2]}</button></div></div>"
-            "<script>(function(){const K='pbj_pub',b=document.getElementById('ckb');let c=null;try{c=localStorage.getItem(K)}catch(e){}"
-            f"const go=()=>{{!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{PIXEL_ID}');fbq('track','PageView');if({lead})fbq('track','Lead')}};"
-            "const set=v=>{try{localStorage.setItem(K,v)}catch(e){}b.hidden=true;if(v==='oui')go()};"
-            "if(c==='oui')go();else if(c!=='non')b.hidden=false;"
-            "document.getElementById('cka').onclick=()=>set('oui');document.getElementById('ckr').onclick=()=>set('non');"
-            f"const n=document.querySelector('footer .note');if(n){{const a=document.createElement('a');a.href='#';a.textContent=' · {txt[3]}';a.style.color='inherit';a.onclick=e=>{{e.preventDefault();try{{localStorage.removeItem(K)}}catch(x){{}}b.hidden=false}};n.appendChild(a)}}"
-            "})()</script>")
-
 def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", og_img=None):
     t = T[lang]
     og_img = og_img or OG_IMG[lang]
@@ -175,7 +153,6 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <div><h4>{t['name']}</h4><ul><li><a href="{t['news']}">{t['news_t']}</a></li><li><a href="{t['about']}">{t['about_t']}</a></li>{'<li><a href="/avis/">Avis des joueurs</a></li>' if lang == "fr" else ('<li><a href="/en/reviews/">Player reviews</a></li>' if lang == "en" else "")}<li><a href="{PRE[lang]}/widget/">{tr(lang, 'Widget pour les clubs', 'Widget for clubs', 'Widget para clubes')}</a></li><li><a href="{t['legal']}">{t['legal_t']}</a></li><li><a href="{CREDIT_PATH[lang]}">{tr(lang, 'Crédits photos', 'Photo credits', 'Créditos fotográficos')}</a></li><!--LANGFOOT--></ul></div>
 </div><div class="wrap"><p class="note" style="color:#a9bcd8;margin-top:24px">© {TODAY.year} Pickleball du Jour</p></div></footer>
 {tabbar(lang, path)}
-{pixel_html(lang, path)}
 <script>{{const b=document.getElementById('mb'),n=document.getElementById('nv');b.addEventListener('click',()=>{{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}}</script>
 <script>{{const A='https://pickleballdujour-stats.thierry-garot-17.workers.dev/hit';try{{if(/[?&]moi=1/.test(location.search))localStorage.setItem('pbj_optout','1')}}catch(x){{}}try{{const u0=new URLSearchParams(location.search).get('utm_source');if(u0&&!/^(app|notification)$/.test(u0))localStorage.setItem('pbj_utm',u0)}}catch(x){{}}window.pbj=function(e,v){{try{{if(localStorage.getItem('pbj_optout'))return;const q=new URLSearchParams(location.search);const d=JSON.stringify({{p:location.pathname,r:e?'':document.referrer,l:navigator.language,w:innerWidth,u:q.get('utm_source')||'',e:e||'',v:v||''}});if(navigator.sendBeacon)navigator.sendBeacon(A,d);else fetch(A,{{method:'POST',body:d,keepalive:true}})}}catch(x){{}}}};pbj();{{const t0=Date.now();let mx=0,sent=0;const sc=()=>{{const h=document.documentElement;mx=Math.max(mx,Math.min(100,Math.round((scrollY+innerHeight)/Math.max(1,h.scrollHeight)*100)))}};sc();addEventListener('scroll',sc,{{passive:true}});const fin=()=>{{if(sent)return;sent=1;pbj('_fin',Math.round((Date.now()-t0)/1000)+'|'+mx)}};addEventListener('pagehide',fin);document.addEventListener('visibilitychange',()=>{{if(document.visibilityState==='hidden')fin()}})}}document.querySelectorAll('video[src*="/seances/"]').forEach(v=>{{const n=(v.getAttribute('src')||'').split('/').pop().replace('.mp4','');let h=0,e=0;v.addEventListener('timeupdate',()=>{{if(!h&&v.duration&&v.currentTime/v.duration>=.5){{h=1;pbj('mi_seance',n)}}}});v.addEventListener('ended',()=>{{if(!e){{e=1;pbj('fin_seance',n)}}}})}});document.addEventListener('click',ev=>{{const a=ev.target.closest('a');if(!a)return;if(a.pathname&&/newsletter/.test(a.pathname)&&a.host===location.host)pbj('clic_newsletter',location.pathname)}})}}</script>
 <script>{{(function(){{const FR=document.documentElement.lang==='fr',ES=document.documentElement.lang==='es',VK='BAvVVsT0goxYtefwBLiCWDmNAXtPdmNKLj8IEi0DQSyJ2_miJbCINtOwXgXoSr_-kzuo5Q_jHNI0x1qW3XhHEBA',API='https://pickleballdujour-stats.thierry-garot-17.workers.dev';
