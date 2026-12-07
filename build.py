@@ -78,7 +78,7 @@ def tr(lang, fr, en, es=None):
     return fr if lang == "fr" else (es if (lang == "es" and es is not None) else en)
 
 
-FONTS = '<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>'
+FONTS = '<link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>'
 ICON = '<svg viewBox="0 0 512 512" width="36" height="36" aria-hidden="true"><rect x="0" y="0" width="512" height="512" rx="122.88" fill="#1f5fbf"/><clipPath id="lg"><rect x="0" y="0" width="512" height="327.68"/></clipPath><line x1="85.7" y1="206.3" x2="45.8" y2="183.3" stroke="#d6f03f" stroke-width="28.2" stroke-linecap="round"/><line x1="157.7" y1="134.4" x2="134.7" y2="94.5" stroke="#d6f03f" stroke-width="28.2" stroke-linecap="round"/><line x1="256.0" y1="108.0" x2="256.0" y2="62.0" stroke="#d6f03f" stroke-width="28.2" stroke-linecap="round"/><line x1="354.3" y1="134.4" x2="377.3" y2="94.5" stroke="#d6f03f" stroke-width="28.2" stroke-linecap="round"/><line x1="426.3" y1="206.3" x2="466.2" y2="183.3" stroke="#d6f03f" stroke-width="28.2" stroke-linecap="round"/><g clip-path="url(#lg)"><circle cx="256.0" cy="304.64" r="153.6" fill="#d6f03f"/><circle cx="191.5" cy="258.6" r="18.4" fill="#a9c21a"/><circle cx="263.7" cy="230.9" r="18.4" fill="#a9c21a"/><circle cx="325.1" cy="277.0" r="18.4" fill="#a9c21a"/><circle cx="240.6" cy="307.7" r="18.4" fill="#a9c21a"/><circle cx="305.2" cy="350.7" r="18.4" fill="#a9c21a"/><circle cx="194.6" cy="350.7" r="18.4" fill="#a9c21a"/><circle cx="259.1" cy="389.1" r="18.4" fill="#a9c21a"/></g><rect x="51.2" y="327.68" width="409.6" height="56.32" rx="14.08" fill="#ffffff"/><line x1="102.4" y1="338.9" x2="102.4" y2="372.7" stroke="#1f5fbf" stroke-width="6.1"/><line x1="153.6" y1="338.9" x2="153.6" y2="372.7" stroke="#1f5fbf" stroke-width="6.1"/><line x1="204.8" y1="338.9" x2="204.8" y2="372.7" stroke="#1f5fbf" stroke-width="6.1"/><line x1="256.0" y1="338.9" x2="256.0" y2="372.7" stroke="#1f5fbf" stroke-width="6.1"/><line x1="307.2" y1="338.9" x2="307.2" y2="372.7" stroke="#1f5fbf" stroke-width="6.1"/><line x1="358.4" y1="338.9" x2="358.4" y2="372.7" stroke="#1f5fbf" stroke-width="6.1"/><line x1="409.6" y1="338.9" x2="409.6" y2="372.7" stroke="#1f5fbf" stroke-width="6.1"/><rect x="112.64" y="419.84000000000003" width="286.72" height="17.92" rx="8.704" fill="#ffffff" opacity=".55"/></svg>'
 
 
@@ -97,16 +97,52 @@ def write(path, content):
 
 def tabbar(lang, path):
     pre = PRE[lang]
-    items = [(pre + "/", tr(lang, "Accueil", "Home", "Inicio"), '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'),
-             (pre + "/" + T[lang]["tips"] + "/", T[lang]["tips_t"], '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'),
-             (tr(lang, "/tournois-pickleball/", "/en/pickleball-tournaments/", "/es/torneos-pickleball/"), tr(lang, "Tournois", "Events", "Torneos"), '<path d="M8 4h8v4a4 4 0 0 1-8 0zM6 5H4v2a3 3 0 0 0 3 3M18 5h2v2a3 3 0 0 1-3 3M12 12v4M8 20h8M10 16h4v4h-4z"/>'),
-             *([("/progresser/", "Progresser", '<path d="M4 20V14M10 20V9M16 20V4M22 20H2"/>')] if lang == "fr" else []),
-             (pre + "/newsletter/", "Newsletter", '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')]
+    prog = ("/progresser/", "Progresser") if lang == "fr" else (pre + "/" + T[lang]["tips"] + "/", tr(lang, "", "Learn", "Aprender"))
+    items = [(pre + "/", tr(lang, "Aujourd'hui", "Today", "Hoy"), '<path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"/>'),
+             (prog[0], prog[1], '<path d="M4 20V14M10 20V9M16 20V4M2 20h20"/>'),
+             (MAP_PATH[lang], tr(lang, "Carte", "Map", "Mapa"), '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+             (tr(lang, "/jeu/", "/en/game/", "/es/juego/"), tr(lang, "Jeu", "Game", "Juego"), '<path d="M9 3h6a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16v5"/>'),
+             (PLUS_PATH[lang], tr(lang, "Plus", "More", "Más"), '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>')]
     out = []
     for href, lab, ic in items:
         on = (path == href) if href in ("/", "/en/", "/es/") else path.startswith(href)
         out.append(f'<a href="{href}"{' class="on" aria-current="page"' if on else ''}><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg><span>{lab}</span></a>')
-    return '<nav class="tabbar" aria-label="' + tr(lang, "Navigation rapide", "Quick navigation", "Navegación rápida") + '">' + "".join(out) + "</nav>"
+    return '<nav class="tabbar" aria-label="' + tr(lang, "Navigation principale", "Main navigation", "Navegación principal") + '">' + "".join(out) + "</nav>"
+
+
+PLUS_PATH = {"fr": "/plus/", "en": "/en/more/", "es": "/es/mas/"}
+
+
+def plus_page(lang):
+    t = T[lang]
+    pre = PRE[lang]
+    ico = {"book": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/>', "pin": '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/>',
+           "mail": '<path d="M3 6h18v12H3zM3 7l9 6 9-6"/>', "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'}
+    near = {"/tournois-pickleball/", "/prof-de-pickleball/", "/boutique-pickleball/", "/en/pickleball-tournaments/", "/en/find-a-pickleball-coach/", "/en/pickleball-shops-france/", "/es/torneos-pickleball/", "/es/profesor-de-pickleball/", "/es/tiendas-pickleball-francia/"}
+    skip = {"/carte/", "/en/map/", "/es/mapa/", "/jeu/", "/en/game/", "/es/juego/", "/progresser/", "/avis/"}
+    learn = [(n, h) for n, h in t["nav"] if h not in near and h not in skip]
+    nearl = [(n, h) for n, h in t["nav"] if h in near]
+    comm = [(t["news_t"] if lang != "fr" else "La lettre du dimanche", t["news"])]
+    if lang == "fr":
+        comm.append(("Les avis des joueurs", "/avis/"))
+    elif lang == "en":
+        comm.append(("Player reviews", "/en/reviews/"))
+    site = [(t["about_t"], t["about"]), (tr(lang, "Widget pour les clubs", "Widget for clubs", "Widget para clubes"), pre + "/widget/")]
+    def group(title, rows, color, icon):
+        li = "".join(f'<li><a href="{h}"><span class="pchip" style="background:{color}"><svg viewBox="0 0 24 24" aria-hidden="true">{ico[icon]}</svg></span><span class="plab">{esc(n)}</span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>' for n, h in rows)
+        return f'<section class="pgrp"><h2>{title}</h2><ul>{li}</ul></section>'
+    body = (f'<div class="wrap page plus"><h1>{tr(lang, "Plus", "More", "Más")}</h1>'
+            + group(tr(lang, "Apprendre", "Learn", "Aprender"), learn, "#1F5FBF", "book")
+            + group(tr(lang, "Près de chez moi", "Near me", "Cerca de mí"), nearl, "#2F7D57", "pin")
+            + group(tr(lang, "La communauté", "Community", "Comunidad"), comm, "#142A4C", "mail")
+            + group(tr(lang, "Le site", "About the site", "El sitio"), site, "#5B6B84", "info")
+            + group(tr(lang, "Langue", "Language", "Idioma"), [(LANG_NAME[l], PLUS_PATH[l]) for l in LANGS if l != lang], "#1F5FBF", "globe")
+            + '</div>')
+    path = PLUS_PATH[lang]
+    alt = "/en/more/" if lang != "en" else "/plus/"
+    write(path, layout(lang, path, tr(lang, "Plus : toutes les rubriques · Pickleball du Jour", "More: every section · Pickleball du Jour", "Más: todas las secciones · Pickleball du Jour"),
+                       tr(lang, "Toutes les rubriques de Pickleball du Jour : guides, tournois, profs, boutiques, lettre du dimanche et avis des joueurs.", "Every section of Pickleball du Jour: guides, tournaments, coaches, shops and the weekly letter.", "Todas las secciones de Pickleball du Jour: guías, torneos, profesores, tiendas y la carta semanal."), body, alt))
+    return path
 
 
 def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", og_img=None):
@@ -755,7 +791,7 @@ def news_page(lang):
     cr, crld = crumbs(lang, [(crumb, None)])
     chip = "".join(f'<button type="button" class="chip{" on" if k == "all" else ""}" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{esc(v)}</button>' for k, v in chips)
     body = (f'<div class="wrap page">{cr}<h1>{h1}</h1><p class="lead">{lead}</p><div class="chips" role="group">{chip}</div>'
-            f'<div class="grid actus">{news_cards(lang, items)}</div><p class="small">{note}</p>{prochains_tournois(4) if lang == "fr" else ""}{signup(lang, "actus")}</div>'
+            f'<div class="grid actus hs">{news_cards(lang, items)}</div><p class="small">{note}</p>{prochains_tournois(4) if lang == "fr" else ""}{signup(lang, "actus")}</div>'
             '<script>(()=>{const b=document.querySelectorAll(".chips .chip"),c=document.querySelectorAll(".actu");b.forEach(x=>x.onclick=()=>{b.forEach(y=>{y.classList.toggle("on",y===x);y.setAttribute("aria-pressed",y===x)});const f=x.dataset.f;c.forEach(a=>a.hidden=!(f==="all"||a.dataset.r===f))})})()</script>')
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": SITE + path, "inLanguage": lang, "dateModified": NEWS_UPDATED,
           "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": n["url"], "name": n["title"][lang]} for i, n in enumerate(items)]}}
@@ -902,6 +938,7 @@ def tip_pages(lang, tips, other):
     return paths
 
 
+AVIS_SCORE_JS = f"""<script>{{fetch('{STATS_API}/avis/publics').then(r=>{{if(!r.ok)throw 0;return r.json()}}).then(d=>{{const a=d.avis||[];if(a.length<3)return;const m=a.reduce((x,y)=>x+y.note,0)/a.length;const e=document.getElementById('hav-m');if(e)e.textContent=m.toFixed(1).replace('.',',')+'/5, '+a.length+' avis de joueurs'}}).catch(()=>{{}})}}</script>"""
 HERO_AVIS = f'''<a class="heroavis" id="hav" href="/avis/" hidden onclick="window.pbj&&pbj('clic_avis','accueil-haut')"><span class="hst" id="hav-s" aria-hidden="true"></span><span id="hav-m"></span><span class="hl">Voir →</span></a>
 <script>{{fetch('{STATS_API}/avis/publics').then(r=>{{if(!r.ok)throw 0;return r.json()}}).then(d=>{{const a=d.avis||[];if(!a.length)return;const m=a.reduce((x,y)=>x+y.note,0)/a.length,f=Math.round(m);
 document.getElementById('hav-s').innerHTML='★'.repeat(f)+'<i>'+'★'.repeat(5-f)+'</i>';document.getElementById('hav-m').textContent=m.toFixed(1).replace('.',',')+'/5 · '+a.length+' avis de joueurs';
@@ -1195,16 +1232,28 @@ def home(lang, pages, tips, otips):
     latest = "".join(f'<a class="card ph" href="{base}{x[0]}/"><img class="cimg sc" src="/img/scenes/{fk(j)}-{il}.png" alt="" loading="lazy" width="300" height="{scenes.H}"><span class="k">{esc(x[1])}</span><h3>{esc(x[2])}</h3><p>{esc(x[3])}</p></a>' for j, x in enumerate(tips[:6]))
     ev = "".join(f'<tr><td class="n">{esc(e["label"].get(lang, e["label"]["en"]))}</td><td>{esc(e["name"].get(lang, e["name"]["en"]))}</td><td>{esc(e["place"])}</td></tr>' for e in TOURNEYS[:5])
     cal = tr(lang, "/tournois-pickleball/", "/en/pickleball-tournaments/", "/es/torneos-pickleball/")
-    body = f'''<section class="hero hph"><div class="wrap">
-<div><h1>{t["hero_h"]}</h1><p>{t["hero_p"]}</p>
-<p class="herocta"><a class="btn" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil')">{t["cta"]}</a>{'<a class="btn ghost" href="/progresser/" onclick="window.pbj&&pbj(\'clic_quiz\',\'accueil\')">Faire mon bilan</a>' if lang == "fr" else ""}</p>
-{HERO_AVIS if lang == "fr" else ""}
-<div class="tipcard" id="tod"><span class="k">{t["tip_of_day"]} · <span id="tod-c">{esc(tip[1])}</span></span><p class="tdate" id="tod-d"></p><h2 id="tod-t">{esc(tip[2])}</h2><p id="tod-s">{esc(tip[3])}</p><a id="tod-a" href="{base}{tip[0]}/">{t["read"]} →</a>{'<button class="notifbtn" id="nfb" type="button" hidden>' if PUSH_READY else '<button class="notifbtn" id="nfb-off" type="button" hidden>'}{tr(lang, "🔔 Recevoir le conseil chaque matin", "🔔 Get the tip every morning", "🔔 Recibir el consejo cada mañana")}</button><p class="notifmsg" id="nfm" aria-live="polite"></p></div>
-</div>
-<div class="todimg"><a id="tod-ia" href="{base}{tip[0]}/"><img id="tod-img" src="/img/scenes/{fk(idx)}-{il}.png" width="300" height="{scenes.H}" alt="{esc(tip[2])}"></a></div>
-</div></section>
-{chiffres_cles() if lang == "fr" else ""}{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid">{guides}</div></div></section>
-<section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
+    avis_l = {"fr": ("/avis/", "Les avis des joueurs", "Lire les avis, donner le vôtre"), "en": ("/en/reviews/", "Player reviews", "Read them, add yours")}.get(lang)
+    avis_c = (f'<a class="rowlink" href="{avis_l[0]}" onclick="window.pbj&&pbj(\'clic_avis\',\'accueil-haut\')"><span class="rlic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="rltx"><b>{avis_l[1]}</b><span id="hav-m">{avis_l[2]}</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>') if avis_l else ""
+    nl_h = tr(lang, "La lettre du dimanche", "The Sunday letter", "La carta del domingo")
+    nl_p = tr(lang, "Gratuite. Votre adresse n'est jamais vendue.", "Free. Your address is never sold.", "Gratis. Tu dirección nunca se vende.")
+    body = f'''<section class="today"><div class="wrap">
+<h1 class="todbrand">{t["hero_h"]}</h1>
+<div class="todgrid">
+<article class="todcard" id="tod">
+<a class="todpic" id="tod-ia" href="{base}{tip[0]}/" tabindex="-1" aria-hidden="true"><img id="tod-img" src="/img/scenes/{fk(idx)}-{il}.png" width="300" height="{scenes.H}" alt=""></a>
+<div class="todtxt"><p class="todmeta"><span class="lvl" id="tod-c">{esc(tip[1])}</span><span id="tod-d"></span></p>
+<h2 class="todh"><span class="sr">{t["tip_of_day"]} : </span><span id="tod-t">{esc(tip[2])}</span></h2>
+<p id="tod-s">{esc(tip[3])}</p>
+<a class="btn big" id="tod-a" href="{base}{tip[0]}/">{t["read"]}</a>
+{'<button class="notifbtn" id="nfb" type="button" hidden>' if PUSH_READY else '<button class="notifbtn" id="nfb-off" type="button" hidden>'}{tr(lang, "Recevoir le conseil chaque matin", "Get the tip every morning", "Recibir el consejo cada mañana")}</button><p class="notifmsg" id="nfm" aria-live="polite"></p></div>
+</article>
+<div class="todside">
+<aside class="nlcard"><h2>{nl_h}</h2><p>{nl_p}</p><a class="btn dark" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil')">{t["cta"]}</a></aside>
+{avis_c}
+{'<a class="rowlink" href="/progresser/" onclick="window.pbj&&pbj(\'clic_quiz\',\'accueil\')"><span class="rlic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"/></svg></span><span class="rltx"><b>Faire mon bilan</b><span>Votre niveau et les conseils à travailler</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' if lang == "fr" else ""}
+</div></div></div></section>
+{AVIS_SCORE_JS if lang == "fr" else ""}{chiffres_cles() if lang == "fr" else ""}{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid hs">{guides}</div></div></section>
+<section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid hs">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
 {"" if lang == "es" else f'<section class="band"><div class="wrap"><h2 style="margin-top:0">{"Les actus du pickleball" if lang == "fr" else "Pickleball news"}</h2><div class="grid actus">{news_cards(lang, sorted(NEWS, key=lambda n: n["date"], reverse=True)[:3])}</div><p><a href="{NEWS_PATH[lang]}">{"Toutes les actus" if lang == "fr" else "All the news"} →</a></p></div></section>'}
 {'<section class="band tint"><div class="wrap"><a class="quizlink jeulink" href="/jeu/" onclick="window.pbj&&pbj(\'clic_jeu\',\'accueil\')"><b>Nouveau : le jeu de pickleball, avec un défi chaque jour</b> Un vrai match contre l\'ordinateur sur votre téléphone, avec les règles officielles. Gratuit, sans inscription →</a></div></section>' if lang == "fr" else ""}
 {'<section class="band tint"><div class="wrap"><a class="quizlink jeulink" href="/en/game/" onclick="window.pbj&&pbj(\'clic_jeu\',\'home-en\')"><b>New: the pickleball game, with a daily challenge</b> A real match against the computer on your phone, played by the official rules. Free, no sign-up →</a></div></section>' if lang == "en" else ""}
@@ -1388,6 +1437,7 @@ def main():
             urls.append(game_page_es())
         urls.append(club_page(lang))
         urls.append(map_page(lang))
+        urls.append(plus_page(lang))
         if lang == "fr":
             urls.append(quiz_page())
             urls.append(jeu_page())
