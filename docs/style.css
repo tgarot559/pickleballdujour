@@ -416,3 +416,14 @@ table{font-variant-numeric:tabular-nums}
 .logo>span{display:inline-flex;flex-direction:column;line-height:1.1}.logo .lname{white-space:nowrap}.logo .baseline{display:block;font:600 11px/1.2 Inter,sans-serif;color:#5b6b7c;letter-spacing:.01em;margin-top:2px}
 .baseline-f{font-weight:700;color:#d6f03f}
 @media(max-width:420px){.logo .baseline{font-size:9px;letter-spacing:0}}
+.share{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:1.6em 0}.share b{font:800 15px Archivo,Inter,sans-serif;color:#0e3a78;margin-right:2px}
+.share .sh{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#0e3a78;color:#fff;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.share .sh svg{width:20px;height:20px;fill:currentColor}.share .sh:hover{transform:translateY(-2px)}.share .wa:hover{background:#1f9d55}.share .fb:hover{background:#1877f2}.share .ln:hover{background:#1f5fbf}
+.share .shmsg{font-size:14px;color:#1f9d55;font-weight:600}
+.parcours{margin:1.8em 0}.parcours .pk{margin:0 0 8px;font:800 12.5px/1 Archivo,Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c2410c}
+.pnrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pn{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#0e3a78,#1f5fbf);color:#fff;text-decoration:none;transition:transform .15s}
+.pn:hover{transform:translateY(-2px)}.pn span{font-size:13px;color:#d6f03f;font-weight:700}.pn b{font:800 16px/1.25 Archivo,Inter,sans-serif}.pn.next{text-align:right}.pn.empty{background:none}
+@media(max-width:560px){.pnrow{grid-template-columns:1fr}.pn.empty{display:none}.pn.next{text-align:left}}
+.frise{list-style:none;margin:1.2em 0 1.6em;padding:0 0 0 22px;border-left:3px solid #d6f03f;position:relative}
+.frise li{position:relative;margin:0 0 14px;padding-left:6px}.frise li::before{content:"";position:absolute;left:-32px;top:4px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #1f5fbf}
+.frise li.fr::before{border-color:#f97316}.frise b{display:block;font:800 20px/1.1 Archivo,Inter,sans-serif;color:#0e3a78}.frise span{font-size:15.5px;color:#2b3b4d}

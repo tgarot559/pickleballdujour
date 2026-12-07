@@ -849,6 +849,8 @@ def pillar(lang, p, other_slug):
 <div class="answer"><strong>{t["short"]}</strong>{esc(p["answer"])}</div>
 {fill(p["body"], lang)}
 {cta}
+{share_bar(lang, path, p["h1"])}
+{parcours_nav(lang, lst, gi, pre)}
 {suite}
 {signup(lang, "guide")}
 {fq}
@@ -858,6 +860,39 @@ def pillar(lang, p, other_slug):
 <h2>{t["guides"]}</h2><div class="grid">{rel}</div></div>'''
     write(path, layout(lang, path, p["title"], p["desc"], body, alt, lds, "article", f"/img/photos/{PHOTOS[p['slug']]}-1400.jpg" if p["slug"] in PHOTOS else OG_IMG[lang]))
     return path
+
+
+def share_bar(lang, path, title):
+    """Boutons de partage : WhatsApp, Facebook, copier le lien (+ partage natif du téléphone)."""
+    from urllib.parse import quote
+    u = SITE + path
+    lab = {"fr": ("Partager", "Copier le lien", "Lien copié"), "en": ("Share", "Copy link", "Link copied"), "es": ("Compartir", "Copiar enlace", "Enlace copiado")}[lang]
+    wa = "https://wa.me/?text=" + quote(f"{title} {u}")
+    fb = "https://www.facebook.com/sharer/sharer.php?u=" + quote(u)
+    ico = {"wa": '<path d="M20.5 3.5A11 11 0 0 0 3.1 17.1L2 22l5-1.1A11 11 0 0 0 20.5 3.5zM12 20.1a8.1 8.1 0 0 1-4.2-1.2l-.3-.2-3 .7.7-2.9-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/>',
+           "fb": '<path d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3a4 4 0 0 0-4 4v2H8v3.5h2V22h4V11.5h2.7L17 8z"/>',
+           "ln": '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}
+    return (f'<div class="share" data-u="{esc(u)}" data-t="{esc(title)}"><b>{lab[0]}</b>'
+            f'<a class="sh wa" href="{esc(wa)}" target="_blank" rel="noopener" aria-label="WhatsApp" onclick="window.pbj&&pbj(\'partage\',\'whatsapp\')"><svg viewBox="0 0 24 24" aria-hidden="true">{ico["wa"]}</svg></a>'
+            f'<a class="sh fb" href="{esc(fb)}" target="_blank" rel="noopener" aria-label="Facebook" onclick="window.pbj&&pbj(\'partage\',\'facebook\')"><svg viewBox="0 0 24 24" aria-hidden="true">{ico["fb"]}</svg></a>'
+            f'<button class="sh ln" type="button" aria-label="{lab[1]}" data-ok="{lab[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">{ico["ln"]}</svg></button><span class="shmsg" aria-live="polite"></span></div>'
+            "<script>(()=>{const d=document.currentScript.previousElementSibling,b=d.querySelector('.ln'),m=d.querySelector('.shmsg');"
+            "b.addEventListener('click',async()=>{const u=d.dataset.u;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:d.dataset.t,url:u});window.pbj&&pbj('partage','natif');return}}catch(e){return}"
+            "try{await navigator.clipboard.writeText(u);m.textContent=b.dataset.ok;setTimeout(()=>m.textContent='',2500);window.pbj&&pbj('partage','lien')}catch(e){prompt('',u)}})})()</script>")
+
+
+PARCOURS = [0, 1, 2, 3, 4, 6]  # le pickleball c'est quoi → règles → terrain → débuter → raquette → où jouer
+
+
+def parcours_nav(lang, lst, gi, pre):
+    if gi not in PARCOURS:
+        return ""
+    k = PARCOURS.index(gi)
+    lab = {"fr": ("Page précédente", "Page suivante", "Découvrir le pickleball"), "en": ("Previous", "Next", "Discover pickleball"), "es": ("Anterior", "Siguiente", "Descubrir el pickleball")}[lang]
+    a = lst[PARCOURS[k - 1]] if k > 0 else None
+    b = lst[PARCOURS[k + 1]] if k + 1 < len(PARCOURS) else None
+    cell = lambda x, lb, cls: (f'<a class="pn {cls}" href="{pre}/{x["slug"]}/"><span>{lb}</span><b>{esc(x["h1"])}</b></a>' if x else '<span class="pn empty"></span>')
+    return f'<nav class="parcours" aria-label="{lab[2]}"><p class="pk">{lab[2]} · {k + 1}/{len(PARCOURS)}</p><div class="pnrow">{cell(a, lab[0], "prev")}{cell(b, lab[1], "next")}</div></nav>'
 
 
 TIPCAT = {x[0]: x[1] for x in TFR}
@@ -926,6 +961,7 @@ def tip_pages(lang, tips, other):
 <p class="meta byline">{t["tip_n"]}{i+1} · {esc(cat)} · {t["by"]}</p>
 {quizlink(lang)}
 {suite}
+{share_bar(lang, path, title)}
 {signup(lang, "conseil")}
 <p style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">{prev_l}{next_l}</p>
 </div></div>'''
@@ -1294,6 +1330,7 @@ def article_pages():
 <h1>{esc(a["h1"])}</h1>
 <div class="answer"><strong>{t["short"]}</strong>{esc(a["answer"])}</div>
 {fill(a["body"], lang)}
+{share_bar("fr", path, a.get("h1") or a.get("title", ""))}
 {prochains_tournois()}
 {signup(lang, "article")}
 {fq}

@@ -12,6 +12,15 @@ PAGES = [
 <p>Ce qui le rend unique, c'est une zone de 2,13 m de chaque côté du filet qu'on appelle <a href="/lexique-pickleball/">la cuisine</a> (« kitchen » en anglais). Il est interdit d'y frapper la balle de volée. Résultat : on ne peut pas camper au filet et smasher tout ce qui passe. Il faut construire le point, souvent avec des petites balles amorties qu'on appelle des dinks.</p>
 <h2>D'où vient le pickleball ?</h2>
 <p>Il a été inventé à l'été 1965 sur l'île de Bainbridge, près de Seattle, par Joel Pritchard, Bill Bell et Barney McCallum, qui cherchaient un jeu pour occuper leurs familles. Pour le nom, deux histoires circulent : celle du chien des Pritchard, Pickles, qui courait après la balle, et celle du « pickle boat », le bateau de l'équipage formé avec les rameurs restants en aviron. Personne n'a jamais vraiment tranché.</p>
+<h2>Les grandes dates</h2>
+<ol class="frise">
+<li><b>1965</b><span>Invention du jeu sur l'île de Bainbridge, près de Seattle.</span></li>
+<li><b>1984</b><span>Création de l'association américaine de pickleball et premier règlement officiel.</span></li>
+<li><b>2016</b><span>Premier US Open de pickleball, à Naples (Floride).</span></li>
+<li><b>2022</b><span>Le pickleball devient le sport officiel de l'État de Washington.</span></li>
+<li class="fr"><b>Janvier 2026</b><span>L'État confie la délégation du pickleball à la Fédération française de tennis.</span></li>
+<li class="fr"><b>Été 2026</b><span>Premier championnat de France, à Aix-en-Provence, et première équipe de France en route vers les Mondiaux.</span></li>
+</ol>
 <h2>Pourquoi tout le monde s'y met</h2>
 <ul>
 <li><strong>On sait jouer en une heure.</strong> Le service se fait à la cuillère, la balle va moins vite qu'au tennis et le terrain est petit.</li>
