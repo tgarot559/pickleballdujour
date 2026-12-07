@@ -410,3 +410,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .quizlink b{color:var(--ink)}
 .read h2{font-size:clamp(23px,3vw,30px)}
 table{font-variant-numeric:tabular-nums}
+
+/* terrains v2 : balle animée une fois, coupée si l'utilisateur réduit les animations */
+@media(prefers-reduced-motion:reduce){.flyball{display:none}}

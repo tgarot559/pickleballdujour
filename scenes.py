@@ -512,7 +512,7 @@ FALLBACK = {  # used for new tips without a dedicated drawing, by category
 }
 
 
-def svg(key, lang, cat="", caption=""):
+def _svg_base(key, lang, cat="", caption=""):
     i = INDEX.get(key, -1)
     aria = esc(caption) or {"fr": "Schéma de la situation", "es": "Esquema de la situación"}.get(lang, "Diagram of the situation")
     if i in SPECIAL:
@@ -530,3 +530,256 @@ LEGEND = {
     "en": '<span><i style="background:#d6f03f"></i>you and your partner</span><span><i style="background:#fff"></i>opponents</span><span><i class="dash"></i>ball path</span>',
     "es": '<span><i style="background:#d6f03f"></i>tú y tu compañero</span><span><i style="background:#fff"></i>rivales</span><span><i class="dash"></i>trayectoria de la pelota</span>',
 }
+
+
+# ===== Terrains v2 (décembre 2026) : terrain soigné, filet, joueurs avec raquette, balle animée, étiquettes sans chevauchement, étapes, cadrage =====
+INK = "#142A4C"
+LIME = "#D6F03F"
+BLUE = "#1F5FBF"
+KIT = "#3C80DE"
+SURR = "#2F7D57"
+FONT = "font-family:'Archivo DA',Archivo,Inter,sans-serif;font-stretch:108%"
+
+DEFS = f'''<defs>
+<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#fff" stroke-opacity=".10" stroke-width="3"/></pattern>
+<pattern id="mesh" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4M0 0V4" stroke="#0b1a33" stroke-width="1"/></pattern>
+<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient>
+<pattern id="limeh" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#D6F03F" stroke-opacity=".55" stroke-width="3"/></pattern>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+</defs>'''
+
+
+def court():
+    cw, cl = CW * S, CL * S
+    o = [DEFS,
+         f'<rect x="0" y="0" width="{W}" height="{H}" rx="20" fill="{SURR}"/>',
+         f'<rect x="6" y="6" width="{W-12}" height="{H-12}" rx="15" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/>',
+         f'<rect x="{X(0)+2}" y="{Y(0)+5}" width="{cw}" height="{cl}" fill="#000" opacity=".22" filter="url(#soft)"/>',
+         f'<rect x="{X(0)}" y="{Y(0)}" width="{cw}" height="{cl}" fill="{BLUE}"/>',
+         f'<rect x="{X(0)}" y="{Y(KT)}" width="{cw}" height="{(KB-KT)*S}" fill="{KIT}"/>',
+         f'<rect x="{X(0)}" y="{Y(KT)}" width="{cw}" height="{(KB-KT)*S}" fill="url(#hatch)"/>',
+         f'<rect x="{X(0)}" y="{Y(0)}" width="{cw}" height="{cl}" fill="url(#sheen)"/>']
+    st = 'stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="square"'
+    o.append(f'<rect x="{X(0)}" y="{Y(0)}" width="{cw}" height="{cl}" {st}/>')
+    for y in (KT, KB):
+        o.append(f'<line x1="{X(0)}" y1="{Y(y)}" x2="{X(CW)}" y2="{Y(y)}" {st}/>')
+    o.append(f'<line x1="{X(CW/2)}" y1="{Y(0)}" x2="{X(CW/2)}" y2="{Y(KT)}" {st}/>')
+    o.append(f'<line x1="{X(CW/2)}" y1="{Y(KB)}" x2="{X(CW/2)}" y2="{Y(CL)}" {st}/>')
+    # filet : ombre, maille, bande blanche, poteaux
+    y0 = Y(NET)
+    x1, x2 = X(-0.45), X(CW + 0.45)
+    o.append(f'<rect x="{x1}" y="{y0+2}" width="{x2-x1}" height="7" fill="#000" opacity=".25" filter="url(#soft)"/>')
+    o.append(f'<rect x="{x1}" y="{y0-3}" width="{x2-x1}" height="7" fill="#1b2f52"/>')
+    o.append(f'<rect x="{x1}" y="{y0-3}" width="{x2-x1}" height="7" fill="url(#mesh)" opacity=".9"/>')
+    o.append(f'<line x1="{x1}" y1="{y0-3}" x2="{x2}" y2="{y0-3}" stroke="#fff" stroke-width="2.6"/>')
+    for px in (x1, x2):
+        o.append(f'<circle cx="{px}" cy="{y0}" r="5.5" fill="#E9EEF6" stroke="{INK}" stroke-width="2"/>')
+    return o
+
+
+def _pill(cx, cy, text, bg=INK, ink="#fff", size=11.5):
+    w = 14 + size * 0.62 * len(text)
+    return [f'<rect x="{cx-w/2:.1f}" y="{cy-size*0.95:.1f}" width="{w:.1f}" height="{size*1.75:.1f}" rx="{size*0.875:.1f}" fill="{bg}"/>',
+            f'<text x="{cx:.1f}" y="{cy+size*0.36:.1f}" text-anchor="middle" font-size="{size}" font-weight="800" fill="{ink}">{esc(text)}</text>']
+
+
+def player(x, y, label, team, lang):
+    us = team == "us"
+    fill = LIME if us else "#ffffff"
+    cx, cy = X(x), Y(y)
+    d = -1 if y > NET else 1          # sens du filet
+    o = [f'<ellipse cx="{cx+2}" cy="{cy+9}" rx="14" ry="6" fill="#000" opacity=".28" filter="url(#soft)"/>']
+    # raquette côté coup droit, tête vers le filet
+    px, py = cx + 11, cy + d * 11
+    px, py = cx + 13, cy + d * 13
+    o.append(f'<line x1="{cx+6}" y1="{cy+d*4}" x2="{px}" y2="{py}" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>')
+    o.append(f'<rect x="{px-6.5}" y="{py-8.5}" width="13" height="17" rx="6" fill="#F97316" stroke="{INK}" stroke-width="2" transform="rotate({-25*d} {px} {py})"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="12.5" fill="{fill}" stroke="{INK}" stroke-width="2.6"/>')
+    lab = tr(label, lang)
+    if lab:
+        ly = cy + (30 if y > NET else -27)
+        o += _pill(cx, ly, lab, INK if us else "#ffffff", "#fff" if us else INK)
+    return o
+
+
+def arrow(x1, y1, x2, y2, kind="ball", bend=0.0, color=None):
+    ax, ay, bx, by = X(x1), Y(y1), X(x2), Y(y2)
+    mx, my = (ax + bx) / 2, (ay + by) / 2
+    dx, dy = bx - ax, by - ay
+    cx, cy = mx - dy * bend, my + dx * bend
+    col = color or {"ball": LIME, "fast": LIME, "move": "#ffffff", "bad": "#FF6B5A"}[kind]
+    dash = {"ball": 'stroke-dasharray="2 9"', "bad": 'stroke-dasharray="8 7"', "fast": "", "move": 'stroke-dasharray="1 7"'}[kind]
+    wdt = {"ball": 5.5, "fast": 4.5, "bad": 4, "move": 4}[kind]
+    mid = f"v{abs(hash((x1, y1, x2, y2, kind))) % 99999}"
+    o = [f'<defs><marker id="{mid}" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M1 1L11 6L1 11z" fill="{col}" stroke="{INK}" stroke-width="1.2" stroke-linejoin="round"/></marker></defs>']
+    path = f'M{ax:.1f} {ay:.1f} Q{cx:.1f} {cy:.1f} {bx:.1f} {by:.1f}'
+    if kind in ("ball", "fast"):
+        # ombre au sol : la balle vole au-dessus de la ligne droite
+        o.append(f'<path d="M{ax:.1f} {ay+3:.1f} L{bx:.1f} {by+3:.1f}" stroke="#0b1a33" stroke-opacity=".16" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" fill="none"/>')
+    o.append(f'<path d="{path}" fill="none" stroke="{INK}" stroke-opacity=".55" stroke-width="{wdt+3}" stroke-linecap="round" {dash}/>')
+    o.append(f'<path d="{path}" fill="none" stroke="{col}" stroke-width="{wdt}" stroke-linecap="round" {dash} marker-end="url(#{mid})"/>')
+    return o
+
+
+def bounce(x, y, color=LIME):
+    cx, cy = X(x), Y(y)
+    return [f'<ellipse cx="{cx}" cy="{cy+3}" rx="13" ry="5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/>',
+            f'<circle cx="{cx}" cy="{cy}" r="7.5" fill="{color}" stroke="{INK}" stroke-width="2"/>',
+            f'<circle cx="{cx-2.6}" cy="{cy-2}" r="1.3" fill="#8FA514"/><circle cx="{cx+2.4}" cy="{cy-1}" r="1.3" fill="#8FA514"/><circle cx="{cx-0.4}" cy="{cy+2.8}" r="1.3" fill="#8FA514"/>']
+
+
+def zone(x1, y1, x2, y2, color=LIME, label=None, lang="fr", op=0.35, at=None):
+    fillv = 'url(#limeh)' if color.upper() == LIME else color
+    o = [f'<rect x="{X(x1)}" y="{Y(y1)}" width="{(x2-x1)*S}" height="{(y2-y1)*S}" rx="4" fill="{fillv}" fill-opacity="{1 if fillv.startswith('url') else min(op,0.3)}" stroke="{color}" stroke-width="2.5"/>']
+    if label:
+        lx, ly = at if at else ((x1 + x2) / 2, (y1 + y2) / 2)
+        o += _pill(X(lx), Y(ly), tr(label, lang), "#ffffff", INK, 11)
+    return o
+
+
+def bubble(x, y, text, lang, color="#ffffff", ink="#0f1c2e"):
+    t = tr(text, lang)
+    w = 18 + 7.4 * len(t)
+    bx, by = X(x) - w / 2, Y(y) - 15
+    return [f'<rect x="{bx+1.5:.1f}" y="{by+3:.1f}" width="{w:.1f}" height="28" rx="14" fill="#000" opacity=".25" filter="url(#soft)"/>',
+            f'<rect x="{bx:.1f}" y="{by:.1f}" width="{w:.1f}" height="28" rx="14" fill="{color}" stroke="{INK}" stroke-width="2"/>',
+            f'<text x="{X(x):.1f}" y="{Y(y)+4:.1f}" text-anchor="middle" font-size="13" font-weight="800" fill="{INK}">{esc(t)}</text>']
+
+
+def label(x, y, text, lang, size=12, color="#fff"):
+    t = tr(text, lang)
+    if color.lower() in ("#fff", "#ffffff"):
+        return _pill(X(x), Y(y), t, INK, "#fff", size - 0.5)
+    return _pill(X(x), Y(y), t, color, INK, size - 0.5)
+
+
+def cross(x, y, color="#FF6B5A"):
+    a, b = X(x), Y(y)
+    return [f'<circle cx="{a}" cy="{b}" r="11" fill="{INK}" opacity=".55"/>',
+            f'<path d="M{a-6} {b-6}L{a+6} {b+6}M{a+6} {b-6}L{a-6} {b+6}" stroke="{color}" stroke-width="4" stroke-linecap="round"/>']
+
+
+
+
+# ---------- v2.1 : animation, étiquettes sans chevauchement, étapes, cadrage ----------
+REG = {"boxes": [], "pts": [], "anim": 0, "arrows": []}
+
+
+def _reset():
+    REG["boxes"], REG["pts"], REG["anim"], REG["arrows"] = [], [], 0, []
+
+
+def _hit(b):
+    x, y, w, h = b
+    return any(x < X2 + W2 and X2 < x + w and y < Y2 + H2 and Y2 < y + h for X2, Y2, W2, H2 in REG["boxes"])
+
+
+def _pill(cx, cy, text, bg=INK, ink="#fff", size=11.5):
+    w = 14 + size * 0.62 * len(text)
+    h = size * 1.75
+    for dy in (0, -20, 20, -40, 40, -60, 60):
+        box = (cx - w / 2, cy + dy - size * 0.95, w, h)
+        if not _hit(box):
+            break
+    cy += dy
+    cx = min(max(cx, w / 2 + 4), W - w / 2 - 4)
+    REG["boxes"].append((cx - w / 2 - 2, cy - size * 0.95 - 2, w + 4, h + 4))
+    REG["pts"] += [(cx - w / 2, cy - size), (cx + w / 2, cy + size)]
+    return [f'<rect x="{cx-w/2:.1f}" y="{cy-size*0.95:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{size*0.875:.1f}" fill="{bg}"/>',
+            f'<text x="{cx:.1f}" y="{cy+size*0.36:.1f}" text-anchor="middle" font-size="{size}" font-weight="800" fill="{ink}">{esc(text)}</text>']
+
+
+_player0 = player
+
+
+def player(x, y, label, team, lang):
+    cx, cy = X(x), Y(y)
+    REG["boxes"].append((cx - 15, cy - 15, 34, 34))
+    REG["pts"] += [(cx - 16, cy - 16), (cx + 22, cy + 22)]
+    return _player0(x, y, label, team, lang)
+
+
+_arrow0 = arrow
+
+
+def arrow(x1, y1, x2, y2, kind="ball", bend=0.0, color=None):
+    o = _arrow0(x1, y1, x2, y2, kind, bend, color)
+    REG["arrows"].append((kind, x1, y1, x2, y2))
+    ax, ay, bx, by = X(x1), Y(y1), X(x2), Y(y2)
+    mx, my = (ax + bx) / 2, (ay + by) / 2
+    cx, cy = mx - (by - ay) * bend, my + (bx - ax) * bend
+    REG["pts"] += [(ax, ay), (bx, by), ((ax + 2 * cx + bx) / 4, (ay + 2 * cy + by) / 4)]
+    if kind in ("ball", "fast"):
+        k = REG["anim"]; REG["anim"] += 1
+        dur = 0.75 if kind == "fast" else 1.3
+        path = f'M{ax:.1f} {ay:.1f} Q{cx:.1f} {cy:.1f} {bx:.1f} {by:.1f}'
+        o.append(f'<g class="flyball" opacity="0"><set attributeName="opacity" to="1" begin="{0.5+k*1.5}s" fill="freeze"/>'
+                 f'<set attributeName="opacity" to="0" begin="{0.5+k*1.5+dur}s" fill="freeze"/>'
+                 f'<circle r="8" fill="{LIME}" stroke="{INK}" stroke-width="2"><animateMotion dur="{dur}s" begin="{0.5+k*1.5}s" fill="freeze" path="{path}" calcMode="spline" keyTimes="0;1" keySplines=".35 0 .65 1"/></circle></g>')
+    return o
+
+
+_bounce0 = bounce
+
+
+def bounce(x, y, color=LIME):
+    REG["pts"].append((X(x), Y(y)))
+    return _bounce0(x, y, color)
+
+
+_zone0 = zone
+
+
+def zone(x1, y1, x2, y2, color=LIME, label=None, lang="fr", op=0.35, at=None):
+    REG["pts"] += [(X(x1), Y(y1)), (X(x2), Y(y2))]
+    return _zone0(x1, y1, x2, y2, color, label, lang, op, at)
+
+
+def step(x, y, n):
+    cx, cy = X(x), Y(y)
+    REG["boxes"].append((cx - 13, cy - 13, 26, 26))
+    REG["pts"].append((cx, cy))
+    return [f'<circle cx="{cx}" cy="{cy}" r="12" fill="{LIME}" stroke="{INK}" stroke-width="2.5"/>',
+            f'<text x="{cx}" y="{cy+5}" text-anchor="middle" font-size="14" font-weight="800" fill="{INK}">{n}</text>']
+
+
+
+STEP_KEYS = {"retour-et-monter", "troisieme-coup-drop", "simple-retour-profond", "zone-transition-arret", "simple-replacement", "ernes", "milieu-terrain"}
+
+
+def _free(x, y):
+    for dx, dy in ((0, 0), (-0.55, 0), (0.55, 0), (0, -0.55), (0, 0.55), (-0.9, -0.4), (0.9, -0.4)):
+        cx, cy = X(x + dx), Y(y + dy)
+        if not _hit((cx - 13, cy - 13, 26, 26)):
+            return x + dx, y + dy
+    return x, y
+
+
+def _auto_steps():
+    hits = [a for a in REG["arrows"] if a[0] in ("ball", "fast") and a[2] > NET]
+    moves = [a for a in REG["arrows"] if a[0] == "move"]
+    if not hits or not moves:
+        return []
+    _, hx, hy, _, _ = hits[0]
+    _, mx1, my1, mx2, my2 = moves[0]
+    pts = [(hx - 0.75, hy - 0.55 if hy > NET else hy + 0.55), ((mx1 + mx2) / 2 - 0.55, (my1 + my2) / 2), (mx2 - 0.55, my2)]
+    o = []
+    for n, (x, y) in enumerate(pts, 1):
+        x, y = _free(x, y)
+        o += step(x, y, n)
+    return o
+
+
+def svg(key, lang, cat="", caption="", crop=False):
+    _reset()
+    full = _svg_base(key, lang, cat, caption)
+    if key in STEP_KEYS and INDEX.get(key, -1) not in SPECIAL:
+        full = full.replace("</svg>", "".join(_auto_steps()) + "</svg>")
+    if crop and REG["pts"] and INDEX.get(key, -1) not in SPECIAL:
+        ys = [p[1] for p in REG["pts"]]
+        y0, y1 = max(0, min(ys) - 26), min(H, max(ys) + 26)
+        if y1 - y0 < 300:
+            m = (y0 + y1) / 2
+            y0, y1 = max(0, m - 150), min(H, m + 150)
+        full = full.replace(f'viewBox="0 0 {W} {H}"', f'viewBox="0 {y0:.0f} {W} {y1-y0:.0f}"', 1)
+    return full
