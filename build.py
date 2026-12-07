@@ -1089,11 +1089,21 @@ def chiffres_cles():
     from content.local_tourneys import LOCAL
     today = TODAY.isoformat()
     nt = sum(1 for t in LOCAL if t[1] >= today)
-    items = [(len(CLUBS), "clubs sur la carte", "/carte/"), (nt, "tournois à venir", "/tournois-pickleball/"),
-             (len(SESSIONS), "séances vidéo", "/seances/"), (len(TFR), "conseils publiés", "/conseils/")]
-    li = "".join(f'<a class="kpi" href="{u}"><b>{v}</b><span>{esc(l)}</span></a>' for v, l, u in items)
-    return f'<section class="band kpis"><div class="wrap"><div class="kpirow">{li}</div></div></section>'
-
+    ic = {
+        "pin": '<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',
+        "cup": '<path d="M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',
+        "play": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
+        "bulb": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+    }
+    items = [(len(CLUBS), "clubs sur la carte", "/carte/", "pin"), (nt, "tournois à venir", "/tournois-pickleball/", "cup"),
+             (len(SESSIONS), "séances vidéo", "/seances/", "play"), (len(TFR), "conseils de jeu", "/conseils/", "bulb")]
+    li = "".join(f'<a class="kpi" href="{u}" onclick="window.pbj&&pbj(\'clic_kpi\',\'{k}\')"><svg viewBox="0 0 24 24" aria-hidden="true">{ic[k]}</svg><b data-n="{v}">{v}</b><span>{esc(l)}</span></a>' for v, l, u, k in items)
+    js = ("<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;"
+          "const r=document.querySelector('.kpis');if(!r)return;const n=r.querySelectorAll('b[data-n]');n.forEach(e=>e.textContent='0');"
+          "const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();const t0=performance.now();"
+          "const f=t=>{const p=Math.min(1,(t-t0)/1100),q=1-Math.pow(1-p,3);n.forEach(e=>e.textContent=Math.round(e.dataset.n*q));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.4});o.observe(r)})()</script>")
+    return (f'<section class="kpis" aria-label="Pickleball du Jour en chiffres"><div class="wrap"><p class="kpik">Pickleball du Jour en chiffres</p>'
+            f'<div class="kpirow">{li}</div></div></section>{js}')
 
 def home(lang, pages, tips, otips):
     t = T[lang]
