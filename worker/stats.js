@@ -276,6 +276,7 @@ export default {
     const url = new URL(req.url), h = cors(req);
     if (req.method === "OPTIONS") return new Response(null, { headers: h });
     if (url.pathname === "/setup") { for (const s of SCHEMA) await env.DB.prepare(s).run(); return json({ ok: true }, h); }
+    if (url.pathname === "/geo") { const c = req.cf || {}; const la = parseFloat(c.latitude), lo = parseFloat(c.longitude); return json(isFinite(la) && isFinite(lo) ? { la, lo, ville: c.city || "", pays: c.country || "" } : {}, { ...h, "Cache-Control": "private, no-store" }); }
     if (url.pathname === "/hit" && req.method === "POST") { const raw = await req.text().catch(() => ""); ctx.waitUntil(hit(req, env, raw).catch(() => {})); return new Response(null, { status: 204, headers: h }); }
     if (url.pathname === "/push/sub" && req.method === "POST") {
       let b = {}; try { b = JSON.parse(await req.text() || "{}"); } catch (e) {}
