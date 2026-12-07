@@ -1145,6 +1145,13 @@ def chiffres_cles():
     from content.local_tourneys import LOCAL
     today = TODAY.isoformat()
     nt = sum(1 for t in LOCAL if t[1] >= today)
+    d7 = (TODAY - datetime.timedelta(days=7)).isoformat()
+    d30 = (TODAY - datetime.timedelta(days=30)).isoformat()
+    n7 = sum(1 for c in CLUBS if len(c) > 10 and str(c[10]) >= d7)
+    n30 = sum(1 for c in CLUBS if len(c) > 10 and str(c[10]) >= d30)
+    n2 = sum(1 for c in CLUBS if len(c) > 10 and str(c[10]) >= (TODAY - datetime.timedelta(days=1)).isoformat())
+    tot = len(CLUBS)
+    prog = {"pin": f"+{n2} depuis hier" if n2 else (f"+{n7} cette semaine" if 0 < n7 < tot else (f"+{n30} ce mois-ci" if 0 < n30 < tot else ""))}
     ic = {
         "pin": '<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',
         "cup": '<path d="M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',
@@ -1154,7 +1161,7 @@ def chiffres_cles():
     }
     items = [(len(CLUBS), "clubs où jouer", "/carte/", "pin"), (nt, "tournois à venir", "/tournois-pickleball/", "cup"),
              (30000, "joueurs en France*", "/le-pickleball-cest-quoi/", "people")]
-    li = "".join(f'<a class="kpi" href="{u}" onclick="window.pbj&&pbj(\'clic_kpi\',\'{k}\')"><svg viewBox="0 0 24 24" aria-hidden="true">{ic[k]}</svg><b data-n="{v}">{f'{v:,}'.replace(',', ' ')}</b><span>{esc(l)}</span></a>' for v, l, u, k in items)
+    li = "".join(f'<a class="kpi" href="{u}" onclick="window.pbj&&pbj(\'clic_kpi\',\'{k}\')"><svg viewBox="0 0 24 24" aria-hidden="true">{ic[k]}</svg><b data-n="{v}">{f'{v:,}'.replace(',', ' ')}</b><span>{esc(l)}</span>{f'<em class="kpiup">{esc(prog[k])}</em>' if prog.get(k) else ""}</a>' for v, l, u, k in items)
     js = ("<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;"
           "const r=document.querySelector('.kpis');if(!r)return;const n=r.querySelectorAll('b[data-n]');n.forEach(e=>e.textContent='0');"
           "const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();const t0=performance.now();"
