@@ -10,19 +10,19 @@ TXT = {
         "km": "km", "src": "Voir la fiche et s'inscrire", "more": "Voir plus de tournois", "found": "tournois trouvés", "checked": "Liste vérifiée le",
         "geo_err": "Position indisponible. Tapez plutôt une ville.", "notfound": "Ville introuvable. Essayez un code postal.",
         "decl": "Vous organisez un tournoi ? Déclarez-le gratuitement →", "lv": {"tournoi": "Tournoi", "club": "Club", "initiation": "Initiation", "stage": "Stage", "autre": "Rencontre"},
-        "note": "Tournois homologués FFT (K25 à K1000) et tournois de clubs. Inscription sur Ten'Up ou sur la fiche de l'organisateur. Votre position reste sur votre téléphone : elle n'est ni envoyée ni enregistrée."},
+        "near": "près de chez vous", "note": "Tournois homologués FFT (K25 à K1000) et tournois de clubs. Inscription sur Ten'Up ou sur la fiche de l'organisateur. Votre position reste sur votre téléphone : elle n'est ni envoyée ni enregistrée."},
  "en": {"h": "Find a tournament near you", "ph": "Town or postcode (France)", "go": "Search", "me": "Near me",
         "r": "Radius", "all": "All of France", "none": "No tournament within this radius yet. Try a wider area.",
         "km": "km", "src": "Details and entry", "more": "Show more tournaments", "found": "tournaments found", "checked": "List checked on",
         "geo_err": "Location unavailable. Type a town instead.", "notfound": "Town not found. Try a postcode.",
         "decl": "Organising a tournament? List it for free →", "lv": {"tournoi": "Tournament", "club": "Club", "initiation": "Taster", "stage": "Clinic", "autre": "Meet-up"},
-        "note": "FFT-sanctioned tournaments (K25 to K1000) and club events in France. Entry via Ten'Up or the organiser's page. Your location stays on your phone: it is never sent or stored."},
+        "near": "near you", "note": "FFT-sanctioned tournaments (K25 to K1000) and club events in France. Entry via Ten'Up or the organiser's page. Your location stays on your phone: it is never sent or stored."},
  "es": {"h": "Encuentra un torneo cerca de ti", "ph": "Ciudad o código postal (Francia)", "go": "Buscar", "me": "Cerca de mí",
         "r": "Radio", "all": "Toda Francia", "none": "Todavía no hay torneos en este radio. Prueba con una zona más amplia.",
         "km": "km", "src": "Ficha e inscripción", "more": "Ver más torneos", "found": "torneos encontrados", "checked": "Lista revisada el",
         "geo_err": "Ubicación no disponible. Escribe una ciudad.", "notfound": "Ciudad no encontrada. Prueba con un código postal.",
         "decl": "¿Organizas un torneo? Anúncialo gratis →", "lv": {"tournoi": "Torneo", "club": "Club", "initiation": "Iniciación", "stage": "Cursillo", "autre": "Encuentro"},
-        "note": "Torneos homologados por la FFT (K25 a K1000) y torneos de clubes en Francia. Inscripción en Ten'Up o en la página del organizador. Tu ubicación se queda en tu teléfono: no se envía ni se guarda."}
+        "near": "cerca de ti", "note": "Torneos homologados por la FFT (K25 a K1000) y torneos de clubes en Francia. Inscripción en Ten'Up o en la página del organizador. Tu ubicación se queda en tu teléfono: no se envía ni se guarda."}
 }
 
 def data():
@@ -51,5 +51,9 @@ const M=document.getElementById('fm');M.hidden=x.length<=N;M.textContent=T.more+
 async function geo(v){{try{{const j=await fetch('https://api-adresse.data.gouv.fr/search/?type=municipality&limit=1&q='+encodeURIComponent(v)).then(x=>x.json());const f=j.features&&j.features[0];if(!f){{S.textContent=T.notfound;return}}P=[f.geometry.coordinates[1],f.geometry.coordinates[0],f.properties.city];draw()}}catch(e){{S.textContent=T.notfound}}}}
 document.getElementById('ff').addEventListener('submit',e=>{{e.preventDefault();const v=q.value.trim();if(v){{geo(v);window.pbj&&pbj('recherche_tournoi',v)}}}});
 document.getElementById('fme').addEventListener('click',()=>{{if(!navigator.geolocation){{S.textContent=T.geo_err;return}}window.pbj&&pbj('autour_de_moi','');navigator.geolocation.getCurrentPosition(p=>{{P=[p.coords.latitude,p.coords.longitude,''];draw()}},()=>{{S.textContent=T.geo_err}},{{timeout:8000}})}});
-r.addEventListener('change',()=>{{N=12;draw()}});document.getElementById('fm').addEventListener('click',()=>{{N+=12;draw()}});draw();
+r.addEventListener('change',()=>{{N=12;draw()}});document.getElementById('fm').addEventListener('click',()=>{{N+=12;draw()}});
+const AG=g=>{{if(P||!g||!isFinite(g.la))return 0;P=[g.la,g.lo,g.v||{json.dumps(t.get("near", "près de chez vous"), ensure_ascii=False)}];for(const v of ['100','200','0']){{r.value=v;if(!+v||D.some(o=>km(P[0],P[1],o.la,o.lo)<=+v))break}}if(g.v&&!q.value)q.value=g.v;window.pbj&&pbj('tournoi_proche','page');return 1}};
+try{{AG(JSON.parse(sessionStorage.getItem('pbj_geo')||'null'))}}catch(e){{}}
+window.addEventListener('load',()=>{{if(!P&&window.pbjGeo)pbjGeo().then(g=>{{if(AG(g)){{N=12;draw()}}}}).catch(()=>{{}})}});
+draw();
 fetch('{API}/events/publics').then(x=>{{if(!x.ok)throw 0;return x.json()}}).then(j=>{{const td=new Date().toISOString().slice(0,10);(j.events||[]).forEach(v=>{{if(v.la&&v.lo&&(v.fin||v.debut)>=td)D.push({{s:v.debut,e:v.fin||v.debut,n:v.nom+(v.club&&v.nom.indexOf(v.club)<0?', '+v.club:''),c:v.ville,d:v.dept||'',l:v.niveau||T.lv[v.type]||'Club',la:+v.la,lo:+v.lo,u:v.url||''}})}});draw()}}).catch(()=>{{}});}}</script>'''
