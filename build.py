@@ -150,7 +150,7 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <footer class="foot"><div class="wrap cols">
 <div><h4>Pickleball du Jour</h4><p>{t['foot_p']}</p></div>
 <div><h4>{t['guides']}</h4><ul>{''.join(f'<li><a href="{h}">{esc(n)}</a></li>' for n,h in [x for x in t['nav'] if x[1] not in ('/progresser/', '/seances/')][:5])}</ul></div>
-<div><h4>{t['name']}</h4><ul><li><a href="{t['news']}">{t['news_t']}</a></li><li><a href="{t['about']}">{t['about_t']}</a></li>{'<li><a href="/avis/">Avis des joueurs</a></li>' if lang == "fr" else ""}<li><a href="{PRE[lang]}/widget/">{tr(lang, 'Widget pour les clubs', 'Widget for clubs', 'Widget para clubes')}</a></li><li><a href="{t['legal']}">{t['legal_t']}</a></li><li><a href="{CREDIT_PATH[lang]}">{tr(lang, 'Crédits photos', 'Photo credits', 'Créditos fotográficos')}</a></li><!--LANGFOOT--></ul></div>
+<div><h4>{t['name']}</h4><ul><li><a href="{t['news']}">{t['news_t']}</a></li><li><a href="{t['about']}">{t['about_t']}</a></li>{'<li><a href="/avis/">Avis des joueurs</a></li>' if lang == "fr" else ('<li><a href="/en/reviews/">Player reviews</a></li>' if lang == "en" else "")}<li><a href="{PRE[lang]}/widget/">{tr(lang, 'Widget pour les clubs', 'Widget for clubs', 'Widget para clubes')}</a></li><li><a href="{t['legal']}">{t['legal_t']}</a></li><li><a href="{CREDIT_PATH[lang]}">{tr(lang, 'Crédits photos', 'Photo credits', 'Créditos fotográficos')}</a></li><!--LANGFOOT--></ul></div>
 </div><div class="wrap"><p class="note" style="color:#a9bcd8;margin-top:24px">© {TODAY.year} Pickleball du Jour</p></div></footer>
 {tabbar(lang, path)}
 <script>{{const b=document.getElementById('mb'),n=document.getElementById('nv');b.addEventListener('click',()=>{{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}}</script>
@@ -563,8 +563,13 @@ STATS_API = "https://pickleballdujour-stats.thierry-garot-17.workers.dev"
 AVIS_NOTE = "Avis déposés par des joueurs et relus avant publication. Nous publions les avis positifs comme négatifs, sans contrepartie et sans les modifier. Ne sont écartés que les avis injurieux, hors sujet ou publicitaires."
 
 
-def avis_block(where, full=False):
+AVIS_NOTE_EN = "Reviews are written by players and read before publication. We publish positive and negative reviews alike, with nothing given in return and without editing them. Only abusive, off-topic or promotional reviews are left out."
+
+
+def avis_block(where, full=False, lang="fr"):
     """Bloc avis : liste des avis publiés + formulaire. Reste caché tant que le service des avis ne répond pas."""
+    if lang == "en":
+        return avis_block_en(where, full)
     return f'''<section class="band avisband" id="avis" hidden><div class="wrap">
 <h2 style="margin-top:0">Ce qu'en disent les joueurs</h2>
 <div class="avisstat" id="avstat"></div><div class="avisgrid{'' if full else ' swipe'}" id="avlist"></div>{'' if full else '<p class="swhint">Glissez pour voir les autres avis →</p>'}
@@ -595,6 +600,47 @@ F.addEventListener('submit',async e=>{{e.preventDefault();const f=new FormData(F
 if((d.nom||'').trim().length<2){{M.textContent='Indiquez votre prénom.';return}}if((d.texte||'').trim().length<20){{M.textContent='Votre avis doit faire au moins 20 caractères.';return}}if(d.email&&!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(d.email)){{M.textContent='L’adresse e-mail semble incomplète (ou laissez le champ vide).';return}}if(!d.accord){{M.textContent='Cochez la case d’accord pour la publication.';return}}
 M.textContent='Envoi…';try{{const r=await fetch(A+'/avis',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}});
 if(r.status===429){{M.textContent='Vous avez déjà envoyé plusieurs avis aujourd’hui. Merci !';return}}if(!r.ok)throw 0;F.reset();M.textContent='Merci ! Votre avis sera publié après relecture.';window.pbj&&pbj('avis_envoye','{where}')}}catch(x){{M.textContent='L’envoi n’a pas fonctionné. Réessayez dans un instant.'}}}})}}</script>'''
+
+
+
+def avis_block_en(where, full=False):
+    """Version anglaise du bloc avis : même service, même formulaire (les niveaux restent envoyés en français pour la console)."""
+    h = avis_block(where, full, "fr")
+    rep = [
+        ("Ce qu'en disent les joueurs", "What players say"),
+        ("Glissez pour voir les autres avis →", "Swipe to see more reviews →"),
+        ("<summary>Donner mon avis</summary>", "<summary>Leave a review</summary>"),
+        (">Prénom <input", ">First name <input"), (">Ville <input", ">Town <input"),
+        ("E-mail <span class=\"opt\">facultatif, jamais publié : seulement pour pouvoir vous répondre</span>", "Email <span class=\"opt\">optional, never published: only so I can reply</span>"),
+        ("Votre niveau <select", "Your level <select"),
+        ('<option value="">Je préfère ne pas dire</option><option>Découverte</option><option>Initié</option><option>Confirmé</option><option>Avancé</option>',
+         '<option value="">Prefer not to say</option><option value="Découverte">Beginner</option><option value="Initié">Improver</option><option value="Confirmé">Intermediate</option><option value="Avancé">Advanced</option>'),
+        ('Votre note <span class="stxt" id="stxt">5 sur 5, excellent</span>', 'Your rating <span class="stxt" id="stxt">5 out of 5, excellent</span>'),
+        (" sur 5\"", " out of 5\""), (" sur 5</span>", " out of 5</span>"),
+        ('Votre avis <textarea', 'Your review <textarea'),
+        ('placeholder="Ce qui vous a été utile, ce qui manque…"', 'placeholder="What helped you, what is missing… You can write in English."'),
+        ("J'accepte que mon avis soit publié sur le site avec mon prénom et ma ville.", "I agree that my review may be published on the site with my first name and town."),
+        ("Envoyer mon avis</button>", "Send my review</button>"),
+        (AVIS_NOTE, AVIS_NOTE_EN),
+        (' <a href="/avis/">Tous les avis</a>', ' <a href="/en/reviews/">All reviews</a>'),
+        ("['','1 sur 5, décevant','2 sur 5, moyen','3 sur 5, correct','4 sur 5, très bien','5 sur 5, excellent']", "['','1 out of 5, disappointing','2 out of 5, average','3 out of 5, fair','4 out of 5, very good','5 out of 5, excellent']"),
+        ("aria-label=\"'+x.note+' sur 5\"", "aria-label=\"'+x.note+' out of 5\""),
+        ("m.toFixed(1).replace('.',',')+' / 5</b> · '+a.length+' avis'", "m.toFixed(1)+' / 5</b> · '+a.length+' reviews'"),
+        ("'Soyez le premier à donner votre avis.'", "'Be the first to leave a review.'"),
+        ("'Indiquez votre prénom.'", "'Please enter your first name.'"),
+        ("'Votre avis doit faire au moins 20 caractères.'", "'Your review needs at least 20 characters.'"),
+        ("'L’adresse e-mail semble incomplète (ou laissez le champ vide).'", "'The email address looks incomplete (or leave it empty).'"),
+        ("'Cochez la case d’accord pour la publication.'", "'Please tick the box to agree to publication.'"),
+        ("'Envoi…'", "'Sending…'"),
+        ("'Vous avez déjà envoyé plusieurs avis aujourd’hui. Merci !'", "'You have already sent several reviews today. Thank you!'"),
+        ("'Merci ! Votre avis sera publié après relecture.'", "'Thank you! Your review will be published once it has been read.'"),
+        ("'L’envoi n’a pas fonctionné. Réessayez dans un instant.'", "'Sending did not work. Please try again in a moment.'"),
+        ("'Merci d’être passé'", "'Thanks for stopping by'"),
+        ("' ! Votre avis, même en une phrase, aide les joueurs qui découvrent le site et me dit ce qui manque. Le formulaire est juste en dessous.'", "'! Your review, even one sentence, helps players who discover the site and tells me what is missing. The form is just below.'"),
+    ]
+    for a, b in rep:
+        h = h.replace(a, b)
+    return h
 
 
 MERCI = {
@@ -633,7 +679,17 @@ def avis_page():
     path = "/avis/"
     cr, crld = crumbs("fr", [("Avis", None)])
     body = f'<div class="wrap page">{cr}<h1>Les avis des joueurs</h1><p class="lead">Ce que les joueurs pensent de Pickleball du Jour : conseils, séances, bilan, tournois. Vous aussi, dites-nous ce qui vous aide et ce qui manque.</p></div>' + avis_block("page-avis", True)
-    write(path, layout("fr", path, "Avis des joueurs sur Pickleball du Jour", "Les avis des joueurs sur Pickleball du Jour, relus avant publication, et le formulaire pour donner le vôtre.", body, "/en/", [crld]))
+    write(path, layout("fr", path, "Avis des joueurs sur Pickleball du Jour", "Les avis des joueurs sur Pickleball du Jour, relus avant publication, et le formulaire pour donner le vôtre.", body, "/en/reviews/", [crld]))
+    return path
+
+
+def avis_page_en():
+    path = "/en/reviews/"
+    cr, crld = crumbs("en", [("Reviews", None)])
+    body = f'<div class="wrap page">{cr}<h1>Player reviews</h1><p class="lead">What players think of Pickleball du Jour: daily tips, drills, sessions, tournaments. Tell us what helps you and what is missing. Most reviews so far are in French, and you are welcome to write yours in English.</p></div>' + avis_block("page-avis-en", True, "en")
+    write(path, layout("en", path, "Player reviews of Pickleball du Jour", "Reviews of Pickleball du Jour by players, read before publication, and the form to leave your own, in English.", body, "/avis/", [crld]))
+    # ancienne adresse devinée /en/avis/ : redirection simple
+    write("/en/avis/", '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + path + '"><meta http-equiv="refresh" content="0;url=' + path + '"><title>Player reviews</title></head><body><a href="' + path + '">Player reviews</a></body></html>')
     return path
 
 
@@ -1331,6 +1387,8 @@ def main():
             urls += seance_pages()
             urls.append(avis_page())
             urls += article_pages()
+        if lang == "en":
+            urls.append(avis_page_en())
         rss(lang, tips, otips)
     shutil.copy(os.path.join(ROOT, "static", "style.css"), os.path.join(OUT, "style.css"))
     shutil.copy(os.path.join(ROOT, "static", "widget.js"), os.path.join(OUT, "widget.js"))
