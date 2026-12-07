@@ -786,4 +786,5 @@ ECARTES = [
     ('52', 'ECAC', 'aucune section tennis ou pickleball trouvée'),
     ('52', 'Pole Sports Loisirs Biesles', 'aucune page propre au club'),
     ('64', 'Padel Ground', 'club dédié exclusivement au padel'),
+    ('83', 'Pickleball Pays de Fayence', "adresse d'un club de basket, sans lien avec le pickleball (réponse du 07/12/2026)"),
 ]
