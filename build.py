@@ -551,7 +551,7 @@ def seance_pages():
         lab, col = LEVEL_LABEL[x["level"]], LEVEL_COL[x["level"]]
         cr, crld = crumbs("fr", [("Séances", "/seances/"), (x["title"], None)])
         same = [y for y in SESSIONS if y["level"] == x["level"] and y["slug"] != x["slug"]]
-        others = "".join(f'<a class="card svc" href="/seances/{y["slug"]}/"><img src="/seances/{y["slug"]}.jpg" alt="" loading="lazy" width="640" height="360"><h3>{esc(y["title"])}</h3><p>{y["dur"]} s · {esc(y["goal"])}</p></a>' for y in same)
+        others = "".join(f'<a class="card svc" href="/seances/{y["slug"]}/"><img src="/seances/{y["slug"]}.jpg?v=2" alt="" loading="lazy" width="640" height="360"><h3>{esc(y["title"])}</h3><p>{y["dur"]} s · {esc(y["goal"])}</p></a>' for y in same)
         transcript = " ".join([x["intro"], x["desc"], x["exo"], x["outro"]])
         prev_, next_ = SESSIONS[i - 1] if i else None, SESSIONS[i + 1] if i + 1 < len(SESSIONS) else None
         nav = (f'<a href="/seances/{prev_["slug"]}/">← {esc(prev_["title"])}</a>' if prev_ else "<span></span>") + (f'<a href="/seances/{next_["slug"]}/">{esc(next_["title"])} →</a>' if next_ else "")
@@ -559,7 +559,7 @@ def seance_pages():
 <p><span class="svb" style="background:{col}">Niveau {lab}</span></p>
 <h1>{esc(x["title"])}</h1>
 <p class="lead">Une séance vidéo de {x["dur"]} secondes : le principe animé sur le terrain, puis un exercice avec son objectif.</p>
-<video class="spv" src="/seances/{x["slug"]}.mp4" poster="/seances/{x["slug"]}.jpg" controls playsinline preload="metadata" crossorigin="anonymous" width="1280" height="720" onplay="if(!this.dataset.p){{this.dataset.p=1;window.pbj&&pbj('lecture_seance','{x["slug"]}')}}"><track kind="subtitles" srclang="fr" label="Français" src="/seances/{x["slug"]}.vtt"></video>
+<video class="spv" src="/seances/{x["slug"]}.mp4?v=2" poster="/seances/{x["slug"]}.jpg?v=2" controls playsinline preload="metadata" crossorigin="anonymous" width="1280" height="720" onplay="if(!this.dataset.p){{this.dataset.p=1;window.pbj&&pbj('lecture_seance','{x["slug"]}')}}"><track kind="subtitles" srclang="fr" label="Français" src="/seances/{x["slug"]}.vtt"></video>
 <h2>Le principe</h2><p>{esc(x["desc"])}</p>
 <h2>L'exercice</h2><p>{esc(ucf(x["exo"].replace("Exercice : ", "", 1)))}</p><p class="spgoal"><b>{esc(x["goal"])}</b></p>
 <h2>À retenir</h2><p>{esc(ucf(x["outro"].replace("Retenez : ", "", 1)))}</p>
@@ -585,7 +585,7 @@ def seances_page():
     cr, crld = crumbs("fr", [("Séances", None)])
     secs, lds = [], []
     for key, name, col, blurb in LEVEL_NAMES:
-        cards = "".join(f'''<article class="sv" id="{x["slug"]}"><video src="/seances/{x["slug"]}.mp4" poster="/seances/{x["slug"]}.jpg" controls playsinline preload="none" crossorigin="anonymous" onplay="if(!this.dataset.p){{this.dataset.p=1;window.pbj&&pbj('lecture_seance','{x["slug"]}')}}"><track kind="subtitles" srclang="fr" label="Français" src="/seances/{x["slug"]}.vtt"></video><div class="svm"><h3><a href="/seances/{x["slug"]}/">{esc(x["title"])}</a></h3><p>{x["dur"]} s · {esc(x["goal"])}</p></div></article>''' for x in SESSIONS if x["level"] == key)
+        cards = "".join(f'''<article class="sv" id="{x["slug"]}"><video src="/seances/{x["slug"]}.mp4?v=2" poster="/seances/{x["slug"]}.jpg?v=2" controls playsinline preload="none" crossorigin="anonymous" onplay="if(!this.dataset.p){{this.dataset.p=1;window.pbj&&pbj('lecture_seance','{x["slug"]}')}}"><track kind="subtitles" srclang="fr" label="Français" src="/seances/{x["slug"]}.vtt"></video><div class="svm"><h3><a href="/seances/{x["slug"]}/">{esc(x["title"])}</a></h3><p>{x["dur"]} s · {esc(x["goal"])}</p></div></article>''' for x in SESSIONS if x["level"] == key)
         secs.append(f'<section class="svl"><h2><span class="svb" style="background:{col}">{name}</span></h2><p class="note">{esc(blurb)}</p><div class="svg">{cards}</div></section>')
     lds.append({"@context": "https://schema.org", "@type": "ItemList", "name": "Séances vidéo de pickleball", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + "/seances/" + x["slug"] + "/", "name": x["title"]} for i, x in enumerate(SESSIONS)]})
     body = f'''<div class="wrap page">{cr}<h1>Séances vidéo&nbsp;: 30 secondes pour progresser</h1>

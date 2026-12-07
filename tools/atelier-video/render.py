@@ -6,8 +6,28 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS, S = 1280, 720, 30, 2
 ROOT = os.path.dirname(os.path.abspath(__file__))
-F = lambda name, size: ImageFont.truetype(os.path.join(ROOT, "fonts", name), size * S)
-COURT, DEEP, KIT, GRASS, BALL, INK = (31, 95, 191), (14, 58, 120), (47, 116, 214), (42, 138, 87), (214, 240, 63), (15, 28, 46)
+_F = lambda name, size: ImageFont.truetype(os.path.join(ROOT, "fonts", name), size * S)
+
+
+def AF(size, wght=800, wdth=114):
+    f = ImageFont.truetype(os.path.join(ROOT, "fonts", "Archivo-VF.ttf"), size * S)
+    f.set_variation_by_axes([wght, wdth])
+    return f
+
+
+def F(name, size):  # DA décembre 2026 : Archivo élargie pour les titres, Atkinson Hyperlegible pour le texte
+    if name.startswith("Archivo"):
+        return AF(size)
+    return _F("Atkinson-400.ttf" if name.endswith("400.ttf") else "Atkinson-700.ttf", size)
+
+
+LOGO = Image.open(os.path.join(ROOT, "fonts", "logo-256.png")).convert("RGBA")
+
+
+def logo(p, x, y, size):
+    im = LOGO.resize((int(size * S), int(size * S)), Image.LANCZOS)
+    p.img.paste(im, (int(x * S), int(y * S)), im)
+COURT, DEEP, KIT, GRASS, BALL, INK = (31, 95, 191), (20, 42, 76), (60, 128, 222), (47, 125, 87), (214, 240, 63), (20, 42, 76)
 WHITE, RED, SOFT = (255, 255, 255), (230, 70, 60), (219, 230, 255)
 
 SCENES = [
@@ -28,7 +48,7 @@ def lerp(a, b, t): return a + (b - a) * t
 
 
 class Pen:
-    def __init__(self, img): self.d = ImageDraw.Draw(img, "RGBA")
+    def __init__(self, img): self.img = img; self.d = ImageDraw.Draw(img, "RGBA")
     def rect(self, x, y, w, h, fill=None, outline=None, width=1, r=0):
         self.d.rounded_rectangle([x * S, y * S, (x + w) * S, (y + h) * S], radius=r * S, fill=fill, outline=outline, width=int(width * S))
     def circle(self, x, y, r, fill=None, outline=None, width=1):
@@ -46,9 +66,7 @@ FT = {"h1": F("Archivo-800.ttf", 54), "h2": F("Archivo-800.ttf", 30), "lab": F("
 
 def header(p, step):
     p.rect(0, 0, W, 64, fill=WHITE)
-    p.rect(24, 14, 36, 36, fill=COURT, r=9)
-    p.circle(42, 34, 9, fill=BALL)
-    p.rect(30, 38, 24, 5, fill=WHITE, r=2)
+    logo(p, 24, 14, 36)
     p.text(72, 20, "Pickleball", FT["chip"], INK)
     p.text(72 + p.tw("Pickleball ", FT["chip"]), 20, "du Jour", FT["chip"], COURT)
     p.text(W - 24, 21, "Séance 1 · Le drop" + (f"  ·  {step}" if step else ""), FT["small"], (85, 101, 124), anchor="ra")
@@ -92,13 +110,26 @@ def court(p, glow=0.0, label_kitchen=False):
     p.rect(CX, CY, CL * M, CWD * M, fill=COURT)
     for a, b in ((K1, NET), (NET, K2)):
         p.rect(CX + a * M, CY, (b - a) * M, CWD * M, fill=KIT)
+    for a, b in ((K1, NET), (NET, K2)):  # hachures légères de la cuisine
+        x0, x1 = CX + a * M, CX + b * M
+        k = -CWD * M
+        while k < (b - a) * M:
+            xa, ya, xb, yb = x0 + k, CY + CWD * M, x0 + k + CWD * M, CY
+            if xa < x0: ya -= (x0 - xa); xa = x0
+            if xb > x1: yb += (xb - x1); xb = x1
+            if xb > xa: p.line([(xa, ya), (xb, yb)], (255, 255, 255, 22), 4)
+            k += 16
     if glow > 0:
         p.rect(CX + NET * M, CY, (K2 - NET) * M, CWD * M, fill=BALL + (int(110 * glow),))
     lw = 3
     p.rect(CX, CY, CL * M, CWD * M, outline=WHITE, width=lw)
     for x in (K1, K2): p.line([P(x, 0), P(x, CWD)], WHITE, lw)
     p.line([P(0, CWD / 2), P(K1, CWD / 2)], WHITE, lw); p.line([P(K2, CWD / 2), P(CL, CWD / 2)], WHITE, lw)
-    p.line([(CX + NET * M, CY - 14), (CX + NET * M, CY + CWD * M + 14)], (235, 240, 248), 6)
+    nx = CX + NET * M
+    p.rect(nx - 1, CY - 14 + 6, 9, CWD * M + 28, fill=(0, 0, 0, 55), r=4)
+    p.rect(nx - 4, CY - 14, 8, CWD * M + 28, fill=(27, 47, 82))
+    p.line([(nx - 4, CY - 14), (nx - 4, CY + CWD * M + 14)], (255, 255, 255), 3)
+    for py in (CY - 16, CY + CWD * M + 16): p.circle(nx, py, 7, fill=(233, 238, 246), outline=INK, width=2)
     if label_kitchen:
         for a in ((NET + K2) / 2, (K1 + NET) / 2):
             x, y = P(a, CWD + 0.22); p.text(x, y, "cuisine", FT["small"], WHITE, "mm")

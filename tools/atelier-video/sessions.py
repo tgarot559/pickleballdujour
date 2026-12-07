@@ -9,8 +9,8 @@ from render import W, H, FPS, S, COURT, DEEP, KIT, GRASS, BALL, INK, WHITE, RED,
 
 ROOT = R.ROOT
 OUT = os.path.join(ROOT, "catalogue")
-LEVELS = {"decouverte": ("Découverte", (42, 138, 87)), "initie": ("Initié", (31, 95, 191)),
-          "confirme": ("Confirmé", (14, 58, 120)), "avance": ("Avancé", (200, 55, 30))}
+LEVELS = {"decouverte": ("Découverte", (47, 125, 87)), "initie": ("Initié", (31, 95, 191)),
+          "confirme": ("Confirmé", (20, 42, 76)), "avance": ("Avancé", (194, 65, 12))}
 LEAD, GAP, TAIL = 0.3, 0.25, 0.6
 
 # ---------- helpers to describe a scene ----------
@@ -544,7 +544,7 @@ def header(p, ses):
     lab, col = LEVELS[ses["level"]]
     R.header(p, "")
     p.rect(0, 0, W, 64, fill=WHITE)
-    p.rect(24, 14, 36, 36, fill=COURT, r=9); p.circle(42, 34, 9, fill=BALL); p.rect(30, 38, 24, 5, fill=WHITE, r=2)
+    R.logo(p, 24, 14, 36)
     p.text(72, 20, "Pickleball", FT["chip"], INK); p.text(72 + p.tw("Pickleball ", FT["chip"]), 20, "du Jour", FT["chip"], COURT)
     w = p.tw(lab, FT["small"]) + 24
     p.rect(W - 24 - w, 18, w, 28, fill=col, r=14); p.text(W - 24 - w / 2, 32, lab, FT["small"], WHITE, "mm")
@@ -553,11 +553,12 @@ def header(p, ses):
 
 def card(p, ses, t, D, outro=False):
     lab, col = LEVELS[ses["level"]]
-    p.rect(0, 0, W, H, fill=col if not outro else DEEP)
-    for i in range(6): p.line([(0, 140 + i * 90), (W, 140 + i * 90)], (255, 255, 255, 16), 2)
+    p.rect(0, 0, W, H, fill=DEEP)
     if not outro:
         a, b = seg(t, 0.05, 0.6), seg(t, 0.3, 0.9)
-        p.text(96, 200 + 16 * (1 - a), f"NIVEAU {lab.upper()}", FT["chip"], BALL + (int(255 * a),))
+        lw = p.tw(f"Niveau {lab}", FT["chip"]) + 36
+        p.rect(96, 186 + 16 * (1 - a), lw, 44, fill=col + (int(255 * a),), r=22)
+        p.text(96 + lw / 2, 208 + 16 * (1 - a), f"Niveau {lab}", FT["chip"], WHITE + (int(255 * a),), "mm")
         words = ses["title"].split(); l1, l2 = [], []
         for w_ in words: (l1 if p.tw(" ".join(l1 + [w_]), FT["h1"]) < 700 and not l2 else l2).append(w_)
         p.text(96, 250 + 16 * (1 - b), " ".join(l1), FT["h1"], WHITE + (int(255 * b),))
@@ -578,7 +579,8 @@ def thumb_court(p, x, y, w, ses, t=None):
     p.rect(x + K1 * k, y, (K2 - K1) * k, h, fill=KIT)
     p.rect(x, y, w, h, outline=WHITE, width=3)
     for xx in (K1, K2): p.line([(x + xx * k, y), (x + xx * k, y + h)], WHITE, 2)
-    p.line([(x + NET * k, y - 8), (x + NET * k, y + h + 8)], (235, 240, 248), 5)
+    p.rect(x + NET * k - 3, y - 8, 6, h + 16, fill=(27, 47, 82)); p.line([(x + NET * k - 3, y - 8), (x + NET * k - 3, y + h + 8)], WHITE, 2)
+    for py in (y - 10, y + h + 10): p.circle(x + NET * k, py, 5, fill=(233, 238, 246), outline=INK, width=2)
     u = 0.5 if t is None else (t * 0.45) % 1
     x0, x1 = x + 1.0 * k, x + 7.8 * k; yy = y + h * 0.55
     for i in range(16):
@@ -590,21 +592,20 @@ def thumb_court(p, x, y, w, ses, t=None):
 
 def thumbnail(ses, dur, path):
     lab, col = LEVELS[ses["level"]]
-    img = Image.new("RGB", (W * S, H * S), col); p = Pen(img)
-    for i in range(7): p.line([(0, 90 + i * 100), (W, 90 + i * 100)], (255, 255, 255, 14), 2)
+    img = Image.new("RGB", (W * S, H * S), DEEP); p = Pen(img)
     # big decorative ball, top right
     bx, by, br = 1170, 70, 190
     p.circle(bx, by, br, fill=BALL)
     for dx, dy in [(-.45, .2), (-.1, .55), (.3, .35), (-.55, .62), (.05, .15), (.45, .7)]:
         p.circle(bx + dx * br, by + dy * br, br * .09, fill=(180, 205, 30))
     p.rect(718, 246, 494, 316, fill=(0, 0, 0, 55), r=22)
-    p.rect(56, 56, 52, 52, fill=WHITE, r=13); p.circle(82, 84, 13, fill=BALL); p.rect(66, 90, 32, 6, fill=COURT, r=3)
+    R.logo(p, 56, 56, 52)
     p.text(124, 66, "Pickleball du Jour", FT["chip"], WHITE)
-    w = p.tw(f"NIVEAU {lab.upper()}", FT["chip"]) + 36
-    p.rect(56, 170, w, 48, fill=BALL, r=24); p.text(56 + w / 2, 194, f"NIVEAU {lab.upper()}", FT["chip"], INK, "mm")
+    w = p.tw(f"Niveau {lab}", FT["chip"]) + 36
+    p.rect(56, 170, w, 48, fill=col, r=24); p.text(56 + w / 2, 194, f"Niveau {lab}", FT["chip"], WHITE, "mm")
     words = ses["title"].split()
     for size in (76, 66, 58):
-        big = R.F("Archivo-800.ttf", size); lines = [""]
+        big = R.AF(size); lines = [""]
         for w_ in words:
             tt = (lines[-1] + " " + w_).strip()
             if p.tw(tt, big) > 600 and lines[-1]: lines.append(w_)
