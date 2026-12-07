@@ -400,3 +400,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .grid.hs>*{flex:0 0 80%;scroll-snap-align:start}
  .band{padding-block:28px}
 }
+/* harmonisation des pages intérieures */
+.answer{border-left:0;border-radius:18px;background:var(--tint)}
+.antoast b,.ptourn .pt-d{text-transform:none;letter-spacing:0}
+.svb{font-family:Atkinson,sans-serif}
+.crumbs{font-size:14px}
+.signup{background:var(--deep);border-radius:var(--r)}
+.quizlink{border-radius:var(--r);border:1.5px solid var(--line);background:var(--card)}
+.quizlink b{color:var(--ink)}
+.read h2{font-size:clamp(23px,3vw,30px)}
+table{font-variant-numeric:tabular-nums}
