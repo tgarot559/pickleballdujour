@@ -4,6 +4,50 @@ Ajouter un article EN TÊTE de la liste, puis python3 build.py."""
 
 ARTICLES = [
  {
+  "slug": "pickleball-a-partir-de-quel-age",
+  "date": "2026-12-08",
+  "kicker": "Débuter",
+  "title": "Pickleball : à partir de quel âge peut-on jouer ?",
+  "h1": "Pickleball : à partir de quel âge peut-on jouer ?",
+  "desc": "Pickleball et âge : dès quel âge un enfant peut jouer, à partir de quand la compétition FFT est possible (U14, U18), et le pickleball après 60 ans.",
+  "answer": "Il n'y a pas d'âge minimum pour jouer au pickleball en loisir : un enfant qui sait tenir une raquette et suivre une balle peut s'y mettre, souvent vers 6 ou 7 ans. En compétition FFT, il faut avoir au moins 9 ans. Et il n'y a pas d'âge maximum : beaucoup de joueurs commencent après 50 ans.",
+  "body": """
+<h2>En loisir, pas d'âge minimum</h2>
+<p>Aucune règle n'interdit à un enfant de jouer au pickleball pour le plaisir. Le terrain est petit, la balle est lente et la raquette est courte : c'est justement ce qui rend le sport accessible très tôt. Le vrai critère n'est pas l'âge mais la coordination. Si l'enfant arrive à renvoyer une balle qu'on lui lance doucement, il peut faire des échanges.</p>
+<p>Le cadre de développement du joueur publié par Pickleball Canada va dans ce sens. Il décrit une première étape « S'amuser grâce au sport » entre 6 et 9 ans, avec des jeux sans compétition et sans élimination, puis une étape « Apprendre à s'entraîner » vers 8 à 12 ans, où l'on passe au terrain et au matériel standard. Le même document note que l'on peut entrer dans le sport à tout âge, mais que la plupart des joueurs le découvrent à l'âge adulte.</p>
+
+<h2>Quel matériel pour un enfant ?</h2>
+<p>Pour un jeune enfant, l'important est que la raquette ne soit pas trop lourde : une raquette d'entrée de gamme légère suffit largement, inutile d'acheter un modèle haut de gamme. Une balle indoor, plus lente et plus molle, est aussi plus facile à contrôler pour apprendre. Vous trouverez les repères pour choisir dans le guide <a href="/choisir-raquette-pickleball/">bien choisir sa raquette de pickleball</a>.</p>
+<p>Pour les premières séances, rien n'oblige à utiliser tout le terrain. Jouer dans la zone près du filet, en petits échanges doux, permet à l'enfant de toucher beaucoup de balles et de garder le plaisir. C'est aussi un bon moyen de jouer en famille, parents et enfants ensemble.</p>
+
+<h2>À partir de quel âge en compétition ?</h2>
+<p>En France, les tournois homologués dépendent de la Fédération française de tennis. Son guide de la compétition pickleball 2025-2026 prévoit cinq catégories d'âge : U14, U18, Séniors, +50 ans et +70 ans. Les points à retenir pour un jeune :</p>
+<ul>
+<li>un joueur de 8 ans ou moins ne peut pas jouer en compétition ;</li>
+<li>de 9 à 14 ans, on joue en U14, et l'on peut entrer dans un tableau séniors avec un certificat médical de non-contre-indication délivré par un médecin du sport ;</li>
+<li>à partir de 15 ans, un jeune peut jouer en séniors sans condition particulière ;</li>
+<li>dans tous les cas, il faut une licence FFT de l'année en cours, et présenter une pièce d'identité et l'attestation de licence le jour du tournoi.</li>
+</ul>
+<p>En U14 et en U18, tous les joueurs sont dans le même tableau, sans séries de niveau. Les tableaux jeunes restent rares : la plupart des tournois du calendrier sont réservés aux adultes. Pour voir ce qui se joue près de chez vous, utilisez la <a href="/tournois-pickleball/#recherche">recherche de tournois par ville</a>.</p>
+<p>Aux États-Unis, la fédération USA Pickleball propose des tableaux juniors pour les moins de 18 ans dans certains tournois, avec trois groupes d'âge : 12 ans et moins, 13-14 ans et 15-16 ans.</p>
+
+<h2>Et quand on est senior ?</h2>
+<p>C'est l'autre force du pickleball : on peut commencer tard. Les échanges se jouent beaucoup près du filet, avec des balles lentes, et le terrain est bien plus petit qu'un court de tennis. Le club Pickleball Nice Trinité, par exemple, annonce des adhérents de 18 à 83 ans.</p>
+<p>La compétition suit le même esprit, avec des catégories +50 ans et +70 ans à la FFT. Un joueur de 55 ans peut choisir de jouer en séniors ou en +50, selon ce qui lui convient. Si vous reprenez une activité physique après une longue pause, ou si vous avez un souci de santé, demandez l'avis de votre médecin avant de vous lancer : c'est lui qui connaît votre situation.</p>
+
+<h2>Comment débuter, quel que soit l'âge</h2>
+<p>Le plus simple est d'aller essayer dans un club. Beaucoup prêtent une raquette pour une séance découverte, et certains proposent des créneaux pour les jeunes ou des cours encadrés. Pour trouver un club, ouvrez la <a href="/carte/">carte du pickleball</a> ; pour un encadrant, la page <a href="/prof-de-pickleball/">trouver un prof de pickleball</a>. Les bases à connaître avant la première partie sont dans le guide <a href="/debuter-au-pickleball/">débuter au pickleball</a>, et les <a href="/regles-du-pickleball/">règles du pickleball</a> s'apprennent en une séance.</p>
+
+<p class="note">Sources : <a href="https://www.liguetennis-caledonie.com/wp-content/uploads/2025/09/Guide-de-la-competition-pickleball-2025-2026.pdf" rel="nofollow">Guide de la compétition pickleball FFT 2025-2026</a> (catégories d'âge, licence, certificat médical) ; <a href="https://guidedudirigeant.fft.fr/wp-content/uploads/2026/01/Guide-organisation-tournoi-de-pickleball-FFT-2025-2026-Janvier-2026.pdf" rel="nofollow">Guide d'organisation d'un tournoi de pickleball FFT, janvier 2026</a> (catégories U14, U18, Séniors, +50, +70) ; <a href="https://pickleballcanada.org/wp-content/uploads/2026/05/2022-02-11-Pickleball-DLTJ-2019-FR.pdf" rel="nofollow">Pickleball Canada, Développement à long terme du joueur</a> (étapes par âge) ; <a href="https://usapickleball.org/juniors" rel="nofollow">USA Pickleball, Juniors</a> (groupes d'âge juniors). Les règles d'âge peuvent évoluer d'une saison à l'autre : vérifiez auprès de votre club ou de la FFT avant un tournoi.</p>
+""",
+  "faq": [
+   ("À quel âge un enfant peut-il commencer le pickleball ?", "En loisir, il n'y a pas d'âge minimum. Dès que l'enfant sait renvoyer une balle lancée doucement, souvent vers 6 ou 7 ans, il peut faire des échanges avec une raquette légère."),
+   ("Quel est l'âge minimum pour un tournoi FFT de pickleball ?", "9 ans. Selon le guide de la compétition FFT 2025-2026, un joueur de 8 ans ou moins ne peut pas jouer en compétition. De 9 à 14 ans, on joue en U14."),
+   ("Peut-on commencer le pickleball à 60 ou 70 ans ?", "Oui. Le terrain est petit, la balle lente, et beaucoup de joueurs débutent après 50 ans. La FFT a même des catégories +50 et +70. Demandez l'avis de votre médecin si vous reprenez le sport après une longue pause."),
+   ("Faut-il une licence pour qu'un enfant joue au pickleball ?", "En club, cela dépend : beaucoup demandent une licence FFT avec l'adhésion, renseignez-vous. Pour un tournoi homologué, une licence FFT de l'année en cours est obligatoire, quel que soit l'âge."),
+  ],
+ },
+ {
   "slug": "jouer-au-pickleball-seul",
   "date": "2026-12-04",
   "kicker": "Débuter",
