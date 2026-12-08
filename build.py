@@ -850,7 +850,7 @@ def pillar(lang, p, other_slug):
     gi = [x["slug"] for x in lst].index(p["slug"]) if p["slug"] in [x["slug"] for x in lst] else -1
     REL = {0: (3, 1, 5), 1: (2, 11, 3), 2: (1, 6, 4), 3: (4, 1, 6), 4: (8, 3, 9), 5: (0, 3, 4), 6: (7, 9, 3), 7: (6, 1, 9), 8: (4, 9, 6), 9: (6, 3, 7), 10: (7, 0, 5), 11: (1, 3, 0)}
     picks = [lst[j] for j in REL.get(gi, ()) if j < len(lst)]
-    suite = rel_cards(lang, [(f"{pre}/{x['slug']}/", PHOTOS.get(x["slug"], "double"), x["kicker"], x["h1"], short(x["desc"])) for x in picks]) if picks else ""
+    suite = rel_cards(lang, [(f"{pre}/{x['slug']}/", PHOTOS.get(x["slug"], "double"), x["kicker"], x["h1"], short(x["desc"])) for x in picks], avoid=PHOTOS.get(p["slug"])) if picks else ""
     # appel à l'action adapté au guide : trouver un club près de chez soi, ou faire son bilan
     CL = {"fr": "/carte/", "en": "/en/map/", "es": "/es/mapa/"}[lang]
     if gi in (0, 2, 3, 5, 6, 7, 9):
@@ -916,11 +916,11 @@ TIPCAT = {x[0]: x[1] for x in TFR}
 NEXT_T = {"fr": "À lire ensuite", "en": "Read next", "es": "Para leer después"}
 
 
-def rel_cards(lang, items):
+def rel_cards(lang, items, avoid=None):
     """items : [(href, photo_key, kicker, title, desc)] → 3 cartes avec photo, comme sur l'accueil."""
     # jamais deux fois la même photo dans le bloc (ni celle de la page) : on pioche une autre photo du site
     pool = [c[0] for c in CREDITS if c[0] != "hero"]
-    used, fixed = set(items and [] or []), []
+    used, fixed = ({avoid} if avoid else set()), []
     for n, (h, k, kk, ti, de) in enumerate(items):
         if k in used:
             k = next((x for x in pool[(n * 5 + len(ti)) % len(pool):] + pool if x not in used), k)
@@ -964,7 +964,7 @@ def tip_pages(lang, tips, other):
                 pick.append(j)
             if len(pick) == 3:
                 break
-        suite = rel_cards(lang, [(f"{base}{tips[j][0]}/", TIP_IMG.get(TIPCAT.get(fk(j), ""), "double"), tips[j][1], tips[j][2], short(tips[j][3])) for j in pick])
+        suite = rel_cards(lang, [(f"{base}{tips[j][0]}/", TIP_IMG.get(TIPCAT.get(fk(j), ""), "double"), tips[j][1], tips[j][2], short(tips[j][3])) for j in pick], avoid=tk)
         prev_l = f'<a href="{base}{tips[i-1][0]}/">← {esc(tips[i-1][2])}</a>' if i > 0 else ""
         next_l = f'<a href="{base}{tips[(i+1)%len(tips)][0]}/">{esc(tips[(i+1)%len(tips)][2])} →</a>'
         art = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": summary, "inLanguage": lang, "articleSection": cat,
