@@ -443,3 +443,4 @@ table{font-variant-numeric:tabular-nums}
  .todh{font-size:26px!important;line-height:1.08!important}
  #tod-s{font-size:15px;line-height:1.45;margin:8px 0 12px}
 }
+@media(max-width:370px){.todnl{font-size:14px;gap:6px;padding:0 10px}}
