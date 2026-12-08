@@ -1288,7 +1288,7 @@ def home(lang, pages, tips, otips):
     tip = tips[idx]
     fk = lambda j: tips[j][0] if lang == "fr" else otips[j][0]
     il = "en" if lang == "es" and not os.path.exists(os.path.join(ROOT, "static", "img", "scenes", f"{fk(0)}-es.png")) else lang
-    data = json.dumps([[f"{base}{x[0]}/", x[1], x[2], x[3], f"/img/scenes/{fk(j)}-{il}-zoom.png", x[6] if len(x) > 6 else ""] for j, x in enumerate(tips)], ensure_ascii=False)
+    data = json.dumps([[f"{base}{x[0]}/", x[1], x[2], x[3], f"/img/scenes/{fk(j)}-{il}.png", x[6] if len(x) > 6 else ""] for j, x in enumerate(tips)], ensure_ascii=False)
     def gcard(p):
         k = PHOTOS.get(p["slug"])
         img = f'<img class="cimg" style="object-position:{POS.get(k, "50% 30%")}" src="/img/photos/{k}-900.jpg" alt="{esc(photo_alt(k, lang))}" loading="lazy" width="900" height="600">' if k else ""
@@ -1305,7 +1305,7 @@ def home(lang, pages, tips, otips):
 <h1 class="todbrand">{t["hero_h"]}</h1>
 <div class="todgrid">
 <article class="todcard" id="tod">
-<a class="todpic" id="tod-ia" href="{base}{tip[0]}/" tabindex="-1" aria-hidden="true"><img id="tod-img" src="/img/scenes/{fk(idx)}-{il}-zoom.png" width="300" height="{scenes.H}" alt=""></a>
+<a class="todpic" id="tod-ia" href="{base}{tip[0]}/" tabindex="-1" aria-hidden="true"><img id="tod-img" src="/img/scenes/{fk(idx)}-{il}.png" width="300" height="{scenes.H}" alt=""></a>
 <div class="todtxt"><p class="todmeta"><span class="lvl" id="tod-c">{esc(tip[1])}</span><span id="tod-d"></span></p>
 <h2 class="todh"><span class="sr">{t["tip_of_day"]} : </span><span id="tod-t">{esc(tip[2])}</span></h2>
 <p id="tod-s">{esc(tip[3])}</p>
@@ -1314,7 +1314,6 @@ def home(lang, pages, tips, otips):
 {'<button class="notifbtn" id="nfb" type="button" hidden>' if PUSH_READY else '<button class="notifbtn" id="nfb-off" type="button" hidden>'}{tr(lang, "Recevoir le conseil chaque matin", "Get the tip every morning", "Recibir el consejo cada mañana")}</button><p class="notifmsg" id="nfm" aria-live="polite"></p></div>
 </article>
 <div class="todside">
-<aside class="nlcard"><h2>{nl_h}</h2><p>{nl_p}</p>{nl_form(lang, "accueil")}</aside>
 {avis_c}
 {'<a class="rowlink" href="/progresser/" onclick="window.pbj&&pbj(\'clic_quiz\',\'accueil\')"><span class="rlic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"/></svg></span><span class="rltx"><b>Faire mon bilan</b><span>Votre niveau et les conseils à travailler</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' if lang == "fr" else ""}
 </div></div></div></section>

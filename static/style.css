@@ -434,7 +434,7 @@ table{font-variant-numeric:tabular-nums}
 @media(max-width:820px){
  .todbrand{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
  .todpic{padding:8px}
- .todpic img{height:min(185px,20vh);width:100%;object-fit:cover;object-position:50% 50%}
+ .todpic img{height:min(260px,32vh);width:auto;max-width:100%;object-fit:contain;border-radius:10px}
  .todtxt{padding-top:12px!important;padding-bottom:12px!important}
  .todh{font-size:26px!important;line-height:1.08!important}
  #tod-s{font-size:15px;line-height:1.4;margin:6px 0 10px}
