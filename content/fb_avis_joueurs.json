@@ -138,15 +138,49 @@
     {
       "nom": "Alexia Caron",
       "rang": "n8 simple dames FFT (TM Ollioulais)",
-      "statut": "a_faire"
+      "statut": "envoye",
+      "date": "2026-12-08"
     },
     {
       "nom": "Clara Contis",
       "rang": "n8 simple dames FFT (Aix les Bains TC)",
-      "statut": "a_faire"
+      "statut": "non_contacte_france_complete",
+      "date": "2026-12-08"
     }
   ],
-  "europe_francophone": [],
+  "europe_francophone": [
+    {
+      "nom": "Arnaud Graisse",
+      "rang": "champion de Belgique 2025 (19+ 5.0), province de Namur (L'Avenir, 21/07/2025)",
+      "statut": "envoye",
+      "date": "2026-12-08"
+    },
+    {
+      "nom": "Estee Widdershoven",
+      "rang": "championne de Belgique 2025 dames, partie jouer pro aux USA (neerlandophone : message en anglais)",
+      "statut": "envoye",
+      "date": "2026-12-08"
+    },
+    {
+      "nom": "Richard Urbain",
+      "rang": "finaliste championnat de Belgique 2025 (19+ 5.0), Quaregnon",
+      "statut": "a_verifier_homonymes",
+      "date": "2026-12-08"
+    },
+    {
+      "nom": "Alix Schelfhout",
+      "rang": "finaliste championnat de Belgique 2025 dames",
+      "statut": "a_verifier_homonymes",
+      "date": "2026-12-08"
+    },
+    {
+      "nom": "Jessica Dayen",
+      "rang": "championne de Suisse 2025 simple dames (pickleballverband.ch)",
+      "statut": "a_verifier_homonymes",
+      "date": "2026-12-08",
+      "note": "profil valaisan trouve mais sans aucun signe pickleball"
+    }
+  ],
   "usa_coachs": [],
   "journal": [
     {
@@ -166,6 +200,17 @@
         "Valentine Vernaz (message vocal)"
       ],
       "note": "Messenger demande le code PIN de restauration : historique illisible, verification limitee."
+    },
+    {
+      "date": "2026-12-08",
+      "envoyes": 3,
+      "noms": [
+        "Alexia Caron",
+        "Arnaud Graisse",
+        "Estee Widdershoven"
+      ],
+      "reponses": [],
+      "note": "France : 10 envoyes, liste close. Europe francophone : sources romandes pauvres (pas de club dans les resultats suisses), a completer."
     }
   ]
 }
