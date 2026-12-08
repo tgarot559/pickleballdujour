@@ -421,6 +421,7 @@ export default {
       await env.DB.prepare("INSERT OR REPLACE INTO edito (id, statut, data, ts) VALUES (?,?,?,?)").bind(id, statut, data, Date.now()).run();
       return json({ ok: true }, h);
     }
+    if (url.pathname === "/cmp") { const k = url.searchParams.get("k") || ""; if (!k || (await sha(k)) !== ADMIN_HASH) return json({ error: "code" }, h, 401); const W = async (a, b) => { const r = await env.DB.prepare("SELECT COUNT(DISTINCT CASE WHEN ev='' THEN vid||day END) visitors, SUM(ev='') views, COUNT(DISTINCT CASE WHEN ev LIKE 'inscription_newsletter%' THEN vid||day END) inscrits, SUM(ev='clic_inscription') clics, SUM(ev='telechargement_livret') livrets, SUM(ev='partage') partages, AVG(CASE WHEN ev='_fin' AND CAST(ev_val AS INTEGER) BETWEEN 3 AND 1800 THEN CAST(ev_val AS INTEGER) END) duree FROM hits WHERE ts>=? AND ts<?").bind(a, b).first(); const s = await env.DB.prepare("SELECT SUM(c=1) one, COUNT(*) n FROM (SELECT COUNT(*) c FROM hits WHERE ts>=? AND ts<? AND ev='' GROUP BY vid, day)").bind(a, b).first(); return { ...r, rebond: s && s.n ? s.one / s.n : null }; }; const p = n => +url.searchParams.get(n) || 0; const [A, B] = await Promise.all([W(p("a0"), p("a1")), W(p("b0"), p("b1"))]); return json({ a: A, b: B }, { ...h, "Cache-Control": "no-store" }); }
     if (url.pathname === "/stats") {
       const k = url.searchParams.get("k") || "";
       if (!k || (await sha(k)) !== ADMIN_HASH) return json({ error: "code" }, h, 401);
