@@ -474,3 +474,17 @@ table{font-variant-numeric:tabular-nums}
 .rlav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rlst{position:relative;display:inline-block;color:light-dark(#d5dbe5,#3a4a66);font-size:17px;letter-spacing:1px;line-height:1}
 .rlst i{position:absolute;inset:0 auto 0 0;overflow:hidden;white-space:nowrap;color:#f2b705;font-style:normal}
+/* Accueil mobile : logo en grand + phrase d'accroche, conseil du jour sans schéma (validé le 08/12/2026) */
+.mk,.mkl{display:none}
+@media(max-width:700px){
+ .today .mk{display:block;text-align:center;padding:10px 8px 22px}
+ .mk img{width:120px;height:120px;border-radius:28px;box-shadow:0 14px 34px rgba(31,95,191,.28);display:block;margin:0 auto 16px}
+ .mk .mkn{font:800 34px/1.05 "Archivo DA",system-ui,sans-serif;font-stretch:115%;color:light-dark(#142A4C,#fff);letter-spacing:-.5px}
+ .mk .mkn span{color:light-dark(#1F5FBF,#8fb6ff)}
+ .mk p{margin:10px auto 0;max-width:300px;font-size:17px;line-height:1.4;color:var(--soft)}
+ .todcard .todpic,.todcard #tod-s,.todcard .notifbtn,.todcard .notifmsg{display:none!important}
+ .todcard .todtxt{padding-top:22px}
+ .todcard .mkl{display:block;color:#D6F03F;font:700 14px Inter,system-ui,sans-serif;margin:0 0 6px}
+ body:has(.today .mk) header.top .logo{display:none}
+ body:has(.today .mk) header.top .wrap{justify-content:flex-end;min-height:52px}
+}
