@@ -1281,9 +1281,10 @@ def home(lang, pages, tips, otips):
     avis_l = {"fr": ("/avis/", "Les avis des joueurs", "Lire les avis, donner le vôtre"), "en": ("/en/reviews/", "Player reviews", "Read them, add yours")}.get(lang)
     avis_c = (f'<a class="rowlink" href="{avis_l[0]}" onclick="window.pbj&&pbj(\'clic_avis\',\'accueil-haut\')"><span class="rlic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="rltx"><b>{avis_l[1]}</b><span id="hav-m">{avis_l[2]}</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>') if avis_l else ""
     nl_h = tr(lang, "La lettre du dimanche", "The Sunday letter", "La carta del domingo")
-    nl_p = tr(lang, "Gratuite. Votre adresse n'est jamais vendue.", "Free. Your address is never sold.", "Gratis. Tu dirección nunca se vende.")
+    nl_p = tr(lang, "Gratuite, avec le livret d'exercices offert. Votre adresse n'est jamais vendue.", "Free. Your address is never sold.", "Gratis. Tu dirección nunca se vende.")
     body = f'''<section class="today"><div class="wrap">
 <h1 class="todbrand">{t["hero_h"]}</h1>
+{f'<a class="nlstrip" href="{nl_url(lang)}" onclick="window.pbj&&pbj(\'clic_inscription\',\'accueil-haut\')"><span class="nlsx"><b>{tr(lang, "La lettre du dimanche", "The Sunday letter", "La carta del domingo")}</b>{tr(lang, "Gratuite, avec le livret d&#39;exercices offert", "Free, with the drills booklet as a gift", "Gratis, con el cuaderno de ejercicios de regalo")}</span><span class="nlgo">{tr(lang, "Je m&#39;inscris", "Sign up", "Me apunto")}</span></a>'}
 <div class="todgrid">
 <article class="todcard" id="tod">
 <a class="todpic" id="tod-ia" href="{base}{tip[0]}/" tabindex="-1" aria-hidden="true"><img id="tod-img" src="/img/scenes/{fk(idx)}-{il}-zoom.png" width="300" height="{scenes.H}" alt=""></a>
@@ -1294,7 +1295,7 @@ def home(lang, pages, tips, otips):
 {'<button class="notifbtn" id="nfb" type="button" hidden>' if PUSH_READY else '<button class="notifbtn" id="nfb-off" type="button" hidden>'}{tr(lang, "Recevoir le conseil chaque matin", "Get the tip every morning", "Recibir el consejo cada mañana")}</button><p class="notifmsg" id="nfm" aria-live="polite"></p></div>
 </article>
 <div class="todside">
-<aside class="nlcard"><h2>{nl_h}</h2><p>{nl_p}</p><a class="btn dark" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil')">{t["cta"]}</a></aside>
+<aside class="nlcard"><h2>{nl_h}</h2><p>{nl_p}</p><a class="btn dark" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil')">{tr(lang, "Je m'inscris, c'est gratuit", "Sign up, it's free", "Me apunto, es gratis")}</a></aside>
 {avis_c}
 {'<a class="rowlink" href="/progresser/" onclick="window.pbj&&pbj(\'clic_quiz\',\'accueil\')"><span class="rlic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"/></svg></span><span class="rltx"><b>Faire mon bilan</b><span>Votre niveau et les conseils à travailler</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' if lang == "fr" else ""}
 </div></div></div></section>
