@@ -364,7 +364,6 @@ CONTACTS = [
     ('68', 'Association Familiale de Turckheim – Sec', '2026-12-08', 'envoyé'),
     ('76', 'Malaunay Tennis Club', '2026-12-08', 'envoyé'),
     ('76', 'Préaux TC', '2026-12-08', 'envoyé'),
-    ('77', 'Tennis Club de Moissy-Cramayel', '2026-12-08', 'envoyé'),
     ('77', 'Villeparisis USM', '2026-12-08', 'envoyé'),
     ('81', 'USSP ALBI', '2026-12-08', 'envoyé'),
     ('82', 'Association Tennis Montauban A.t.m', '2026-12-08', 'envoyé'),
@@ -436,4 +435,5 @@ CONTACTS = [
     ('95', 'Pickleball Haravilliers', '2026-12-08', 'envoyé'),
     ('95', 'Pickleball Vexin Centre', '2026-12-08', 'envoyé'),
     ('95', 'Viarmes Asnieres TC', '2026-12-08', 'envoyé'),
+    ('77', 'Tennis Club de Moissy-Cramayel', '2026-12-08', 'confirmé'),
 ]
