@@ -1291,7 +1291,7 @@ def home(lang, pages, tips, otips):
 <h2 class="todh"><span class="sr">{t["tip_of_day"]} : </span><span id="tod-t">{esc(tip[2])}</span></h2>
 <p id="tod-s">{esc(tip[3])}</p>
 <a class="btn big" id="tod-a" href="{base}{tip[0]}/">{t["read"]}</a>
-<a class="todnl" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil-conseil')">{tr(lang, "Recevoir la newsletter tous les dimanches matin", "Get the newsletter every Sunday morning", "Recibir la newsletter cada domingo por la mañana")} →</a>
+<a class="todnl" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil-conseil')">{tr(lang, "La newsletter du dimanche matin", "The Sunday morning newsletter", "La newsletter del domingo por la mañana")} →</a>
 {'<button class="notifbtn" id="nfb" type="button" hidden>' if PUSH_READY else '<button class="notifbtn" id="nfb-off" type="button" hidden>'}{tr(lang, "Recevoir le conseil chaque matin", "Get the tip every morning", "Recibir el consejo cada mañana")}</button><p class="notifmsg" id="nfm" aria-live="polite"></p></div>
 </article>
 <div class="todside">
