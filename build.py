@@ -717,6 +717,22 @@ MERCI_NOEL = """<div class="mnoel" id="mnoel"><p class="mnk">🎁 Jeu-concours d
 <script>(function(){var b=document.getElementById('mnoel');if(new Date()>=new Date(2026,11,21)){b.style.display='none';return}var u='https://pickleballdujour.fr/concours-noel/?utm_source=partage_merci',t='Jeu-concours de Noël : un pack de 2 raquettes de pickleball à gagner, gratuit jusqu’au 20 décembre';document.getElementById('mnshare').onclick=function(){if(window.pbj)pbj('partage','concours_merci');if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else{location.href='https://wa.me/?text='+encodeURIComponent(t+' '+u)}}})()</script>"""
 
 
+def merci_plan_page():
+    """Page de remerciement après la demande du plan de progression (page TinyPages dédiée au bilan)."""
+    path = "/merci-plan/"
+    logo = ICON.replace('width="36" height="36"', 'width="120" height="120" class="mlogo"').replace('pdj', 'pdp')
+    body = f'''<div class="wrap page merci"><div class="mbox">{logo}
+<h1>C'est parti pour votre plan !</h1>
+<p class="lead">La <b>semaine 1</b> de votre plan de progression arrive par e-mail dans l'heure (envois entre 7 h et 23 h : demandé la nuit, il vous attend le lendemain matin). Objet : « Votre plan pickleball · semaine 1 ».</p>
+<ol class="mplan"><li><b>Chaque semaine pendant 4 semaines</b> : un conseil choisi pour votre niveau, son schéma et l'exercice à faire à la séance suivante.</li><li><b>Le livret d'exercices</b> arrive aussi, dans un e-mail à part.</li><li><b>Le dimanche matin</b> : la lettre avec les conseils de la semaine.</li></ol>
+{MERCI_NOEL if datetime.date.today() <= datetime.date(2026, 12, 20) else ""}
+<p>Vous ne voyez rien ? Pensez à regarder dans les promotions ou les spams.</p>
+<p><a class="btn" href="/progresser/">Revoir mon bilan →</a></p></div></div>
+<script>addEventListener('load',()=>{{let u='';try{{u=localStorage.getItem('pbj_utm')||''}}catch(e){{}}if(window.pbj)pbj('inscription_plan',u||'bilan')}})</script>
+<style>.merci .mbox{{text-align:center;max-width:560px;margin:32px auto}}.merci h1{{margin:18px 0 8px}}.mplan{{text-align:left;margin:16px auto;max-width:480px;line-height:1.5}}.mplan li{{margin:8px 0}}.mlogo{{border-radius:28px;box-shadow:0 10px 30px rgba(31,95,191,.25)}}</style>'''
+    write(path, layout("fr", path, "Votre plan de progression arrive · Pickleball du Jour", "Votre plan de progression pickleball sur 4 semaines arrive par e-mail.", body, None).replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"', 1))
+
+
 def merci_page(lang):
     """Page de remerciement après l'inscription à la lettre (redirection depuis TinyPages), avec le logo animé."""
     path, h1, p1, p2, cta, home, title = MERCI[lang]
@@ -1499,6 +1515,8 @@ def main():
         if lang != "es":
             urls.append(news_page(lang))
         merci_page(lang)
+        if lang == "fr":
+            merci_plan_page()
         urls.append(credits_page(lang))
         urls.append(event_page(lang))
         if lang == "fr":

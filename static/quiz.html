@@ -196,7 +196,7 @@ function result(){
 
   $('rLevel').textContent = L.n;
   const PT = {'Découverte':'c8acc2b5-592c-45eb-9766-e3a450311803','Initié':'422044e1-d531-472c-866f-2711ec0b0302','Confirmé':'40b5cd6d-4ccc-44a6-a9d0-219171359fab','Avancé':'7a3cbac4-9569-4503-baf5-e2e01b59dbaf'};
-  if (PT[L.n]) { $('rPlan').href = 'https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour?tagIds=1a7f13a6-d24f-4029-bf85-b32f39a9ea9a,' + PT[L.n]; $('rPlan').dataset.lv = L.n; }
+  if (PT[L.n]) { $('rPlan').href = 'https://thierry-garot.tinypages.co/plan-de-progression-pickleball?tagIds=' + PT[L.n]; $('rPlan').dataset.lv = L.n; }
   $('rLevelTxt').textContent = L.d;
   const st = can.map(k => STRENGTH.at(k)).slice(0, 2);
   $('rStrengths').innerHTML = st.length ? st.map(s => `<li>${esc(s)}</li>`).join('') : '<li>Vous avez déjà le plus important : vous jouez et vous voulez progresser. Les points forts viendront vite avec les conseils ci-dessous.</li>';
