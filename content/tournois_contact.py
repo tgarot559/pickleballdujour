@@ -46,4 +46,5 @@ CONTACTS = {
     "2027-02-06|K100 d'hiver de Valencin": ('2026-12-07', 'sans_contact', 'aucune adresse de club publique'),
     '2027-03-05|K100 Pickleball Time': ('2026-12-07', 'deja_contacte', 'écrit il y a moins de 14 jours'),
     '2027-03-19|K100 Pickleball Time': ('2026-12-07', 'deja_contacte', 'écrit il y a moins de 14 jours'),
+    '2026-12-13|Tournoi de pickleball du Tennis Club de Jacou (double mixte et double messieurs)': ('2026-12-08', 'facebook', 'commentaire Facebook'),
 }

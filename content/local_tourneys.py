@@ -27,6 +27,7 @@ LOCAL = [
  ("2026-12-12", "2026-12-13", "K100 SKINUP Academy", "Azay-le-Rideau", "37", "Centre-Val de Loire", "K100", 47.262, 0.466, SRC_PD),
  ("2026-12-12", "2026-12-13", "Crédit Agricole Pickleball Challenge K100, étape 1 (Open de Noël, Aulnay Loulay TC)", "Aulnay", "17", "Nouvelle-Aquitaine", "K100", 46.023, -0.348, SRC_CA17),
  ("2026-12-12", "2026-12-13", "Viriat Pickleball K100", "Viriat", "01", "Auvergne-Rhône-Alpes", "K100", 46.254, 5.215, SRC_PD),
+ ("2026-12-13", "2026-12-13", "Tournoi de pickleball du Tennis Club de Jacou (double mixte et double messieurs)", "Jacou", "34", "Occitanie", "Club", 43.665, 3.914, "https://www.facebook.com/groups/1764070553955119/posts/2976834686012027/"),
  ("2026-12-13", "2026-12-13", "K25 de Creissels", "Creissels", "12", "Occitanie", "K25", 44.087, 3.062, SRC_PD),
  ("2026-12-13", "2026-12-13", "K25 de Noël du Bruay Pickleball", "Bruay-la-Buissière", "62", "Hauts-de-France", "K25", 50.483, 2.550, SRC_TP),
  ("2026-12-13", "2026-12-13", "K25 du TC de La Mure", "La Mure", "38", "Auvergne-Rhône-Alpes", "K25", 44.903, 5.786, SRC_TP),
