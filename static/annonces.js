@@ -130,3 +130,12 @@
     }).catch(function () {});
   }, mobile ? 6000 : 8000);
 })();
+
+/* Inscription directe à la lettre */
+document.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!f.classList.contains('nlf'))return;e.preventDefault();
+var i=f.querySelector('input[type=email]'),b=f.querySelector('button'),er=f.querySelector('.nlerr'),v=(i.value||'').trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){er.textContent=f.dataset.err;i.focus();return}
+er.textContent='';b.disabled=true;var src=f.dataset.src,lg=f.dataset.lang;window.pbj&&pbj('clic_inscription',src);
+fetch('https://pickleballdujour-stats.thierry-garot-17.workers.dev/nl/inscription',{method:'POST',body:JSON.stringify({email:v,lang:lg,src:src,hp:f.querySelector('.hp').value})}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(){
+var d=document.createElement('div');d.className='nlok'+(f.classList.contains('dk')?' dk':'');d.setAttribute('role','status');var s=document.createElement('b');s.textContent=f.dataset.ok;d.appendChild(s);d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(f.dataset.ok2));f.replaceWith(d);
+window.pbj&&pbj('inscription_newsletter',lg);try{localStorage.setItem('pbj_nl','1')}catch(x){}}).catch(function(c){b.disabled=false;if(c===400){er.textContent=f.dataset.err}else{location.href=f.dataset.fb}})},true);

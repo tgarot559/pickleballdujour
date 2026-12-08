@@ -87,6 +87,9 @@ def esc(s):
 
 
 def write(path, content):
+    if '<div id="nl-form">' in content:
+        _lg = "en" if path.startswith("/en/") else ("es" if path.startswith("/es/") else "fr")
+        content = re.sub(r'<div id="nl-form">.*?</div>', lambda m: '<div id="nl-form">' + nl_form(_lg, "page-newsletter") + '</div>', content, count=1, flags=re.S)
     if "<html" in content[:200]:
         content = content.replace(" →</a>", "</a>").replace(" →</span>", "</span>").replace(" →<", "<")
     full = os.path.join(OUT, path.lstrip("/"))
@@ -277,15 +280,31 @@ def nl_url(lang):
     return NL_URL_ES if lang == "es" else (NL_URL_EN if lang == "en" else NL_URL)
 
 
+NLF_T = {
+    "fr": ("Votre e-mail", "Je m'inscris", "Merci, vous êtes inscrit !", "Votre livret d'exercices arrive par e-mail dans l'heure (envois entre 7 h et 23 h). Pensez à regarder dans les indésirables.", "Adresse e-mail incomplète.", "Désinscription en un clic. Votre adresse n'est jamais vendue."),
+    "en": ("Your e-mail", "Sign up", "Thanks, you're in!", "Your drill booklet arrives by e-mail within the hour (sent between 7am and 11pm, Paris time). Check your spam folder just in case.", "That e-mail address looks incomplete.", "Unsubscribe in one click. Your address is never sold."),
+    "es": ("Tu e-mail", "Me apunto", "¡Gracias, ya estás dentro!", "Tu cuaderno de ejercicios llega por e-mail en menos de una hora (envíos de 7 h a 23 h, hora de París). Mira también en la carpeta de spam.", "La dirección parece incompleta.", "Baja en un clic. Tu dirección nunca se vende."),
+}
+
+
+def nl_form(lang, where, note=None, dark=False):
+    """Inscription directe à la lettre (sans quitter le site) : envoi au service de comptage, versé ensuite dans TinyPages."""
+    ph, btn, ok1, ok2, err, legal = NLF_T.get(lang, NLF_T["fr"])
+    return (f'<form class="nlf{" dk" if dark else ""}" data-lang="{lang}" data-src="{where}" data-ok="{esc(ok1)}" data-ok2="{esc(ok2)}" data-err="{esc(err)}" data-fb="{nl_url(lang)}" novalidate>'
+            f'<div class="row"><input type="email" name="email" autocomplete="email" inputmode="email" required placeholder="{esc(ph)}" aria-label="{esc(ph)}">'
+            f'<input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp"><button type="submit">{esc(btn)}</button></div>'
+            f'<small>{esc(note if note is not None else legal)}</small><p class="nlerr" aria-live="polite"></p></form>')
+
+
 def signup(lang, where):
     if lang == "fr":
-        h, txt, btn = "Recevez les conseils chaque dimanche", "Les conseils de la semaine avec leurs schémas, les tournois à venir, et le livret d'exercices offert dès l'inscription. Gratuit.", "Je m'inscris gratuitement"
+        h, txt, btn = "Recevez les conseils chaque dimanche matin", "Les conseils de la semaine avec leurs schémas, les tournois à venir, et le livret d'exercices offert dès l'inscription. Gratuit.", "Je m'inscris gratuitement"
     elif lang == "es":
         h, txt, btn = "Recibe los consejos cada domingo", "Los consejos de la semana con sus esquemas, los próximos torneos y el cuaderno de ejercicios de regalo al apuntarte. Gratis.", "Me apunto gratis"
     else:
         h, txt, btn = "Get the tips every Sunday", "The week's tips with their diagrams, upcoming tournaments, and the drill booklet free when you sign up. Free.", "Sign up for free"
-    return (f'<aside class="signup"><div><b>{h}</b><p>{txt}</p></div>'
-            f'<a class="btn" href="{nl_url(lang)}" onclick="window.pbj&&pbj(\'clic_inscription\',\'{where}\')">{btn} →</a></aside>')
+    txt = txt.replace(" Gratuit.", "").replace(" Gratis.", "").replace(" Free.", "")
+    return f'<aside class="signup nlside"><div><b>{h}</b><p>{txt}</p>{nl_form(lang, where)}</div></aside>'
 
 
 def quizlink(lang):
@@ -1291,11 +1310,11 @@ def home(lang, pages, tips, otips):
 <h2 class="todh"><span class="sr">{t["tip_of_day"]} : </span><span id="tod-t">{esc(tip[2])}</span></h2>
 <p id="tod-s">{esc(tip[3])}</p>
 <a class="btn big" id="tod-a" href="{base}{tip[0]}/">{t["read"]}</a>
-<a class="todnl" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil-conseil')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>{tr(lang, "Recevoir la newsletter du dimanche", "Get the Sunday newsletter", "Recibir la newsletter del domingo")}</a>
+{nl_form(lang, "accueil-conseil", tr(lang, "La newsletter du dimanche matin + le livret d'exercices offert", "The Sunday morning newsletter + a free drill booklet", "La newsletter del domingo + el cuaderno de ejercicios de regalo"), dark=True)}
 {'<button class="notifbtn" id="nfb" type="button" hidden>' if PUSH_READY else '<button class="notifbtn" id="nfb-off" type="button" hidden>'}{tr(lang, "Recevoir le conseil chaque matin", "Get the tip every morning", "Recibir el consejo cada mañana")}</button><p class="notifmsg" id="nfm" aria-live="polite"></p></div>
 </article>
 <div class="todside">
-<aside class="nlcard"><h2>{nl_h}</h2><p>{nl_p}</p><a class="btn dark" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil')">{tr(lang, "Je m'inscris, c'est gratuit", "Sign up, it's free", "Me apunto, es gratis")}</a></aside>
+<aside class="nlcard"><h2>{nl_h}</h2><p>{nl_p}</p>{nl_form(lang, "accueil")}</aside>
 {avis_c}
 {'<a class="rowlink" href="/progresser/" onclick="window.pbj&&pbj(\'clic_quiz\',\'accueil\')"><span class="rlic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"/></svg></span><span class="rltx"><b>Faire mon bilan</b><span>Votre niveau et les conseils à travailler</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' if lang == "fr" else ""}
 </div></div></div></section>
