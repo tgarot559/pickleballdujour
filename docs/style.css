@@ -427,3 +427,7 @@ table{font-variant-numeric:tabular-nums}
 .frise{list-style:none;margin:1.2em 0 1.6em;padding:0 0 0 22px;border-left:3px solid #d6f03f;position:relative}
 .frise li{position:relative;margin:0 0 14px;padding-left:6px}.frise li::before{content:"";position:absolute;left:-32px;top:4px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #1f5fbf}
 .frise li.fr::before{border-color:#f97316}.frise b{display:block;font:800 20px/1.1 Archivo,Inter,sans-serif;color:#0e3a78}.frise span{font-size:15.5px;color:#2b3b4d}
+/* Encadrés à fond clair : texte foncé même en mode sombre */
+.ptourn,.ptourn h2,.ptourn b,.clav,.clav p,.clav label,.clav legend,.antoast,.antoast span{color:#142A4C}
+.ptourn .pt-l{color:#4A5B76}.ptourn .pt-d{color:#c2410c}.ptourn a{color:#1f5fbf}
+.clav input,.clav textarea{background:#fff;color:#142A4C}

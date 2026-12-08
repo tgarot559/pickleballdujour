@@ -611,7 +611,7 @@ def avis_block(where, full=False, lang="fr"):
     return f'''<section class="band avisband" id="avis" hidden><div class="wrap">
 <h2 style="margin-top:0">Ce qu'en disent les joueurs</h2>
 <div class="avisstat" id="avstat"></div><div class="avisgrid{'' if full else ' swipe'}" id="avlist"></div>{'' if full else '<p class="swhint">Glissez pour voir les autres avis →</p>'}
-<p class="avhello" id="avhello" hidden style="background:#fff7ed;border-left:4px solid #f97316;padding:12px 16px;border-radius:10px;margin:14px 0"></p>
+<p class="avhello" id="avhello" hidden style="background:#fff7ed;color:#142A4C;border-left:4px solid #f97316;padding:12px 16px;border-radius:10px;margin:14px 0"></p>
 <details class="avisform"{' open' if full else ''}><summary>Donner mon avis</summary>
 <form id="avf" novalidate>
 <div class="avrow"><label>Prénom <input name="nom" maxlength="40" autocomplete="given-name" required></label><label>Ville <input name="ville" maxlength="40" autocomplete="address-level2"></label></div>
