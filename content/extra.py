@@ -8,7 +8,7 @@ TOURNEYS = [
 
 NEWS_FR = """
 <div class="answer"><strong>Gratuit, une fois par semaine</strong>Chaque semaine, les nouveaux conseils, les tournois qui arrivent et un point sur l'actu du pickleball. Un e-mail court, lisible sur téléphone. Pour vous désinscrire, il suffit de répondre « stop ».</div>
-<div id="inscription" class="price best" style="margin:20px 0 28px"><h2 style="margin-top:0">Je m'inscris</h2><div id="nl-form"><p>Laissez votre prénom et votre adresse sur la page d'inscription : vous recevez le livret d'exercices dans l'heure qui suit, puis la lettre chaque dimanche matin.</p><p><a class="btn" href="https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour" onclick="window.pbj&&pbj('clic_inscription','fr')">Je m'inscris gratuitement →</a></p></div></div>
+<div id="inscription" class="price best" style="margin:20px 0 28px"><h2 style="margin-top:0">Je m'inscris</h2><div id="nl-form"><p>Laissez votre prénom et votre adresse sur la page d'inscription : vous recevez le livret d'exercices dans l'heure qui suit, puis la lettre chaque dimanche matin.</p><p><a class="btn" href="https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour" onclick="window.pbj&&pbj('clic_inscription','fr')">Recevoir la lettre du dimanche</a></p></div></div>
 <h2>Ce que vous recevez</h2>
 <ul><li>Les conseils de la semaine, avec leur exercice à essayer</li><li>Les tournois à venir, des grands rendez-vous aux K25 de clubs</li><li>Les changements de règles et l'actu en France et dans le monde, quand il y en a</li></ul>
 <div class="drill" style="margin:28px 0"><strong>Offert : le livret d'exercices.</strong> Tous les exercices du site réunis dans un PDF, chacun avec son schéma de terrain. À imprimer ou à garder sur le téléphone. <a href="/livret/exercices-pickleball.pdf" download onclick="window.pbj&&pbj('telechargement_livret','fr')">Télécharger le livret (PDF)</a></div>
@@ -17,7 +17,7 @@ NEWS_FR = """
 
 NEWS_EN = """
 <div class="answer"><strong>Free, once a week</strong>Every week: the new tips, upcoming tournaments and a quick look at pickleball news. A short email that reads well on a phone. To unsubscribe, just reply “stop”.</div>
-<div id="inscription" class="price best" style="margin:20px 0 28px"><h2 style="margin-top:0">Sign up</h2><div id="nl-form"><p>The Sunday letter, in English, with the week's tips and their court diagrams.</p><p><a class="btn" href="https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour-en" onclick="window.pbj&&pbj('clic_inscription','en')">Sign up for free →</a></p></div></div>
+<div id="inscription" class="price best" style="margin:20px 0 28px"><h2 style="margin-top:0">Sign up</h2><div id="nl-form"><p>The Sunday letter, in English, with the week's tips and their court diagrams.</p><p><a class="btn" href="https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour-en" onclick="window.pbj&&pbj('clic_inscription','en')">Get the Sunday letter</a></p></div></div>
 <h2>What you get</h2>
 <ul><li>The week's tips, each with a drill to try</li><li>Upcoming tournaments in France, from the big events to club K25s</li><li>Rule changes and news from France and worldwide, when there are any</li></ul>
 <div class="drill" style="margin:28px 0"><strong>Free: the drill booklet.</strong> Every drill from the site in one PDF, each with its court diagram. Print it or keep it on your phone. <a href="/livret/pickleball-drills.pdf" download onclick="window.pbj&&pbj('telechargement_livret','en')">Download the booklet (PDF)</a></div>
@@ -96,7 +96,7 @@ NL_TP_ES = "https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour-es"
 
 NEWS_ES = """
 <div class="answer"><strong>Gratis, una vez por semana</strong>Cada semana: los consejos nuevos, los próximos torneos y un vistazo rápido a la actualidad del pickleball. Un e-mail corto que se lee bien en el móvil. Para darte de baja, basta con responder «stop».</div>
-<div id="inscription" class="price best" style="margin:20px 0 28px"><h2 style="margin-top:0">Apúntate</h2><div id="nl-form"><p>La carta del domingo, en español, con los consejos de la semana y sus esquemas.</p><p><a class="btn" href=\"""" + NL_TP_ES + """\" onclick="window.pbj&&pbj('clic_inscription','es')">Me apunto gratis →</a></p></div></div>
+<div id="inscription" class="price best" style="margin:20px 0 28px"><h2 style="margin-top:0">Apúntate</h2><div id="nl-form"><p>La carta del domingo, en español, con los consejos de la semana y sus esquemas.</p><p><a class="btn" href=\"""" + NL_TP_ES + """\" onclick="window.pbj&&pbj('clic_inscription','es')">Recibir la carta del domingo</a></p></div></div>
 <h2>Lo que recibes</h2>
 <ul><li>Los consejos de la semana, cada uno con un ejercicio para probar</li><li>Los próximos torneos en Francia, de las grandes citas a los K25 de club</li><li>Los cambios de reglas y la actualidad de Francia y del mundo, cuando los hay</li></ul>
 <div class="drill" style="margin:28px 0"><strong>De regalo: el cuaderno de ejercicios.</strong> Todos los ejercicios del sitio en un PDF, cada uno con su esquema de pista. Imprímelo o guárdalo en el móvil. <a href="/livret/pickleball-drills.pdf" download onclick="window.pbj&&pbj('telechargement_livret','es')">Descargar el cuaderno (PDF)</a></div>
