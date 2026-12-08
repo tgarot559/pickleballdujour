@@ -136,8 +136,30 @@ WIDGET_ES = """
 <script>document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.dataset.copy).textContent;navigator.clipboard.writeText(c).then(()=>{const o=b.textContent;b.textContent=b.dataset.ok;setTimeout(()=>b.textContent=o,2000);window.pbj&&pbj('copie_widget',document.documentElement.lang)})}))</script>
 """
 
+CONCOURS_FR = """<div class="cnhero"><p class="cnk">Jeu-concours de Noël · jusqu'au 20 décembre</p><p class="cnlot"><b>Une raquette de pickleball, sa housse et un jeu de balles</b> à gagner, livrés avant Noël.</p>
+<a class="btn big cnbtn" href="https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour?utm_source=concours" onclick="window.pbj&&pbj('clic_inscription','concours')">Je participe : je m'inscris à la lettre</a>
+<p class="cnsm">Gratuit, sans obligation d'achat. Déjà inscrit à la lettre du dimanche ? Vous participez automatiquement.</p></div>
+<h2>Comment participer</h2>
+<ol><li><b>Inscrivez-vous à la lettre du dimanche</b> (gratuite) avant le <b>dimanche 20 décembre 2026 à 23 h 59</b>. Vous recevez aussi le livret d'exercices offert.</li>
+<li>C'est tout : chaque inscrit a une chance, et les personnes déjà inscrites participent sans rien faire.</li>
+<li><b>Tirage au sort le lundi 21 décembre 2026</b>. Le gagnant est prévenu par e-mail le jour même, et le lot part pour arriver avant Noël.</li></ol>
+<p>Envie d'aider un ami à gagner ? Partagez-lui cette page : plus on est de joueurs, plus Noël est réussi.</p>
+<h2>Le lot</h2>
+<p>Une raquette de pickleball, sa housse de protection et un jeu de balles, d'une valeur indicative d'environ 80 €, offerts par Pickleball du Jour. Livraison gratuite en France métropolitaine.</p>
+<h2 id="reglement">Règlement du jeu</h2>
+<p><b>1. Organisateur.</b> IROKO SAS, société par actions simplifiée au capital de 100 €, SIREN 945 241 156, siège au 60 rue François 1er, 75008 Paris, éditrice du site pickleballdujour.fr, organise un jeu gratuit sans obligation d'achat intitulé « Jeu-concours de Noël Pickleball du Jour ».</p>
+<p><b>2. Dates.</b> Le jeu se déroule du mardi 8 décembre 2026 au dimanche 20 décembre 2026 à 23 h 59 (heure de Paris).</p>
+<p><b>3. Participants.</b> Le jeu est ouvert à toute personne physique majeure résidant en France métropolitaine, à l'exception des personnes ayant participé à son organisation. Une seule participation par personne et par adresse e-mail.</p>
+<p><b>4. Participation.</b> Participe toute personne inscrite à la lettre gratuite de Pickleball du Jour à la clôture du jeu, qu'elle se soit inscrite avant ou pendant le jeu, et qui ne s'est pas désinscrite. L'inscription est gratuite et se fait depuis le site pickleballdujour.fr.</p>
+<p><b>5. Lot.</b> Un seul lot est mis en jeu : une raquette de pickleball, sa housse et un jeu de balles, d'une valeur indicative d'environ 80 € TTC. Le lot ne peut être ni échangé, ni remboursé, ni converti en argent. En cas d'indisponibilité, l'organisateur peut le remplacer par un lot de valeur équivalente.</p>
+<p><b>6. Tirage au sort.</b> Le gagnant est tiré au sort de façon aléatoire le lundi 21 décembre 2026 parmi les participants. Il est prévenu par e-mail et doit répondre avec son adresse de livraison sous 7 jours ; sans réponse, un nouveau gagnant est tiré au sort. Le prénom du gagnant et l'initiale de son nom peuvent être annoncés sur le site et dans la lettre, avec son accord.</p>
+<p><b>7. Données personnelles.</b> Les adresses e-mail servent uniquement à l'envoi de la lettre et au déroulement du jeu ; elles ne sont jamais vendues ni cédées. Chacun peut se désinscrire en un clic et exercer ses droits d'accès, de rectification et de suppression en écrivant via la page <a href="/a-propos/">À propos</a>.</p>
+<p><b>8. Divers.</b> La participation implique l'acceptation du présent règlement. L'organisateur peut écourter, prolonger ou annuler le jeu en cas de force majeure. Facebook et Meta ne sont ni organisateurs ni parrains de ce jeu. Le règlement est consultable gratuitement sur cette page pendant toute la durée du jeu.</p>
+"""
+
 EXTRA = {
  "fr": [
+  {"path": "/concours-noel/", "alt": "/en/", "h1": "Gagnez une raquette de pickleball pour Noël", "title": "Jeu-concours de Noël : une raquette de pickleball à gagner · Pickleball du Jour", "desc": "Jeu gratuit sans obligation d'achat : inscrivez-vous à la lettre du dimanche avant le 20 décembre et gagnez une raquette de pickleball, sa housse et des balles, livrées avant Noël.", "body": CONCOURS_FR},
   {"path": "/newsletter/", "alt": "/en/newsletter/", "h1": "La lettre de Pickleball du Jour", "title": "Newsletter pickleball gratuite · Pickleball du Jour", "desc": "La newsletter pickleball gratuite en français : les conseils de la semaine, les tournois près de chez vous et l'actu, chaque semaine.", "body": NEWS_FR},
   {"path": "/a-propos/", "alt": "/en/about/", "h1": "À propos", "title": "À propos · Pickleball du Jour", "desc": "Qui fait Pickleball du Jour, comment les informations sont vérifiées, et comment nous contacter.", "body": ABOUT_FR},
   {"path": "/mentions-legales/", "alt": "/en/legal/", "h1": "Mentions légales", "title": "Mentions légales · Pickleball du Jour", "desc": "Mentions légales du site Pickleball du Jour.", "body": LEGAL_FR},

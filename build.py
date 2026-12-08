@@ -1219,6 +1219,7 @@ def credits_page(lang):
     return path
 
 # 40e Téléthon (4 et 5/12/2026, dons au 3637 jusqu'au 11/12) : encart sur l'accueil, masqué automatiquement après le 11/12
+CONCOURS_BAND = '''<section class="wrap cnband-w"><a class="cnband" href="/concours-noel/" onclick="window.pbj&&pbj('clic_concours','accueil')"><span class="cnico" aria-hidden="true">🎁</span><span class="cntx"><b>Jeu-concours de Noël</b><span>Une raquette, sa housse et des balles à gagner. Gratuit, jusqu'au 20 décembre.</span></span><span class="cngo">Je participe</span></a></section>'''
 TELETHON = '''<section class="wrap" id="tlt" style="margin:22px auto;text-align:center"><a href="https://www.telethon.fr/" target="_blank" rel="noopener" onclick="window.pbj&&pbj('clic_telethon','accueil')"><img src="/img/telethon-2026.png" width="600" height="240" alt="40e Téléthon : Pickleball du Jour soutient la recherche sur les maladies rares. Je donne sur telethon.fr" style="max-width:100%;height:auto;border-radius:14px"></a></section>
 <script>if(new Date()>new Date("2026-12-12T00:00:00+01:00")){var _t=document.getElementById("tlt");if(_t)_t.remove()}</script>
 '''
@@ -1317,7 +1318,7 @@ def home(lang, pages, tips, otips):
 {avis_c}
 {'<a class="rowlink" href="/progresser/" onclick="window.pbj&&pbj(\'clic_quiz\',\'accueil\')"><span class="rlic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"/></svg></span><span class="rltx"><b>Faire mon bilan</b><span>Votre niveau et les conseils à travailler</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' if lang == "fr" else ""}
 </div></div></div></section>
-{AVIS_SCORE_JS if lang == "fr" else ""}{chiffres_cles() if lang == "fr" else ""}{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid hs">{guides}</div></div></section>
+{AVIS_SCORE_JS if lang == "fr" else ""}{CONCOURS_BAND if lang == "fr" and datetime.date.today() <= datetime.date(2026, 12, 20) else ""}{chiffres_cles() if lang == "fr" else ""}{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid hs">{guides}</div></div></section>
 <section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid hs">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
 {"" if lang == "es" else f'<section class="band"><div class="wrap"><h2 style="margin-top:0">{"Les actus du pickleball" if lang == "fr" else "Pickleball news"}</h2><div class="grid actus">{news_cards(lang, sorted(NEWS, key=lambda n: n["date"], reverse=True)[:3])}</div><p><a href="{NEWS_PATH[lang]}">{"Toutes les actus" if lang == "fr" else "All the news"} →</a></p></div></section>'}
 {'<section class="band tint"><div class="wrap"><a class="quizlink jeulink" href="/jeu/" onclick="window.pbj&&pbj(\'clic_jeu\',\'accueil\')"><b>Nouveau : le jeu de pickleball, avec un défi chaque jour</b> Un vrai match contre l\'ordinateur sur votre téléphone, avec les règles officielles. Gratuit, sans inscription →</a></div></section>' if lang == "fr" else ""}

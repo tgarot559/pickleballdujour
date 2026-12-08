@@ -540,3 +540,17 @@ table{font-variant-numeric:tabular-nums}
  .today .mk img,.today .mk svg.mklogo{width:84px!important;height:84px!important;margin-bottom:16px!important}
  .today .mk .mkn{font-size:clamp(36px,6vh,50px)}
 }
+/* Jeu-concours de Noël (jusqu'au 20/12/2026) */
+.cnband-w{margin:18px auto 22px}
+.cnband{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#b51f1f,#d62828);color:#fff;border-radius:20px;padding:14px 16px;text-decoration:none;box-shadow:0 10px 26px rgba(181,31,31,.25)}
+.cnband .cnico{font-size:34px;line-height:1;flex:none}
+.cnband .cntx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.cnband .cntx b{font:800 19px/1.15 "Archivo DA",system-ui,sans-serif;font-stretch:110%}
+.cnband .cntx span{font-size:14.5px;line-height:1.35;color:#ffe3e3}
+.cnband .cngo{flex:none;background:#fff;color:#b51f1f;font-weight:800;border-radius:999px;padding:10px 16px;white-space:nowrap}
+@media(max-width:520px){.cnband{flex-wrap:wrap}.cnband .cngo{width:100%;text-align:center}}
+.cnhero{background:linear-gradient(135deg,#b51f1f,#d62828);color:#fff;border-radius:24px;padding:22px 22px 18px;margin:8px 0 26px}
+.cnhero .cnk{margin:0 0 8px;font-weight:800;color:#ffe08a;font-size:15px}
+.cnhero .cnlot{margin:0 0 16px;font-size:19px;line-height:1.4;color:#fff}
+.cnhero .cnbtn{display:flex;justify-content:center;background:#d6f03f;color:#0e2a52;min-height:54px;align-items:center;font-size:17px;text-decoration:none;border-radius:999px}
+.cnhero .cnsm{margin:10px 0 0;font-size:14px;color:#ffe3e3;text-align:center}
