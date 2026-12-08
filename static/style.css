@@ -521,3 +521,7 @@ table{font-variant-numeric:tabular-nums}
  .todcard .nlf.dk small{text-align:center;margin-top:6px}
  .todpic img{height:min(500px,64vh)}
 }
+/* Bonnet de Noël sur le logo du site, jusqu'au 1er janvier 2027 inclus */
+.nonoel .hatx{display:none}
+.mk svg.mklogo{width:120px;height:120px;border-radius:28px;box-shadow:0 14px 34px rgba(31,95,191,.28);display:block;margin:0 auto 16px}
+@media(min-width:821px){.today .mk svg.mklogo{width:104px;height:104px;border-radius:26px;box-shadow:0 16px 38px rgba(31,95,191,.30);margin:0 0 22px}}
