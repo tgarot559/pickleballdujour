@@ -1219,7 +1219,7 @@ def credits_page(lang):
     return path
 
 # 40e Téléthon (4 et 5/12/2026, dons au 3637 jusqu'au 11/12) : encart sur l'accueil, masqué automatiquement après le 11/12
-CONCOURS_BAND = '''<section class="wrap cnband-w"><a class="cnband" href="/concours-noel/" onclick="window.pbj&&pbj('clic_concours','accueil')"><span class="cnico" aria-hidden="true">🎁</span><span class="cntx"><b>Jeu-concours de Noël</b><span>Une raquette, sa housse et des balles à gagner. Gratuit, jusqu'au 20 décembre.</span></span><span class="cngo">Je participe</span></a></section>'''
+CONCOURS_BAND = '''<section class="wrap cnband-w"><a class="cnband" href="/concours-noel/" onclick="window.pbj&&pbj('clic_concours','accueil')"><span class="cnico" aria-hidden="true">🎁</span><span class="cntx"><b>Jeu-concours de Noël</b><span>Un pack de 2 raquettes carbone, 4 balles et le sac à gagner avec Pickle Master. Gratuit, jusqu'au 20 décembre.</span></span><span class="cngo">Je participe</span></a></section>'''
 TELETHON = '''<section class="wrap" id="tlt" style="margin:22px auto;text-align:center"><a href="https://www.telethon.fr/" target="_blank" rel="noopener" onclick="window.pbj&&pbj('clic_telethon','accueil')"><img src="/img/telethon-2026.png" width="600" height="240" alt="40e Téléthon : Pickleball du Jour soutient la recherche sur les maladies rares. Je donne sur telethon.fr" style="max-width:100%;height:auto;border-radius:14px"></a></section>
 <script>if(new Date()>new Date("2026-12-12T00:00:00+01:00")){var _t=document.getElementById("tlt");if(_t)_t.remove()}</script>
 '''
