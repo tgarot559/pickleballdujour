@@ -12,44 +12,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 
 QUEUE = [
     {
-        "date": "2026-12-07",
-        "fr": (
-            "tournoi-poules-tableau",
-            "Compétition",
-            "Poules puis tableau : jouez chaque point de poule",
-            "Dans beaucoup de tournois, les poules décident de votre place dans le tableau. Chaque point marqué ou perdu peut compter.",
-            "<p>Un format courant consiste à jouer d'abord des poules, puis un tableau à élimination pour les mieux classés. En cas d'égalité de victoires, le classement de la poule se fait souvent au résultat du match entre les équipes à égalité, puis à la différence de points. Un match perdu 11-9 ne vaut donc pas un match perdu 11-2. Regardez sur la fiche du tournoi comment les égalités sont départagées.</p><p>Concrètement, ne lâchez jamais un match de poule, même mal engagé : revenir de 3-10 à 9-11 peut vous qualifier. Et quand vous menez largement, restez concentrés jusqu'au dernier point. Une fois dans le tableau, en revanche, seule la victoire compte : jouez le score, pas l'écart.</p>",
-            "Lors de votre prochaine séance, jouez trois matchs à 11 points et notez le score exact de chacun. À la fin, calculez votre différence de points totale. Refaites l'exercice la semaine suivante avec le même partenaire. Objectif : améliorer votre différence d'au moins 4 points.",
-        ),
-        "en": (
-            "tournament-pools-bracket",
-            "Competition",
-            "Pool play then bracket: play every pool point",
-            "In many tournaments, pool results decide your place in the bracket. Every point won or lost can count.",
-            "<p>A common format is pool play first, then an elimination bracket for the top finishers. When teams have the same number of wins, the pool ranking is often decided by their head-to-head result, then by point differential. A game lost 11-9 is not worth the same as a game lost 11-2. Check the tournament page to see how ties are broken.</p><p>In practice, never give up on a pool game, even when it is going badly: coming back from 3-10 to 9-11 may get you through. And when you lead by a lot, stay focused until the last point. Once you are in the bracket, only winning matters: play the score, not the margin.</p>",
-            "At your next session, play three games to 11 and note the exact score of each. At the end, work out your total point differential. Repeat the next week with the same partner. Goal: improve your differential by at least 4 points.",
-        ),
-    },
-    {
-        "date": "2026-12-08",
-        "fr": (
-            "contre-attaque-filet",
-            "Avancé",
-            "Au filet, contre-attaquez devant vous",
-            "Quand les échanges s'accélèrent au filet, la contre-attaque gagnante se joue devant le corps, avec un geste très court.",
-            "<p>Dans un échange rapide entre quatre joueurs au filet, celui qui gagne est souvent celui qui frappe la balle le plus tôt. Si vous laissez la balle arriver à hauteur de votre corps, vous ne pouvez que défendre. Tendez la raquette vers l'avant pour la prendre devant vous, à hauteur de poitrine ou plus haut.</p><p>Le geste est un petit coup sec, comme une poussée, sans armer. Visez les pieds ou la hanche de l'adversaire côté raquette, là où il est le plus gêné. Si la balle arrive sous la hauteur du filet, ne contre-attaquez pas : bloquez ou remettez-la dans la cuisine.</p>",
-            "Face à un partenaire au filet, échangez des volées rapides à hauteur de poitrine pendant 30 secondes, en cherchant à prendre la balle devant vous. Faites 5 séries. Comptez les échanges où vous tenez 30 secondes sans faute. Objectif : 3 sur 5.",
-        ),
-        "en": (
-            "counter-attack-net",
-            "Advanced",
-            "At the net, counter-attack in front of you",
-            "When rallies speed up at the net, the winning counter is played in front of your body, with a very short motion.",
-            "<p>In a fast exchange between four players at the net, the winner is often the one who contacts the ball earliest. If you let the ball come level with your body, you can only defend. Reach forward with the paddle to take it out in front, at chest height or higher.</p><p>The motion is a short, firm punch, with no backswing. Aim at your opponent's feet or paddle-side hip, where they are most uncomfortable. If the ball comes below net height, do not counter: block it or reset it into the kitchen.</p>",
-            "With a partner at the net, trade fast volleys at chest height for 30 seconds, trying to take the ball in front of you. Do 5 sets. Count the sets where you last 30 seconds without an error. Goal: 3 out of 5.",
-        ),
-    },
-    {
         "date": "2026-12-09",
         "fr": (
             "varier-rythme-dink",
@@ -199,6 +161,44 @@ QUEUE = [
             "In singles, a deep ball to the middle of the court takes angles away from your opponent. They have fewer options, and you have less court to cover.",
             "<p>When you play near a sideline, you give your opponent an angle: they can send the ball to the other side, far from you. A deep ball to the middle does the opposite. From the middle of their baseline, your opponent has no sharp angle, and their possible returns go out in a narrower fan. A few steps are then enough to cover both sides.</p><p>This is the shot to play when you are in trouble, or when you move up to the net before you are well placed. Aim between one and two meters inside the baseline, in the middle. Depth matters more than pace: a short ball to the middle gives your opponent time to move in and pick a side. Keep the lines for the ball you can really attack.</p>",
             "With four cones, mark a 2 m by 2 m square in the middle of your opponent's court, against the baseline. Rally singles with a partner, playing every ball toward that square. Do 3 sets of 20 shots and count the balls that land in it. Goal: 8 out of 20, then 10 out of 20 the following week.",
+        ),
+    },
+    {
+        "date": "2026-12-17",
+        "fr": (
+            "echauffement-observer-adversaire",
+            "Compétition",
+            "En tournoi, profitez de l'échauffement pour observer l'adversaire",
+            "Les quelques minutes d'échauffement avant un match de tournoi servent aussi à repérer les points faibles de vos adversaires.",
+            "<p>Avant un match de tournoi, on dispose en général de quelques minutes pour échanger avec l'équipe d'en face. Beaucoup de joueurs les passent à frapper fort pour se rassurer. Utilisez-les aussi pour regarder : qui a le revers le moins sûr, qui recule sur une balle haute, qui rate ses dinks quand on les lui joue bas.</p><p>Envoyez à chaque adversaire quelques balles différentes : un dink sur le revers, une balle profonde, une balle haute, une volée rapide. Retenez une seule faiblesse par joueur, pas plus. Dites-la à votre partenaire avant le premier point, en une phrase. Au premier changement de côté, vérifiez ensemble si elle se confirme.</p>",
+            "Lors de votre prochain match d'entraînement, observez les adversaires pendant l'échauffement et notez une faiblesse par joueur. Après le match, comptez les points gagnés en jouant sur ces faiblesses. Objectif : au moins 5 points gagnés de cette façon.",
+        ),
+        "en": (
+            "warmup-scout-opponent",
+            "Competition",
+            "In tournaments, use the warm-up to scout your opponents",
+            "The few minutes of warm-up before a tournament match are also a chance to spot your opponents' weak points.",
+            "<p>Before a tournament match, you usually get a few minutes to hit with the team on the other side. Many players spend them hitting hard to feel good. Use them to watch as well: who has the shakiest backhand, who backs away from a high ball, who misses dinks when you keep them low.</p><p>Send each opponent a few different balls: a dink to the backhand, a deep ball, a high ball, a fast volley. Keep just one weakness per player, no more. Tell your partner before the first point, in one sentence. At the first change of ends, check together whether it holds up.</p>",
+            "In your next practice match, watch your opponents during the warm-up and note one weakness per player. After the match, count the points you won by playing on those weaknesses. Goal: at least 5 points won that way.",
+        ),
+    },
+    {
+        "date": "2026-12-18",
+        "fr": (
+            "simple-balle-courte-monter",
+            "Simple",
+            "En simple, sur une balle courte, attaquez et montez",
+            "En simple, une balle adverse courte est l'occasion de prendre le filet. Frappez profond en avançant, puis continuez jusqu'à la cuisine.",
+            "<p>En simple, l'adversaire cherche à vous garder au fond. Quand il vous laisse une balle qui rebondit au milieu de votre terrain ou plus près du filet, ne l'attendez pas : avancez vers elle et frappez-la en mouvement. C'est votre chance de passer du fond au filet en un seul coup.</p><p>Jouez cette approche profonde, de préférence le long de la ligne : vous arrivez au filet bien placé face au passing le plus probable. Continuez à avancer sans vous arrêter au milieu, puis marquez un temps d'arrêt, pieds écartés, au moment où l'adversaire frappe. Une approche courte ou molle lui offre un passing facile : dans le doute, visez plus profond plutôt que plus fort.</p>",
+            "Un partenaire, depuis sa ligne de fond, vous envoie des balles qui rebondissent entre la cuisine et le milieu de votre terrain. Avancez, jouez l'approche le long de la ligne, puis montez jusqu'à la cuisine. Faites 3 séries de 10. Comptez les approches qui tombent dans les 2 derniers mètres du terrain adverse. Objectif : 5 sur 10.",
+        ),
+        "en": (
+            "singles-short-ball-approach",
+            "Singles",
+            "In singles, attack the short ball and move in",
+            "In singles, a short ball from your opponent is your chance to take the net. Hit deep as you move forward, then keep going to the kitchen.",
+            "<p>In singles, your opponent tries to keep you at the back. When they leave you a ball that bounces in the middle of your court or closer to the net, don't wait for it: move toward it and hit it on the move. It is your chance to get from the baseline to the net in one shot.</p><p>Play this approach deep, ideally down the line: you arrive at the net well placed against the most likely passing shot. Keep moving without stopping halfway, then pause, feet apart, as your opponent hits. A short or soft approach gives them an easy pass: when in doubt, aim deeper rather than harder.</p>",
+            "A partner on their baseline feeds you balls that bounce between the kitchen and the middle of your court. Move in, play the approach down the line, then go up to the kitchen. Do 3 sets of 10. Count the approaches that land in the last 2 meters of the opponent's court. Goal: 5 out of 10.",
         ),
     },
 ]
