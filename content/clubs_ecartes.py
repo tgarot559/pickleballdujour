@@ -860,7 +860,7 @@ ECARTES = [
     ('76', 'Froberville TC', 'aucune page propre au club trouvée'),
     ('76', 'Entente Tennis Plateau EST', 'club domicilié à Ymare, pas à Boos'),
     ('65', 'Tennis club lannemezan', 'publié sous « Tennis Club Lannemezan »'),
-    ('73', 'Pikkel Chambery', 'publié sous « Pikkel »'),
+    ('73', 'Pikkel Chambery', 'publié sous « Pikkel Chambéry »'),
     ('74', 'Cruseilles TC', 'publié sous « Tennis Club de Cruseilles »'),
     ('74', 'Menthon Saint Bernard TC', 'publié sous « Tennis Club de Menthon »'),
     ('74', 'Poisy TC', 'publié sous « Tennis Club de Poisy »'),

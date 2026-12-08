@@ -327,7 +327,7 @@ CONTACTS = [
     ('73', 'Challes-les-Eaux TC', '2026-12-07', 'envoyé'),
     ('73', 'Jacob Bellecombette Tennis Club', '2026-12-07', 'envoyé'),
     ('73', 'Montmélian TC', '2026-12-07', 'envoyé'),
-    ('73', 'Pikkel Chambery', '2026-12-07', 'envoyé'),
+    ('73', 'Pikkel Chambery', '2026-12-07', 'confirmé'),
     ('74', 'Abondance Tennis Club', '2026-12-07', 'envoyé'),
     ('74', 'Annemasse TC du Saleve', '2026-12-07', 'envoyé'),
     ('74', 'Cruseilles TC', '2026-12-07', 'envoyé'),
