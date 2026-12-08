@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Tirage au sort du jeu-concours de Noël · Pickleball du Jour</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 20%,#c62828,#7f1414 70%);color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;top:0;left:0;right:0;text-align:center;padding:18px 12px 0;z-index:2;pointer-events:none}
+.top h1{margin:0;font:900 clamp(24px,4vw,46px)/1.05 Inter,system-ui,sans-serif;letter-spacing:-.5px;text-shadow:0 4px 18px rgba(0,0,0,.3)}
+.top p{margin:8px 0 0;font-size:clamp(14px,1.8vw,19px);color:#ffe3e3}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:14px;z-index:3}
+.bar label{font-size:15px;color:#ffe3e3}
+.bar input{width:110px;font:700 18px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:0;text-align:center}
+.bar button{font:800 20px Inter,sans-serif;border:0;border-radius:999px;padding:16px 30px;cursor:pointer;background:#d6f03f;color:#0e2a52;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.bar button.sec{background:#fff;color:#b51f1f;font-size:16px;padding:12px 20px}
+.bar button[disabled]{opacity:.5;cursor:default}
+.res{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:4;display:none;pointer-events:none}
+.res .lbl{font:800 clamp(20px,3vw,32px) Inter,sans-serif;color:#ffe08a;text-shadow:0 3px 12px rgba(0,0,0,.4)}
+.cfg{position:fixed;top:12px;right:12px;z-index:5;font-size:13px;color:#ffd0d0}
+@media(max-width:700px){.bar{gap:8px;padding:10px}.bar input{width:84px;padding:8px}.bar button{padding:13px 22px;font-size:18px}.bar button.sec{padding:10px 14px;font-size:14px}.bar label{display:none}}
+.res{transform:translateX(-50%)}</style></head><body>
+<canvas id="c"></canvas>
+<div class="top"><h1>🎁 Le grand tirage de Noël</h1><p>Une balle par inscrit à la lettre du dimanche. La gagnante va sortir de la vasque…</p></div>
+<div class="res" id="res"><div class="lbl">La balle gagnante est la n°</div></div>
+<div class="bar"><label for="n">Participants</label><input id="n" type="number" min="2" max="5000" value="113"><button class="sec" id="mix" type="button">Remplir la vasque</button><button id="go" type="button">Tirer au sort</button></div>
+<script>
+(()=>{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),go=document.getElementById('go'),mix=document.getElementById('mix'),inp=document.getElementById('n'),res=document.getElementById('res');
+const q=new URLSearchParams(location.search);if(q.get('n'))inp.value=q.get('n');
+let W,H,DPR,bowl,balls=[],state='idle',win=null,t0=0,conf=[];
+function size(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+ const bh=document.querySelector('.bar').offsetHeight||70,top=W<700?120:110;const r=Math.min(W*0.36,(H-bh-top)*0.36);bowl={x:W/2,y:H-bh-r*1.3,r:r};}
+size();addEventListener('resize',()=>{size();fill()});
+function fill(){const N=Math.max(2,Math.min(5000,parseInt(inp.value)||2));const area=Math.PI*bowl.r*bowl.r*0.5*0.55;let rad=Math.sqrt(area/N/Math.PI);rad=Math.max(4,Math.min(rad,34));
+ balls=[];for(let i=0;i<N;i++){const a=Math.random()*Math.PI,d=Math.random()*(bowl.r-rad*1.2);balls.push({n:i+1,x:bowl.x+Math.cos(a)*d*(Math.random()<.5?-1:1),y:bowl.y+Math.sin(a)*d*0.95,vx:(Math.random()-.5)*2,vy:0,r:rad,h:Math.random()*Math.PI*2});}
+ state='idle';win=null;res.style.display='none';conf=[];go.disabled=false;}
+fill();mix.onclick=fill;inp.onchange=fill;
+function rnd(n){const a=new Uint32Array(1);const lim=Math.floor(4294967296/n)*n;let v;do{crypto.getRandomValues(a);v=a[0]}while(v>=lim);return v%n}
+go.onclick=()=>{if(state!=='idle')return;go.disabled=true;state='shake';t0=performance.now();win=balls[rnd(balls.length)];};
+function ballDraw(b,x,y,r,big){cx.save();cx.translate(x,y);
+ const g=cx.createRadialGradient(-r*.35,-r*.4,r*.1,0,0,r);g.addColorStop(0,'#f8ffa8');g.addColorStop(.6,'#d6f03f');g.addColorStop(1,'#9fb514');
+ cx.fillStyle=g;cx.beginPath();cx.arc(0,0,r,0,7);cx.fill();
+ cx.fillStyle='rgba(120,140,10,.55)';const hs=[[-.45,-.25],[.1,-.5],[.5,-.05],[-.15,.2],[.3,.48],[-.5,.45]];if(r>7&&!big)for(const[hx,hy]of hs){cx.beginPath();cx.arc(Math.cos(b.h)*hx*r-Math.sin(b.h)*hy*r,Math.sin(b.h)*hx*r+Math.cos(b.h)*hy*r,r*.12,0,7);cx.fill();}
+ if(r>=11||big){cx.fillStyle='#0e2a52';cx.font=`800 ${Math.round(r*(String(b.n).length>3?.62:.78))}px Inter,system-ui,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';
+  if(!big){cx.fillStyle='rgba(255,255,255,.85)';cx.beginPath();cx.arc(0,0,r*.62,0,7);cx.fill();cx.fillStyle='#0e2a52';}
+  cx.fillText(b.n,0,r*.04);}
+ cx.restore();}
+function drawBowl(back){const {x,y,r}=bowl;cx.save();
+ if(back){cx.fillStyle='rgba(255,255,255,.07)';cx.beginPath();cx.ellipse(x,y,r,r*.22,0,Math.PI,0);cx.fill();}
+ else{cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=4;cx.beginPath();cx.arc(x,y,r,0,Math.PI);cx.stroke();
+  cx.beginPath();cx.ellipse(x,y,r,r*.22,0,0,7);cx.stroke();
+  cx.fillStyle='rgba(255,255,255,.10)';cx.beginPath();cx.arc(x,y,r,0,Math.PI);cx.ellipse(x,y,r,r*.22,0,0,Math.PI,true);cx.fill();
+  cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=10;cx.beginPath();cx.arc(x,y,r*.85,Math.PI*.62,Math.PI*.8);cx.stroke();
+  cx.fillStyle='#e8e8ee';cx.fillRect(x-r*.12,y+r,r*.24,r*.12);cx.beginPath();cx.ellipse(x,y+r*1.14,r*.42,r*.07,0,0,7);cx.fill();}
+ cx.restore();}
+function step(dt,shake){const g=0.35;for(const b of balls){if(b===win&&(state==='rise'||state==='done'))continue;
+  b.vy+=g;if(shake){b.vx+=(Math.random()-.5)*shake*1.6;b.vy+=(Math.random()-.5)*shake*1.6;if(Math.random()<.03)b.vy-=shake*4;}
+  b.x+=b.vx;b.y+=b.vy;b.h+=b.vx*0.05;b.vx*=.99;b.vy*=.99;
+  const dx=b.x-bowl.x,dy=b.y-bowl.y,d=Math.hypot(dx,dy),lim=bowl.r-b.r-2;
+  if(dy>0&&d>lim){const nx=dx/d,ny=dy/d;b.x=bowl.x+nx*lim;b.y=bowl.y+ny*lim;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=1.6*vn*nx;b.vy-=1.6*vn*ny;}}
+  if(dy<=0&&(shake||state==='shake')&&d>lim){const nx=dx/d,ny=dy/d;b.x=bowl.x+nx*lim;b.y=bowl.y+ny*lim;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=1.6*vn*nx;b.vy-=1.6*vn*ny;}}
+  else if(dy<=0&&Math.abs(dx)>lim){b.x=bowl.x+Math.sign(dx)*lim;b.vx*=-.6;}
+  if(b.y<bowl.y-bowl.r*1.1&&!shake){b.vy+=0.4;}
+ }
+ const n=balls.length;if(n<=900){for(let i=0;i<n;i++){const a=balls[i];for(let j=i+1;j<n;j++){const b=balls[j];const dx=b.x-a.x,dy=b.y-a.y,rr=a.r+b.r;if(dx>rr||dx<-rr||dy>rr||dy<-rr)continue;const d=Math.hypot(dx,dy)||.01;if(d<rr){const o=(rr-d)/2,nx=dx/d,ny=dy/d;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){a.vx+=rv*nx*.5;a.vy+=rv*ny*.5;b.vx-=rv*nx*.5;b.vy-=rv*ny*.5;}}}}}
+}
+function confetti(){for(let i=0;i<220;i++)conf.push({x:W/2,y:Math.max(Math.min(W*.2,H*.15)+150,bowl.y-bowl.r*1.05-Math.min(W*.2,H*.15)*.6),vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,c:['#d6f03f','#fff','#ffe08a','#1f5fbf','#2a8a57'][i%5],s:4+Math.random()*6,r:Math.random()*6})}
+let last=performance.now();
+function loop(now){const dt=Math.min(32,now-last);last=now;cx.clearRect(0,0,W,H);
+ if(state==='shake'){const e=now-t0;step(dt,e<2600?3.2:0);if(e>3200){state='rise';t0=now;win.sx=win.x;win.sy=win.y;}}
+ else step(dt,state==='idle'?0.15:0);
+ drawBowl(true);for(const b of balls){if(b===win&&(state==='rise'||state==='done'))continue;ballDraw(b,b.x,b.y,b.r);}drawBowl(false);
+ if(state==='rise'||state==='done'){const e=Math.min(1,(now-t0)/1800),k=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;
+  const R=Math.min(W*.2,H*.15),tx=W/2,ty=Math.max(R+150,bowl.y-bowl.r*1.05-R*.6);const x=win.sx+(tx-win.sx)*k,y=win.sy+(ty-win.sy)*k-Math.sin(k*Math.PI)*bowl.r*.6,r=win.r+(R-win.r)*k;
+  cx.save();cx.shadowColor='rgba(214,240,63,.8)';cx.shadowBlur=40*k;ballDraw(win,x,y,r,k>.6);cx.restore();
+  if(e>=1&&state==='rise'){state='done';confetti();res.style.display='block';res.style.top=(ty-R-34)+'px';try{navigator.vibrate&&navigator.vibrate([80,40,160])}catch(_){}}}
+ for(const p of conf){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore();}
+ conf=conf.filter(p=>p.y<H+40);requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+})();
+</script></body></html>
