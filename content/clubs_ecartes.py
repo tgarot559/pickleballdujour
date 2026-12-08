@@ -906,7 +906,7 @@ ECARTES = [
     ('79', 'École de Tennis de Niort', "déjà sur la carte (Ten'Up)"),
     ('54', 'Tc sommerviller', 'publié sous « TC Sommerviller »'),
     ('56', 'Tennis Club Lanester', 'publié sous « Tennis Club de Lanester »'),
-    ('64', 'Nouvelle-Aquitaine BO Tennis', 'publié sous « Biarritz Olympique Tennis et Padel »'),
+    ('64', 'Nouvelle-Aquitaine BO Tennis', 'le club indique ne pas proposer le pickleball'),
     ('65', 'Arsenal Padel Club Tarbes', 'publié sous « Arsenal Padel »'),
     ('74', 'Cluses-Scionzier TC', 'publié sous « Cluses Scionzier Tennis Club »'),
     ('76', 'Rouen Padel Arena Ass Sportive', 'publié sous « Padel Arena »'),
