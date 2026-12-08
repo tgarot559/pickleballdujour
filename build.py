@@ -179,7 +179,7 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="{t['home']}">{ICON}<span><span class="lname">Pickleball <b>du Jour</b></span>{'<small class="baseline">Le seul rendez-vous quotidien du pickleball en français</small>' if lang == "fr" else ''}</span></a>
+<a class="logo" href="{t['home']}">{ICON}<span>Pickleball <b>du Jour</b></span></a>
 <!--LANGTOP-->
 <button class="menubtn" id="mb" aria-expanded="false" aria-controls="nv"><span></span><span></span><span></span><b>Menu</b></button>
 <nav class="nav" id="nv" aria-label="Menu">{nav}<a href="{t['news']}"><strong>{t['news_t']}</strong></a><!--LANGNAV--></nav>

@@ -413,9 +413,7 @@ table{font-variant-numeric:tabular-nums}
 
 /* terrains v2 : balle animée une fois, coupée si l'utilisateur réduit les animations */
 @media(prefers-reduced-motion:reduce){.flyball{display:none}}
-.logo>span{display:inline-flex;flex-direction:column;line-height:1.1}.logo .lname{white-space:nowrap}.logo .baseline{display:block;font:600 11px/1.2 Inter,sans-serif;color:#5b6b7c;letter-spacing:.01em;margin-top:2px}
 .baseline-f{font-weight:700;color:#d6f03f}
-@media(max-width:420px){.logo .baseline{font-size:9px;letter-spacing:0}}
 .share{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:1.6em 0}.share b{font:800 15px Archivo,Inter,sans-serif;color:#0e3a78;margin-right:2px}
 .share .sh{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#0e3a78;color:#fff;border:0;cursor:pointer;transition:transform .15s,background .15s}
 .share .sh svg{width:20px;height:20px;fill:currentColor}.share .sh:hover{transform:translateY(-2px)}.share .wa:hover{background:#1f9d55}.share .fb:hover{background:#1877f2}.share .ln:hover{background:#1f5fbf}
