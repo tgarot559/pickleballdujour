@@ -1,17 +1,17 @@
 {
- "maj": "2026-12-07",
+ "maj": "2026-12-08",
  "note": "Suivi de la demande d'avis aux profs et clubs publiés (aucune adresse e-mail ici). Mis à jour par la tâche programmée « demande d'avis aux profs ».",
  "profs": {
   "11": {
    "e1": "2026-12-03",
-   "r1": null,
+   "r1": "2026-12-08",
    "r2": null,
    "fin": null,
    "fil": "1a23bbe5eec4c8b0"
   },
   "10": {
    "e1": "2026-12-03",
-   "r1": null,
+   "r1": "2026-12-08",
    "r2": null,
    "fin": null,
    "fil": "1a23bbe77d8aba64"
@@ -25,28 +25,28 @@
   },
   "6": {
    "e1": "2026-12-03",
-   "r1": null,
+   "r1": "2026-12-08",
    "r2": null,
    "fin": null,
    "fil": "1a23bbeab3907733"
   },
   "5": {
    "e1": "2026-12-03",
-   "r1": null,
+   "r1": "2026-12-08",
    "r2": null,
    "fin": null,
    "fil": "1a23bbec3cdffd86"
   },
   "1": {
    "e1": "2026-12-03",
-   "r1": null,
+   "r1": "2026-12-08",
    "r2": null,
    "fin": null,
    "fil": "1a23bbedbca7f8b3"
   },
   "8": {
    "e1": "2026-12-03",
-   "r1": null,
+   "r1": "2026-12-08",
    "r2": null,
    "fin": null,
    "fil": "1a23bbe77d8aba64",
