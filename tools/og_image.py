@@ -52,7 +52,7 @@ li{{display:flex;align-items:center;gap:14px;font-weight:600;font-size:26px}}
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"]) if __import__("os").path.exists("/usr/bin/google-chrome") else p.chromium.launch()
     pg = b.new_page(viewport={"width": 1200, "height": 630})
     for lang, (fn, h1, h2, items, tag) in TXT.items():
         pg.set_content(html(h1, h2, items, tag))
