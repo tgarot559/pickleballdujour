@@ -137,7 +137,7 @@ WIDGET_ES = """
 """
 
 CONCOURS_FR = """<div class="cnhero"><p class="cnk">Jeu-concours de Noël · jusqu'au 20 décembre</p><p class="cnlot"><b>Un pack Joysent Carbone</b> à gagner : 2 raquettes en carbone, 4 balles et le sac de transport, de quoi jouer à deux. Valeur 89 €.</p>
-<a class="btn big cnbtn" href="https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour?utm_source=concours" onclick="window.pbj&&pbj('clic_inscription','concours')">Je participe : je m'inscris à la lettre</a>
+<a class="btn big cnbtn" href="https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour?utm_source=concours" onclick="window.pbj&&pbj('clic_inscription','concours')"><span class="cnb1">🎁 Je tente ma chance</span><span class="cnb2">Inscription en 10 secondes</span></a>
 <p class="cnsm">Gratuit, sans obligation d'achat. Déjà inscrit à la lettre du dimanche ? Vous participez automatiquement.</p>
 <div class="cnpart"><span>En partenariat avec</span><img src="/img/partenaires/pickle-master.png" alt="Pickle Master" width="200" height="51"><span class="cnpct">-10 % réservés aux abonnés de la lettre</span></div></div>
 <h2>Le lot</h2>

@@ -1,5 +1,5 @@
 // Service worker de Pickleball du Jour : pages lues disponibles hors connexion, notifications du conseil du jour.
-const V = "e3752044";
+const V = "a015e716";
 const PAGES = "pbj-pages-v1", STATIC = "pbj-static-" + V;
 const PRECACHE = ["/", "/conseils/", "/seances/", "/progresser/", "/hors-ligne/", "/style.css?v=" + V, "/favicon.svg", "/img/icon-192.png"];
 
