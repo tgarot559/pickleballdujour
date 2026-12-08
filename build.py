@@ -1284,7 +1284,6 @@ def home(lang, pages, tips, otips):
     nl_p = tr(lang, "Gratuite, avec le livret d'exercices offert. Votre adresse n'est jamais vendue.", "Free. Your address is never sold.", "Gratis. Tu dirección nunca se vende.")
     body = f'''<section class="today"><div class="wrap">
 <h1 class="todbrand">{t["hero_h"]}</h1>
-{f'<a class="nlstrip" href="{nl_url(lang)}" onclick="window.pbj&&pbj(\'clic_inscription\',\'accueil-haut\')"><span class="nlsx"><b>{tr(lang, "La lettre du dimanche", "The Sunday letter", "La carta del domingo")}</b>{tr(lang, "Gratuite, avec le livret d&#39;exercices offert", "Free, with the drills booklet as a gift", "Gratis, con el cuaderno de ejercicios de regalo")}</span><span class="nlgo">{tr(lang, "Je m&#39;inscris", "Sign up", "Me apunto")}</span></a>'}
 <div class="todgrid">
 <article class="todcard" id="tod">
 <a class="todpic" id="tod-ia" href="{base}{tip[0]}/" tabindex="-1" aria-hidden="true"><img id="tod-img" src="/img/scenes/{fk(idx)}-{il}-zoom.png" width="300" height="{scenes.H}" alt=""></a>
@@ -1292,6 +1291,7 @@ def home(lang, pages, tips, otips):
 <h2 class="todh"><span class="sr">{t["tip_of_day"]} : </span><span id="tod-t">{esc(tip[2])}</span></h2>
 <p id="tod-s">{esc(tip[3])}</p>
 <a class="btn big" id="tod-a" href="{base}{tip[0]}/">{t["read"]}</a>
+<a class="todnl" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil-conseil')">{tr(lang, "Recevoir les conseils chaque dimanche, gratuit", "Get the tips every Sunday, free", "Recibir los consejos cada domingo, gratis")} →</a>
 {'<button class="notifbtn" id="nfb" type="button" hidden>' if PUSH_READY else '<button class="notifbtn" id="nfb-off" type="button" hidden>'}{tr(lang, "Recevoir le conseil chaque matin", "Get the tip every morning", "Recibir el consejo cada mañana")}</button><p class="notifmsg" id="nfm" aria-live="polite"></p></div>
 </article>
 <div class="todside">

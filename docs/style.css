@@ -430,11 +430,9 @@ table{font-variant-numeric:tabular-nums}
 .ptourn .pt-l{color:#4A5B76}.ptourn .pt-d{color:#c2410c}.ptourn a{color:#1f5fbf}
 .clav input,.clav textarea{background:#fff;color:#142A4C}
 .share.top{margin:.6em 0 1.2em;gap:8px}.share.top b{font-size:13.5px}.share.top .sh{width:36px;height:36px}.share.top .sh svg{width:17px;height:17px}
-/* Bandeau d'inscription en haut de l'accueil (mobile) */
-.nlstrip{display:none}
+/* Lien d'inscription sous le conseil du jour (mobile) */
+.todnl{display:none}
 @media(max-width:820px){
- .nlstrip{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--ball,#d6f03f);color:#0e2a52;border-radius:16px;padding:10px 10px 10px 14px;margin:0 0 12px;text-decoration:none;box-shadow:0 2px 0 rgba(14,42,82,.15)}
- .nlstrip .nlsx{display:flex;flex-direction:column;line-height:1.2;font-size:13.5px;min-width:0}
- .nlstrip .nlsx b{font-size:16px}
- .nlstrip .nlgo{flex:none;background:#0e2a52;color:#fff;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;white-space:nowrap}
+ .todnl{display:block;text-align:center;margin-top:12px;color:#d6f03f;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+ .todbrand{font-size:14px;margin-bottom:8px}
 }
