@@ -433,12 +433,13 @@ table{font-variant-numeric:tabular-nums}
 /* Lien d'inscription sous le conseil du jour (mobile) */
 .todnl{display:none}
 @media(max-width:820px){
- .todnl{display:block;text-align:center;margin-top:12px;color:#d6f03f;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+ .todnl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;color:#d6f03f;font-weight:700;font-size:15px;text-decoration:none;border:2px solid #d6f03f;border-radius:999px;min-height:46px;padding:0 14px;white-space:nowrap}
+ .todnl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;flex:none}
+ .todnl:active{background:rgba(214,240,63,.12)}
  .todbrand{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
  .todpic{padding:8px}
- .todpic img{height:min(210px,26vh);width:100%;object-fit:cover;object-position:50% 50%}
+ .todpic img{height:min(200px,23vh);width:100%;object-fit:cover;object-position:50% 50%}
  .todtxt{padding-top:14px!important;padding-bottom:14px!important}
  .todh{font-size:26px!important;line-height:1.08!important}
  #tod-s{font-size:15px;line-height:1.45;margin:8px 0 12px}
- .todnl{margin-top:8px;font-size:15px}
 }
