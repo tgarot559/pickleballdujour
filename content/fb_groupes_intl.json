@@ -6,10 +6,10 @@
    "url": "https://www.facebook.com/groups/pickleballrules",
    "zone": "USA",
    "langue": "en",
-   "statut": "publie_en_attente",
+   "statut": "refuse",
    "date": "2026-12-05",
    "lien": false,
-   "note": "questionnaire d'adhésion à remplir par Thierry",
+   "note": "publication refusée par les admins (vue le 08/12 dans Refusé) ; questionnaire d'adhésion à remplir par Thierry",
    "url_publication": ""
   },
   {
@@ -17,9 +17,10 @@
    "url": "https://www.facebook.com/groups/3343506059285380",
    "zone": "USA",
    "langue": "en",
-   "statut": "publie_en_attente",
+   "statut": "refuse",
    "date": "2026-12-05",
-   "lien": false
+   "lien": false,
+   "note": "publication refusée par les admins (vue le 08/12 dans Refusé)"
   },
   {
    "nom": "Senior Pickleball TIPS",
@@ -29,7 +30,7 @@
    "statut": "publie",
    "date": "2026-12-05",
    "lien": false,
-   "note": "autopromotion interdite ; conversations suivies avec Frank Maier, Jay Readinger, Nick Hopton (lettre du dimanche évoquée à Frank et Nick, lien via le profil)",
+   "note": "autopromotion interdite ; conversations suivies avec Frank Maier, Jay Readinger, Nick Hopton (lettre du dimanche évoquée à Frank et Nick, lien via le profil) ; 08/12 : tout est répondu ; commentaire spontané sur la publication de Bing Madrigal Ongkingco (joueurs qui retirent leur raquette de la file)",
    "url_publication": "https://www.facebook.com/groups/315147621275194/permalink/1172110532245561/"
   },
   {
@@ -50,7 +51,7 @@
    "date": "2026-12-05",
    "lien": false,
    "url_publication": "https://www.facebook.com/groups/230730335298027/permalink/1671834767854236/",
-   "note": "conversations suivies : Roma Pickleball, Sheelagh Foy, Dan Doyle, Jacquie Cozens, Evelyne Burridge, Terry Murphy, Diane Thompson, Birgit Klyssek (toutes répondues au 07/12)"
+   "note": "conversations suivies : Roma Pickleball, Sheelagh Foy, Dan Doyle, Jacquie Cozens, Evelyne Burridge, Terry Murphy, Diane Thompson, Birgit Klyssek (toutes répondues au 07/12) ; Cadoret Brigitte (club à Tenerife) répondue le 07/12 ; rien de nouveau le 08/12"
   },
   {
    "nom": "How to Play Better Pickleball",
@@ -82,7 +83,7 @@
    "date": "2026-12-07",
    "lien": false,
    "url_publication": "",
-   "note": "règlement sans mention des liens ; conseil 'fléchir les jambes au dink' ; en attente de validation"
+   "note": "règlement sans mention des liens ; conseil 'fléchir les jambes au dink' ; en attente de validation ; toujours en attente le 08/12"
   },
   {
    "nom": "Pickleball UK Tournaments and Tour",
@@ -100,10 +101,11 @@
    "url": "https://www.facebook.com/groups/2099559567187435",
    "zone": "USA",
    "langue": "en",
-   "statut": "rejoint",
-   "date": "2026-12-05",
-   "lien": null,
-   "note": "règle : No SALES ; pas encore publié (prochaine publication possible)"
+   "statut": "publie_en_attente",
+   "date": "2026-12-08",
+   "lien": false,
+   "note": "règle : No SALES ; conseil 'cinq minutes d'échauffement' publié le 08/12, en attente de validation",
+   "url_publication": ""
   },
   {
    "nom": "Pickleball Bilbao",
@@ -129,32 +131,33 @@
    "url": "https://www.facebook.com/groups/1047387309630443",
    "zone": "International",
    "langue": "en",
-   "statut": "rejoint",
-   "date": "2026-12-06",
-   "lien": null,
-   "note": "43 K membres ; commentaire spontané le 07/12 sur la question 'How is your serve?' de Coach-Gary Heinlein"
+   "statut": "publie_en_attente",
+   "date": "2026-12-08",
+   "lien": false,
+   "note": "43 K membres, pas de règlement ; conseil 'après le retour, monter à la cuisine' publié le 08/12, en attente de validation (le commentaire du 07/12 est aussi en attente d'examen)",
+   "url_publication": ""
   },
   {
    "nom": "London Pickleball (England)",
    "url": "https://www.facebook.com/groups/3249930625122406",
    "zone": "Europe",
    "langue": "en",
-   "statut": "publie_en_attente",
+   "statut": "publie",
    "date": "2026-12-07",
    "lien": false,
-   "url_publication": "",
-   "note": "7,9 K membres ; règlement sans mention des liens ; conseil 'bougez ensemble en double' ; en attente de validation"
+   "url_publication": "https://www.facebook.com/groups/3249930625122406/permalink/30646332881722144/",
+   "note": "7,9 K membres ; conseil 'bougez ensemble en double' ; approuvé, 1 réaction (Roma Pickleball), pas encore de commentaire au 08/12"
   },
   {
    "nom": "South Florida Pickleball Group",
    "url": "https://www.facebook.com/groups/901803207335529",
    "zone": "USA",
    "langue": "en",
-   "statut": "publie_en_attente",
+   "statut": "publie",
    "date": "2026-12-07",
    "lien": false,
-   "url_publication": "",
-   "note": "12,6 K membres ; pas de règlement ; conseil 'servir long plutôt que fort' ; en attente de validation"
+   "url_publication": "https://www.facebook.com/groups/901803207335529/permalink/2321502888698880/",
+   "note": "12,6 K membres ; conseil 'servir long plutôt que fort' ; approuvé, pas encore de commentaire au 08/12"
   },
   {
    "nom": "Arizona Pickleball Players Group",
@@ -191,10 +194,11 @@
    "url": "https://www.facebook.com/groups/699852014209519",
    "zone": "USA",
    "langue": "en",
-   "statut": "rejoint",
-   "date": "2026-12-07",
-   "lien": null,
-   "note": "8,3 K membres, 10 publications par jour"
+   "statut": "publie",
+   "date": "2026-12-08",
+   "lien": false,
+   "note": "8,3 K membres ; règle : pas d'autopromotion ni de liens ; conseil 'en cas de doute, jouez au milieu' publié directement le 08/12",
+   "url_publication": "https://www.facebook.com/groups/699852014209519/permalink/2313226049538766/"
   },
   {
    "nom": "West Midlands Pickleball",
@@ -205,6 +209,56 @@
    "date": "2026-12-07",
    "lien": null,
    "note": "questionnaire : demande le comté de résidence dans les West Midlands, les non-résidents risquent d'être retirés ; à Thierry de voir"
+  },
+  {
+   "nom": "Pickleball Changes Lives",
+   "url": "https://www.facebook.com/groups/3793412824315454",
+   "zone": "International",
+   "langue": "en",
+   "statut": "rejoint",
+   "date": "2026-12-08",
+   "lien": null,
+   "note": "12 K membres, 4 publications par jour"
+  },
+  {
+   "nom": "Pickleball Advanced Player",
+   "url": "https://www.facebook.com/groups/6328065970616984",
+   "zone": "International",
+   "langue": "en",
+   "statut": "rejoint",
+   "date": "2026-12-08",
+   "lien": null,
+   "note": "12 K membres, plus de 60 publications par jour"
+  },
+  {
+   "nom": "PICKLEBALL",
+   "url": "https://www.facebook.com/groups/8121839367857504",
+   "zone": "International",
+   "langue": "en",
+   "statut": "rejoint",
+   "date": "2026-12-08",
+   "lien": null,
+   "note": "22 K membres, 2 publications par jour"
+  },
+  {
+   "nom": "Pickleball for Beginners",
+   "url": "https://www.facebook.com/search/groups/?q=Pickleball%20for%20Beginners",
+   "zone": "USA",
+   "langue": "en",
+   "statut": "en_attente_adhesion",
+   "date": "2026-12-08",
+   "lien": null,
+   "note": "11 K membres ; membre, mais questionnaire à remplir par Thierry ('Why you want to join this group') avant de pouvoir publier ou commenter"
+  },
+  {
+   "nom": "UK Senior Pickleball Association",
+   "url": "https://www.facebook.com/groups/1266182578646196",
+   "zone": "Europe",
+   "langue": "en",
+   "statut": "rejoint",
+   "date": "2026-12-08",
+   "lien": null,
+   "note": "876 membres, 1 publication par jour"
   }
  ],
  "journal": [
@@ -216,6 +270,16 @@
    "adhesions": 4,
    "interesses_lettre_ou_avis": "aucun nouveau ; Frank Maier et Nick Hopton ont reçu la mention de la lettre du dimanche (lien sur le profil) les 06-07/12",
    "note": "le suivi n'avait pas été mis à jour les 06/12 et 07/12 midi : groupes et publications rattrapés depuis le journal d'activité Facebook"
+  },
+  {
+   "date": "2026-12-08",
+   "publications": 3,
+   "commentaires": 1,
+   "commentaires_detail": "aucune réponse en attente sur les publications suivies (Senior Pickleball TIPS, Forum Europe, Connections, UK Tournaments, Liège, London, South Florida) ; 1 commentaire spontané (Senior Pickleball TIPS, étiquette de la file de raquettes)",
+   "adhesions": 5,
+   "demandes_avis": "aucune (pas de nouvel échange engagé)",
+   "interesses_lettre_ou_avis": "aucun nouveau",
+   "note": "publications refusées : Pickleball Rules et Pickleball for Seniors ; approuvées : London et South Florida. Incident sans conséquence visible : une saisie a déclenché les raccourcis clavier Facebook avant ouverture de l'éditeur (journal d'activité vérifié, aucune action parasite)"
   }
  ]
 }
