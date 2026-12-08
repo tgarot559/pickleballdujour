@@ -712,12 +712,17 @@ MERCI = {
 }
 
 
+MERCI_NOEL = """<div class="mnoel" id="mnoel"><p class="mnk">🎁 Jeu-concours de Noël</p><p class="mnt">Vous êtes dans le tirage !</p><p>Votre inscription vous fait participer au tirage au sort du <b>pack Joysent Carbone</b> offert par Pickle Master : 2 raquettes, 4 balles et le sac. Tirage le <b>21 décembre</b>, le gagnant est prévenu par e-mail. Bonne chance !</p><p class="mnb"><button type="button" class="mnshare" id="mnshare">Partager le concours à un partenaire de jeu</button></p></div>
+<style>.mnoel{background:linear-gradient(160deg,#c62828,#8e1616);color:#fff;border-radius:20px;padding:18px 18px 16px;margin:18px auto 22px;text-align:center;box-shadow:0 10px 26px rgba(142,22,22,.3)}.mnoel p{margin:6px 0;color:#fff}.mnoel .mnk{color:#ffe08a;font-weight:800;font-size:14px}.mnoel .mnt{font-size:24px;font-weight:900;line-height:1.15}.mnshare{margin-top:6px;border:0;border-radius:999px;background:#d6f03f;color:#0e2a52;font-weight:800;font-size:16px;font-family:inherit;padding:12px 20px;cursor:pointer}.mnoel.nonoel{display:none}</style>
+<script>(function(){var b=document.getElementById('mnoel');if(new Date()>=new Date(2026,11,21)){b.style.display='none';return}var u='https://pickleballdujour.fr/concours-noel/?utm_source=partage_merci',t='Jeu-concours de Noël : un pack de 2 raquettes de pickleball à gagner, gratuit jusqu’au 20 décembre';document.getElementById('mnshare').onclick=function(){if(window.pbj)pbj('partage','concours_merci');if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else{location.href='https://wa.me/?text='+encodeURIComponent(t+' '+u)}}})()</script>"""
+
+
 def merci_page(lang):
     """Page de remerciement après l'inscription à la lettre (redirection depuis TinyPages), avec le logo animé."""
     path, h1, p1, p2, cta, home, title = MERCI[lang]
     logo = ICON.replace('width="36" height="36"', 'width="132" height="132" class="mlogo"').replace('pdj', 'pdm')
     body = f'''<div class="wrap page merci"><div class="mbox">{logo}
-<h1>{h1}</h1><p class="lead">{p1}</p><p>{p2}</p>
+<h1>{h1}</h1>{MERCI_NOEL if lang == "fr" and datetime.date.today() <= datetime.date(2026, 12, 20) else ""}<p class="lead">{p1}</p><p>{p2}</p>
 <p><a class="btn" href="{home}">{cta} →</a></p></div></div>
 <script>addEventListener('load',()=>{{let u='';try{{u=localStorage.getItem('pbj_utm')||''}}catch(e){{}}if(window.pbj)pbj('inscription',u||'sans_campagne')}})</script>
 <style>.merci .mbox{{text-align:center;max-width:560px;margin:32px auto}}.merci h1{{margin:18px 0 8px}}
