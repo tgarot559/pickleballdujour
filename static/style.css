@@ -465,3 +465,12 @@ table{font-variant-numeric:tabular-nums}
  .todcard .btn.big{min-height:50px}
 }
 @media(max-width:370px){.nlf button{padding:0 12px;font-size:14px}.nlf input[type=email]{padding:0 8px}}
+/* Bouton d'inscription vers TinyPages (08/12/2026) */
+.nlgo .nlbtn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:light-dark(#0e3a78,#d6f03f);color:light-dark(#fff,#0e2a52);font:700 16px Inter,system-ui,sans-serif;text-decoration:none;padding:0 22px;max-width:360px}
+.nlgo .nlbtn:hover{filter:brightness(1.08)}
+.nlgo .nlbtn:focus-visible{outline:3px solid #d6f03f;outline-offset:3px}
+.nlgo.dk .nlbtn{background:#fff;color:#0e2a52;margin:0 auto}
+/* Étoiles de la note moyenne sur la ligne « Les avis des joueurs » de l'accueil */
+.rlav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rlst{position:relative;display:inline-block;color:light-dark(#d5dbe5,#3a4a66);font-size:17px;letter-spacing:1px;line-height:1}
+.rlst i{position:absolute;inset:0 auto 0 0;overflow:hidden;white-space:nowrap;color:#f2b705;font-style:normal}

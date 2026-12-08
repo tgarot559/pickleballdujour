@@ -87,9 +87,6 @@ def esc(s):
 
 
 def write(path, content):
-    if '<div id="nl-form">' in content:
-        _lg = "en" if path.startswith("/en/") else ("es" if path.startswith("/es/") else "fr")
-        content = re.sub(r'<div id="nl-form">.*?</div>', lambda m: '<div id="nl-form">' + nl_form(_lg, "page-newsletter") + '</div>', content, count=1, flags=re.S)
     if "<html" in content[:200]:
         content = content.replace(" →</a>", "</a>").replace(" →</span>", "</span>").replace(" →<", "<")
     full = os.path.join(OUT, path.lstrip("/"))
@@ -288,12 +285,11 @@ NLF_T = {
 
 
 def nl_form(lang, where, note=None, dark=False):
-    """Inscription directe à la lettre (sans quitter le site) : envoi au service de comptage, versé ensuite dans TinyPages."""
-    ph, btn, ok1, ok2, err, legal = NLF_T.get(lang, NLF_T["fr"])
-    return (f'<form class="nlf{" dk" if dark else ""}" data-lang="{lang}" data-src="{where}" data-ok="{esc(ok1)}" data-ok2="{esc(ok2)}" data-err="{esc(err)}" data-fb="{nl_url(lang)}" novalidate>'
-            f'<div class="row"><input type="email" name="email" autocomplete="email" inputmode="email" required placeholder="{esc(ph)}" aria-label="{esc(ph)}">'
-            f'<input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp"><button type="submit">{esc(btn)}</button></div>'
-            f'<small>{esc(note if note is not None else legal)}</small><p class="nlerr" aria-live="polite"></p></form>')
+    """Bouton d'inscription vers la page TinyPages (retour au lien direct le 08/12/2026 : inscription comptée et livret envoyé tout de suite)."""
+    btn = tr(lang, "Je m'inscris gratuitement", "Sign up for free", "Me apunto gratis")
+    legal = NLF_T.get(lang, NLF_T["fr"])[5]
+    return (f'<div class="nlf nlgo{" dk" if dark else ""}"><a class="nlbtn" href="{nl_url(lang)}" onclick="window.pbj&&pbj(\'clic_inscription\',\'{where}\')">{esc(btn)}</a>'
+            f'<small>{esc(note if note is not None else legal)}</small></div>')
 
 
 def signup(lang, where):
@@ -1003,7 +999,7 @@ def tip_pages(lang, tips, other):
     return paths
 
 
-AVIS_SCORE_JS = f"""<script>{{fetch('{STATS_API}/avis/publics').then(r=>{{if(!r.ok)throw 0;return r.json()}}).then(d=>{{const a=d.avis||[];if(a.length<3)return;const m=a.reduce((x,y)=>x+y.note,0)/a.length;const e=document.getElementById('hav-m');if(e)e.textContent=m.toFixed(1).replace('.',',')+'/5, '+a.length+' avis de joueurs'}}).catch(()=>{{}})}}</script>"""
+AVIS_SCORE_JS = f"""<script>{{fetch('{STATS_API}/avis/publics').then(r=>{{if(!r.ok)throw 0;return r.json()}}).then(d=>{{const a=d.avis||[];if(a.length<3)return;const m=a.reduce((x,y)=>x+y.note,0)/a.length;const e=document.getElementById('hav-m');if(e)e.textContent=m.toFixed(1).replace('.',',')+'/5, '+a.length+' avis de joueurs';const st=document.getElementById('hav-st');if(st){{st.innerHTML='<i style="width:'+(m/5*100).toFixed(0)+'%">★★★★★</i>★★★★★';st.hidden=false}}}}).catch(()=>{{}})}}</script>"""
 HERO_AVIS = f'''<a class="heroavis" id="hav" href="/avis/" hidden onclick="window.pbj&&pbj('clic_avis','accueil-haut')"><span class="hst" id="hav-s" aria-hidden="true"></span><span id="hav-m"></span><span class="hl">Voir →</span></a>
 <script>{{fetch('{STATS_API}/avis/publics').then(r=>{{if(!r.ok)throw 0;return r.json()}}).then(d=>{{const a=d.avis||[];if(!a.length)return;const m=a.reduce((x,y)=>x+y.note,0)/a.length,f=Math.round(m);
 document.getElementById('hav-s').innerHTML='★'.repeat(f)+'<i>'+'★'.repeat(5-f)+'</i>';document.getElementById('hav-m').textContent=m.toFixed(1).replace('.',',')+'/5 · '+a.length+' avis de joueurs';
@@ -1298,7 +1294,7 @@ def home(lang, pages, tips, otips):
     ev = "".join(f'<tr><td class="n">{esc(e["label"].get(lang, e["label"]["en"]))}</td><td>{esc(e["name"].get(lang, e["name"]["en"]))}</td><td>{esc(e["place"])}</td></tr>' for e in TOURNEYS[:5])
     cal = tr(lang, "/tournois-pickleball/", "/en/pickleball-tournaments/", "/es/torneos-pickleball/")
     avis_l = {"fr": ("/avis/", "Les avis des joueurs", "Lire les avis, donner le vôtre"), "en": ("/en/reviews/", "Player reviews", "Read them, add yours")}.get(lang)
-    avis_c = (f'<a class="rowlink" href="{avis_l[0]}" onclick="window.pbj&&pbj(\'clic_avis\',\'accueil-haut\')"><span class="rlic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="rltx"><b>{avis_l[1]}</b><span id="hav-m">{avis_l[2]}</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>') if avis_l else ""
+    avis_c = (f'<a class="rowlink" href="{avis_l[0]}" onclick="window.pbj&&pbj(\'clic_avis\',\'accueil-haut\')"><span class="rlic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="rltx"><b>{avis_l[1]}</b><span class="rlav"><span class="rlst" id="hav-st" hidden aria-hidden="true"></span><span id="hav-m">{avis_l[2]}</span></span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>') if avis_l else ""
     nl_h = tr(lang, "La lettre du dimanche", "The Sunday letter", "La carta del domingo")
     nl_p = tr(lang, "Gratuite, avec le livret d'exercices offert. Votre adresse n'est jamais vendue.", "Free. Your address is never sold.", "Gratis. Tu dirección nunca se vende.")
     body = f'''<section class="today"><div class="wrap">
