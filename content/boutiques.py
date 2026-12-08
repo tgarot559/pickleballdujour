@@ -67,7 +67,7 @@ FORM = {
 
 # Avantages réservés aux lecteurs (validés par la boutique) : affichés sur la fiche.
 PROMO = {
-    "Pickle Master": {"fr": "Avantage lecteurs : code PDJ10, -10 % sur toute la boutique (une fois par client)", "en": "Reader offer: code PDJ10, 10% off the whole shop (once per customer)", "es": "Ventaja para lectores: código PDJ10, -10 % en toda la tienda (una vez por cliente)"},
+    "Pickle Master": {"fr": "Avantage abonnés de la lettre du dimanche : -10 % sur toute la boutique, code envoyé dans la lettre", "en": "Newsletter subscribers get 10% off the whole shop, code sent in the letter", "es": "Los suscriptores de la carta tienen -10 % en toda la tienda, código enviado en la carta"},
 }
 # Fiches dont le texte a été validé par e-mail avec la boutique : une mise à jour via le formulaire ne les écrase pas.
 LOCK = {"Pickle Master"}
