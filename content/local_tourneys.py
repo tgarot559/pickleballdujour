@@ -1,7 +1,7 @@
 # Tournois locaux (K25, K100, K250, clubs) en France.
 # Champs : debut, fin, nom, ville, departement, region, niveau, lat, lon, source
 # Mis à jour chaque lundi par la tâche programmée. Ne garder que les tournois à venir, vérifiés.
-CHECKED = "2026-12-03"
+CHECKED = "2026-12-08"
 SRC_PD = "https://pickledeck.com/tournois"
 SRC_TP = "https://tournoipickleball.fr/tournois"
 SRC_BJ = "https://www.bonjourpickleball.fr/tournois-pickleball/"
@@ -79,4 +79,7 @@ LOCAL = [
  ("2027-05-22", "2027-05-23", "Crédit Agricole Pickleball Challenge K100, étape 9 (Loix Tennis Couardais)", "Loix", "17", "Nouvelle-Aquitaine", "K100", 46.225, -1.433, SRC_CA17),
  ("2027-06-05", "2027-06-06", "Crédit Agricole Pickleball Challenge K100, étape 10 (Port d'Envaux Pickleball)", "Port-d'Envaux", "17", "Nouvelle-Aquitaine", "K100", 45.815, -0.674, SRC_CA17),
  ("2027-06-18", "2027-06-20", "Crédit Agricole Pickleball Challenge, Master final (qualifiés du circuit K100), Impact Stadium", "La Rochelle", "17", "Nouvelle-Aquitaine", "Master", 46.160, -1.151, SRC_CA17),
+ ("2026-12-12", "2026-12-13", "K100 Smash Zone", "Le Mans", "72", "Pays de la Loire", "K100", 47.982, 0.196, SRC_BJ),
+ ("2026-12-20", "2026-12-20", "K25 de Noël TC Airaines", "Airaines", "80", "Hauts-de-France", "K25", 49.971, 1.951, SRC_PD),
+ ("2027-03-05", "2027-03-05", "K100 Laneuveville-devant-Nancy", "Laneuveville-devant-Nancy", "54", "Grand Est", "K100", 48.650, 6.247, SRC_PD),
 ]

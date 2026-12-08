@@ -47,4 +47,7 @@ CONTACTS = {
     '2027-03-05|K100 Pickleball Time': ('2026-12-07', 'deja_contacte', 'écrit il y a moins de 14 jours'),
     '2027-03-19|K100 Pickleball Time': ('2026-12-07', 'deja_contacte', 'écrit il y a moins de 14 jours'),
     '2026-12-13|Tournoi de pickleball du Tennis Club de Jacou (double mixte et double messieurs)': ('2026-12-08', 'facebook', 'commentaire Facebook'),
+    '2026-12-12|K100 Smash Zone': ('2026-12-08', 'email', 'Smash Zone Le Mans'),
+    '2026-12-20|K25 de Noël TC Airaines': ('2026-12-08', 'sans_contact', 'aucune adresse de club publique'),
+    '2027-03-05|K100 Laneuveville-devant-Nancy': ('2026-12-08', 'sans_contact', 'aucune adresse de club publique'),
 }
