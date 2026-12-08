@@ -499,3 +499,25 @@ table{font-variant-numeric:tabular-nums}
  .tabbar a:focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
 }
 @media(max-width:370px){.tabbar a{font-size:12px}.tabbar a svg{padding:5px 12px}}
+/* Accueil ordinateur : même niveau que la version mobile (marque + phrase d'accroche, conseil du jour, lettre du dimanche) — 08/12/2026 */
+@media(min-width:821px){
+ .today{padding-top:34px;padding-bottom:40px}
+ .today .wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.5fr);grid-template-areas:"mk card" "side card";column-gap:44px;row-gap:22px;align-items:start}
+ .today .todbrand{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+ .today .todgrid{display:contents}
+ .today .mk{display:block;grid-area:mk;text-align:left;padding-top:6px}
+ .today .mk img{width:104px;height:104px;border-radius:26px;box-shadow:0 16px 38px rgba(31,95,191,.30);display:block;margin:0 0 22px}
+ .today .mk .mkn{font:800 clamp(40px,4.2vw,58px)/1 "Archivo DA",system-ui,sans-serif;font-stretch:115%;color:light-dark(#142A4C,#fff);letter-spacing:-1px}
+ .today .mk .mkn span{color:light-dark(#1F5FBF,#8fb6ff);white-space:nowrap;display:inline-block}
+ .today .mk p{margin:16px 0 0;max-width:400px;font-size:21px;line-height:1.4;color:var(--soft)}
+ .today .todside{grid-area:side;gap:12px}
+ .today .todcard{grid-area:card;box-shadow:0 24px 60px rgba(14,42,82,.18)}
+ .todcard .mkl{display:block;color:#D6F03F;font:700 15px Inter,system-ui,sans-serif;margin:2px 0 0}
+ .todcard .todtxt{padding:30px 30px 30px;gap:14px;justify-content:center}
+ .todcard .todh{font-size:clamp(30px,2.9vw,40px)}
+ .todcard .btn.big{min-height:56px;font-size:18px}
+ .todcard .nlf.dk,.todcard .nlok.dk{display:block}
+ .todcard .nlgo.dk .nlbtn{min-height:52px;font-size:17px;max-width:none;width:100%}
+ .todcard .nlf.dk small{text-align:center;margin-top:6px}
+ .todpic img{height:min(500px,64vh)}
+}
