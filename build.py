@@ -847,6 +847,7 @@ def pillar(lang, p, other_slug):
 <h1>{esc(p["h1"])}</h1>
 {f'<figure class="ghero"><img src="/img/photos/{PHOTOS[p["slug"]]}-1400.jpg" srcset="/img/photos/{PHOTOS[p["slug"]]}-900.jpg 900w, /img/photos/{PHOTOS[p["slug"]]}-1400.jpg 1400w" sizes="(max-width: 820px) 100vw, 760px" alt="{esc(photo_alt(PHOTOS[p["slug"]], lang))}" width="1400" height="900" style="object-position:{POS.get(PHOTOS[p["slug"]], "50% 35%")}"></figure>' if p["slug"] in PHOTOS else ""}
 <div class="answer"><strong>{t["short"]}</strong>{esc(p["answer"])}</div>
+{share_bar(lang, path, p["h1"], True)}
 {fill(p["body"], lang)}
 {cta}
 {share_bar(lang, path, p["h1"])}
@@ -862,7 +863,7 @@ def pillar(lang, p, other_slug):
     return path
 
 
-def share_bar(lang, path, title):
+def share_bar(lang, path, title, top=False):
     """Boutons de partage : WhatsApp, Facebook, copier le lien (+ partage natif du téléphone)."""
     from urllib.parse import quote
     u = SITE + path
@@ -872,7 +873,7 @@ def share_bar(lang, path, title):
     ico = {"wa": '<path d="M20.5 3.5A11 11 0 0 0 3.1 17.1L2 22l5-1.1A11 11 0 0 0 20.5 3.5zM12 20.1a8.1 8.1 0 0 1-4.2-1.2l-.3-.2-3 .7.7-2.9-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/>',
            "fb": '<path d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3a4 4 0 0 0-4 4v2H8v3.5h2V22h4V11.5h2.7L17 8z"/>',
            "ln": '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}
-    return (f'<div class="share" data-u="{esc(u)}" data-t="{esc(title)}"><b>{lab[0]}</b>'
+    return (f'<div class="share{" top" if top else ""}" data-u="{esc(u)}" data-t="{esc(title)}"><b>{lab[0]}</b>'
             f'<a class="sh wa" href="{esc(wa)}" target="_blank" rel="noopener" aria-label="WhatsApp" onclick="window.pbj&&pbj(\'partage\',\'whatsapp\')"><svg viewBox="0 0 24 24" aria-hidden="true">{ico["wa"]}</svg></a>'
             f'<a class="sh fb" href="{esc(fb)}" target="_blank" rel="noopener" aria-label="Facebook" onclick="window.pbj&&pbj(\'partage\',\'facebook\')"><svg viewBox="0 0 24 24" aria-hidden="true">{ico["fb"]}</svg></a>'
             f'<button class="sh ln" type="button" aria-label="{lab[1]}" data-ok="{lab[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">{ico["ln"]}</svg></button><span class="shmsg" aria-live="polite"></span></div>'
@@ -956,6 +957,7 @@ def tip_pages(lang, tips, other):
 <h1>{esc(title)}</h1>
 {tipfig}<div class="answer"><strong>{t["short"]}</strong>{esc(summary)}</div>
 <figure class="scene">{scenes.svg(fkey, lang, cat, title)}<figcaption>{scenes.LEGEND.get(lang, scenes.LEGEND["en"]) if scenes.INDEX.get(fkey, -1) not in scenes.SPECIAL else ""}</figcaption></figure>
+{share_bar(lang, path, title, True)}
 {body}
 <div class="drill"><b>{t["try"]}{" :" if lang=="fr" else ":"}</b> {esc(drill)}</div>
 <p class="meta byline">{t["tip_n"]}{i+1} · {esc(cat)} · {t["by"]}</p>
@@ -1329,6 +1331,7 @@ def article_pages():
         body = f'''<div class="wrap page">{cr}<div class="read">
 <h1>{esc(a["h1"])}</h1>
 <div class="answer"><strong>{t["short"]}</strong>{esc(a["answer"])}</div>
+{share_bar("fr", path, a.get("h1") or a.get("title", ""), True)}
 {fill(a["body"], lang)}
 {share_bar("fr", path, a.get("h1") or a.get("title", ""))}
 {prochains_tournois()}
