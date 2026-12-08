@@ -159,7 +159,7 @@ CONCOURS_FR = """<div class="cnhero"><p class="cnk">Jeu-concours de Noël · jus
 
 EXTRA = {
  "fr": [
-  {"path": "/concours-noel/", "alt": "/en/", "h1": "Gagnez une raquette de pickleball pour Noël", "title": "Jeu-concours de Noël : une raquette de pickleball à gagner · Pickleball du Jour", "desc": "Jeu gratuit sans obligation d'achat : inscrivez-vous à la lettre du dimanche avant le 20 décembre et gagnez une raquette de pickleball, sa housse et des balles, livrées avant Noël.", "body": CONCOURS_FR},
+  {"path": "/concours-noel/", "alt": "/en/", "h1": "Gagnez une raquette de pickleball pour Noël", "title": "Jeu-concours de Noël : une raquette de pickleball à gagner · Pickleball du Jour", "desc": "Jeu gratuit sans obligation d'achat : inscrivez-vous à la lettre du dimanche avant le 20 décembre et gagnez une raquette de pickleball, sa housse et des balles, livrées avant Noël.", "body": CONCOURS_FR, "og": "/img/og-concours-noel.jpg?v=1"},
   {"path": "/newsletter/", "alt": "/en/newsletter/", "h1": "La lettre de Pickleball du Jour", "title": "Newsletter pickleball gratuite · Pickleball du Jour", "desc": "La newsletter pickleball gratuite en français : les conseils de la semaine, les tournois près de chez vous et l'actu, chaque semaine.", "body": NEWS_FR},
   {"path": "/a-propos/", "alt": "/en/about/", "h1": "À propos", "title": "À propos · Pickleball du Jour", "desc": "Qui fait Pickleball du Jour, comment les informations sont vérifiées, et comment nous contacter.", "body": ABOUT_FR},
   {"path": "/mentions-legales/", "alt": "/en/legal/", "h1": "Mentions légales", "title": "Mentions légales · Pickleball du Jour", "desc": "Mentions légales du site Pickleball du Jour.", "body": LEGAL_FR},

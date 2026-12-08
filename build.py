@@ -1370,7 +1370,7 @@ def extra_pages(lang):
     for e in EXTRA[lang]:
         cr, crld = crumbs(lang, [(e["h1"], None)])
         body = f'<div class="wrap page">{cr}<div class="read"><h1>{esc(e["h1"])}</h1>{e["body"]}</div></div>'
-        write(e["path"], layout(lang, e["path"], e["title"], e["desc"], body, e["alt"], [crld]))
+        write(e["path"], layout(lang, e["path"], e["title"], e["desc"], body, e["alt"], [crld], og_img=e.get("og")))
         out.append(e["path"])
     return out
 
