@@ -139,14 +139,14 @@ WIDGET_ES = """
 CONCOURS_FR = """<div class="cnhero"><p class="cnk">Jeu-concours de Noël · jusqu'au 20 décembre</p><p class="cnlot"><b>Un pack Joysent Carbone</b> à gagner : 2 raquettes en carbone, 4 balles et le sac de transport, de quoi jouer à deux. Valeur 89 €.</p>
 <a class="btn big cnbtn" href="https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour?utm_source=concours" onclick="window.pbj&&pbj('clic_inscription','concours')">Je participe : je m'inscris à la lettre</a>
 <p class="cnsm">Gratuit, sans obligation d'achat. Déjà inscrit à la lettre du dimanche ? Vous participez automatiquement.</p>
-<a class="cnpart" href="https://picklemaster.fr/" rel="sponsored noopener" target="_blank" onclick="window.pbj&&pbj('clic_partenaire','pickle-master')"><span>En partenariat avec</span><img src="/img/partenaires/pickle-master.png" alt="Pickle Master" width="200" height="51"></a></div>
+<a class="cnpart" href="https://picklemaster.fr/discount/PDJ10" rel="sponsored noopener" target="_blank" onclick="window.pbj&&pbj('clic_partenaire','pickle-master')"><span>En partenariat avec</span><img src="/img/partenaires/pickle-master.png" alt="Pickle Master" width="200" height="51"><span class="cnpct">-10 % avec le code PDJ10</span></a></div>
 <h2>Le lot</h2>
 <div class="cnlotbox"><img src="/img/partenaires/pack-joysent-carbone.jpg" alt="Pack Joysent Carbone : deux raquettes rouges et noires, quatre balles et un sac de transport" width="500" height="500" loading="lazy">
-<div><p><b>Le Pack Joysent Carbone, offert par <a href="https://picklemaster.fr/" rel="sponsored noopener" target="_blank">Pickle Master</a></b>, revendeur agréé Joysent en France : 2 raquettes à surface en fibre de carbone, 4 balles et le sac de transport. De quoi débuter ou jouer à deux. Valeur 89 € TTC.</p>
-<p><a href="https://picklemaster.fr/products/pack-pickleball-2-raquettes-carbone-joysent" rel="sponsored noopener" target="_blank">Voir le pack sur Pickle Master</a></p>
+<div><p><b>Le Pack Joysent Carbone, offert par <a href="https://picklemaster.fr/discount/PDJ10" rel="sponsored noopener" target="_blank">Pickle Master</a></b>, revendeur agréé Joysent en France : 2 raquettes à surface en fibre de carbone, 4 balles et le sac de transport. De quoi débuter ou jouer à deux. Valeur 89 € TTC.</p>
+<p><a href="https://picklemaster.fr/discount/PDJ10?redirect=/products/pack-pickleball-2-raquettes-carbone-joysent" rel="sponsored noopener" target="_blank">Voir le pack sur Pickle Master</a> (-10 % avec le code PDJ10, appliqué automatiquement)</p>
 <p class="cnnote">Le lot est expédié directement par Pickle Master au gagnant après le tirage. Il part de chez le fabricant : comptez une livraison en janvier 2027.</p>
 <p class="cncred">Photo : Joysent / Pickle Master</p></div></div>
-<p class="cnpromo"><b>Pas envie d'attendre le tirage ?</b> Avec le code <b>PDJ10</b>, les lecteurs de Pickleball du Jour ont 10 % de remise sur toute la boutique Pickle Master (une fois par client). <a href="https://picklemaster.fr/discount/PDJ10" rel="sponsored noopener" target="_blank">J'en profite</a></p>
+<p class="cnpromo"><b>Pas envie d'attendre le tirage ?</b> Avec le code <b>PDJ10</b>, les lecteurs de Pickleball du Jour ont 10 % de remise sur toute la boutique Pickle Master (une fois par client). <a href="https://picklemaster.fr/discount/PDJ10" rel="sponsored noopener" target="_blank">J'en profite, -10 % appliqués automatiquement</a></p>
 <h2>Comment participer</h2>
 <ol><li><b>Inscrivez-vous à la lettre du dimanche</b> (gratuite) avant le <b>dimanche 20 décembre 2026 à 23 h 59</b>. Vous recevez aussi le livret d'exercices offert.</li>
 <li>C'est tout : chaque inscrit a une chance, et les personnes déjà inscrites participent sans rien faire.</li>

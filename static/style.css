@@ -563,3 +563,4 @@ table{font-variant-numeric:tabular-nums}
 .cnlotbox p{margin:0 0 10px}.cnlotbox .cnnote{font-size:15px;color:var(--soft)}.cnlotbox .cncred{font-size:13px;color:var(--soft);margin:0}
 .cnpromo{background:light-dark(#f4fbd2,#22324a);border-radius:16px;padding:14px 16px}
 @media(max-width:600px){.cnlotbox{grid-template-columns:1fr}.cnlotbox img{max-width:280px;margin:0 auto;display:block}}
+.cnhero .cnpart .cnpct{color:#b51f1f;background:#fff1f1;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
