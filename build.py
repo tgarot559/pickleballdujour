@@ -1300,10 +1300,12 @@ def home(lang, pages, tips, otips):
     nl_p = tr(lang, "Gratuite, avec le livret d'exercices offert. Votre adresse n'est jamais vendue.", "Free. Your address is never sold.", "Gratis. Tu dirección nunca se vende.")
     body = f'''<section class="today"><div class="wrap">
 <h1 class="todbrand">{t["hero_h"]}</h1>
+<div class="mk" aria-hidden="true"><img src="/favicon.svg" width="120" height="120" alt=""><div class="mkn">Pickleball <span>du Jour</span></div><p>{tr(lang, "Le seul rendez-vous quotidien du pickleball en français", "A pickleball tip every day", "Un consejo de pickleball cada día")}</p></div>
 <div class="todgrid">
 <article class="todcard" id="tod">
 <a class="todpic" id="tod-ia" href="{base}{tip[0]}/" tabindex="-1" aria-hidden="true"><img id="tod-img" src="/img/scenes/{fk(idx)}-{il}.png" width="300" height="{scenes.H}" alt=""></a>
 <div class="todtxt"><p class="todmeta"><span class="lvl" id="tod-c">{esc(tip[1])}</span><span id="tod-d"></span></p>
+<span class="mkl">{tr(lang, "Le conseil du jour", "Today's tip", "El consejo del día")}</span>
 <h2 class="todh"><span class="sr">{t["tip_of_day"]} : </span><span id="tod-t">{esc(tip[2])}</span></h2>
 <p id="tod-s">{esc(tip[3])}</p>
 <a class="btn big" id="tod-a" href="{base}{tip[0]}/">{t["read"]}</a>
