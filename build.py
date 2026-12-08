@@ -22,7 +22,7 @@ from mapview import map_html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "docs")
 SITE = "https://pickleballdujour.fr"
-OG_IMG = {"fr": "/img/og.jpg", "en": "/img/og-en.jpg", "es": "/img/og-es.jpg"}  # images de partage : tools/og_image.py
+OG_IMG = {"fr": "/img/og.jpg?v=2", "en": "/img/og-en.jpg", "es": "/img/og-es.jpg"}  # images de partage : tools/og_image.py
 LAUNCH = datetime.date(2026, 11, 27)
 TODAY = datetime.date.today()
 import hashlib as _h

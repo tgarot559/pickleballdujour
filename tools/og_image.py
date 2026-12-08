@@ -12,17 +12,18 @@ b64 = lambda p: base64.b64encode((ST / p).read_bytes()).decode()
 
 TXT = {
     "fr": ("og", "Progressez au pickleball,", "un conseil par jour.",
-           ["Séances vidéo de 30 s", "Tournois près de chez vous", "100 % gratuit, sans inscription"]),
+           ["Plus de 500 clubs vérifiés", "Tournois près de chez vous", "100 % gratuit, sans inscription"],
+           "Le seul rendez-vous <b>quotidien</b><br>du pickleball en français"),
     "en": ("og-en", "Get better at pickleball,", "one tip a day.",
-           ["30-second video drills", "Tournaments near you", "100% free, no sign-up"]),
+           ["30-second video drills", "Tournaments near you", "100% free, no sign-up"], ""),
     "es": ("og-es", "Mejora en pickleball,", "un consejo al día.",
-           ["Sesiones en vídeo de 30 s", "Torneos cerca de ti", "100 % gratis, sin registro"]),
+           ["Sesiones en vídeo de 30 s", "Torneos cerca de ti", "100 % gratis, sin registro"], ""),
 }
 
 CHECK = '<svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="12" fill="#d6f03f"/><path d="M6.5 12.5l3.6 3.4 7.4-8" fill="none" stroke="#0e3a78" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
-def html(h1, h2, items):
+def html(h1, h2, items, tag=""):
     icon = (ST / "img/icone.svg").read_text()
     li = "".join(f"<li>{CHECK}<span>{t}</span></li>" for t in items)
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
@@ -41,18 +42,20 @@ h1{{font-family:Archivo;font-weight:800;font-size:60px;line-height:1.04;letter-s
 h1 em{{font-style:normal;color:#d6f03f;display:block}}
 ul{{list-style:none;margin-top:28px;display:grid;gap:12px}}
 li{{display:flex;align-items:center;gap:14px;font-weight:600;font-size:26px}}
+.tg{{position:absolute;right:0;bottom:0;width:640px;padding:90px 48px 40px 150px;background:linear-gradient(0deg,rgba(9,36,78,.92) 0,rgba(9,36,78,.75) 55%,rgba(9,36,78,0));color:#fff;font-family:Archivo;font-weight:800;font-size:30px;line-height:1.15;letter-spacing:-.3px;text-align:right}}
+.tg b{{color:#d6f03f}}
 .url{{position:absolute;left:64px;bottom:44px;background:#d6f03f;color:#0e3a78;font-weight:700;font-size:26px;padding:12px 24px;border-radius:999px}}
 </style></head><body><div class="ph"></div><div class="fade"></div>
 <div class="c"><div class="logo">{icon}<span>Pickleball <b>du Jour</b></span></div>
 <h1>{h1}<em>{h2}</em></h1><ul>{li}</ul></div>
-<div class="url">pickleballdujour.fr</div></body></html>"""
+{f'<div class="tg">{tag}</div>' if tag else ""}<div class="url">pickleballdujour.fr</div></body></html>"""
 
 
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={"width": 1200, "height": 630})
-    for lang, (fn, h1, h2, items) in TXT.items():
-        pg.set_content(html(h1, h2, items))
+    for lang, (fn, h1, h2, items, tag) in TXT.items():
+        pg.set_content(html(h1, h2, items, tag))
         pg.wait_for_timeout(200)
         png = ST / "img" / f"{fn}.png"
         pg.screenshot(path=str(png), type="png")
