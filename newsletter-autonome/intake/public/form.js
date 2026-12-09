@@ -38,7 +38,8 @@ if (receipt) {
   async function prepare() {
     const response=await fetch('/api/config');
     if (!response.ok || !window.turnstile) throw new Error();
-    const {sitekey}=await response.json();
+    const {sitekey,testMode}=await response.json();
+    if (testMode) status.textContent='Recette en cours. Seules les adresses fictives en @example.invalid sont acceptées.';
     widget=window.turnstile.render('#challenge',{
       sitekey,size:'flexible',action:'newsletter_signup',
       callback(token) {
