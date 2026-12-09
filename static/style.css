@@ -567,3 +567,8 @@ table{font-variant-numeric:tabular-nums}
 .cnbtn{display:flex!important;flex-direction:column;align-items:center;gap:2px;text-align:center}
 .cnbtn .cnb1{font-size:22px;font-weight:900;line-height:1.15}
 .cnbtn .cnb2{font-size:13px;font-weight:600;opacity:.8;line-height:1.2}
+
+/* Accueil (10/12/2026) : logo un peu plus petit, conseil du jour sur 3 lignes, plus de mention sous le bouton d'inscription */
+.today .mk img,.today .mk svg.mklogo{width:68px!important;height:68px!important;border-radius:18px!important;margin-bottom:12px!important}
+.todcard #tod-s{-webkit-line-clamp:3}
+.todcard .nlgo small{display:none!important}
