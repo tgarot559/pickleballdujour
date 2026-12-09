@@ -9,24 +9,63 @@
   <script src="/form.js" defer></script>
 </head>
 <body>
-  <main>
-    <p>Pickleball du Jour</p>
-    <h1>La lettre du dimanche</h1>
-    <p>Les conseils de la semaine, chaque dimanche matin.</p>
-    <form id="signup">
-      <label for="email">Adresse e-mail</label>
-      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
-      <label class="consent"><input name="consent" type="checkbox" required> Je souhaite recevoir la lettre du dimanche de Pickleball du Jour.</label>
-      <p>Votre adresse est conservée jusqu’à 30 jours en attente de confirmation. Vous pouvez retirer votre demande avec le lien fourni. <a href="https://pickleballdujour.fr/mentions-legales/">Données personnelles</a>.</p>
-      <div id="challenge"></div>
-      <button disabled>Demander mon inscription</button>
-    </form>
-    <form id="withdraw" hidden>
-      <p>Retirez la demande associée à ce lien.</p>
-      <button>Retirer ma demande</button>
-    </form>
-    <p id="status" role="status"></p>
-    <p><a id="receipt" hidden>Conserver le lien de retrait</a></p>
-  </main>
+  <div class="masthead">
+    <header class="topbar wrap">
+      <a class="brand" href="https://pickleballdujour.fr/" aria-label="Accueil Pickleball du Jour">Pickleball <span>du Jour</span></a>
+      <a class="back" href="https://pickleballdujour.fr/">Le site ↗</a>
+    </header>
+    <main>
+      <div class="hero wrap">
+        <section class="intro" aria-labelledby="titre">
+          <p class="edition">La lettre du dimanche</p>
+          <h1 id="titre">Les conseils de la semaine, chaque dimanche matin.</h1>
+          <p class="lead">Des conseils pour mieux jouer, un exercice à essayer et les tournois à venir. Gratuit, chaque dimanche.</p>
+
+          <form id="signup">
+            <label for="email">Votre adresse e-mail</label>
+            <div class="fields">
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" maxlength="254" required>
+              <button disabled>Je demande mon inscription <span aria-hidden="true">→</span></button>
+            </div>
+            <label class="consent"><input name="consent" type="checkbox" required><span>Je souhaite recevoir la lettre du dimanche.</span></label>
+            <div id="challenge"></div>
+            <p class="note">Votre demande reste en attente jusqu’à confirmation.</p>
+            <details class="privacy">
+              <summary>Données personnelles</summary>
+              <p>Une demande en attente est conservée jusqu’à 30 jours. Vous pouvez la retirer avec votre lien privé. <a href="https://pickleballdujour.fr/mentions-legales/">Consulter les mentions légales</a>.</p>
+            </details>
+          </form>
+          <form id="withdraw" hidden>
+            <p>Vous pouvez retirer la demande associée à ce lien.</p>
+            <button>Retirer ma demande</button>
+          </form>
+          <p id="status" class="status" role="status"></p>
+          <p class="receipt-line"><a id="receipt" hidden>Ouvrir mon lien de retrait</a></p>
+        </section>
+
+        <aside class="contest" id="contest" aria-labelledby="concours">
+          <div class="contest-top"><span>Jeu-concours de Noël</span><span>Jusqu’au 20 décembre</span></div>
+          <div class="prize"><img src="https://pickleballdujour.fr/img/partenaires/pack-joysent-carbone.jpg" alt="Deux raquettes Joysent Carbone, des balles et un sac" width="500" height="500" fetchpriority="high"></div>
+          <div class="contest-copy">
+            <p class="sponsor">Offert par Pickle Master</p>
+            <h2 id="concours">Un pack Joysent Carbone à gagner</h2>
+            <p>Deux raquettes, quatre balles et un sac de transport. Valeur de 89 €.</p>
+            <p class="rules-note">Le règlement réserve la participation aux personnes inscrites à la lettre à la clôture du jeu.</p>
+            <a href="https://pickleballdujour.fr/concours-noel/">Voir le règlement <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+      </div>
+      <section class="features" aria-labelledby="dans-la-lettre">
+        <div class="wrap features-inner">
+          <h2 id="dans-la-lettre">Dans la lettre du dimanche</h2>
+          <ul>
+            <li><strong>Le conseil de la semaine</strong><span>Service, retour, jeu au filet et tactique en double.</span></li>
+            <li><strong>Un exercice à tester</strong><span>Un objectif concret pour votre prochaine séance.</span></li>
+            <li><strong>Les tournois à venir</strong><span>Les prochains rendez-vous et les ouvertures d’inscription.</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
