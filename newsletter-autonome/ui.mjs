@@ -1,10 +1,11 @@
+import {previewClient} from './preview-client.mjs';
 import {makeDemo,saveDraft,suppress,prepareWelcome,prepareEdition} from './demo.mjs';
 import {planMessage,transportStatus} from './dispatch.mjs';
 const state=makeDemo(), $=id=>document.getElementById(id);
 let active='Réception', campaign={edition:'2026-12-13',subject:'La lettre du dimanche · Variez le rythme de vos dinks',state:'draft'};
-const tabs=['Réception','Brouillons','Contacts','Newsletter','Bienvenue','File d’attente','Journal','Paramètres'];
+const tabs=['Serveur de test','Réception','Brouillons','Contacts','Newsletter','Bienvenue','File d’attente','Journal','Paramètres'];
 function node(tag,text,parent){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(parent)parent.append(n);return n;}
-function btn(parent,label,fn,primary=false){const b=node('button',label,parent);b.type='button';if(primary)b.className='primary';b.addEventListener('click',()=>{try{fn();}catch(e){$('status').textContent=e.message;}});return b;}
+function btn(parent,label,fn,primary=false){const b=node('button',label,parent);b.type='button';if(primary)b.className='primary';b.addEventListener('click',async()=>{try{await fn();}catch(e){$('status').textContent=e.message;}});return b;}
 function card(parent,title){const c=node('div',null,parent);c.className='card';node('h3',title,c);return c;}
 function table(parent,headers,rows){const wrap=node('div',null,parent);wrap.className='scroll';const t=node('table',null,wrap),h=node('tr',null,node('thead',null,t));headers.forEach(x=>node('th',x,h));const body=node('tbody',null,t);rows.forEach(row=>{const tr=node('tr',null,body);row.forEach(x=>{const td=node('td',null,tr);if(typeof x==='function')x(td);else td.textContent=x??'—';});});}
 function go(tab){active=tab;render();}
@@ -12,6 +13,19 @@ function render(){
  $('nav').replaceChildren();tabs.forEach(t=>{const b=btn($('nav'),t,()=>go(t));b.setAttribute('aria-selected',String(t===active));});
  $('kpis').replaceChildren();[[state.inbox.filter(x=>!x.read).length,'Non lus (démo)'],[state.contacts.filter(x=>x.status==='active').length,'Contacts actifs (démo)'],[state.drafts.length,'Brouillons'],[state.queue.filter(x=>x.state==='held').length,'En attente']].forEach(([n,l])=>{const c=card($('kpis'),'');c.classList.add('kpi');node('b',String(n),c);node('span',l,c);});
  const v=$('view');v.replaceChildren();node('h2',active,v);
+ if(active==='Serveur de test'){
+ const c=card(v,'API de préproduction — données fictives');
+ node('p','Disponible seulement depuis un environnement de test configuré. Le jeton reste en mémoire pendant la session.',c);
+ const l=node('label','Jeton de test',c),token=node('input',null,l);token.type='password';token.autocomplete='off';
+ const result=node('pre',null,c);result.style.whiteSpace='pre-wrap';
+ async function call(path,body){const data=await previewClient(token.value)(path,body);result.textContent=JSON.stringify(data,null,2);}
+ btn(c,'Vérifier la connexion',()=>call('/status'),true);
+ btn(c,'Inscrire un contact fictif',()=>call('/signup/test',{email:'test@example.invalid',name:'Test',consent:true}));
+ btn(c,'Consulter les contacts',()=>call('/contacts'));
+ btn(c,'Préparer les bienvenues',()=>call('/queue/welcome',{}));
+ btn(c,'Consulter la file',()=>call('/queue'));
+ btn(c,'Désinscrire le contact fictif',()=>call('/unsubscribe',{email:'test@example.invalid'}));
+ }
  if(active==='Réception'){state.inbox.forEach(m=>{const c=card(v,m.subject);node('p',m.from,c);node('p',m.body,c);btn(c,'Répondre (brouillon)',()=>{m.read=true;go('Brouillons');$('to').value=m.from;$('subject').value='Re: '+m.subject;});});}
  if(active==='Brouillons'){const c=card(v,'Nouveau message');[['to','Destinataire fictif'],['subject','Objet'],['body','Message']].forEach(([id,label])=>{const l=node('label',label,c),el=node(id==='body'?'textarea':'input',null,l);el.id=id;});btn(c,'Enregistrer le brouillon',()=>{saveDraft(state,{to:$('to').value,subject:$('subject').value,body:$('body').value});render();$('status').textContent='Brouillon enregistré, aucun envoi.';},true);const b=btn(c,'Envoyer — indisponible',()=>{});b.disabled=true;table(v,['À','Objet','État'],state.drafts.map(d=>[d.to,d.subject,d.state]));}
  if(active==='Contacts'){table(v,['Nom','E-mail fictif','Statut','Bienvenue','Action'],state.contacts.map(c=>[c.name,c.email,c.status,c.welcome_state,td=>{if(c.status==='active')btn(td,'Désinscrire (test)',()=>{suppress(state,c.id);render();});}]));}
