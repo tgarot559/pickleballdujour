@@ -1,0 +1,4 @@
+.preview-assets/
+.wrangler/
+.dev.vars*
+preview.remote.toml

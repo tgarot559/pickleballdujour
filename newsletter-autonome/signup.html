@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; form-action 'none'; object-src 'none'">
+  <title>La lettre du dimanche · Pickleball du Jour</title>
+  <style>
+    * { box-sizing: border-box }
+    body { font: 1rem/1.5 system-ui, sans-serif; background: #fffaf5; color: #281711; margin: 0 }
+    .hero { background: #b62017; color: white; padding: clamp(1.75rem, 5vw, 4rem) 1rem 2rem; text-align: center }
+    h1 { font-size: clamp(1.9rem, 6vw, 3.5rem); line-height: 1.08; margin: .4em auto; max-width: 18ch; letter-spacing: -.03em }
+    form { max-width: 24rem; margin: 1.25rem auto }
+    label { display: block; margin: .75rem 0; text-align: left }
+    input:not([type=checkbox]) { display: block; width: 100%; padding: .65rem 1rem; font: inherit; color: white; background: #6b140e; border: 1px solid #ffffff66; border-radius: 2rem }
+    button { width: 100%; font: inherit; font-weight: 800; color: #241a0d; background: #d7ed42; border: 0; border-radius: 2rem; padding: .75rem 1rem }
+    button:disabled { opacity: .7 }
+    .hero a { color: #efff80 }
+    .details { max-width: 48rem; margin: auto; padding: 1rem }
+    .details ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(12rem,1fr)); gap: .75rem; list-style: none; padding: 0 }
+    .details li { background: white; border: 1px solid #f1dfd4; border-radius: 1rem; padding: 1rem }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <p>Pickleball du Jour · La lettre du dimanche</p>
+      <h1>Les conseils de la semaine, chaque dimanche matin.</h1>
+      <p>Préproduction. Utilisez une adresse fictive en <code>@example.invalid</code>.</p>
+      <form>
+        <label>Prénom <input name="name" maxlength="100"></label>
+        <label>Adresse e-mail <input type="email" name="email" required maxlength="254"></label>
+        <label><input type="checkbox" name="consent" required> Je souhaite recevoir la lettre du dimanche de Pickleball du Jour.</label>
+        <button>Tester mon inscription</button>
+      </form>
+      <p role="status" id="status"></p>
+      <a href="https://pickleballdujour.fr/mentions-legales/">Données personnelles</a>
+    </section>
+    <section class="details">
+      <h2>Dans la lettre du dimanche</h2>
+      <ul>
+        <li><strong>Les conseils de la semaine</strong><br>Service, retour, zone de non-volée et jeu en double.</li>
+        <li><strong>Un exercice à tester</strong><br>Un score à noter pour suivre vos progrès.</li>
+        <li><strong>Les tournois à venir</strong><br>Les grands rendez-vous et les ouvertures d’inscription.</li>
+      </ul>
+      <p><a href="https://pickleballdujour.fr/">Retour sur Pickleball du Jour</a></p>
+    </section>
+  </main>
+  <script type="module" src="/signup.mjs"></script>
+</body>
+</html>

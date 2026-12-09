@@ -6,7 +6,18 @@ export async function persistSynthetic(db, rows){
  const current=(await db.prepare("SELECT * FROM subscriber").all()).results;
  if(current.some(r=>!/@example\.invalid$/i.test(r.email_norm)))throw Error('Not a disposable database');
  const p=planImport(rows,current);
- const statements=p.records.map(r=>db.prepare("INSERT INTO subscriber(email_norm,display_name,language,status,source,consent_at,consent_evidence,welcome_state) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(email_norm) DO UPDATE SET display_name=excluded.display_name,language=excluded.language,status=CASE WHEN subscriber.status IN ('unsubscribed','suppressed') THEN subscriber.status ELSE excluded.status END,source=excluded.source,consent_at=excluded.consent_at,consent_evidence=excluded.consent_evidence,welcome_state=CASE WHEN subscriber.welcome_state IN ('sent','delivered') THEN subscriber.welcome_state ELSE excluded.welcome_state END").bind(r.email_norm,r.display_name,r.language,r.status,r.source,r.consent_at,r.consent_evidence,r.welcome_state));
+ const statements=p.records.map(r=>db.prepare(`
+  INSERT INTO subscriber(email_norm,display_name,language,status,source,consent_at,consent_evidence,welcome_state)
+  VALUES(?,?,?,CASE WHEN EXISTS(SELECT 1 FROM suppression WHERE email_norm=?)
+    THEN 'suppressed' ELSE ? END,?,?,?,?)
+  ON CONFLICT(email_norm) DO UPDATE SET
+    display_name=excluded.display_name,language=excluded.language,
+    status=CASE WHEN subscriber.status IN ('unsubscribed','suppressed') THEN subscriber.status ELSE excluded.status END,
+    source=excluded.source,
+    consent_at=COALESCE(excluded.consent_at,subscriber.consent_at),
+    consent_evidence=COALESCE(excluded.consent_evidence,subscriber.consent_evidence),
+    welcome_state=CASE WHEN subscriber.welcome_state IN ('sent','delivered') THEN subscriber.welcome_state ELSE excluded.welcome_state END
+ `).bind(r.email_norm,r.display_name,r.language,r.email_norm,r.status,r.source,r.consent_at,r.consent_evidence,r.welcome_state));
  if(statements.length)await db.batch(statements);
  return {counts:p.counts,persisted:true,dispatch:false};
 }

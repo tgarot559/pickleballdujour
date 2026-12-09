@@ -41,3 +41,15 @@ WHEN NEW.state IN ('ready','submitting') AND (
  OR (NEW.kind='welcome' AND NOT EXISTS(SELECT 1 FROM subscriber s WHERE s.id=NEW.subscriber_id AND s.welcome_state='not_sent'))
  OR (NEW.kind='newsletter' AND NOT EXISTS(SELECT 1 FROM campaign c WHERE c.edition=NEW.edition AND c.state='approved' AND c.approved_at IS NOT NULL AND c.content_digest IS NOT NULL))
 ) BEGIN SELECT RAISE(ABORT,'Recipient or campaign not eligible'); END;
+
+CREATE TABLE IF NOT EXISTS campaign_content (
+ edition TEXT PRIMARY KEY REFERENCES campaign(edition),
+ body TEXT NOT NULL,
+ scheduled_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS preview_job (
+ id INTEGER PRIMARY KEY,
+ triggered_at TEXT NOT NULL,
+ welcome_added INTEGER NOT NULL,
+ newsletter_added INTEGER NOT NULL
+);
