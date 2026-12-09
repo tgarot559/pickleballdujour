@@ -58,7 +58,7 @@ if (receipt) {
     const {email,consent}=Object.fromEntries(new FormData(signup));
     try {
       const {receipt}=await post('/api/signup',{email,consent:consent==='on',challenge});
-      receiptLink.href='/#retrait='+receipt;
+      receiptLink.href='/?retirer=1#retrait='+receipt;
       receiptLink.hidden=false;
       signup.reset();
       signup.hidden=true;
