@@ -270,7 +270,7 @@ def fill(body, lang):
     return body.replace("{{COURT}}", court_svg(lang)).replace("{{PADDLE}}", paddle_svg(lang)).replace("{{SERVE}}", serve_svg(lang))
 
 
-NL_URL = "https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour"
+NL_URL = "https://thierry-garot-qfr5x.tinypages.co/newsletter"
 NL_URL_ES = "/es/newsletter/"
 NL_URL_EN = "/en/newsletter/"
 
