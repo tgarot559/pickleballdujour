@@ -1,0 +1,23 @@
+name = "pickleballdujour-communication-preview"
+main = "preview-worker.mjs"
+compatibility_date = "2026-06-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+PREVIEW_ONLY = "true"
+
+[assets]
+directory = ".preview-assets"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pickleballdujour-communication-preview"
+jurisdiction = "eu"
+database_id = "508ce5e9-b4d9-476e-8b22-4ad2316ab41c"
+
+[triggers]
+crons = ["3-58/5 * * * *"]
