@@ -270,7 +270,7 @@ def fill(body, lang):
     return body.replace("{{COURT}}", court_svg(lang)).replace("{{PADDLE}}", paddle_svg(lang)).replace("{{SERVE}}", serve_svg(lang))
 
 
-NL_URL = "https://thierry-garot-qfr5x.tinypages.co/newsletter"
+NL_URL = "https://thierry-garot-qfr5x.tinypages.co/inscription"
 NL_URL_ES = "/es/newsletter/"
 NL_URL_EN = "/en/newsletter/"
 
@@ -289,7 +289,7 @@ NLF_T = {
 def nl_form(lang, where, note=None, dark=False):
     """Bouton d'inscription vers la page TinyPages (retour au lien direct le 08/12/2026 : inscription comptée et livret envoyé tout de suite)."""
     # Libellés alignés sur la pub Facebook (« La lettre du dimanche » + livret offert), validés le 08/12/2026
-    btn = tr(lang, "Recevoir mes conseils + le livret offert", "Get the Sunday letter", "Recibir la carta del domingo")
+    btn = tr(lang, "Mes conseils + livret offert", "Get the Sunday letter", "Recibir la carta del domingo")
     sub = tr(lang, "Gratuit, avec le livret d'exercices offert", "Free, with the drill booklet as a gift", "Gratis, con el cuaderno de ejercicios de regalo")
     return (f'<div class="nlf nlgo{" dk" if dark else ""}"><a class="nlbtn" href="{nl_url(lang)}" onclick="window.pbj&&pbj(\'clic_inscription\',\'{where}\')">{esc(btn)}</a>'
             f'<small>{esc(sub)}</small></div>')
@@ -1569,7 +1569,7 @@ def main():
             _o.write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plan de progression · aperçus</title></head><body style="font:16px/1.5 Arial;max-width:640px;margin:20px auto;padding:0 16px"><h1>Plan de progression du bilan : les 16 e-mails</h1><p>Un e-mail par semaine pendant 4 semaines, selon le niveau trouvé par le bilan.</p>' + "".join(_idx) + "</body></html>")
     except Exception as _x:
         print("Aperçus du plan : erreur", _x)
-    for short, _u in (("inscription", NL_URL), ("en/signup", NL_URL + "-en"), ("es/apuntarse", NL_URL + "-es")):
+    for short, _u in (("inscription", NL_URL), ("en/signup", "https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour-en"), ("es/apuntarse", "https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour-es")):
         os.makedirs(os.path.join(OUT, short), exist_ok=True)
         with open(os.path.join(OUT, short, "index.html"), "w") as f:
             f.write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={_u}"><title>Pickleball du Jour</title></head><body><script>location.replace("{_u}")</script><p><a href="{_u}">→</a></p></body></html>')
