@@ -52,20 +52,21 @@ async function verifyChallenge(env, token, hostname, fetcher) {
 
 export async function handle(request, env, fetcher=fetch, now=Date.now()) {
   const url=new URL(request.url);
-  if (env.INTAKE_ENABLED!=='true' || url.hostname!==env.INTAKE_HOST || !env.INTAKE_DB) {
+  const testMode=env.INTAKE_ENABLED==='test';
+  if ((!testMode && env.INTAKE_ENABLED!=='true') || url.hostname!==env.INTAKE_HOST || !env.INTAKE_DB) {
     return json({error:'indisponible'},503);
   }
   if (request.method==='GET') {
     if (url.pathname==='/api/config') {
       return env.TURNSTILE_SITEKEY && env.TURNSTILE_SECRET ?
-        json({sitekey:env.TURNSTILE_SITEKEY}) : json({error:'indisponible'},503);
+        json({sitekey:env.TURNSTILE_SITEKEY,testMode}) : json({error:'indisponible'},503);
     }
     if (['/','/form.js','/form.css'].includes(url.pathname) && env.ASSETS) {
       const asset=await env.ASSETS.fetch(request);
       const secured=new Response(asset.body,asset);
       for (const [name,value] of Object.entries(headers)) secured.headers.set(name,value);
       secured.headers.set('X-Robots-Tag','noindex');
-      secured.headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; form-action 'none'; base-uri 'none'");
+      secured.headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-ancestors 'none'; form-action 'none'; base-uri 'none'");
       return secured;
     }
   }
@@ -85,6 +86,7 @@ export async function handle(request, env, fetcher=fetch, now=Date.now()) {
   }
 
   const email=typeof data.email==='string' ? data.email.trim().toLowerCase() : '';
+  if (testMode && !email.endsWith('@example.invalid')) return json({error:'adresse_de_test'},400);
   if (data.consent!==true || email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       typeof data.challenge!=='string' || !data.challenge || data.challenge.length>2048) {
     return json({error:'formulaire'},400);
@@ -108,7 +110,7 @@ export default {
     catch { return json({error:'indisponible'},503); }
   },
   async scheduled(controller,env) {
-    if (env.INTAKE_ENABLED==='true' && env.INTAKE_DB) {
+    if (['true','test'].includes(env.INTAKE_ENABLED) && env.INTAKE_DB) {
       await env.INTAKE_DB.prepare('DELETE FROM newsletter_request WHERE expires_at<=?')
         .bind(controller.scheduledTime).run();
     }
