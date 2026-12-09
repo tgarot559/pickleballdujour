@@ -23,12 +23,13 @@ function render(){
  async function call(path,body){const data=await previewClient(token.value)(path,body);result.textContent=JSON.stringify(data,null,2);}
  btn(c,'Vérifier la connexion',()=>call('/status'),true);
  btn(c,'Vérifier Brevo en lecture seule',async()=>{
-   const {status}=await previewClient(previewToken)('/brevo/check');
+   const {status,http_status,cause}=await previewClient(previewToken)('/brevo/check');
    result.textContent={
      ok:'Brevo confirme l’accès au compte en lecture seule.',
      not_configured:'La clé Brevo est absente du Worker.',
      access_denied:'Brevo a refusé la clé ou ses permissions.',
-     unavailable:'Brevo est indisponible pour le moment.',
+     unavailable:http_status ? 'Brevo a répondu HTTP '+http_status+'.' :
+       cause==='timeout' ? 'Brevo n’a pas répondu dans le délai prévu.' : 'La requête du Worker vers Brevo a échoué.',
    }[status]??'Statut Brevo inconnu.';
  });
  btn(c,'Inscrire un contact fictif',()=>call('/signup/test',{email:'test@example.invalid',name:'Test',consent:true}));
