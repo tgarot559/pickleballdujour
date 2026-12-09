@@ -8,7 +8,7 @@ TOURNEYS = [
 
 NEWS_FR = """
 <div class="answer"><strong>Gratuit, une fois par semaine</strong>Chaque semaine, les nouveaux conseils, les tournois qui arrivent et un point sur l'actu du pickleball. Un e-mail court, lisible sur téléphone. Pour vous désinscrire, il suffit de répondre « stop ».</div>
-<div id="inscription" class="price best" style="margin:20px 0 28px"><h2 style="margin-top:0">Je m'inscris</h2><div id="nl-form"><p>Laissez votre prénom et votre adresse sur la page d'inscription : vous recevez le livret d'exercices dans l'heure qui suit, puis la lettre chaque dimanche matin.</p><p><a class="btn" href="https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour" onclick="window.pbj&&pbj('clic_inscription','fr')">Recevoir la lettre du dimanche</a></p></div></div>
+<div id="inscription" class="price best" style="margin:20px 0 28px"><h2 style="margin-top:0">Je m'inscris</h2><div id="nl-form"><p>Laissez votre prénom et votre adresse sur la page d'inscription : vous recevez le livret d'exercices dans l'heure qui suit, puis la lettre chaque dimanche matin.</p><p><a class="btn" href="https://thierry-garot-qfr5x.tinypages.co/newsletter" onclick="window.pbj&&pbj('clic_inscription','fr')">Recevoir la lettre du dimanche</a></p></div></div>
 <h2>Ce que vous recevez</h2>
 <ul><li>Les conseils de la semaine, avec leur exercice à essayer</li><li>Les tournois à venir, des grands rendez-vous aux K25 de clubs</li><li>Les changements de règles et l'actu en France et dans le monde, quand il y en a</li></ul>
 <div class="drill" style="margin:28px 0"><strong>Offert : le livret d'exercices.</strong> Tous les exercices du site réunis dans un PDF, chacun avec son schéma de terrain. À imprimer ou à garder sur le téléphone. <a href="/livret/exercices-pickleball.pdf" download onclick="window.pbj&&pbj('telechargement_livret','fr')">Télécharger le livret (PDF)</a></div>
@@ -17,7 +17,7 @@ NEWS_FR = """
 
 NEWS_EN = """
 <div class="answer"><strong>Free, once a week</strong>Every week: the new tips, upcoming tournaments and a quick look at pickleball news. A short email that reads well on a phone. To unsubscribe, just reply “stop”.</div>
-<div id="inscription" class="price best" style="margin:20px 0 28px"><h2 style="margin-top:0">Sign up</h2><div id="nl-form"><p>The Sunday letter, in English, with the week's tips and their court diagrams.</p><p><a class="btn" href="https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour-en" onclick="window.pbj&&pbj('clic_inscription','en')">Get the Sunday letter</a></p></div></div>
+<div id="inscription" class="price best" style="margin:20px 0 28px"><h2 style="margin-top:0">Sign up</h2><div id="nl-form"><p>The Sunday letter, in English, with the week's tips and their court diagrams.</p><p><a class="btn" href="https://thierry-garot-qfr5x.tinypages.co/newsletter-en" onclick="window.pbj&&pbj('clic_inscription','en')">Get the Sunday letter</a></p></div></div>
 <h2>What you get</h2>
 <ul><li>The week's tips, each with a drill to try</li><li>Upcoming tournaments in France, from the big events to club K25s</li><li>Rule changes and news from France and worldwide, when there are any</li></ul>
 <div class="drill" style="margin:28px 0"><strong>Free: the drill booklet.</strong> Every drill from the site in one PDF, each with its court diagram. Print it or keep it on your phone. <a href="/livret/pickleball-drills.pdf" download onclick="window.pbj&&pbj('telechargement_livret','en')">Download the booklet (PDF)</a></div>
@@ -92,7 +92,7 @@ WIDGET_EN = """
 """ + COPY_JS
 
 
-NL_TP_ES = "https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour-es"
+NL_TP_ES = "https://thierry-garot-qfr5x.tinypages.co/newsletter-es"
 
 NEWS_ES = """
 <div class="answer"><strong>Gratis, una vez por semana</strong>Cada semana: los consejos nuevos, los próximos torneos y un vistazo rápido a la actualidad del pickleball. Un e-mail corto que se lee bien en el móvil. Para darte de baja, basta con responder «stop».</div>
@@ -137,7 +137,7 @@ WIDGET_ES = """
 """
 
 CONCOURS_FR = """<div class="cnhero"><p class="cnk">Jeu-concours de Noël · jusqu'au 20 décembre</p><p class="cnlot"><b>Un pack Joysent Carbone</b> à gagner : 2 raquettes en carbone, 4 balles et le sac de transport, de quoi jouer à deux. Valeur 89 €.</p>
-<a class="btn big cnbtn" href="https://thierry-garot.tinypages.co/newsletter-pickleball-du-jour?utm_source=concours" onclick="window.pbj&&pbj('clic_inscription','concours')"><span class="cnb1">🎁 Je tente ma chance</span><span class="cnb2">Inscription en 10 secondes</span></a>
+<a class="btn big cnbtn" href="https://thierry-garot-qfr5x.tinypages.co/newsletter?utm_source=concours" onclick="window.pbj&&pbj('clic_inscription','concours')"><span class="cnb1">🎁 Je tente ma chance</span><span class="cnb2">Inscription en 10 secondes</span></a>
 <p class="cnsm">Gratuit, sans obligation d'achat. Déjà inscrit à la lettre du dimanche ? Vous participez automatiquement.</p>
 <div class="cnpart"><span>En partenariat avec</span><img src="/img/partenaires/pickle-master.png" alt="Pickle Master" width="200" height="51"><span class="cnpct">-10 % réservés aux abonnés de la lettre</span></div></div>
 <h2>Le lot</h2>
