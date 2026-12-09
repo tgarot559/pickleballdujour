@@ -1,4 +1,5 @@
-// Isolated D1 preview API. No provider calls; no live sending.
+// Isolated D1 preview API. Provider checks are read-only.
+import {checkBrevo} from './brevo.mjs';
 // Bind only a disposable database. Do not deploy before access review.
 import {runPreparation, saveCampaign, approveCampaign} from './schedule.mjs';
 import {planImport} from './import.mjs';
@@ -40,7 +41,8 @@ async function handle(req,env){
   const {results} = await env.DB.prepare('SELECT triggered_at,welcome_added,newsletter_added FROM preview_job ORDER BY id DESC LIMIT 50').all();
   return json({runs:results,dispatch:false});
  }
- if(req.method==='GET'&&url.pathname==='/status')return json({mode:'preview',gmail:false,brevo:false,dispatch:false});
+ if(req.method==='GET'&&url.pathname==='/status')return json({mode:'preview',gmail:false,brevo:false,brevo_configured:Boolean(env.BREVO_API_KEY),dispatch:false});
+ if(req.method==='GET'&&url.pathname==='/brevo/check')return json({...(await checkBrevo(env.BREVO_API_KEY)),dispatch:false});
  if(req.method==='GET'&&url.pathname==='/counts'){
  const result=await env.DB.prepare("SELECT status, COUNT(*) AS n FROM subscriber GROUP BY status").all();
  return json({counts:result.results,dispatch:false});

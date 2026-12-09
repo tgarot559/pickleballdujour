@@ -22,6 +22,15 @@ function render(){
  const result=node('pre',null,v);result.setAttribute('role','status');result.style.whiteSpace='pre-wrap';
  async function call(path,body){const data=await previewClient(token.value)(path,body);result.textContent=JSON.stringify(data,null,2);}
  btn(c,'Vérifier la connexion',()=>call('/status'),true);
+ btn(c,'Vérifier Brevo en lecture seule',async()=>{
+   const {status}=await previewClient(previewToken)('/brevo/check');
+   result.textContent={
+     ok:'Brevo confirme l’accès au compte en lecture seule.',
+     not_configured:'La clé Brevo est absente du Worker.',
+     access_denied:'Brevo a refusé la clé ou ses permissions.',
+     unavailable:'Brevo est indisponible pour le moment.',
+   }[status]??'Statut Brevo inconnu.';
+ });
  btn(c,'Inscrire un contact fictif',()=>call('/signup/test',{email:'test@example.invalid',name:'Test',consent:true}));
  btn(c,'Consulter les contacts',()=>call('/contacts'));
  btn(c,'Préparer les bienvenues',()=>call('/queue/welcome',{}));
@@ -60,6 +69,6 @@ function render(){
  if(active==='Bienvenue'){const c=card(v,'Rattrapage des messages');node('p','Historique inconnu ou désinscrit : exclu automatiquement.',c);btn(c,'Simuler la préparation',()=>{$('status').textContent=prepareWelcome(state,planMessage)+' préparé(s), aucun envoi.';render();},true);}
  if(active==='File d’attente'){table(v,['Contact fictif','Type','État'],state.queue.map(q=>[state.contacts.find(c=>c.id===q.contactId)?.name,q.kind,q.state]));}
  if(active==='Journal'){const c=card(v,'Historique de cette session');state.journal.forEach(x=>node('p',x,c));}
- if(active==='Paramètres'){const c=card(v,'Connexions');node('p','Gmail : non connecté',c);node('p','Brevo : non connecté',c);node('p','Transport actif : '+transportStatus().enabled,c);node('p','Aucune donnée conservée après fermeture de la page.',c);}
+ if(active==='Paramètres'){const c=card(v,'Connexions');node('p','Gmail : non connecté',c);btn(c,'Vérifier Brevo',()=>go('Serveur de test'));node('p','Transport actif : '+transportStatus().enabled,c);}
 }
 render();
