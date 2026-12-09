@@ -781,16 +781,16 @@ def maplink(lang):
 def map_page(lang):
     path = MAP_PATH[lang]
     if lang == "fr":
-        h1, lead = "La carte du pickleball en France", "Les tournois à venir, les clubs où jouer et les cours ou profs, sur une seule carte. Touchez un point pour voir les dates et le lien vers la fiche. Votre position reste sur votre téléphone : elle n'est ni envoyée ni enregistrée."
-        title, desc, crumb = "Carte du pickleball en France : tournois, clubs, profs · Pickleball du Jour", "Carte interactive du pickleball en France : tournois homologués à venir, clubs et cours de pickleball près de chez vous.", "Carte"
+        h1, lead = "La carte du pickleball en France et en Europe", "Les tournois à venir, les clubs où jouer et les cours ou profs, sur une seule carte. Touchez un point pour voir les dates et le lien vers la fiche. Votre position reste sur votre téléphone : elle n'est ni envoyée ni enregistrée."
+        title, desc, crumb = "Carte du pickleball en France, Belgique, Suisse, Luxembourg, Espagne : tournois, clubs, profs · Pickleball du Jour", "Carte interactive du pickleball en France, Belgique, Suisse, Luxembourg et Espagne : tournois homologués à venir, clubs et cours de pickleball près de chez vous.", "Carte"
         more = f'<p>Pour une liste triée par distance, voir <a href="/tournois-pickleball/#recherche">trouver un tournoi</a> et <a href="/prof-de-pickleball/">trouver un prof</a>. Votre club n\'apparaît pas ? <a href="/declarer-un-club/">Ajoutez-le ou corrigez sa fiche</a>. Vous organisez un tournoi ou une initiation ? <a href="/declarer-un-tournoi/">Déclarez-le gratuitement</a>.</p>'
     elif lang == "es":
-        h1, lead = "El mapa del pickleball en Francia", "Los próximos torneos, los clubes donde jugar y las clases o profesores, en un solo mapa. Toca un punto para ver las fechas y el enlace a la ficha. Tu ubicación se queda en tu teléfono: no se envía ni se guarda."
-        title, desc, crumb = "Mapa del pickleball en Francia: torneos, clubes, profesores · Pickleball du Jour", "Mapa interactivo del pickleball en Francia: próximos torneos homologados, clubes y clases de pickleball cerca de ti.", "Mapa"
+        h1, lead = "El mapa del pickleball en Francia y Europa", "Los próximos torneos, los clubes donde jugar y las clases o profesores, en un solo mapa. Toca un punto para ver las fechas y el enlace a la ficha. Tu ubicación se queda en tu teléfono: no se envía ni se guarda."
+        title, desc, crumb = "Mapa del pickleball en Francia, Bélgica, Suiza, Luxemburgo y España: torneos, clubes, profesores · Pickleball du Jour", "Mapa interactivo del pickleball en Francia, Bélgica, Suiza, Luxemburgo y España: próximos torneos homologados, clubes y clases de pickleball cerca de ti.", "Mapa"
         more = '<p>Para una lista ordenada por distancia, consulta <a href="/es/torneos-pickleball/#recherche">encontrar un torneo</a> y <a href="/es/profesor-de-pickleball/">encontrar un profesor</a>.</p>'
     else:
-        h1, lead = "The pickleball map of France", "Upcoming tournaments, clubs to play at, and lessons or coaches, on one map. Tap a dot to see dates and a link to the listing. Your location stays on your phone: it is never sent or stored."
-        title, desc, crumb = "Pickleball map of France: tournaments, clubs, coaches · Pickleball du Jour", "Interactive map of pickleball in France: upcoming sanctioned tournaments, clubs and lessons near you.", "Map"
+        h1, lead = "The pickleball map of France and Europe", "Upcoming tournaments, clubs to play at, and lessons or coaches, on one map. Tap a dot to see dates and a link to the listing. Your location stays on your phone: it is never sent or stored."
+        title, desc, crumb = "Pickleball map of France, Belgium, Switzerland, Luxembourg and Spain: tournaments, clubs, coaches · Pickleball du Jour", "Interactive map of pickleball in France, Belgium, Switzerland, Luxembourg and Spain: upcoming sanctioned tournaments, clubs and lessons near you.", "Map"
         more = '<p>For a list sorted by distance, see <a href="/en/pickleball-tournaments/#recherche">find a tournament</a> and <a href="/en/find-a-pickleball-coach/">find a coach</a>.</p>'
     cr, crld = crumbs(lang, [(crumb, None)])
     body = f'<div class="wrap page">{cr}<h1>{h1}</h1><p class="lead">{lead}</p>{map_html(lang, STATS_API)}{more}</div>'

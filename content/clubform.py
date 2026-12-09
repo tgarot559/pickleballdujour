@@ -60,6 +60,10 @@ AV = {
 }
 
 
+PL = {"fr": "Pays", "en": "Country", "es": "País"}
+PN = {"fr": ("Belgique", "Suisse", "Espagne"), "en": ("Belgium", "Switzerland", "Spain"), "es": ("Bélgica", "Suiza", "España")}
+
+
 def club_body(lang, api):
     t, f, a = TXT[lang], FORM[lang], AV[lang]
     AJ = json.dumps(a, ensure_ascii=False)
@@ -71,6 +75,7 @@ def club_body(lang, api):
 <label>{f["nom"]} <input name="nom" maxlength="80" required></label>
 <label>{f["type"]} <select name="type"><option value="club">{f["t2"]}</option><option value="salle">{f["t3"]}</option><option value="prof">{f["t1"]}</option></select></label>
 <div class="avrow"><label>{f["ville"]} <input name="ville" maxlength="60" autocomplete="address-level2" required></label><label>{f["cp"]} <input name="cp" maxlength="5" inputmode="numeric" autocomplete="postal-code"></label></div>
+<label>{PL[lang]} <select name="pays"><option value="FR">France</option><option value="BE">{PN[lang][0]}</option><option value="CH">{PN[lang][1]}</option><option value="LU">Luxembourg</option><option value="ES">{PN[lang][2]}</option></select></label>
 <label>{f["url"]} <input name="url" type="url" maxlength="200" inputmode="url" placeholder="https://"></label>
 <label>{f["email"]} <span class="opt">{f["email_n"]}</span><input name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required></label>
 <label>{f["niv"]} <input name="niveaux" maxlength="120" placeholder="{f["niv_ph"]}"></label>
@@ -90,10 +95,10 @@ def club_body(lang, api):
 <script>{{const F=document.getElementById('clf'),M=document.getElementById('clmsg'),T={json.dumps(msgs, ensure_ascii=False)},K={K},A='{api}';let MAJ='';
 try{{const c=new URLSearchParams(location.search).get('club');if(c){{const e=K[c];MAJ=c;F.elements.nom.value=c;const X=document.getElementById('clfix');X.hidden=false;X.textContent={json.dumps(t["fixh"], ensure_ascii=False)}+' : '+c+'. '+{json.dumps(t["fixp"], ensure_ascii=False)};
 if(e){{F.elements.ville.value=(e.c||'').replace(/\\s*\\(.*\\)$/,'');F.elements.url.value=e.u||'';F.elements.texte.value=e.x||'';F.elements.type.value=e.t==='prof'?'prof':'club'}}}}}}catch(x){{}}
-F.addEventListener('submit',async e=>{{e.preventDefault();const f=new FormData(F);const d=Object.fromEntries(['nom','type','ville','cp','url','email','niveaux','texte','site'].map(k=>[k,(f.get(k)||'').trim()]));d.accord=!!f.get('accord');d.maj=MAJ;
+F.addEventListener('submit',async e=>{{e.preventDefault();const f=new FormData(F);const d=Object.fromEntries(['nom','type','ville','cp','pays','url','email','niveaux','texte','site'].map(k=>[k,(f.get(k)||'').trim()]));d.accord=!!f.get('accord');d.maj=MAJ;
 if(d.nom.length<2){{M.textContent=T.e_nom;return}}if(d.ville.length<2){{M.textContent=T.e_ville;return}}if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(d.email)){{M.textContent=T.e_mail;return}}if(!d.accord){{M.textContent=T.e_ok;return}}
 M.textContent='…';
-try{{const j=await fetch('https://api-adresse.data.gouv.fr/search/?type=municipality&limit=1&q='+encodeURIComponent((d.cp?d.cp+' ':'')+d.ville)).then(x=>x.json());const g=j.features&&j.features[0];if(g){{d.la=g.geometry.coordinates[1];d.lo=g.geometry.coordinates[0];d.dept=(g.properties.context||'').split(',')[0].trim()}}}}catch(x){{}}
+if(d.pays&&d.pays!=='FR'){{d.dept=d.pays;d.texte=(d.texte+' ['+d.pays+']').trim()}}else try{{const j=await fetch('https://api-adresse.data.gouv.fr/search/?type=municipality&limit=1&q='+encodeURIComponent((d.cp?d.cp+' ':'')+d.ville)).then(x=>x.json());const g=j.features&&j.features[0];if(g){{d.la=g.geometry.coordinates[1];d.lo=g.geometry.coordinates[0];d.dept=(g.properties.context||'').split(',')[0].trim()}}}}catch(x){{}}
 try{{const x=await fetch(A+'/profs',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}});if(!x.ok)throw 0;F.reset();MAJ='';M.textContent='';window.pbj&&pbj('inscription_prof',d.type+(d.maj?'_maj':''));CLUB={{n:d.nom,e:d.email}};F.hidden=true;const P=document.getElementById('clav');P.hidden=false;P.focus();P.scrollIntoView({{behavior:'smooth',block:'start'}});window.pbj&&pbj('avis_club','vu')}}
 catch(err){{M.textContent=T.err}}}});
 let CLUB={{n:'',e:''}};const V={AJ},G=document.getElementById('clavf'),VM=document.getElementById('clavm');

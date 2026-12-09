@@ -3,31 +3,32 @@ import json, datetime
 API = "https://pickleballdujour-stats.thierry-garot-17.workers.dev"
 DECL = {"fr": "/declarer-un-tournoi/", "en": "/en/submit-an-event/", "es": "/es/declarar-un-torneo/"}
 from content.local_tourneys import LOCAL, CHECKED
+from content.pays import pays
 
 TXT = {
  "fr": {"h": "Trouver un tournoi près de chez vous", "ph": "Ville ou code postal", "go": "Chercher", "me": "Autour de moi",
-        "r": "Rayon", "all": "Toute la France", "none": "Aucun tournoi dans ce rayon pour l'instant. Élargissez la zone.",
+        "r": "Rayon", "all": "Tous pays", "none": "Aucun tournoi dans ce rayon pour l'instant. Élargissez la zone.",
         "km": "km", "src": "Voir la fiche et s'inscrire", "more": "Voir plus de tournois", "found": "tournois trouvés", "checked": "Liste vérifiée le",
         "geo_err": "Position indisponible. Tapez plutôt une ville.", "notfound": "Ville introuvable. Essayez un code postal.",
         "decl": "Vous organisez un tournoi ? Déclarez-le gratuitement →", "lv": {"tournoi": "Tournoi", "club": "Club", "initiation": "Initiation", "stage": "Stage", "autre": "Rencontre"},
-        "near": "près de chez vous", "note": "Tournois homologués FFT (K25 à K1000) et tournois de clubs. Inscription sur Ten'Up ou sur la fiche de l'organisateur. Votre position reste sur votre téléphone : elle n'est ni envoyée ni enregistrée."},
- "en": {"h": "Find a tournament near you", "ph": "Town or postcode (France)", "go": "Search", "me": "Near me",
-        "r": "Radius", "all": "All of France", "none": "No tournament within this radius yet. Try a wider area.",
+        "near": "près de chez vous", "note": "Tournois homologués FFT (K25 à K1000) et tournois de clubs (France, Belgique, Suisse, Luxembourg, Espagne). Inscription sur Ten'Up ou sur la fiche de l'organisateur. Votre position reste sur votre téléphone : elle n'est ni envoyée ni enregistrée."},
+ "en": {"h": "Find a tournament near you", "ph": "Town or postcode", "go": "Search", "me": "Near me",
+        "r": "Radius", "all": "All countries", "none": "No tournament within this radius yet. Try a wider area.",
         "km": "km", "src": "Details and entry", "more": "Show more tournaments", "found": "tournaments found", "checked": "List checked on",
         "geo_err": "Location unavailable. Type a town instead.", "notfound": "Town not found. Try a postcode.",
         "decl": "Organising a tournament? List it for free →", "lv": {"tournoi": "Tournament", "club": "Club", "initiation": "Taster", "stage": "Clinic", "autre": "Meet-up"},
-        "near": "near you", "note": "FFT-sanctioned tournaments (K25 to K1000) and club events in France. Entry via Ten'Up or the organiser's page. Your location stays on your phone: it is never sent or stored."},
- "es": {"h": "Encuentra un torneo cerca de ti", "ph": "Ciudad o código postal (Francia)", "go": "Buscar", "me": "Cerca de mí",
-        "r": "Radio", "all": "Toda Francia", "none": "Todavía no hay torneos en este radio. Prueba con una zona más amplia.",
+        "near": "near you", "note": "FFT-sanctioned tournaments (K25 to K1000) and club events in France and neighbouring countries. Entry via Ten'Up or the organiser's page. Your location stays on your phone: it is never sent or stored."},
+ "es": {"h": "Encuentra un torneo cerca de ti", "ph": "Ciudad o código postal", "go": "Buscar", "me": "Cerca de mí",
+        "r": "Radio", "all": "Todos los países", "none": "Todavía no hay torneos en este radio. Prueba con una zona más amplia.",
         "km": "km", "src": "Ficha e inscripción", "more": "Ver más torneos", "found": "torneos encontrados", "checked": "Lista revisada el",
         "geo_err": "Ubicación no disponible. Escribe una ciudad.", "notfound": "Ciudad no encontrada. Prueba con un código postal.",
         "decl": "¿Organizas un torneo? Anúncialo gratis →", "lv": {"tournoi": "Torneo", "club": "Club", "initiation": "Iniciación", "stage": "Cursillo", "autre": "Encuentro"},
-        "near": "cerca de ti", "note": "Torneos homologados por la FFT (K25 a K1000) y torneos de clubes en Francia. Inscripción en Ten'Up o en la página del organizador. Tu ubicación se queda en tu teléfono: no se envía ni se guarda."}
+        "near": "cerca de ti", "note": "Torneos homologados por la FFT (K25 a K1000) y torneos de clubes en Francia y países vecinos. Inscripción en Ten'Up o en la página del organizador. Tu ubicación se queda en tu teléfono: no se envía ni se guarda."}
 }
 
 def data():
     today = datetime.date.today().isoformat()
-    return [dict(s=a, e=b, n=n, c=c, d=d, g=g, l=lv, la=la, lo=lo, u=u) for (a, b, n, c, d, g, lv, la, lo, u) in LOCAL if b >= today]
+    return [dict(y=pays(d), s=a, e=b, n=n, c=c, d=d, g=g, l=lv, la=la, lo=lo, u=u) for (a, b, n, c, d, g, lv, la, lo, u) in LOCAL if b >= today]
 
 def finder_html(lang):
     t = TXT[lang]
