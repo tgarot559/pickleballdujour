@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La lettre du dimanche · Pickleball du Jour</title>
+  <link rel="stylesheet" href="/form.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+  <script src="/form.js" defer></script>
+</head>
+<body>
+  <main>
+    <p>Pickleball du Jour</p>
+    <h1>La lettre du dimanche</h1>
+    <p>Les conseils de la semaine, chaque dimanche matin.</p>
+    <form id="signup">
+      <label for="email">Adresse e-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <label class="consent"><input name="consent" type="checkbox" required> Je souhaite recevoir la lettre du dimanche de Pickleball du Jour.</label>
+      <p>Votre adresse est conservée jusqu’à 30 jours en attente de confirmation. Vous pouvez retirer votre demande avec le lien fourni. <a href="https://pickleballdujour.fr/mentions-legales/">Données personnelles</a>.</p>
+      <div id="challenge"></div>
+      <button disabled>Demander mon inscription</button>
+    </form>
+    <form id="withdraw" hidden>
+      <p>Retirez la demande associée à ce lien.</p>
+      <button>Retirer ma demande</button>
+    </form>
+    <p id="status" role="status"></p>
+    <p><a id="receipt" hidden>Conserver le lien de retrait</a></p>
+  </main>
+</body>
+</html>

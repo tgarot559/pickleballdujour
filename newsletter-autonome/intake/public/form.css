@@ -1,0 +1,10 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #b62017; color: #281711; font: 1rem/1.5 system-ui, sans-serif }
+main { max-width: 39rem; margin: clamp(1rem, 7vh, 5rem) auto; padding: clamp(1rem, 5vw, 2.5rem); background: #fffaf5; border-radius: 1rem }
+h1 { margin-block: .3em; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.05 }
+label[for=email], input[type=email] { display: block; width: 100% }
+input[type=email] { font: inherit; margin: .4rem 0 1rem; padding: .65rem; border: 1px solid #6b140e; border-radius: .5rem }
+.consent { display: flex; align-items: baseline; gap: .4rem }
+button { font: inherit; font-weight: 750; padding: .7rem 1rem; border: 0; border-radius: 2rem; background: #d7ed42; color: #281711; margin-top: .75rem }
+button:disabled { opacity: .6 }
+a { color: #74120d }
