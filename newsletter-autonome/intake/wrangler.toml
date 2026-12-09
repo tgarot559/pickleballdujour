@@ -6,7 +6,7 @@ preview_urls = false
 routes = [{ pattern = "lettre.pickleballdujour.fr", custom_domain = true }]
 
 [vars]
-INTAKE_ENABLED = "test"
+INTAKE_ENABLED = "true"
 INTAKE_HOST = "lettre.pickleballdujour.fr"
 
 [assets]
