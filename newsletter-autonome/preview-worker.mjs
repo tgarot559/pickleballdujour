@@ -15,12 +15,18 @@ export default {async fetch(req,env){
  if(req.method==='GET'&&url.pathname==='/queue'){
  const result=await env.DB.prepare('SELECT kind,state,COUNT(*) AS n FROM outbox GROUP BY kind,state').all();return json({counts:result.results,dispatch:false});
  }
- if(req.method==='POST'&&['/import/preview','/import/apply','/queue/welcome','/queue/newsletter','/unsubscribe'].includes(url.pathname)){
+ if(req.method==='POST'&&['/import/preview','/import/apply','/queue/welcome','/queue/newsletter','/unsubscribe','/campaign/draft','/campaign/approve'].includes(url.pathname)){
  if(!req.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'content_type'},415);
  const reader=req.body?.getReader();if(!reader)return json({error:'body'},400);
  let length=0;const chunks=[];while(true){const {done,value}=await reader.read();if(done)break;length+=value.byteLength;if(length>262144){await reader.cancel();return json({error:'too_large'},413);}chunks.push(value);}
  const bytes=new Uint8Array(length);let off=0;for(const c of chunks){bytes.set(c,off);off+=c.length;}
  let rows;try{rows=JSON.parse(new TextDecoder().decode(bytes));}catch{return json({error:'invalid_json'},400);}
+ if(url.pathname==='/campaign/draft'||url.pathname==='/campaign/approve'){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(rows?.edition??'')||typeof rows?.subject!=='string'||!rows.subject.trim()||rows.subject.length>200||typeof rows?.body!=='string'||!rows.body.trim()||rows.body.length>40000)return json({error:'invalid_campaign'},400);
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([rows.subject,rows.body])))),b=>b.toString(16).padStart(2,'0')).join('');
+ if(url.pathname==='/campaign/draft'){const result=await env.DB.prepare("INSERT INTO campaign(edition,subject,content_digest,state) VALUES(?,?,?,'draft') ON CONFLICT(edition) DO UPDATE SET subject=excluded.subject,content_digest=excluded.content_digest WHERE campaign.state='draft'").bind(rows.edition,rows.subject,hash).run();return json({changed:result.meta?.changes??0,content_digest:hash,dispatch:false});}
+ const result=await env.DB.prepare("UPDATE campaign SET state='approved',approved_at=CURRENT_TIMESTAMP WHERE edition=? AND state='draft' AND content_digest=?").bind(rows.edition,hash).run();return json({changed:result.meta?.changes??0,dispatch:false});
+ }
  if(url.pathname==='/queue/welcome')return json(await prepareHeld(env.DB,'welcome','initial'));
  if(url.pathname==='/queue/newsletter'){if(!/^\d{4}-\d{2}-\d{2}$/.test(rows?.edition??''))return json({error:'edition'},400);return json(await prepareHeld(env.DB,'newsletter',rows.edition));}
  if(url.pathname==='/unsubscribe'){if(typeof rows?.email!=='string'||!/^\S+@example\.invalid$/i.test(rows.email))return json({error:'synthetic_rows_only'},400);return json(await suppressSynthetic(env.DB,rows.email));}
