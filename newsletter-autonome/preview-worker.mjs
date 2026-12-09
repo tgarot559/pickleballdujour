@@ -12,15 +12,27 @@ export default {async fetch(req,env){
  const result=await env.DB.prepare("SELECT status, COUNT(*) AS n FROM subscriber GROUP BY status").all();
  return json({counts:result.results,dispatch:false});
  }
+ if(req.method==='GET'&&url.pathname==='/contacts'){
+ const result=await env.DB.prepare("SELECT id,email_norm,display_name,status,welcome_state FROM subscriber WHERE email_norm LIKE '%@example.invalid' ORDER BY id DESC LIMIT 100").all();return json({contacts:result.results,dispatch:false});
+ }
+ if(req.method==='GET'&&url.pathname==='/campaigns'){
+ const result=await env.DB.prepare("SELECT edition,subject,state,approved_at,content_digest FROM campaign ORDER BY edition DESC LIMIT 100").all();return json({campaigns:result.results,dispatch:false});
+ }
  if(req.method==='GET'&&url.pathname==='/queue'){
  const result=await env.DB.prepare('SELECT kind,state,COUNT(*) AS n FROM outbox GROUP BY kind,state').all();return json({counts:result.results,dispatch:false});
  }
- if(req.method==='POST'&&['/import/preview','/import/apply','/queue/welcome','/queue/newsletter','/unsubscribe','/campaign/draft','/campaign/approve'].includes(url.pathname)){
+ if(req.method==='POST'&&['/import/preview','/import/apply','/queue/welcome','/queue/newsletter','/unsubscribe','/campaign/draft','/campaign/approve','/signup/test'].includes(url.pathname)){
  if(!req.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'content_type'},415);
  const reader=req.body?.getReader();if(!reader)return json({error:'body'},400);
  let length=0;const chunks=[];while(true){const {done,value}=await reader.read();if(done)break;length+=value.byteLength;if(length>262144){await reader.cancel();return json({error:'too_large'},413);}chunks.push(value);}
  const bytes=new Uint8Array(length);let off=0;for(const c of chunks){bytes.set(c,off);off+=c.length;}
  let rows;try{rows=JSON.parse(new TextDecoder().decode(bytes));}catch{return json({error:'invalid_json'},400);}
+ if(url.pathname==='/signup/test'){
+ const email=typeof rows?.email==='string'?rows.email.trim().toLowerCase():'';
+ if(!/^[a-z0-9._+-]+@example\.invalid$/.test(email)||rows.consent!==true)return json({error:'synthetic_consent_required'},400);
+ const result=await env.DB.prepare("INSERT OR IGNORE INTO subscriber(email_norm,display_name,status,source,consent_at,consent_evidence,welcome_state) SELECT ?,?,'active',?,CURRENT_TIMESTAMP,'preview_form_v1','not_sent' WHERE NOT EXISTS(SELECT 1 FROM suppression WHERE email_norm=?)").bind(email,String(rows.name??'').slice(0,100),String(rows.source??'preview').slice(0,100),email).run();
+ return json({created:(result.meta?.changes??0)>0,dispatch:false});
+ }
  if(url.pathname==='/campaign/draft'||url.pathname==='/campaign/approve'){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(rows?.edition??'')||typeof rows?.subject!=='string'||!rows.subject.trim()||rows.subject.length>200||typeof rows?.body!=='string'||!rows.body.trim()||rows.body.length>40000)return json({error:'invalid_campaign'},400);
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([rows.subject,rows.body])))),b=>b.toString(16).padStart(2,'0')).join('');
