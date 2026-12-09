@@ -66,7 +66,7 @@ export async function handle(request, env, fetcher=fetch, now=Date.now()) {
       const secured=new Response(asset.body,asset);
       for (const [name,value] of Object.entries(headers)) secured.headers.set(name,value);
       secured.headers.set('X-Robots-Tag','noindex');
-      secured.headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-ancestors 'none'; form-action 'none'; base-uri 'none'");
+      secured.headers.set('Content-Security-Policy',"default-src 'self'; img-src 'self' https://pickleballdujour.fr; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-ancestors 'none'; form-action 'none'; base-uri 'none'");
       return secured;
     }
   }
