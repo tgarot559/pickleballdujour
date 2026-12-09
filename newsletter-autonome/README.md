@@ -44,3 +44,5 @@ Créer une base D1 dédiée au Worker `pickleballdujour-communication-preview`. 
 Aucun envoi réel dans cette phase. Ne jamais coller de clés API dans le chat ou le dépôt.
 Les états de livraison doivent provenir du prestataire, non d'une simple réponse HTTP de soumission.
 Un résultat d'envoi ambigu exige rapprochement manuel avant toute relance.
+
+Cloudflare Workers Builds utilise la branche `newsletter-autonome`, le chemin `newsletter-autonome`, `node prepare-assets.mjs` et `npx --yes wrangler@4.172.1 deploy --keep-vars`.
