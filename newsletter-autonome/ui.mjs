@@ -1,0 +1,24 @@
+import {makeDemo,saveDraft,suppress,prepareWelcome,prepareEdition} from './demo.mjs';
+import {planMessage,transportStatus} from './dispatch.mjs';
+const state=makeDemo(), $=id=>document.getElementById(id);
+let active='Réception', campaign={edition:'2026-12-13',subject:'La lettre du dimanche · Variez le rythme de vos dinks',state:'draft'};
+const tabs=['Réception','Brouillons','Contacts','Newsletter','Bienvenue','File d’attente','Journal','Paramètres'];
+function node(tag,text,parent){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(parent)parent.append(n);return n;}
+function btn(parent,label,fn,primary=false){const b=node('button',label,parent);b.type='button';if(primary)b.className='primary';b.addEventListener('click',()=>{try{fn();}catch(e){$('status').textContent=e.message;}});return b;}
+function card(parent,title){const c=node('div',null,parent);c.className='card';node('h3',title,c);return c;}
+function table(parent,headers,rows){const wrap=node('div',null,parent);wrap.className='scroll';const t=node('table',null,wrap),h=node('tr',null,node('thead',null,t));headers.forEach(x=>node('th',x,h));const body=node('tbody',null,t);rows.forEach(row=>{const tr=node('tr',null,body);row.forEach(x=>{const td=node('td',null,tr);if(typeof x==='function')x(td);else td.textContent=x??'—';});});}
+function go(tab){active=tab;render();}
+function render(){
+ $('nav').replaceChildren();tabs.forEach(t=>{const b=btn($('nav'),t,()=>go(t));b.setAttribute('aria-selected',String(t===active));});
+ $('kpis').replaceChildren();[[state.inbox.filter(x=>!x.read).length,'Non lus (démo)'],[state.contacts.filter(x=>x.status==='active').length,'Contacts actifs (démo)'],[state.drafts.length,'Brouillons'],[state.queue.filter(x=>x.state==='held').length,'En attente']].forEach(([n,l])=>{const c=card($('kpis'),'');c.classList.add('kpi');node('b',String(n),c);node('span',l,c);});
+ const v=$('view');v.replaceChildren();node('h2',active,v);
+ if(active==='Réception'){state.inbox.forEach(m=>{const c=card(v,m.subject);node('p',m.from,c);node('p',m.body,c);btn(c,'Répondre (brouillon)',()=>{m.read=true;go('Brouillons');$('to').value=m.from;$('subject').value='Re: '+m.subject;});});}
+ if(active==='Brouillons'){const c=card(v,'Nouveau message');[['to','Destinataire fictif'],['subject','Objet'],['body','Message']].forEach(([id,label])=>{const l=node('label',label,c),el=node(id==='body'?'textarea':'input',null,l);el.id=id;});btn(c,'Enregistrer le brouillon',()=>{saveDraft(state,{to:$('to').value,subject:$('subject').value,body:$('body').value});render();$('status').textContent='Brouillon enregistré, aucun envoi.';},true);const b=btn(c,'Envoyer — indisponible',()=>{});b.disabled=true;table(v,['À','Objet','État'],state.drafts.map(d=>[d.to,d.subject,d.state]));}
+ if(active==='Contacts'){table(v,['Nom','E-mail fictif','Statut','Bienvenue','Action'],state.contacts.map(c=>[c.name,c.email,c.status,c.welcome_state,td=>{if(c.status==='active')btn(td,'Désinscrire (test)',()=>{suppress(state,c.id);render();});}]));}
+ if(active==='Newsletter'){const c=card(v,campaign.subject);node('p','Édition du 13 décembre 2026 · dimanche 8 h 23 · simulation',c);node('p','Statut : '+campaign.state,c);btn(c,'Valider pour le test',()=>{campaign={...campaign,state:'approved',approved_at:'2026-12-09',content_digest:'simulation'};render();},true);btn(c,'Préparer la file de test',()=>{$('status').textContent=prepareEdition(state,planMessage,campaign)+' préparé(s), aucun envoi.';render();});}
+ if(active==='Bienvenue'){const c=card(v,'Rattrapage des messages');node('p','Historique inconnu ou désinscrit : exclu automatiquement.',c);btn(c,'Simuler la préparation',()=>{$('status').textContent=prepareWelcome(state,planMessage)+' préparé(s), aucun envoi.';render();},true);}
+ if(active==='File d’attente'){table(v,['Contact fictif','Type','État'],state.queue.map(q=>[state.contacts.find(c=>c.id===q.contactId)?.name,q.kind,q.state]));}
+ if(active==='Journal'){const c=card(v,'Historique de cette session');state.journal.forEach(x=>node('p',x,c));}
+ if(active==='Paramètres'){const c=card(v,'Connexions');node('p','Gmail : non connecté',c);node('p','Brevo : non connecté',c);node('p','Transport actif : '+transportStatus().enabled,c);node('p','Aucune donnée conservée après fermeture de la page.',c);}
+}
+render();
