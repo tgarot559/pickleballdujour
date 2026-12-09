@@ -1,10 +1,71 @@
+:root {
+  color-scheme: light;
+  --cream: #fff9ee;
+  --ink: #32140f;
+  --lime: #def04c;
+  --red: #861b17;
+}
+
 * { box-sizing: border-box }
-body { margin: 0; background: #b62017; color: #281711; font: 1rem/1.5 system-ui, sans-serif }
-main { max-width: 39rem; margin: clamp(1rem, 7vh, 5rem) auto; padding: clamp(1rem, 5vw, 2.5rem); background: #fffaf5; border-radius: 1rem }
-h1 { margin-block: .3em; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.05 }
-label[for=email], input[type=email] { display: block; width: 100% }
-input[type=email] { font: inherit; margin: .4rem 0 1rem; padding: .65rem; border: 1px solid #6b140e; border-radius: .5rem }
-.consent { display: flex; align-items: baseline; gap: .4rem }
-button { font: inherit; font-weight: 750; padding: .7rem 1rem; border: 0; border-radius: 2rem; background: #d7ed42; color: #281711; margin-top: .75rem }
-button:disabled { opacity: .6 }
-a { color: #74120d }
+body { margin: 0; color: var(--ink); background: var(--cream); font: 1rem/1.55 system-ui, sans-serif }
+[hidden] { display: none !important }
+a { color: inherit; text-underline-offset: .2em }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid #579be6;
+  outline-offset: 3px;
+}
+.wrap { width: min(100% - 3rem, 72rem); margin-inline: auto }
+.masthead { color: var(--cream); background: radial-gradient(ellipse at 15% 10%, #bb3127, transparent 70%), var(--red) }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4.5rem; border-bottom: 1px solid #ffffff3d }
+.brand { font-size: clamp(1.25rem, 4vw, 1.55rem); font-weight: 900; letter-spacing: -.055em; text-decoration: none }
+.brand span { color: var(--lime) }
+.back { font-size: .88rem; font-weight: 700 }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, .69fr); align-items: center; gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(2.65rem, 6.5vw, 5.5rem) }
+.hero:has(.contest[hidden]) { grid-template-columns: minmax(0, 40rem) }
+.edition, .sponsor { margin: 0; font-size: .78rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase }
+.edition { color: var(--lime) }
+h1 { margin: .2em 0; max-width: 14ch; font-size: clamp(2.55rem, 5.3vw, 4.85rem); font-weight: 900; letter-spacing: -.073em; line-height: 1.01 }
+.lead { max-width: 35rem; margin: 1.3rem 0 1.65rem; color: #fff0dd; font-size: clamp(1rem, 1.65vw, 1.22rem) }
+form { max-width: 33rem }
+label[for=email] { display: block; margin-bottom: .35rem; font-size: .88rem; font-weight: 750 }
+.fields { display: flex; flex-wrap: wrap; gap: .55rem }
+input[type=email] { flex: 1 1 12rem; min-width: 0; max-width: 100%; color: var(--ink); background: #fffdf8; border: 2px solid transparent; border-radius: .65rem; font: inherit; padding: .78rem 1rem }
+button { min-height: 3.2rem; font: inherit; font-size: .95rem; font-weight: 850; padding: .72rem 1rem; border: 0; border-radius: .65rem; background: var(--lime); color: #291a0d; cursor: pointer }
+button span { margin-left: .4rem }
+button:hover:enabled { background: #edfa86 }
+button:disabled { opacity: .7; cursor: wait }
+.consent { display: flex; align-items: flex-start; gap: .55rem; margin-top: .8rem; font-size: .92rem }
+.consent input { accent-color: var(--lime); width: 1rem; height: 1rem; margin: .22rem 0 0 }
+.note { margin: .9rem 0 .28rem; color: #fff0dd; font-size: .88rem }
+.privacy { max-width: 30rem; font-size: .82rem; color: #ffe8d9 }
+.privacy summary { cursor: pointer; display: list-item; width: fit-content }
+.privacy p, .status, .receipt-line { margin: .55rem 0 0 }
+.status:empty, .receipt-line:has(a[hidden]) { display: none }
+.status { font-weight: 650 }
+.receipt-line a { color: var(--lime) }
+.contest { overflow: hidden; background: var(--cream); color: var(--ink); border: 1px solid #ffffff66; border-radius: 1.25rem; box-shadow: 0 1rem 2.4rem #39060145 }
+.contest-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem .65rem; background: var(--lime); padding: .75rem 1.15rem; font-size: .83rem; font-weight: 850 }
+.prize { background: white; padding: .8rem; text-align: center }
+.prize img { display: block; width: min(100%, 16rem); height: auto; margin: auto; aspect-ratio: 1; object-fit: contain }
+.contest-copy { padding: 1.15rem clamp(1.1rem, 3vw, 1.65rem) 1.45rem }
+.sponsor { color: #8d1c17 }
+.contest h2 { margin: .25rem 0 .4rem; font-size: clamp(1.55rem, 2.8vw, 2.1rem); line-height: 1.07; letter-spacing: -.045em }
+.contest p { margin-block: .4rem }
+.contest .rules-note { font-size: .84rem; color: #643c30 }
+.contest a { display: inline-block; margin-top: .5rem; color: #7b1d17; font-weight: 750 }
+.features { color: var(--ink); background: var(--cream); padding-block: 2.3rem 3.2rem }
+.features h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 3vw, 2.15rem); letter-spacing: -.035em }
+.features ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none }
+.features li { display: grid; gap: .25rem; padding: .8rem 1rem; border-left: 3px solid #a7251d; background: #f9ecdc; border-radius: 0 .55rem .55rem 0 }
+.features li span { color: #623d32 }
+
+@media (max-width: 740px) {
+  .wrap { width: min(100% - 2rem, 36rem) }
+  .hero { grid-template-columns: 1fr; gap: 2rem }
+  .topbar { min-height: 3.8rem }
+  .features ul { grid-template-columns: 1fr }
+}
+@media (max-width: 450px) {
+  .fields { display: grid; grid-template-columns: minmax(0, 1fr) }
+  .fields button { width: 100% }
+}
