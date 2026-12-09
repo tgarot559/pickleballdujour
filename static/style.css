@@ -572,3 +572,25 @@ table{font-variant-numeric:tabular-nums}
 .today .mk img,.today .mk svg.mklogo{width:68px!important;height:68px!important;border-radius:18px!important;margin-bottom:12px!important}
 .todcard #tod-s{-webkit-line-clamp:3}
 .todcard .nlgo small{display:none!important}
+
+/* Accueil mobile (10/12/2026) : logo et nom sur une ligne, conseil du jour sur 3 lignes, avis + bilan côte à côte pour rester visibles sans défiler au-dessus de la barre d'actions */
+@media(max-width:700px){
+ .today .mk{display:grid!important;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left!important;padding:4px 2px 12px!important}
+ .today .mk svg.mklogo,.today .mk img{width:52px!important;height:52px!important;border-radius:14px!important;margin:0!important;box-shadow:0 8px 20px rgba(31,95,191,.25)!important}
+ .today .mk .mkn{font-size:27px!important;line-height:1.05!important;white-space:nowrap}
+ .today .mk p{grid-column:1/-1;margin:8px 0 0!important;max-width:none!important;font-size:15px!important;line-height:1.35!important}
+ .todcard #tod-s{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.4;margin:2px 0 12px}
+ .todside{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important}
+ .todside .rowlink{min-height:0!important;padding:10px 12px!important;gap:8px!important}
+ .todside .rowlink>svg,.todside .rowlink .rlic{display:none!important}
+ .todside .rltx b{font-size:15px!important;line-height:1.2!important}
+ .todside .rltx>span,.todside .rltx .rlav{font-size:12.5px!important;line-height:1.3!important}
+ .todside .rlav{flex-direction:column;align-items:flex-start;gap:2px}
+ .todcard .btn.big{min-height:46px!important;padding-top:0!important;padding-bottom:0!important;display:flex;align-items:center;justify-content:center}
+ .todcard .nlgo .nlbtn{min-height:44px!important}
+ .todcard .nlgo{margin-top:10px!important}
+}
+/* Accueil (10/12/2026) : photo de joueuse en fond du haut de page, estompée pour garder le texte lisible (photo Pexels, voir /credits-photos/) */
+.today{position:relative;isolation:isolate}
+.today::before{content:"";position:absolute;top:-24px;bottom:-16px;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent 0 38%,var(--bg) 53%),linear-gradient(90deg,color-mix(in srgb,var(--bg) 84%,transparent) 0%,color-mix(in srgb,var(--bg) 66%,transparent) 32%,color-mix(in srgb,var(--bg) 50%,transparent) 46%),linear-gradient(0deg,var(--bg) 0%,transparent 28%),url(/img/photos/hero-1400.jpg) calc(50% - 560px) 38%/1300px auto no-repeat,var(--bg)}
+@media(max-width:700px){.today::before{background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 60%,color-mix(in srgb,var(--bg) 60%,transparent) 100%),url(/img/photos/hero-800.jpg) 40% 20%/cover no-repeat,var(--bg);bottom:auto;height:230px}}
