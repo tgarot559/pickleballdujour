@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {planMessage,transportStatus} from './dispatch.mjs';
+const subscriber={id:1,status:'active',consent_at:'2026-12-01',consent_evidence:'fixture',welcome_state:'not_sent'};
+const input={subscriber,kind:'welcome',edition:'initial'};
+test('eligible messages are held',()=>assert.equal(planMessage(input).state,'held'));
+test('unknown welcome history blocked',()=>assert.equal(planMessage({...input,subscriber:{...subscriber,welcome_state:'unknown'}}).eligible,false));
+test('suppressed blocked',()=>assert.equal(planMessage({...input,suppressed:true}).eligible,false));
+test('unsubscribed blocked',()=>assert.equal(planMessage({...input,subscriber:{...subscriber,status:'unsubscribed'}}).eligible,false));
+test('missing consent blocked',()=>assert.equal(planMessage({...input,subscriber:{...subscriber,consent_evidence:null}}).eligible,false));
+test('unapproved edition blocked',()=>assert.equal(planMessage({...input,kind:'newsletter'}).eligible,false));
+test('approved edition held',()=>assert.equal(planMessage({...input,kind:'newsletter',campaign:{edition:'initial',state:'approved',approved_at:'2026-12-09',content_digest:'fixture'}}).state,'held'));
+test('transport disabled',()=>assert.equal(transportStatus().enabled,false));
