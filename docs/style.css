@@ -466,7 +466,7 @@ table{font-variant-numeric:tabular-nums}
 }
 @media(max-width:370px){.nlf button{padding:0 12px;font-size:14px}.nlf input[type=email]{padding:0 8px}}
 /* Bouton d'inscription vers TinyPages (08/12/2026) */
-.nlgo .nlbtn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:light-dark(#0e3a78,#d6f03f);color:light-dark(#fff,#0e2a52);font:700 16px Inter,system-ui,sans-serif;text-decoration:none;padding:0 22px;max-width:360px}
+.nlgo .nlbtn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;border-radius:999px;background:light-dark(#0e3a78,#d6f03f);color:light-dark(#fff,#0e2a52);font:700 16px Inter,system-ui,sans-serif;text-decoration:none;padding:0 22px;max-width:360px}
 .nlgo .nlbtn:hover{filter:brightness(1.08)}
 .nlgo .nlbtn:focus-visible{outline:3px solid #d6f03f;outline-offset:3px}
 .nlgo.dk .nlbtn{background:#fff;color:#0e2a52;margin:0 auto}
