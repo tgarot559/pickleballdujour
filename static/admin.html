@@ -95,7 +95,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header><h1>Pickleball <span>du Jour</span> · console</h1><p id="hsub">Visites, origines, contenus et automatisations</p>
-<nav id="tabs"><button class="on" data-t="vue">Vue d'ensemble</button><button data-t="cal">Calendrier <span id="caln" class="cnt"></span></button><button data-t="nl">Newsletter <span id="nln" class="cnt"></span></button><button data-t="orig">Origines</button><button data-t="pages">Pages</button><button data-t="pub">Public</button><button data-t="vid">Vidéos</button><button data-t="jeu">Jeu</button><button data-t="rech">Recherches</button><button data-t="cont">Contenu</button><button data-t="avis">Avis <span id="avn"></span></button><button data-t="profs">Profs <span id="prn" class="cnt"></span></button><button data-t="evts">Événements <span id="evn" class="cnt"></span></button><button data-t="liens">Liens</button></nav></header>
+<nav id="tabs"><button class="on" data-t="vue">Vue d'ensemble</button><button data-t="cal">Calendrier <span id="caln" class="cnt"></span></button><button data-t="nl">Newsletter <span id="nln" class="cnt"></span></button><button data-t="messagerie-preview">Messagerie (test)</button><button data-t="orig">Origines</button><button data-t="pages">Pages</button><button data-t="pub">Public</button><button data-t="vid">Vidéos</button><button data-t="jeu">Jeu</button><button data-t="rech">Recherches</button><button data-t="cont">Contenu</button><button data-t="avis">Avis <span id="avn"></span></button><button data-t="profs">Profs <span id="prn" class="cnt"></span></button><button data-t="evts">Événements <span id="evn" class="cnt"></span></button><button data-t="liens">Liens</button></nav></header>
 <main>
 <div class="gate" id="gate" hidden><h2>Accès à la console</h2><p class="muted">Entrez le code d'accès. Il reste enregistré sur cet appareil.</p><form id="gf"><label for="gc" class="muted">Code d'accès</label><input id="gc" type="password" autocomplete="current-password"><button class="btn" type="submit">Ouvrir</button></form><p class="muted" id="gerr"></p></div>
 <div id="app">
@@ -120,6 +120,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <div class="two"><div class="card"><h3>D'où viennent les visiteurs</h3><ul class="rank" id="vsrc"></ul></div><div class="card"><h3>Pages les plus lues</h3><ul class="rank" id="vpages"></ul></div></div>
 <div class="card"><h3>En direct : dernières visites</h3><div class="scroll"><table><thead><tr><th>Heure</th><th>Page</th><th>Origine</th><th>Lieu</th><th>Appareil</th></tr></thead><tbody id="live"></tbody></table></div></div>
 </section>
+<section id="messagerie-preview"><h2>Centre de communication</h2><div class="card"><h3>Préproduction isolée</h3><p class="muted">Données fictives uniquement. Aucun envoi réel. Les fonctions Newsletter existantes restent inchangées.</p><iframe title="Messagerie de démonstration" src="/admin/communication-preview/index.html" sandbox="allow-scripts allow-same-origin" loading="lazy" style="border:0;width:100%;height:900px"></iframe></div></section>
 <section id="nl"><h2>Newsletter</h2><p class="muted" id="nlmaj">Chargement…</p>
 <div class="kpis">
 <div class="kpi"><b id="n_tot">–</b><span>inscrits actifs</span></div>
