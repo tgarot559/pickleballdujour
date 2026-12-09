@@ -1,0 +1,25 @@
+name: Communication preview tests
+on:
+  push:
+    branches: [newsletter-autonome]
+    paths:
+      - 'newsletter-autonome/**'
+      - '.github/workflows/communication-preview.yml'
+      - 'static/admin.html'
+      - 'build.py'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test newsletter-autonome/*.test.mjs
+      - run: |
+          for f in newsletter-autonome/*.mjs; do node --check "$f"; done
+          python -m py_compile build.py
+          python newsletter-autonome/schema_test.py
