@@ -4,6 +4,9 @@ const status=document.querySelector('#status');
 const receiptLink=document.querySelector('#receipt');
 const signupButton=signup.querySelector('button');
 const receipt=new URLSearchParams(location.hash.slice(1)).get('retrait');
+const contest=document.querySelector('#contest');
+const contestClosesAt=new Date('2026-12-20T23:59:59+01:00');
+if (receipt || Date.now()>contestClosesAt.getTime()) contest.hidden=true;
 
 async function post(path, body) {
   const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -41,7 +44,7 @@ if (receipt) {
     const {sitekey,testMode}=await response.json();
     if (testMode) status.textContent='Recette en cours. Seules les adresses fictives en @example.invalid sont acceptées.';
     widget=window.turnstile.render('#challenge',{
-      sitekey,size:'flexible',action:'newsletter_signup',
+      sitekey,size:'flexible',appearance:'interaction-only',action:'newsletter_signup',
       callback(token) {
         challenge=token;
         signupButton.disabled=false;
@@ -62,7 +65,7 @@ if (receipt) {
       receiptLink.hidden=false;
       signup.reset();
       signup.hidden=true;
-      status.textContent='Demande reçue. Si vous aviez déjà fait une demande, conservez votre premier lien de retrait.';
+      status.textContent='Merci, votre demande est enregistrée. Votre inscription sera effective après confirmation. Si vous aviez déjà fait une demande, gardez votre premier lien de retrait.';
     } catch {
       status.textContent='La demande a échoué. Réessayez après la vérification.';
       invalidateChallenge();
