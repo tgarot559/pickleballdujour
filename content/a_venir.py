@@ -12,25 +12,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 
 QUEUE = [
     {
-        "date": "2026-12-09",
-        "fr": (
-            "varier-rythme-dink",
-            "Avancé",
-            "Variez le rythme de vos dinks",
-            "Des dinks tous identiques laissent l'adversaire s'installer. Changer de hauteur, de longueur et de tempo crée l'erreur ou la balle haute.",
-            "<p>Un adversaire qui reçoit dix fois la même balle finit par trouver son rythme. Pour le déranger, jouez avec trois choses : la longueur (un dink juste derrière le filet, puis un dink au fond de la cuisine), la direction (diagonale, puis au milieu) et le tempo (une balle prise tôt, en demi-volée, puis une balle laissée monter).</p><p>Ne changez pas tout à chaque coup. Installez un rythme sur trois ou quatre dinks, puis cassez-le une fois. C'est souvent sur ce changement que l'adversaire remonte une balle un peu trop haute, celle que vous attendiez pour attaquer.</p>",
-            "Jouez 3 séries de 20 dinks avec un partenaire : 3 dinks identiques, puis un dink différent (plus court, plus long ou pris plus tôt), et ainsi de suite. Comptez les fautes de votre côté. Objectif : 3 fautes au maximum par série.",
-        ),
-        "en": (
-            "vary-dink-rhythm",
-            "Advanced",
-            "Vary the rhythm of your dinks",
-            "Identical dinks let your opponent settle in. Changing height, depth and tempo creates errors or a high ball.",
-            "<p>An opponent who gets the same ball ten times will find their rhythm. To unsettle them, play with three things: depth (a dink just over the net, then one to the back of the kitchen), direction (cross-court, then down the middle) and tempo (a ball taken early as a half-volley, then one you let rise).</p><p>Don't change everything on every shot. Set a rhythm over three or four dinks, then break it once. That change is often when your opponent pops up a ball slightly too high, the one you were waiting to attack.</p>",
-            "Play 3 sets of 20 dinks with a partner: 3 identical dinks, then one different (shorter, deeper or taken earlier), and so on. Count the errors on your side. Goal: 3 errors at most per set.",
-        ),
-    },
-    {
         "date": "2026-12-10",
         "fr": (
             "service-position-pieds",
@@ -199,6 +180,25 @@ QUEUE = [
             "In singles, a short ball from your opponent is your chance to take the net. Hit deep as you move forward, then keep going to the kitchen.",
             "<p>In singles, your opponent tries to keep you at the back. When they leave you a ball that bounces in the middle of your court or closer to the net, don't wait for it: move toward it and hit it on the move. It is your chance to get from the baseline to the net in one shot.</p><p>Play this approach deep, ideally down the line: you arrive at the net well placed against the most likely passing shot. Keep moving without stopping halfway, then pause, feet apart, as your opponent hits. A short or soft approach gives them an easy pass: when in doubt, aim deeper rather than harder.</p>",
             "A partner on their baseline feeds you balls that bounce between the kitchen and the middle of your court. Move in, play the approach down the line, then go up to the kitchen. Do 3 sets of 10. Count the approaches that land in the last 2 meters of the opponent's court. Goal: 5 out of 10.",
+        ),
+    },
+    {
+        "date": "2026-12-19",
+        "fr": (
+            "drive-puis-drop",
+            "Avancé",
+            "Après un drive au troisième coup, gardez le drop pour le suivant",
+            "Un drive au troisième coup ne vous fait pas monter au filet. Il sert à provoquer une balle plus lente, que vous jouez ensuite en drop pour avancer.",
+            "<p>Au troisième coup, le drop n'est pas la seule solution. Quand le retour arrive court ou un peu haut, un drive bas et appuyé vers les pieds des adversaires peut les gêner. Mais le drive revient vite : vous n'avez pas le temps de monter. Après l'avoir frappé, restez au fond, pieds écartés, prêt pour la balle suivante.</p><p>Si l'adversaire bloque votre drive en volée, la balle revient souvent plus lente et plus basse. C'est celle-là, au cinquième coup, que vous jouez en drop dans la cuisine, avant d'avancer. Le drive prépare, le drop vous fait monter. Si la volée adverse remonte haute, en revanche, ne la droppez pas : attaquez-la.</p>",
+            "Jouez à quatre : l'équipe au service reste au fond, l'autre au filet. Au troisième coup, jouez un drive vers les pieds, puis la balle suivante en drop. Faites 20 séquences et comptez les drops qui retombent dans la cuisine adverse. Objectif : 10 sur 20.",
+        ),
+        "en": (
+            "drive-then-drop",
+            "Advanced",
+            "After a third-shot drive, save the drop for the next ball",
+            "A third-shot drive does not get you to the net. Its job is to draw a slower ball, which you then drop so you can move in.",
+            "<p>On the third shot, the drop is not your only option. When the return comes back short or a little high, a low, firm drive at your opponents' feet can trouble them. But a drive comes back fast: you do not have time to move in. After hitting it, stay back, feet apart, ready for the next ball.</p><p>If your opponent blocks your drive out of the air, the ball often comes back slower and lower. That is the one, on the fifth shot, that you drop into the kitchen before moving forward. The drive sets it up, the drop gets you to the net. If their volley pops up high, though, do not drop it: attack it.</p>",
+            "Play with four: the serving team stays back, the other team at the net. On the third shot, drive at the feet, then play the next ball as a drop. Do 20 sequences and count the drops that land in the opponents' kitchen. Goal: 10 out of 20.",
         ),
     },
 ]
