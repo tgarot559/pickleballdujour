@@ -16,7 +16,8 @@ run_worker_first = true
 [[d1_databases]]
 binding = "INTAKE_DB"
 database_name = "pickleballdujour-inscriptions"
-database_id = "00000000-0000-0000-0000-000000000000"
+jurisdiction = "eu"
+database_id = "7b478c76-4aa2-4847-8da1-7f22bc6a3982"
 
 [triggers]
 crons = ["17 2 * * *"]
