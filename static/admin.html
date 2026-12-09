@@ -449,8 +449,11 @@ const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBK
 const kw=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(w.s),iterations:200000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
 const pk=await crypto.subtle.importKey('pkcs8',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(w.i)},kw,b64(w.d)),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
 const ak=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'RSA-OAEP'},pk,b64(j.k)),'AES-GCM',false,['decrypt']);
-NL=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.i)},ak,b64(j.d))));nlDraw();if(D)draw(D);cmp()}
+NL=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.i)},ak,b64(j.d))));await nlMerge();nlDraw();if(D)draw(D);cmp()}
 catch(e){$('nlmaj').textContent='La liste des inscrits n\'est pas encore disponible (elle se met à jour trois fois par jour).'}}
+// Inscrits de la nouvelle page TinyPages, reçus en temps réel par le worker (/nl/live), ajoutés à la liste chiffrée
+async function nlMerge(){if(!NL||!code)return;try{const r=await fetch(`${API}/nl/live?k=${encodeURIComponent(code)}&t=${Date.now()}`,{cache:'no-store'});if(!r.ok)return;const d=await r.json();const s=new Set(NL.inscrits.map(x=>x.e));for(const x of (d.live||[])){if(!x.e||s.has(x.e))continue;NL.inscrits.unshift({e:x.e,p:x.p||'',pays:x.pays||'',ok:true,le:new Date(x.ts).toISOString(),bv:true,off:'',live:1});s.add(x.e)}}catch(e){}}
+setInterval(async()=>{if(NL){await nlMerge();nlDraw()}},60000);
 const nlAct=()=>NL?NL.inscrits.filter(x=>x.ok&&x.e!==MOI):[];
 function nlNew(n){const t=Date.now()-n*864e5;return nlAct().filter(x=>new Date(x.le).getTime()>=t).length}
 async function nlLive(){try{const r=await fetch(`${API}/stats?days=1&k=${encodeURIComponent(code)}`,{cache:'no-store'});if(!r.ok)return;const d=await r.json();const n=(d.events||[]).filter(x=>String(x.k).startsWith('inscription_newsletter')).reduce((a,x)=>a+x.n,0);const el=$('nllive');if(el)el.innerHTML=` <b style="color:#1f8a4c">En direct : ${n} inscription${n>1?'s':''} confirmée${n>1?'s':''} aujourd'hui</b> (page merci du site ; les coordonnées des nouveaux apparaissent au prochain relevé).`}catch(e){}}
