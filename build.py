@@ -1553,7 +1553,7 @@ def main():
     # Isolated communication preview: explicitly allowlist browser files only.
     preview = os.path.join(OUT, "admin", "communication-preview")
     os.makedirs(preview, exist_ok=True)
-    for filename in ("index.html", "ui.mjs", "demo.mjs", "dispatch.mjs"):
+    for filename in ("index.html", "ui.mjs", "demo.mjs", "dispatch.mjs", "preview-client.mjs"):
         shutil.copy(os.path.join(ROOT, "newsletter-autonome", filename), os.path.join(preview, filename))
     calendrier_admin()
     try:
