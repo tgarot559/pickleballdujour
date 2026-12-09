@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from './preview-worker.mjs';
+const env={PREVIEW_ONLY:'true',PREVIEW_TOKEN:'fixture-token',DB:{prepare(){return {all:async()=>({results:[]})}}}};
+const request=(path,body,auth=true)=>new Request('https://preview.example.invalid'+path,{method:body===undefined?'GET':'POST',headers:{...(auth?{Authorization:'Bearer fixture-token'}:{}),'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});
+test('disabled by default',async()=>assert.equal((await worker.fetch(request('/status'),{})).status,503));
+test('requires authentication',async()=>assert.equal((await worker.fetch(request('/status',undefined,false),env)).status,401));
+test('no transport',async()=>assert.equal((await (await worker.fetch(request('/status'),env)).json()).dispatch,false));
+test('real data rejected',async()=>assert.equal((await worker.fetch(request('/import/preview',[{email:'real@example.com'}]),env)).status,400));
+test('synthetic import preview does not persist',async()=>{const r=await worker.fetch(request('/import/preview',[{email:'test@example.invalid'}]),env);assert.equal(r.status,200);assert.equal((await r.json()).persisted,false);});
+test('unrecognized route rejected',async()=>assert.equal((await worker.fetch(request('/send',{}),env)).status,404));
