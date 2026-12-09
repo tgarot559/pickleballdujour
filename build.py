@@ -1550,6 +1550,11 @@ def main():
         json.dump({x["slug"]: {"t": x["title"], "l": x["level"]} for x in SESSIONS}, _f, ensure_ascii=False)
     os.makedirs(os.path.join(OUT, "admin"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "static", "admin.html"), os.path.join(OUT, "admin", "index.html"))
+    # Isolated communication preview: explicitly allowlist browser files only.
+    preview = os.path.join(OUT, "admin", "communication-preview")
+    os.makedirs(preview, exist_ok=True)
+    for filename in ("index.html", "ui.mjs", "demo.mjs", "dispatch.mjs"):
+        shutil.copy(os.path.join(ROOT, "newsletter-autonome", filename), os.path.join(preview, filename))
     calendrier_admin()
     try:
         from tools.plan_bilan import render as _pr, slug as _ps
