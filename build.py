@@ -289,7 +289,7 @@ NLF_T = {
 def nl_form(lang, where, note=None, dark=False):
     """Bouton d'inscription vers la page TinyPages (retour au lien direct le 08/12/2026 : inscription comptée et livret envoyé tout de suite)."""
     # Libellés alignés sur la pub Facebook (« La lettre du dimanche » + livret offert), validés le 08/12/2026
-    btn = tr(lang, "Recevoir la lettre du dimanche", "Get the Sunday letter", "Recibir la carta del domingo")
+    btn = tr(lang, "Recevoir mes conseils + le livret offert", "Get the Sunday letter", "Recibir la carta del domingo")
     sub = tr(lang, "Gratuit, avec le livret d'exercices offert", "Free, with the drill booklet as a gift", "Gratis, con el cuaderno de ejercicios de regalo")
     return (f'<div class="nlf nlgo{" dk" if dark else ""}"><a class="nlbtn" href="{nl_url(lang)}" onclick="window.pbj&&pbj(\'clic_inscription\',\'{where}\')">{esc(btn)}</a>'
             f'<small>{esc(sub)}</small></div>')
