@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {planImport} from './import.mjs';
+const a={email:'A@example.invalid',status:'active',consent_at:'2026-12-01',consent_evidence:'fixture',welcome_state:'not_sent'};
+test('normalizes and deduplicates',()=>assert.equal(planImport([a,{...a,email:' a@example.invalid '}]).counts.total,1));
+test('suppression wins in either order',()=>{const b={...a,status:'unsubscribed'};for(const rows of [[a,b],[b,a]])assert.equal(planImport(rows).records[0].status,'suppressed');});
+test('missing consent remains pending',()=>assert.equal(planImport([{email:'x@example.invalid',status:'active'}]).counts.pending,1));
+test('known delivery cannot be overwritten',()=>assert.equal(planImport([a],[{...a,welcome_state:'delivered'}]).records[0].welcome_state,'delivered'));
+test('unknown history blocks resending',()=>assert.equal(planImport([a],[{...a,welcome_state:'unknown'}]).records[0].welcome_state,'unknown'));
+test('invalid rows rejected without echoing addresses',()=>assert.deepEqual(planImport([{email:'bad'}]).rejected,[{reason:'invalid_email'}]));
+test('import never dispatches',()=>assert.equal(planImport([a]).dispatch,false));
