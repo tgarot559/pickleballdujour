@@ -3,10 +3,11 @@ main = "worker.mjs"
 compatibility_date = "2026-06-01"
 workers_dev = false
 preview_urls = false
+routes = [{ pattern = "lettre.pickleballdujour.fr", custom_domain = true }]
 
 [vars]
-INTAKE_ENABLED = "false"
-INTAKE_HOST = ""
+INTAKE_ENABLED = "test"
+INTAKE_HOST = "lettre.pickleballdujour.fr"
 
 [assets]
 directory = "public"
