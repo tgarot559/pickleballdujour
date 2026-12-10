@@ -55,7 +55,7 @@ LOCAL = [
  ("2027-01-16", "2027-01-17", "K100 ECAC Chaumont", "Chaumont", "52", "Grand Est", "K100", 48.111, 5.139, SRC_PD),
  ("2027-01-17", "2027-01-17", "Circuit PACA K100, épisode 3, TC Antibes", "Antibes", "06", "Provence-Alpes-Côte d'Azur", "K100", 43.580, 7.125, SRC_TP),
  ("2027-01-17", "2027-01-17", "K100 Étang-sur-Arroux", "Étang-sur-Arroux", "71", "Bourgogne-Franche-Comté", "K100", 46.866, 4.190, SRC_PD),
- ("2027-01-22", "2027-01-24", "Open d'hiver FFT", "Marcq-en-Barœul", "59", "Hauts-de-France", "K1000", 50.672, 3.096, "https://www.fft.fr/nos-sports/pickleball/competitions-pickleball"),
+ ("2027-01-22", "2027-01-24", "Open d'hiver FFT", "Marcq-en-Barœul et Villeneuve-d'Ascq", "59", "Hauts-de-France", "K1000", 50.672, 3.096, "https://www.fft.fr/nos-sports/pickleball/competitions-pickleball"),
  ("2027-01-29", "2027-01-31", "K100 Pickleball Time", "Nîmes", "30", "Occitanie", "K100", 43.837, 4.360, SRC_PD),
  ("2027-02-06", "2027-02-06", "K100 d'hiver de Valencin", "Valencin", "38", "Auvergne-Rhône-Alpes", "K100", 45.611, 5.030, SRC_PD),
  ("2027-02-07", "2027-02-07", "Circuit PACA K100, épisode 4, Tennis municipal ollioulais", "Ollioules", "83", "Provence-Alpes-Côte d'Azur", "K100", 43.140, 5.847, SRC_TP),
