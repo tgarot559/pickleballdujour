@@ -276,12 +276,12 @@ PAGES = [
 "h1": "Torneos de pickleball: el calendario 2026-2027",
 "desc": "Campeonatos de Francia 2027, Winter Open, French Open, US Open: fechas, sedes, categorías K25 a K1000 y cómo inscribirse en un torneo de pickleball en Francia.",
 "kicker": "Competición",
-"answer": "Las grandes citas francesas de la temporada 2026-2027: el Winter Open en Marcq-en-Barœul del 22 al 24 de enero de 2027, los Campeonatos de Francia en Chevigny (23-25 de abril) y Chambéry (7-9 de mayo), y el French Open del 18 al 20 de junio de 2027. En el mundo, el US Open se juega en Naples (Florida) del 17 al 24 de abril de 2027.",
+"answer": "Las grandes citas francesas de la temporada 2026-2027: el Winter Open en Marcq-en-Barœul y Villeneuve-d'Ascq (JOCO Pickleball) del 22 al 24 de enero de 2027, con cuadros ampliados, los Campeonatos de Francia en Chevigny (23-25 de abril) y Chambéry (7-9 de mayo), y el French Open del 18 al 20 de junio de 2027. En el mundo, el US Open se juega en Naples (Florida) del 17 al 24 de abril de 2027.",
 "body": """
 {{FINDER}}
 <h2>Fechas clave</h2>
 <div class="tbl"><table><thead><tr><th>Fechas</th><th>Competición</th><th>Sede</th></tr></thead><tbody>
-<tr><td class="n">22-24 ene. 2027</td><td>FFT Winter Open (K1000)</td><td>Marcq-en-Barœul, Francia</td></tr>
+<tr><td class="n">22-24 ene. 2027</td><td>FFT Winter Open (K1000), cuadros ampliados</td><td>Marcq-en-Barœul y Villeneuve-d'Ascq, Francia</td></tr>
 <tr><td class="n">17 feb.-28 mar. 2027</td><td>Campeonatos regionales (clasificación 3.0 y 4.0)</td><td>Cada región francesa</td></tr>
 <tr><td class="n">17-24 abr. 2027</td><td>US Open Pickleball Championships</td><td>Naples, Florida</td></tr>
 <tr><td class="n">23-25 abr. 2027</td><td>Campeonatos de Francia 3.0 y 4.0</td><td>Chevigny Tennis Club</td></tr>
