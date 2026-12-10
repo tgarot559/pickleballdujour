@@ -16,7 +16,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:image" content="https://pickleballdujour.fr/img/og-es.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=107cd5c8">
+<link rel="stylesheet" href="/style.css?v=b298127d">
 <link rel="alternate" type="application/rss+xml" title="Pickleball du Jour" href="/es/consejos/feed.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://pickleballdujour.fr/es/"}, {"@type": "ListItem", "position": 2, "name": "Mapa"}]}</script>
 </head>
@@ -55,8 +55,8 @@ map.fitBounds([[42.2,-4.9],[51.2,8.4]]);
 if(C0)map.setView([C0[0],C0[1]],C0[2]);
 try{const r=(QS.get('r')||'').split(',').map(Number);if(r.length===3&&r.every(isFinite))map.setView([r[0],r[1]],r[2])}catch(x){}
 /* fond : terres dessinées (Natural Earth) + plan OpenStreetMap pâle en zoomant */
-const OSM=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:8,maxZoom:18,className:'cpale',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-fetch('/carte-fond.json').then(x=>{if(!x.ok)throw 0;return x.json()}).then(E=>{const pane=map.createPane('land');pane.style.zIndex=150;const R=L.svg({padding:.5,pane:'land'});
+const OSM=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,className:'cpale',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+fetch('/carte-fond.json').then(x=>{if(!x.ok)throw 0;return x.json()}).then(E=>{const pane=map.createPane('land');pane.style.zIndex=250;pane.style.pointerEvents='none';const bt=()=>pane.style.display=map.getZoom()>=9?'none':'';map.on('zoomend',bt);bt();const R=L.svg({padding:.5,pane:'land'});
 E.forEach(c=>L.polygon(c.p.map(poly=>poly.map(r=>r.map(([x,y])=>[y,x]))),{renderer:R,pane:'land',className:'cland'+(c.n==='France'?' home':''),interactive:false}).addTo(map));
 map.attributionControl.addAttribution('Natural Earth')}).catch(()=>{OSM.options.minZoom=0;OSM.redraw();map.fire('zoomend')});
 let F='all',sel=null,Q='';const P=[],M=[];
