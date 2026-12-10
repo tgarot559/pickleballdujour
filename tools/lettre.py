@@ -11,6 +11,8 @@ import datetime, html as H, json, os, sys
 SITE = "https://pickleballdujour.fr"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAVY, BLUE, LIME, GREY = "#0e2a5c", "#1f5fbf", "#d6f03f", "#8896aa"
+CODES = {"Pickle Master": ("PDJ10", "https://picklemaster.fr/discount/PDJ10")}
+PARTAGE = SITE + "/?utm_source=partage&utm_medium=email&utm_campaign=lettre"
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
 
@@ -59,7 +61,7 @@ def render(objet, accroche, conseils, avantages, tournois, premier_avantage=Fals
         out.append(f'<p style="margin:0 0 8px;font:700 17px Arial,Helvetica,sans-serif;color:{NAVY}">L\'avantage lecteurs</p><p {p}>{intro}</p>')
         txt += ["L'AVANTAGE LECTEURS", intro]
         for a in avantages:
-            lien = f' <a href="{e(a["lien"])}" style="color:{BLUE}">Voir la boutique</a>' if a.get("lien") else ""
+            lien = f' <a href="{e(a["lien"])}" style="color:{BLUE};font-weight:700">{e(a.get("cta", "Voir la boutique"))}</a>' if a.get("lien") else ""
             out.append(f'<p {p}><b>{e(a["boutique"])}</b> : {e(a["texte"])}.{lien}</p>')
             txt.append(f"{a['boutique']} : {a['texte']}. {a.get('lien','')}")
         out.append("</div>")
@@ -76,10 +78,12 @@ def render(objet, accroche, conseils, avantages, tournois, premier_avantage=Fals
     txt += [f"Trouver un tournoi près de chez vous : {SITE}/tournois-pickleball/", ""]
     out.append(f'<p {p}>Le livret d\'exercices, toujours à jour : <a href="{SITE}/livret/exercices-pickleball.pdf" style="color:{BLUE}">télécharger le PDF</a></p>')
     out.append(f'<p style="margin:16px 0;padding:12px 16px;background:#fff7ed;border-left:4px solid #f97316;border-radius:8px;font:15px/1.55 Arial,Helvetica,sans-serif;color:#1c2a3a">Le site vous rend service ? Votre avis, même en une phrase, aide d\'autres joueurs à le découvrir : <a href="{SITE}/avis/#avis" style="color:{BLUE};font-weight:700">donner mon avis</a> (30 secondes).</p>')
-    out.append(f'<p {p}>Bon jeu,<br>Pickleball du Jour</p></div>')
+    out.append(f'<p {p}>Bon jeu,<br><b>Thierry</b><br><span style="font-size:14px;color:#5b6b80">Fondateur de pickleballdujour.fr</span></p>')
+    out.append(f'<p style="margin:16px 0 6px;padding:12px 16px;background:#eef3fb;border-radius:10px;font:15px/1.55 Arial,Helvetica,sans-serif;color:#1c2a3a">Vous voulez partager le site à des amis ? Voici le lien de partage, tout simplement : <a href="{PARTAGE}" style="color:{BLUE};font-weight:700">pickleballdujour.fr</a></p></div>')
     out.append(f'<p style="margin:0;padding:14px 22px 22px;font:12px/1.5 Arial,Helvetica,sans-serif;color:{GREY}">Vous recevez cette lettre parce que vous vous êtes inscrit sur pickleballdujour.fr. Pour ne plus la recevoir, répondez simplement « stop ».</p></div>')
     txt += [f"Le livret d'exercices : {SITE}/livret/exercices-pickleball.pdf", "",
-            f"Le site vous rend service ? Votre avis, même en une phrase, aide d'autres joueurs à le découvrir : {SITE}/avis/#avis (30 secondes).", "", "Bon jeu,", "Pickleball du Jour", "",
+            f"Le site vous rend service ? Votre avis, même en une phrase, aide d'autres joueurs à le découvrir : {SITE}/avis/#avis (30 secondes).", "", "Bon jeu,", "Thierry", "Fondateur de pickleballdujour.fr", "",
+            f"Vous voulez partager le site à des amis ? Voici le lien de partage, tout simplement : {PARTAGE}", "",
             "Vous recevez cette lettre parce que vous vous êtes inscrit sur pickleballdujour.fr. Pour ne plus la recevoir, répondez simplement « stop »."]
     return "".join(out), "\n".join(txt)
 
@@ -103,6 +107,11 @@ def donnees(date, extra_conseils=()):
                 if d0 <= datetime.date.fromisoformat(t[0]) <= d0 + datetime.timedelta(days=30)][:6]
     url = {b[0]: b[8] for b in LIST if len(b) > 8 and str(b[8]).startswith("http")}
     avantages = [{"boutique": k, "texte": v["fr"].replace("Avantage lecteurs : ", ""), "lien": url.get(k, "")} for k, v in PROMO.items()]
+    # Code réservé aux lecteurs : il n'apparaît que dans la lettre, jamais sur le site (demande de Thierry du 10/12/2026)
+    for a in avantages:
+        if a["boutique"] in CODES:
+            code, lien = CODES[a["boutique"]]
+            a.update(texte=f"-10 % sur toute la boutique avec le code {code}", lien=lien, cta="Profiter de -10 %")
     return conseils, avantages, tournois
 
 
