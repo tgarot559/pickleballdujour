@@ -5,9 +5,15 @@ titre et résumé rédigés par nous (fr / en, jamais copiés), uniquement des f
 Ajouter les nouvelles actus EN TÊTE. Mise à jour chaque semaine. Garder au maximum 40 actus.
 """
 
-UPDATED = "2026-12-07"
+UPDATED = "2026-12-10"
 
 NEWS = [
+ {"date": "2026-12-10", "region": "France", "source": "Facebook (Christophe Douplat)",
+  "url": "https://www.facebook.com/story.php?story_fbid=29328081523480905&id=100001173372402",
+  "title": {"fr": "Open d'hiver FFT (K1000) : plus de places et un deuxième site, JOCO Pickleball",
+            "en": "FFT Winter Open (K1000): more places and a second venue, JOCO Pickleball"},
+  "summary": {"fr": "Pour faire entrer une bonne partie des joueurs en liste d'attente, l'organisation de Florian Lecerf agrandit les tableaux de chaque catégorie de l'Open d'hiver, du 22 au 24 janvier 2027. Pour accueillir tout le monde, JOCO Pickleball à Villeneuve-d'Ascq devient le deuxième site officiel, en plus de Marcq-en-Barœul. Le tournoi est dans le calendrier de Pickleball du Jour.",
+              "en": "To let many of the waitlisted players in, Florian Lecerf's team is enlarging the draws in every category of the Winter Open, January 22-24, 2027. To host everyone, JOCO Pickleball in Villeneuve-d'Ascq becomes the second official venue, alongside Marcq-en-Barœul. The tournament is in the Pickleball du Jour calendar."}},
  {"date": "2026-12-07", "region": "France", "source": "Pickleball du Jour",
   "url": "https://pickleballdujour.fr/tournois-pickleball/",
   "title": {"fr": "Charente-Maritime : un circuit K100 en 10 étapes et un Master final à La Rochelle",
