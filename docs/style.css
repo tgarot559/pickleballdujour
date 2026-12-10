@@ -600,3 +600,6 @@ table{font-variant-numeric:tabular-nums}
 .nav a.nav-entreprises:hover{background:var(--tint,#E8EEF6)}
 .todside .encart-entreprises{grid-column:1/-1}
 .encart-entreprises .rlic{background:#E8EEF6;color:#1F5FBF}
+
+/* Accueil ordinateur : logo du bloc d'accueil masqué (déjà dans l'en-tête), 10/12/2026 */
+@media(min-width:821px){.today .mk img{display:none}.today .mk{padding-top:0}}
