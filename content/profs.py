@@ -33,7 +33,7 @@ LIST = [
 TXT = {
  "fr": {"h": "Trouver un prof ou un cours près de chez vous", "ph": "Ville ou code postal", "go": "Chercher", "me": "Autour de moi",
         "r": "Rayon", "all": "Toute la France", "km": "km", "found": "adresses", "none": "Rien dans ce rayon pour l'instant. Élargissez la zone, ou demandez au club de tennis le plus proche : plus de 1 000 clubs FFT proposent le pickleball.",
-        "only": "Seulement les cours", "cours": "Cours", "club": "Club · se renseigner", "see": "Voir", "more": "Voir plus", "checked": "Liste vérifiée le",
+        "only": "Seulement les cours", "cours": "Cours", "club": "Club · se renseigner", "see": "Voir la fiche", "more": "Voir plus", "checked": "Liste vérifiée le",
         "geo_err": "Position indisponible. Tapez plutôt une ville.", "notfound": "Ville introuvable. Essayez un code postal.", "new": "Inscrit",
         "fix": "C'est votre club ? Fiche incomplète : complétez-la ici", "fixh": "Compléter la fiche", "fixp": "Corrigez ou complétez les informations ci-dessous : la fiche sera mise à jour une fois validée.",
         "note": "« Cours » : la structure annonce des cours ou des séances encadrées. « Club » : on y joue, demandez-leur s'il y a des cours. Votre position reste sur votre téléphone."},
@@ -83,6 +83,9 @@ def data(lang):
     return [dict(n=n, t=t, c=c, d=d, la=la, lo=lo, x=(fr if lang == "fr" else en), u=u, ph=ph(n)) for (n, t, c, d, la, lo, fr, en, u) in LIST]
 
 
+MAPP = {"fr": "/carte/", "en": "/en/map/", "es": "/es/mapa/"}
+
+
 def profs_html(lang, api):
     t, f = TXT[lang], FORM[lang]
     D = json.dumps(data(lang), ensure_ascii=False)
@@ -109,7 +112,8 @@ def profs_html(lang, api):
 <label class="chk"><input type="checkbox" name="accord" required> {f["ok"]}</label>
 <button class="btn" type="submit">{f["send"]}</button><p class="avmsg" id="prmsg" aria-live="polite"></p>
 </form></details>
-<script>{{const D={D};const T={json.dumps(t, ensure_ascii=False)};const F={json.dumps(f, ensure_ascii=False)};const A='{api}';let P=null,N=12;
+<script>{{const D={D};const T={json.dumps(t, ensure_ascii=False)};const F={json.dumps(f, ensure_ascii=False)};const A='{api}';let P=null,N=12;const MAPP='{MAPP[lang]}';D.forEach(e=>e.st=1);
+const cid=(n,d)=>String(n).normalize('NFKD').replace(/[\\u0080-\\uffff]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')+'-'+String(d).toLowerCase();
 const q=document.getElementById('pq'),r=document.getElementById('pr'),o=document.getElementById('po'),L=document.getElementById('pl'),S=document.getElementById('ps');
 const km=(a,b,c,d)=>{{const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
@@ -117,7 +121,7 @@ const safe=u=>/^https?:\\/\\//i.test(u||'')?u:'';
 function draw(){{const rad=+r.value;let x=D.map(e=>({{...e,k:P?km(P[0],P[1],e.la,e.lo):null}}));if(o.checked)x=x.filter(e=>e.t==='cours');
 if(P&&rad)x=x.filter(e=>e.k<=rad);x.sort((a,b)=>P?a.k-b.k:(a.t===b.t?a.c.localeCompare(b.c):a.t==='cours'?-1:1));
 S.textContent=x.length?x.length+' '+T.found+(P&&P[2]?' · '+P[2]:''):T.none;const M=document.getElementById('pm');M.hidden=x.length<=N;M.textContent=T.more+' ('+(x.length-N)+')';
-L.innerHTML=x.slice(0,N).map(e=>`<li${{e.ph?' class="hasph"':''}}>${{e.ph?`<img class="fph" src="/img/fiches/${{esc(e.ph)}}" alt="" loading="lazy" width="900" height="600">`:''}}<div class="ti"><span class="lv ${{e.t==='cours'?'':'lvc'}}">${{e.t==='cours'?T.cours:T.club}}</span><strong>${{esc(e.n)}}</strong><span class="meta">${{esc(e.c)}} (${{esc(e.d)}})${{e.k!=null?' · '+Math.round(e.k)+' '+T.km:''}}</span><span>${{esc(e.x)}}</span>${{safe(e.u)?`<a href="${{esc(safe(e.u))}}" rel="noopener" target="_blank" onclick="window.pbj&&pbj('clic_prof',this.dataset.n)" data-n="${{esc(e.n)}}">${{T.see}} →</a>`:''}}<button type="button" class="pfix" data-i="${{D.indexOf(D.find(z=>z.n===e.n))}}">${{T.fix}}</button></div></li>`).join('')}}
+L.innerHTML=x.slice(0,N).map(e=>`<li${{e.ph?' class="hasph"':''}}>${{e.ph?`<img class="fph" src="/img/fiches/${{esc(e.ph)}}" alt="" loading="lazy" width="900" height="600">`:''}}<div class="ti"><span class="lv ${{e.t==='cours'?'':'lvc'}}">${{e.t==='cours'?T.cours:T.club}}</span><strong>${{esc(e.n)}}</strong><span class="meta">${{esc(e.c)}} (${{esc(e.d)}})${{e.k!=null?' · '+Math.round(e.k)+' '+T.km:''}}</span><span>${{esc(e.x)}}</span>${{e.st?`<a href="${{MAPP}}?club=${{encodeURIComponent(cid(e.n,e.d))}}" onclick="window.pbj&&pbj('fiche_prof',this.dataset.n)" data-n="${{esc(e.n)}}">${{T.see}} →</a>`:(safe(e.u)?`<a href="${{esc(safe(e.u))}}" rel="noopener" target="_blank" onclick="window.pbj&&pbj('clic_prof',this.dataset.n)" data-n="${{esc(e.n)}}">${{T.see}} ↗</a>`:'')}}<button type="button" class="pfix" data-i="${{D.indexOf(D.find(z=>z.n===e.n))}}">${{T.fix}}</button></div></li>`).join('')}}
 async function geo(v){{try{{const j=await fetch('https://api-adresse.data.gouv.fr/search/?type=municipality&limit=1&q='+encodeURIComponent(v)).then(x=>x.json());const f=j.features&&j.features[0];if(!f)return null;return [f.geometry.coordinates[1],f.geometry.coordinates[0],f.properties.city,f.properties.context]}}catch(e){{return null}}}}
 document.getElementById('pf').addEventListener('submit',async e=>{{e.preventDefault();const v=q.value.trim();if(!v)return;window.pbj&&pbj('recherche_prof',v);const g=await geo(v);if(!g){{S.textContent=T.notfound;return}}P=g;N=12;draw()}});
 /*pbjq*/try{{const u=new URLSearchParams(location.search).get('q');if(u){{q.value=u;document.getElementById('pf').requestSubmit()}}}}catch(x){{}}
