@@ -602,4 +602,4 @@ table{font-variant-numeric:tabular-nums}
 .encart-entreprises .rlic{background:#E8EEF6;color:#1F5FBF}
 
 /* Accueil ordinateur : logo du bloc d'accueil masqué (déjà dans l'en-tête), 10/12/2026 */
-@media(min-width:821px){.today .mk img{display:none}.today .mk{padding-top:0}}
+@media(min-width:821px){.today .mk img,.today .mk .mklogo{display:none}.today .mk{padding-top:0}}
