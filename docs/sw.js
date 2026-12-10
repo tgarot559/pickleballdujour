@@ -1,5 +1,5 @@
 // Service worker de Pickleball du Jour : pages lues disponibles hors connexion, notifications du conseil du jour.
-const V = "f96d8d07";
+const V = "b298127d";
 const PAGES = "pbj-pages-v1", STATIC = "pbj-static-" + V;
 const PRECACHE = ["/", "/conseils/", "/seances/", "/progresser/", "/hors-ligne/", "/style.css?v=" + V, "/favicon.svg", "/img/icon-192.png"];
 
@@ -22,6 +22,8 @@ self.addEventListener("fetch", (e) => {
   if (r.mode === "navigate") {
     // Réseau d'abord (contenu toujours à jour), copie gardée pour la lecture hors connexion
     e.respondWith(fetch(r.url, { cache: "no-cache", credentials: "same-origin" }).then((res) => {
+      // Adresse redirigée (ex. /carte?fbclid=… → /carte/) : on renvoie une vraie redirection, sinon Chrome refuse la page (ERR_FAILED)
+      if (res.redirected) return Response.redirect(res.url, 301);
       if (res.ok) { const cp = res.clone(); caches.open(PAGES).then((c) => c.put(r, cp)).then(trimPages); }
       return res;
     }).catch(async () => (await caches.match(r)) || (await caches.match("/hors-ligne/")) || Response.error()));

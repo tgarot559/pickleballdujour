@@ -642,9 +642,9 @@ table{font-variant-numeric:tabular-nums}
 .cmapw{position:relative;min-height:0}
 .carte #map{position:absolute;inset:0;height:auto;border:0;border-radius:0;background:light-dark(#C9DAF1,#0A1424)}
 .carte .leaflet-container{background:light-dark(#C9DAF1,#0A1424);font-family:Inter,sans-serif}
-.cland{fill-opacity:1;stroke-opacity:1;fill:light-dark(#E6ECF4,#152540);stroke:light-dark(#A9BDDA,#33507E);stroke-width:.8}
-.cland.home{fill:light-dark(#fff,#22365A);stroke:#1F5FBF;stroke-opacity:.35!important;stroke-width:1.2;filter:drop-shadow(0 8px 18px rgba(20,42,76,.22))}
-.cpale{filter:grayscale(1) brightness(1.06) contrast(.88) opacity(.92)}
+.cland{fill:none;stroke:light-dark(#5F7395,#8FA6CC);stroke-opacity:.75;stroke-width:1.1;stroke-linejoin:round}
+.cland.home{fill:#1F5FBF;fill-opacity:.05;stroke:#1F5FBF;stroke-opacity:.9!important;stroke-width:2}
+.cpale{filter:saturate(.45) brightness(1.04) contrast(.95)}
 :root[data-theme=dark] .cpale{filter:grayscale(1) invert(1) brightness(.85) contrast(.9) hue-rotate(180deg) opacity(.9)}
 .cpin{width:30px;height:38px;transition:transform .15s}
 .cpin svg{display:block;width:30px;height:38px;filter:drop-shadow(0 3px 4px rgba(14,42,82,.35))}
