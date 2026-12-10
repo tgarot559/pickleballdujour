@@ -805,6 +805,7 @@ def fiche_pages():
     pour que le visiteur reste sur le site. Fichiers plats /fiche/<id>.html, servis à l'adresse /fiche/<id>.
     Les fiches dont le pickleball reste « à confirmer » ne sont pas indexées (noindex) pour éviter les pages trop minces."""
     from mapview import points, LEAFLET
+    from content.contacts import CONTACTS
     from content.pays import NOMS
     import math
     pts = [p for p in points("fr") if p.get("i")]
@@ -863,6 +864,8 @@ def fiche_pages():
         photo = f'<img class="fph1" src="/img/fiches/{esc(p["ph"])}" alt="{esc(p["n"])}" width="900" height="600">' if p.get("ph") else ""
         site = f'<a class="fsite" href="{esc(u)}" target="_blank" rel="nofollow noopener" onclick="window.pbj&&pbj(\'site_fiche\',\'{k}\')">{"Site de l&#39;organisateur" if k == "t" else "Site du club"} ↗</a>' if u else ""
         orga = ""
+        orga_id = None
+        ld_tel = None
         if k == "t":
             mo = re.search(r"\(([^()]*)\)\s*$", p["n"]) or re.search(r"\(([^()]*)\)", p["n"])
             if mo:
@@ -870,9 +873,34 @@ def fiche_pages():
                 for q in pts:
                     if q["k"] != "t" and str(q["d"]) == str(p["d"]) and (norm_txt(q["n"]) == cand or (len(cand) > 6 and (cand in norm_txt(q["n"]) or norm_txt(q["n"]) in cand))):
                         orga = f'<p class="forga">Club organisateur : <a href="/fiche/{q["i"]}">{esc(q["n"])}</a></p>'
+                        orga_id = q["i"]
                         break
             if not u and re.search(r"\bK(25|100|250|500)\b|FFT|Open d", p["n"]):
                 orga += '<p class="forga">Tournoi homologué FFT : les inscriptions se font sur <a href="https://tenup.fft.fr" target="_blank" rel="noopener">Ten&#39;Up</a> (licence pickleball ou multi-raquettes).</p>'
+        ct = CONTACTS.get(p["i"], {})
+        if not ct and orga_id:
+            ct = {kk: vv for kk, vv in CONTACTS.get(orga_id, {}).items() if kk in ("tel", "mail", "fb", "insta", "adr")}
+        cbtn = []
+        if ct.get("tel"):
+            num = re.sub(r"[^0-9+]", "", ct["tel"])
+            num = "+33" + num[1:] if num.startswith("0") else num
+            cbtn.append(f'<a class="cbt" href="tel:{num}" onclick="window.pbj&&pbj(\'appel_fiche\',\'{k}\')"><b>Appeler</b><span>{esc(ct["tel"])}</span></a>')
+        if ct.get("mail"):
+            cbtn.append(f'<a class="cbt" href="mailto:{esc(ct["mail"])}" onclick="window.pbj&&pbj(\'mail_fiche\',\'{k}\')"><b>Écrire</b><span>{esc(ct["mail"])}</span></a>')
+        if ct.get("resa"):
+            cbtn.append(f'<a class="cbt" href="{esc(ct["resa"])}" target="_blank" rel="nofollow noopener" onclick="window.pbj&&pbj(\'resa_fiche\',\'{k}\')"><b>{"S&#39;inscrire" if k == "t" else "Réserver"}</b><span>en ligne ↗</span></a>')
+        for kk, lab in (("insta", "Instagram"), ("fb", "Facebook"), ("web", "Site")):
+            if ct.get(kk) and not (kk == "web" and u):
+                cbtn.append(f'<a class="cbt" href="{esc(ct[kk])}" target="_blank" rel="nofollow noopener" onclick="window.pbj&&pbj(\'{kk}_fiche\',\'{k}\')"><b>{lab}</b><span>↗</span></a>')
+        contact = ""
+        if cbtn or ct.get("adr"):
+            contact = (f'<section class="fcont"><h2>Contacter {"l&#39;organisateur" if k == "t" else esc(p["n"])}</h2>'
+                       f'{f"<p class=fadr>{esc(ct[chr(97)+chr(100)+chr(114)])}</p>" if ct.get("adr") else ""}<div class="cbts">{"".join(cbtn)}</div></section>')
+        elif k != "t":
+            contact = (f'<section class="fcont vide"><h2>Contacter {esc(p["n"])}</h2><p>Les coordonnées de ce lieu ne sont pas encore sur Pickleball du Jour. '
+                       f'<a href="/declarer-un-club/?club={esc(p["n"])}">Vous gérez ce lieu ? Ajoutez votre téléphone, votre e-mail et vos réseaux</a>, c&#39;est gratuit.</p></section>')
+        if ct.get("tel"):
+            ld_tel = ct["tel"]
         fix = "" if k == "t" else f'<p class="ffix">Vous gérez ce lieu ? <a href="/declarer-un-club/?club={esc(p["n"])}">Mettez la fiche à jour gratuitement</a>.</p>'
         nearh = (f'<h2>À proximité</h2><div class="flist">' + "".join(row(q, d) for q, d in near) + '</div>') if near else ""
         tourh = (f'<h2>Prochains tournois autour</h2><div class="flist">' + "".join(row(q, d) for q, d in tour) + '</div>') if tour else ""
@@ -889,6 +917,10 @@ def fiche_pages():
             ld = {"@context": "https://schema.org", "@type": "SportsActivityLocation", "name": p["n"], "url": SITE + path, "sport": "Pickleball",
                   "address": {"@type": "PostalAddress", "addressLocality": p["c"], "addressCountry": p["y"]},
                   "geo": {"@type": "GeoCoordinates", "latitude": p["la"], "longitude": p["lo"]}, **({"sameAs": u} if u else {})}
+        if ld_tel and k != "t":
+            ld["telephone"] = ld_tel
+        if CONTACTS.get(p["i"], {}).get("adr") and k != "t":
+            ld["address"]["streetAddress"] = CONTACTS[p["i"]]["adr"]
         js = ("<script>(()=>{if(!window.L)return;const P=[%s,%s];const m=L.map('fmap',{scrollWheelZoom:false,zoomControl:true}).setView(P,13);m.attributionControl.setPrefix('');"
               "L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,className:'cpale',attribution:'&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>'}).addTo(m);"
               "L.marker(P,{icon:L.divIcon({className:'',iconSize:[30,38],iconAnchor:[15,37],html:'<div class=\"cpin\"><svg viewBox=\"0 0 30 38\"><path d=\"M15 37c-1-4-13-13-13-22a13 13 0 0 1 26 0c0 9-12 18-13 22z\" fill=\"%s\" stroke=\"#fff\" stroke-width=\"2\"/></svg></div>'})}).addTo(m)})();"
@@ -902,7 +934,7 @@ def fiche_pages():
                 f'{photo}<span class="cpk {k}">{LAB[k]}</span><h1>{esc(p["n"])}</h1><p class="lead fl1">{esc(lieu(p))}</p>{when}'
                 f'{f"<p class=fx>{esc(x)}</p>" if x else ""}'
                 f'<div class="fact"><button type="button" class="btn fgo" id="fiti">Itinéraire</button>'
-                f'<a class="btn ghost" href="/carte/?club={p["i"]}">Voir sur la carte</a><button type="button" class="btn ghost" id="fsh">Partager</button></div>{site}{orga}'
+                f'<a class="btn ghost" href="/carte/?club={p["i"]}">Voir sur la carte</a><button type="button" class="btn ghost" id="fsh">Partager</button></div>{site}{orga}{contact}'
                 f'<section class="fitin" id="itineraire" hidden><div class="fitf"><iframe id="fgm" title="Itinéraire Google Maps vers {esc(p["n"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>'
                 f'<p class="fitl"><span id="fitm">Itinéraire depuis votre position.</span> <a href="https://www.google.com/maps/dir/?api=1&amp;destination={p["la"]},{p["lo"]}" target="_blank" rel="noopener">Ouvrir dans l&#39;appli GPS</a></p></section>'
                 f'<div id="fmap" class="fmap" role="img" aria-label="Plan : {esc(p["n"])}"></div>{nearh}{tourh}{fix}</article>'
