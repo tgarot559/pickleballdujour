@@ -29,4 +29,12 @@ CONTACTS = {
                                            src="https://www.iledere.com/en/organizing-activities-and-leisure/sport-and-sensation/padel-and-pickleball-lessons-and-courses-run-by-tennis-et-padel-des-pertuis-la-couarde-sur-mer-en-5309792/", date="2026-12-10"),
     "loix-tennis-couardais-17": dict(web="https://www.tennisiledere.fr/clubs/la-couarde-mer/", insta="https://www.instagram.com/loixtenniscouardais/",
                                      src="https://www.iledere.com/en/organizing-activities-and-leisure/sport-and-sensation/padel-and-pickleball-lessons-and-courses-run-by-tennis-et-padel-des-pertuis-la-couarde-sur-mer-en-5309792/", date="2026-12-10"),
+    "saint-palaisien-tc-17": dict(tel="05 17 25 11 03", web="http://www.saintpalaistennis.fr/", adr="56 bis avenue de la Ganipote, 17420 Saint-Palais-sur-Mer",
+                                  src="https://unidivers.fr/event/tournoi-international-de-tennis-feminin-open-17-saint-palais-sur-mer-charente-maritime-2026-08-30/ ; https://padelspeak.com/club-padel/tennis-padel-de-st-palais-sur-mer/", date="2026-12-10"),
+    "semussac-tc-17": dict(resa="https://www.helloasso.com/associations/tennis-club-de-semussac", adr="Salle polyvalente, allée des Charmes, 17120 Semussac",
+                           src="https://www.helloasso.com/associations/tennis-club-de-semussac", date="2026-12-10"),
+    "impact-stadium-17": dict(tel="05 16 19 34 52", web="http://www.impact-stadium.com/", adr="24 avenue Paul Langevin, 17180 Périgny",
+                              src="https://padelspeak.com/club-padel/impact-stadium-la-rochelle/", date="2026-12-10"),
+    "rochefort-sa-17": dict(tel="05 46 87 18 55", resa="https://www.helloasso.com/associations/sport-athletique-rochefortais-section-tennis", adr="Complexe du Polygone, boulevard Édouard Pouzet, 17300 Rochefort",
+                            src="https://www.guide-charente-maritime.com/en/tourism/entertainment/indoor/sports-halls/rochefort-411/tennis-rochefort-10236.html", date="2026-12-10"),
 }
