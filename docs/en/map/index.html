@@ -56,7 +56,7 @@ if(C0)map.setView([C0[0],C0[1]],C0[2]);
 try{const r=(QS.get('r')||'').split(',').map(Number);if(r.length===3&&r.every(isFinite))map.setView([r[0],r[1]],r[2])}catch(x){}
 /* fond : terres dessinées (Natural Earth) + plan OpenStreetMap pâle en zoomant */
 const OSM=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:8,maxZoom:18,className:'cpale',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-fetch('/carte-fond.json').then(x=>{if(!x.ok)throw 0;return x.json()}).then(E=>{const R=L.svg({padding:.5});const pane=map.createPane('land');pane.style.zIndex=150;
+fetch('/carte-fond.json').then(x=>{if(!x.ok)throw 0;return x.json()}).then(E=>{const pane=map.createPane('land');pane.style.zIndex=150;const R=L.svg({padding:.5,pane:'land'});
 E.forEach(c=>L.polygon(c.p.map(poly=>poly.map(r=>r.map(([x,y])=>[y,x]))),{renderer:R,pane:'land',className:'cland'+(c.n==='France'?' home':''),interactive:false}).addTo(map));
 map.attributionControl.addAttribution('Natural Earth')}).catch(()=>{OSM.options.minZoom=0;OSM.redraw();map.fire('zoomend')});
 let F='all',sel=null,Q='';const P=[],M=[];
