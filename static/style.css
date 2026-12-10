@@ -708,3 +708,14 @@ table{font-variant-numeric:tabular-nums}
 .carte .cfull{display:inline-block;margin:0 0 0 8px;font-size:13px;font-weight:700}
 @media(max-width:900px){.fiche .fgrid{grid-template-columns:minmax(0,1fr)}.fiche .fside{position:static}}
 .carte .leaflet-pane svg{max-width:none!important;max-height:none!important}
+.forga{font-size:15px;margin:10px 0 0;color:var(--soft)}.forga a{font-weight:600}
+.fitin{margin:18px 0 6px}.fitf{border-radius:18px;overflow:hidden;border:1px solid var(--line);height:min(70vh,520px)}.fitf iframe{width:100%;height:100%;border:0;display:block}
+.fitl{font-size:14px;color:var(--soft);margin:8px 0 0}
+.fcont{margin:22px 0 8px;background:var(--tint);border-radius:18px;padding:16px 18px}
+.fcont h2{font-size:20px;margin:0 0 8px}
+.fcont.vide p{margin:0;font-size:15px;color:var(--soft)}
+.fadr{margin:0 0 10px;font-size:15px}
+.cbts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cbt{display:flex;flex-direction:column;gap:1px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-decoration:none;color:var(--ink);min-height:52px;justify-content:center}
+.cbt b{font-size:15px}.cbt span{font-size:13px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbt:first-child{background:#D6F03F;border-color:#D6F03F;color:#142A4C}.cbt:first-child span{color:#142A4C}
