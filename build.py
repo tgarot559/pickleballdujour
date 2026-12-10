@@ -134,6 +134,7 @@ def plus_page(lang):
         li = "".join(f'<li><a href="{h}"><span class="pchip" style="background:{color}"><svg viewBox="0 0 24 24" aria-hidden="true">{ico[icon]}</svg></span><span class="plab">{esc(n)}</span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>' for n, h in rows)
         return f'<section class="pgrp"><h2>{title}</h2><ul>{li}</ul></section>'
     body = (f'<div class="wrap page plus"><h1>{tr(lang, "Plus", "More", "Más")}</h1>'
+            + (group("Entreprises", [("Entreprises · séminaires", "/entreprises/")], "#2F7D57", "info") if lang == "fr" else "")
             + group(tr(lang, "Apprendre", "Learn", "Aprender"), learn, "#1F5FBF", "book")
             + group(tr(lang, "Près de chez moi", "Near me", "Cerca de mí"), nearl, "#2F7D57", "pin")
             + group(tr(lang, "La communauté", "Community", "Comunidad"), comm, "#142A4C", "mail")
@@ -183,13 +184,13 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <a class="logo" href="{t['home']}">{ICON}<span>Pickleball <b>du Jour</b></span></a>
 <!--LANGTOP-->
 <button class="menubtn" id="mb" aria-expanded="false" aria-controls="nv"><span></span><span></span><span></span><b>Menu</b></button>
-<nav class="nav" id="nv" aria-label="Menu">{nav}<a href="{t['news']}"><strong>{t['news_t']}</strong></a><!--LANGNAV--></nav>
+<nav class="nav" id="nv" aria-label="Menu">{nav}{'<a href="/entreprises/" class="nav-entreprises">Entreprises</a>' if lang == "fr" else ""}<a href="{t['news']}"><strong>{t['news_t']}</strong></a><!--LANGNAV--></nav>
 </div></header>
 <main>{body}</main>
 <footer class="foot"><div class="wrap cols">
 <div><h4>Pickleball du Jour</h4>{'<p class="baseline-f">Le seul rendez-vous quotidien du pickleball en français.</p>' if lang == "fr" else ''}<p>{t['foot_p']}</p></div>
 <div><h4>{t['guides']}</h4><ul>{''.join(f'<li><a href="{h}">{esc(n)}</a></li>' for n,h in [x for x in t['nav'] if x[1] not in ('/progresser/', '/seances/')][:5])}</ul></div>
-<div><h4>{t['name']}</h4><ul><li><a href="{t['news']}">{t['news_t']}</a></li><li><a href="{t['about']}">{t['about_t']}</a></li>{'<li><a href="/avis/">Avis des joueurs</a></li>' if lang == "fr" else ('<li><a href="/en/reviews/">Player reviews</a></li>' if lang == "en" else "")}<li><a href="{PRE[lang]}/widget/">{tr(lang, 'Widget pour les clubs', 'Widget for clubs', 'Widget para clubes')}</a></li><li><a href="{t['legal']}">{t['legal_t']}</a></li><li><a href="{CREDIT_PATH[lang]}">{tr(lang, 'Crédits photos', 'Photo credits', 'Créditos fotográficos')}</a></li><!--LANGFOOT--></ul></div>
+<div><h4>{t['name']}</h4><ul><li><a href="{t['news']}">{t['news_t']}</a></li><li><a href="{t['about']}">{t['about_t']}</a></li>{'<li><a href="/avis/">Avis des joueurs</a></li>' if lang == "fr" else ('<li><a href="/en/reviews/">Player reviews</a></li>' if lang == "en" else "")}<li><a href="{PRE[lang]}/widget/">{tr(lang, 'Widget pour les clubs', 'Widget for clubs', 'Widget para clubes')}</a></li>{'<li><a href="/entreprises/">Pickleball en entreprise</a></li>' if lang == "fr" else ""}<li><a href="{t['legal']}">{t['legal_t']}</a></li><li><a href="{CREDIT_PATH[lang]}">{tr(lang, 'Crédits photos', 'Photo credits', 'Créditos fotográficos')}</a></li><!--LANGFOOT--></ul></div>
 <div><h4>{tr(lang, 'Partenaires', 'Partners', 'Socios')}</h4><ul><li><a href="https://picklemaster.fr/discount/PDJ10" rel="sponsored noopener" target="_blank" onclick="window.pbj&&pbj('clic_partenaire','pickle-master-footer')">Pickle Master</a> · {tr(lang, '-10 % pour les abonnés de la lettre', '10% off for newsletter subscribers', '-10 % para los suscriptores')}</li></ul></div>
 </div><div class="wrap"><p class="note" style="color:#a9bcd8;margin-top:24px">© {TODAY.year} Pickleball du Jour</p></div></footer>
 {tabbar(lang, path)}
@@ -1339,6 +1340,7 @@ def home(lang, pages, tips, otips):
 <div class="todside">
 {avis_c}
 {'<a class="rowlink" href="/progresser/" onclick="window.pbj&&pbj(\'clic_quiz\',\'accueil\')"><span class="rlic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"/></svg></span><span class="rltx"><b>Faire mon bilan</b><span>Votre niveau et les conseils à travailler</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' if lang == "fr" else ""}
+{'<a class="rowlink encart-entreprises" href="/entreprises/" onclick="window.pbj&&pbj(\'clic_entreprises\',\'accueil\')"><span class="rlic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01M9 13h.01M15 13h.01"/></svg></span><span class="rltx"><b>Vous organisez un séminaire ?</b><span>Le pickleball en entreprise : toute votre équipe joue ensemble en dix minutes.</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' if lang == "fr" else ""}
 </div></div></div></section>
 {AVIS_SCORE_JS if lang == "fr" else ""}{CONCOURS_BAND if lang == "fr" and datetime.date.today() <= datetime.date(2026, 12, 20) else ""}{chiffres_cles() if lang == "fr" else ""}{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid hs">{guides}</div></div></section>
 <section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid hs">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
@@ -1550,6 +1552,14 @@ def main():
         json.dump({x["slug"]: {"t": x["title"], "l": x["level"]} for x in SESSIONS}, _f, ensure_ascii=False)
     os.makedirs(os.path.join(OUT, "admin"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "static", "admin.html"), os.path.join(OUT, "admin", "index.html"))
+    # Page Entreprises (page autonome fournie par Thierry, 10/12/2026), FR uniquement
+    os.makedirs(os.path.join(OUT, "entreprises"), exist_ok=True)
+    with open(os.path.join(ROOT, "static", "entreprises", "index.html"), encoding="utf-8") as f:
+        ent = f.read()
+    ent = ent.replace("</body>", "<script>{const A='https://pickleballdujour-stats.thierry-garot-17.workers.dev/hit';try{if(!localStorage.getItem('pbj_optout')){const q=new URLSearchParams(location.search);navigator.sendBeacon(A,JSON.stringify({p:location.pathname,r:document.referrer,l:navigator.language,w:innerWidth,u:q.get('utm_source')||'',e:'',v:''}))}}catch(x){}}</script>\n</body>")
+    with open(os.path.join(OUT, "entreprises", "index.html"), "w", encoding="utf-8") as f:
+        f.write(ent)
+    urls.append("/entreprises/")
     calendrier_admin()
     try:
         from tools.plan_bilan import render as _pr, slug as _ps
