@@ -212,7 +212,7 @@ LETTRES = [
     {
         "date": "2026-12-13",
         "objet": "La lettre du dimanche · Variez le rythme de vos dinks",
-        "accroche": "Cette semaine, on varie le rythme de ses dinks, on revoit où mettre les pieds au service, et en simple, on se replace après chaque coup. On termine avec un peu de mental, parce qu'une faute ne devrait coûter qu'un point.",
+        "accroche": "Cette semaine, on varie le rythme de ses dinks, on revoit où mettre les pieds au service, et en simple, on se replace après chaque coup. Côté compétition, on voit comment faire monter son DUPR, et on termine avec un peu de mental, parce qu'une faute ne devrait coûter qu'un point.",
     },
     {
         "date": "2026-12-20",
