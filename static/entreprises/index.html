@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pickleball en entreprise : séminaires et team building | Pickleball du Jour</title>
+<meta name="description" content="Une session de pickleball pour votre séminaire : en dix minutes, toute votre équipe joue ensemble. Animations, conférence participative et partenariats hôteliers, sur la côte atlantique et au-delà.">
+<link rel="canonical" href="https://pickleballdujour.fr/entreprises/">
+<meta property="og:title" content="Le pickleball pour vos séminaires d'entreprise">
+<meta property="og:description" content="En dix minutes, toute votre équipe joue ensemble. Animations et conférences en entreprise par Pickleball du Jour.">
+<meta property="og:url" content="https://pickleballdujour.fr/entreprises/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f5fbf">
+<style>
+  @font-face{font-family:"Archivo DA";src:url("/fonts/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+  @font-face{font-family:Atkinson;src:url("/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Atkinson;src:url("/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+  :root{
+    --bg:#F3F5F8; --ink:#142A4C; --soft:#4A5B76; --court:#1F5FBF; --deep:#142A4C;
+    --ball:#D6F03F; --kitchen:#2F7D57; --line:#DCE3EC; --tint:#E8EEF6; --card:#ffffff; --r:22px;
+    --titre:"Archivo DA",Archivo,system-ui,sans-serif;
+    --texte:Atkinson,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--texte);color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  a{color:var(--court)}
+  h1,h2,h3{font-family:var(--titre);color:var(--ink);letter-spacing:-.2px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  /* En-tête, comme sur le site */
+  header{position:sticky;top:0;z-index:10;background:rgba(243,245,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--titre);font-weight:800;font-size:20px;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .logo b{color:var(--court);font-weight:800}
+  .logo em{font-style:normal;font-family:var(--texte);font-weight:700;font-size:13px;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-left:4px}
+  .nav-links{display:flex;align-items:center;gap:22px}
+  .nav-links a{text-decoration:none;color:var(--ink);font-size:16px}
+  /* Boutons en pastille */
+  .btn{display:inline-block;white-space:nowrap;background:var(--ball);color:#0F1C2E;text-decoration:none;font-family:var(--texte);font-weight:700;padding:13px 24px;border-radius:999px;border:0;font-size:17px;cursor:pointer;transition:filter .15s,transform .15s}
+  .btn:hover{filter:brightness(.95);transform:translateY(-1px)}
+  .btn-blanc{background:#fff;color:#0E2A52}
+  .btn-bleu{background:var(--court);color:#fff}
+  .nav .btn{padding:9px 18px;font-size:15px}
+  .nav .btn .short{display:none}
+  /* Héros : terrain vert + panneau bleu nuit */
+  .hero{padding:34px 0 10px}
+  .hero-grid{display:grid;grid-template-columns:1fr 1.15fr;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 40px rgba(20,42,76,.12)}
+  .terrain{background:var(--kitchen);display:flex;align-items:center;justify-content:center;padding:34px;min-height:380px}
+  .court{position:relative;width:min(100%,230px);aspect-ratio:6.1/13.41;background:var(--court);border:3px solid #fff;border-radius:4px}
+  .court::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed rgba(255,255,255,.9)}
+  .court .k1,.court .k2{position:absolute;left:0;right:0;height:16.4%;border:solid #fff;border-width:0}
+  .court .k1{top:33.6%;border-top-width:3px}
+  .court .k2{bottom:33.6%;border-bottom-width:3px}
+  .court .c1,.court .c2{position:absolute;left:50%;width:0;border-left:3px solid #fff}
+  .court .c1{top:0;height:33.6%}
+  .court .c2{bottom:0;height:33.6%}
+  .court .k1{background:rgba(47,125,87,.55)}
+  .court .k2{background:rgba(47,125,87,.55)}
+  .joueur{position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--deep)}
+  .balle{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--ball);box-shadow:0 0 0 3px rgba(214,240,63,.35)}
+  .panneau{background:var(--deep);color:#fff;padding:44px 44px 40px;display:flex;flex-direction:column;justify-content:center}
+  .pill{display:inline-block;align-self:flex-start;background:var(--ball);color:#0F1C2E;font-weight:700;font-size:14px;padding:4px 14px;border-radius:999px;margin-bottom:16px}
+  .sur{color:var(--ball);font-weight:700;font-size:16px;margin:0 0 6px}
+  .panneau h1{color:#fff;font-size:clamp(32px,4.4vw,46px);line-height:1.08;font-weight:800;margin:0 0 16px}
+  .panneau p.lead{color:#D9E4F5;font-size:18px;margin:0 0 26px}
+  .panneau .actions{display:flex;flex-direction:column;gap:12px;max-width:360px}
+  .panneau .actions .btn{text-align:center}
+  /* Sections */
+  section{padding:64px 0}
+  .alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(27px,3.4vw,36px);line-height:1.15;margin:0 0 12px;font-weight:800}
+  .intro{color:var(--soft);max-width:680px;margin:0 0 34px;font-size:18px}
+  .grid{display:grid;gap:18px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+  .alt .card{background:var(--bg)}
+  .card h3{margin:0 0 8px;font-size:19px;line-height:1.3;font-weight:700}
+  .card p{margin:0;color:var(--soft);font-size:16px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:var(--tint);color:var(--court);font-family:var(--titre);font-weight:800;margin-bottom:14px}
+  /* Formats */
+  .format{display:flex;flex-direction:column}
+  .format .duree{display:inline-block;align-self:flex-start;background:var(--ball);color:#0F1C2E;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+  .format ul{padding-left:20px;margin:14px 0 0;color:var(--soft);font-size:15.5px}
+  .format li{margin-bottom:6px}
+  .format .pour{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+  .format.vedette{background:var(--deep)!important;border-color:var(--deep);color:#fff}
+  .format.vedette h3{color:#fff}
+  .format.vedette p,.format.vedette ul{color:#D9E4F5}
+  .format.vedette .pour{color:#fff;border-color:rgba(255,255,255,.18)}
+  .tarif{margin-top:24px;color:var(--soft);font-size:16px}
+  .options{margin-top:38px}
+  .options>h3{font-size:22px;margin:0 0 16px;font-weight:800}
+  /* Tableau terrains */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line)}
+  th{background:var(--tint);color:var(--ink);font-size:15px}
+  tbody tr:last-child td{border-bottom:0}
+  td.n{font-family:var(--titre);font-weight:800;color:var(--court);font-size:18px}
+  /* Bloc animateur */
+  .bio{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center}
+  .portrait{width:220px;height:220px;border-radius:var(--r);background:var(--tint);display:flex;align-items:center;justify-content:center;color:var(--court);font-weight:700;font-size:15px;text-align:center;padding:20px;border:1px solid var(--line)}
+  img.portrait{display:block;padding:0;object-fit:cover}
+  .bio p{margin:0 0 14px}
+  /* Hôtels */
+  .hotels{background:var(--deep);color:#fff;border-radius:var(--r);padding:44px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:center}
+  .hotels h2{color:#fff}
+  .hotels p{color:#D9E4F5;margin:0 0 14px}
+  .hotels ul{margin:0;padding:0;list-style:none}
+  .hotels li{padding:12px 0 12px 30px;border-bottom:1px solid rgba(255,255,255,.14);position:relative}
+  .hotels li::before{content:"";position:absolute;left:0;top:18px;width:14px;height:14px;border-radius:50%;background:var(--ball)}
+  .hotels li:last-child{border:0}
+  .hotels .btn{margin-top:8px}
+  /* FAQ */
+  details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:12px}
+  .alt details{background:var(--bg)}
+  summary{font-weight:700;cursor:pointer;font-size:17px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--court);font-size:22px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:12px 0 0;color:var(--soft)}
+  /* Contact */
+  .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:44px}
+  form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+  label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:16px;background:var(--bg);color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--court);border-color:var(--court);background:#fff}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  textarea{min-height:110px;resize:vertical}
+  .note{font-size:14px;color:var(--soft);margin:6px 0 0}
+  .direct p{margin:0 0 12px}
+  .direct strong{display:block;font-family:var(--titre);font-size:21px;font-weight:800;margin-bottom:2px}
+  .direct strong a{color:var(--ink);text-decoration:none}
+  footer{background:var(--deep);color:#D9E4F5;padding:30px 0;font-size:15px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:#D9E4F5}
+  /* Mobile */
+  @media (max-width:900px){
+    .hero-grid,.g3,.g2,.contact,.hotels{grid-template-columns:1fr}
+    .g4{grid-template-columns:repeat(2,1fr)}
+    .terrain{min-height:0;padding:26px}
+    .court{width:120px}
+    .bio{grid-template-columns:1fr}
+    .portrait{width:160px;height:160px}
+    .hotels{padding:30px 24px}
+    .panneau{padding:32px 26px}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .nav-links a:not(.btn){display:none}
+    .logo em{display:none}
+    .nav .btn{padding:8px 16px;font-size:14px}
+    .nav .btn .long{display:none}
+    .nav .btn .short{display:inline}
+    .g4{grid-template-columns:1fr}
+    section{padding:48px 0}
+    .hero{padding:18px 0 0}
+    .terrain{display:none}
+    .row2{grid-template-columns:1fr;gap:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="https://pickleballdujour.fr/"><svg viewBox="0 0 512 512" width="36" height="36" aria-hidden="true"><defs><radialGradient id="pdjb" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="#ecff7a"></stop><stop offset=".6" stop-color="#d6f03f"></stop><stop offset="1" stop-color="#b8d026"></stop></radialGradient><linearGradient id="pdjg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6fd6"></stop><stop offset="1" stop-color="#1854ae"></stop></linearGradient></defs><rect width="512" height="512" rx="114" fill="url(#pdjg)"></rect><path class="ray" d="M406.6 273.3L456.5 252.0Q479.7 261.3 466.4 282.5L413.5 294.6Z" fill="#d6f03f"></path><path class="ray" d="M342.2 196.4L370.0 149.8Q394.2 143.7 395.9 168.7L360.3 209.5Z" fill="#d6f03f"></path><path class="ray" d="M244.8 172.0L240.0 118.0Q256.0 98.8 272.0 118.0L267.2 172.0Z" fill="#d6f03f"></path><path class="ray" d="M151.7 209.5L116.1 168.7Q117.8 143.7 142.0 149.8L169.8 196.4Z" fill="#d6f03f"></path><path class="ray" d="M98.5 294.6L45.6 282.5Q32.3 261.3 55.5 252.0L105.4 273.3Z" fill="#d6f03f"></path><clipPath id="pdjh"><rect width="512" height="334"></rect></clipPath><g class="ball" clip-path="url(#pdjh)"><circle cx="256" cy="334" r="136" fill="url(#pdjb)"></circle><circle cx="256.0" cy="252.4" r="15.0" fill="#9fb81a"></circle><circle cx="326.7" cy="293.2" r="15.0" fill="#9fb81a"></circle><circle cx="185.3" cy="293.2" r="15.0" fill="#9fb81a"></circle></g><rect x="86" y="342" width="340" height="20" rx="10" fill="#fff"></rect></svg><span>Pickleball <b>du Jour</b></span><em>Entreprises</em></a>
+    <nav class="nav-links">
+      <a href="#formats">Formats</a>
+      <a href="#terrains">Terrains</a>
+      <a href="#hotels">Hôtels</a>
+      <a href="#faq">Questions</a>
+      <a class="btn" href="#contact"><span class="long">Demander un devis</span><span class="short">Devis</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="terrain" aria-hidden="true">
+        <div class="court">
+          <span class="c1"></span><span class="c2"></span>
+          <span class="k1"></span><span class="k2"></span>
+          <span class="joueur" style="left:22%;top:8%"></span>
+          <span class="joueur" style="left:66%;top:20%"></span>
+          <span class="joueur" style="left:24%;bottom:20%"></span>
+          <span class="joueur" style="left:68%;bottom:8%"></span>
+          <span class="balle" style="left:47%;top:41%"></span>
+        </div>
+      </div>
+      <div class="panneau">
+        <span class="pill">Entreprises</span>
+        <p class="sur">Séminaires · Conventions · Team building</p>
+        <h1>Le pickleball pour vos séminaires d'entreprise</h1>
+        <p class="lead">En dix minutes, toute votre équipe joue ensemble. Le stagiaire et la directrice générale sur le même terrain, et personne laissé sur le bord.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Demander un devis</a>
+          <a class="btn btn-blanc" href="#formats">Voir les formats</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Pourquoi le pickleball fonctionne avec une équipe</h2>
+    <p class="intro">Beaucoup d'activités de cohésion font briller trois personnes pendant que les autres attendent. Le pickleball fait l'inverse.</p>
+    <div class="grid g4">
+      <div class="card">
+        <div class="num">1</div>
+        <h3>Il s'apprend en dix minutes</h3>
+        <p>Des règles simples, un petit terrain, une raquette légère. Les premiers échanges arrivent dès le premier quart d'heure.</p>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3>Il se joue en double</h3>
+        <p>On gagne à deux, en se parlant, en se couvrant. La coopération n'est pas un discours, c'est la règle du jeu.</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3>Il met tout le monde à égalité</h3>
+        <p>Le plus sportif ne domine pas forcément. Le jeu récompense la patience et le placement plus que la force.</p>
+      </div>
+      <div class="card">
+        <div class="num">4</div>
+        <h3>Il fait rire</h3>
+        <p>Une balle trouée, des points longs, des surprises. Les souvenirs dont on parle encore au café, des mois après.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="formats">
+  <div class="wrap">
+    <h2>Trois formats, selon votre séminaire</h2>
+    <p class="intro">Chaque session est construite avec vous : votre lieu, votre groupe, ce que vous voulez que l'équipe en retienne.</p>
+    <div class="grid g3">
+      <div class="card format">
+        <span class="duree">1 h 30</span>
+        <h3>Initiation cohésion</h3>
+        <p>Une pause active qui rassemble tout le groupe.</p>
+        <ul>
+          <li>Les règles en dix minutes</li>
+          <li>Jeu en double, équipes mélangées</li>
+          <li>Mini-tournoi et remise des prix</li>
+        </ul>
+        <p class="pour"><strong>Idéal pour :</strong> un séminaire d'une journée, un après-midi de détente.</p>
+      </div>
+      <div class="card format vedette">
+        <span class="duree">2 h</span>
+        <h3>Conférence + terrain</h3>
+        <p>Le jeu comme miroir de l'équipe.</p>
+        <ul>
+          <li>20 minutes de conférence participative : ce que le jeu en double révèle de la coopération</li>
+          <li>1 h 30 de jeu, équipes mélangées</li>
+          <li>10 minutes de retour en salle : ce que chacun a observé</li>
+        </ul>
+        <p class="pour"><strong>Idéal pour :</strong> un comité de direction, une convention, une équipe qui se recompose.</p>
+      </div>
+      <div class="card format">
+        <span class="duree">½ journée ou journée</span>
+        <h3>Tournoi d'entreprise</h3>
+        <p>Le format complet, intégré à votre événement.</p>
+        <ul>
+          <li>Conférence d'ouverture</li>
+          <li>Initiation puis tournoi par équipes</li>
+          <li>Podium, photos et clôture conviviale</li>
+        </ul>
+        <p class="pour"><strong>Idéal pour :</strong> une journée incentive, un séminaire de plusieurs jours, un événement interentreprises.</p>
+      </div>
+    </div>
+    <div class="options">
+      <h3>En option : un invité de haut niveau</h3>
+      <div class="grid g2">
+        <div class="card">
+          <h3>Un coach diplômé</h3>
+          <p>Un deuxième encadrant sur le terrain pour les grands groupes, ou pour donner des conseils techniques personnalisés aux plus motivés.</p>
+        </div>
+        <div class="card">
+          <h3>Un joueur du top 10 français</h3>
+          <p>Une démonstration, des échanges avec vos équipes et un match d'exhibition. Le moment fort qui marque un séminaire ou une convention.</p>
+        </div>
+      </div>
+      <p class="tarif">Selon les disponibilités, à réserver le plus tôt possible. Tarif sur devis.</p>
+    </div>
+    <p class="tarif">Tarifs sur devis, selon le nombre de participants, la durée, le lieu et les options choisies.</p>
+  </div>
+</section>
+
+<section id="terrains">
+  <div class="wrap">
+    <h2>Combien de terrains pour votre groupe ?</h2>
+    <p class="intro">On joue en double : quatre personnes par terrain, et quatre autres qui attendent leur tour en encourageant. Comptez environ un terrain pour huit participants.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Participants</th><th>Terrains</th><th>Surface à prévoir</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Jusqu'à 8</td><td class="n">1</td><td>environ 15 × 8 m</td></tr>
+          <tr><td>9 à 16</td><td class="n">2</td><td>environ 15 × 16 m</td></tr>
+          <tr><td>17 à 24</td><td class="n">3</td><td>environ 15 × 24 m</td></tr>
+          <tr><td>25 à 32</td><td class="n">4</td><td>environ 30 × 16 m</td></tr>
+          <tr><td>Au-delà de 32</td><td colspan="2">Sur mesure : terrains supplémentaires ou groupes en alternance avec un autre temps du séminaire</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tarif">Un terrain de pickleball mesure 13,41 × 6,10 m. Les surfaces indiquées comprennent les dégagements autour du terrain. Une salle de sport type gymnase accueille facilement trois à quatre terrains.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Comment ça se passe</h2>
+    <p class="intro">Vous n'avez rien à gérer d'autre que votre groupe.</p>
+    <div class="grid g4">
+      <div class="card">
+        <div class="num">1</div>
+        <h3>Un premier échange</h3>
+        <p>Trente minutes au téléphone pour connaître votre groupe, le nombre de participants, la salle disponible et vos objectifs.</p>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3>Une proposition sur mesure</h3>
+        <p>Le format, le déroulé et le devis, adaptés à votre programme.</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3>Le jour J</h3>
+        <p>J'arrive avec le matériel, j'installe les terrains dans la salle prévue et j'anime de bout en bout.</p>
+      </div>
+      <div class="card">
+        <div class="num">4</div>
+        <h3>Après la session</h3>
+        <p>Les photos et quelques idées pour garder l'élan dans l'équipe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap bio">
+    <img class="portrait" src="/img/thierry-garot.jpg" width="220" height="220" alt="Thierry Garot, raquette et balle en main, sur un terrain de pickleball">
+    <div>
+      <h2>Qui anime</h2>
+      <p><strong>Thierry Garot</strong>, créateur de Pickleball du Jour, le site qui publie chaque jour un conseil de pickleball en français, suivi par 83 000 abonnés sur les réseaux sociaux.</p>
+      <p>Avant le pickleball, vingt-cinq ans à porter des projets et à accompagner des dirigeants et des indépendants. Mon métier, c'est d'aider les gens à voir ce qu'ils font de mieux. Sur un terrain, ça se voit encore plus vite qu'en réunion.</p>
+      <p>Basé à Châtelaillon-Plage, j'interviens sur toute la côte atlantique, et ailleurs en France sur demande.</p>
+    </div>
+  </div>
+</section>
+
+<section id="hotels">
+  <div class="wrap">
+    <div class="hotels">
+      <div>
+        <h2>Hôtels et lieux de séminaire</h2>
+        <p>Votre salle, votre déjeuner, votre vue : vos concurrents en proposent aussi. Ajoutez à votre offre séminaire une activité que vos clients ne trouveront pas ailleurs.</p>
+        <p>Je cherche quelques établissements partenaires sur la côte atlantique pour proposer le pickleball en exclusivité dans leur offre entreprises.</p>
+        <a class="btn" href="#contact">Parlons-en</a>
+      </div>
+      <ul>
+        <li>Aucun investissement de votre côté pour démarrer</li>
+        <li>Une activité installée dans une de vos salles, ou en extérieur aux beaux jours</li>
+        <li>Un argument de plus pour remplir la basse saison</li>
+        <li>Une présence sur Pickleball du Jour</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <h2>Vos questions</h2>
+    <p class="intro">Les réponses aux questions qu'on me pose le plus souvent.</p>
+    <details>
+      <summary>Faut-il être sportif ?</summary>
+      <p>Non. C'est tout l'intérêt : le pickleball se joue sur un petit terrain, avec une raquette légère et une balle lente. Chacun joue à son rythme, en tenue confortable et chaussures de sport.</p>
+    </details>
+    <details>
+      <summary>Faut-il un terrain de pickleball ?</summary>
+      <p>Non. Les terrains sont installés pour l'occasion avec des filets portables. Il faut une surface plane et dure, de préférence en intérieur : salle polyvalente, gymnase ou grande salle de votre lieu de séminaire.</p>
+    </details>
+    <details>
+      <summary>Et s'il pleut ?</summary>
+      <p>Pour ne dépendre d'aucune météo, je recommande de prévoir la session en salle. Lors de la préparation, on regarde ensemble les possibilités sur place ou à proximité : salle de votre lieu de séminaire, gymnase ou salle municipale.</p>
+    </details>
+    <details>
+      <summary>Combien de personnes peuvent participer ?</summary>
+      <p>Tout le groupe joue, avec des rotations. Le nombre de participants détermine le nombre de terrains et la surface nécessaire : voir le tableau ci-dessus. Indiquez la taille de votre groupe dans votre demande, je vous propose le bon dispositif.</p>
+    </details>
+    <details>
+      <summary>Combien ça coûte ?</summary>
+      <p>Le tarif dépend du format, du nombre de participants et du lieu. Envoyez-moi votre demande : vous recevez un devis détaillé sous 48 heures.</p>
+    </details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div class="direct">
+      <h2>Parlons de votre séminaire</h2>
+      <p class="intro" style="margin-bottom:28px">Décrivez votre projet en quelques lignes. Je vous réponds moi-même.</p>
+      <p><strong>07 56 86 60 00</strong>Par téléphone</p>
+      <p><strong><a href="mailto:contact@pickleballdujour.fr">contact@pickleballdujour.fr</a></strong>Par e-mail</p>
+    </div>
+    <form id="devis" novalidate>
+      <div class="row2">
+        <div>
+          <label for="nom">Nom et prénom</label>
+          <input id="nom" name="nom" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="entreprise">Entreprise</label>
+          <input id="entreprise" name="entreprise" autocomplete="organization">
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="tel">Téléphone</label>
+          <input id="tel" name="tel" type="tel" autocomplete="tel">
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="format">Format envisagé</label>
+          <select id="format" name="format">
+            <option>Je ne sais pas encore</option>
+            <option>Initiation cohésion (1 h 30)</option>
+            <option>Conférence + terrain (2 h)</option>
+            <option>Tournoi d'entreprise (½ journée ou journée)</option>
+            <option>Partenariat hôtel ou lieu de séminaire</option>
+          </select>
+        </div>
+        <div>
+          <label for="participants">Nombre de participants</label>
+          <input id="participants" name="participants" inputmode="numeric">
+        </div>
+      </div>
+      <label for="option">Option</label>
+      <select id="option" name="option">
+        <option>Pas d'option pour l'instant</option>
+        <option>Coach diplômé en renfort</option>
+        <option>Joueur du top 10 français</option>
+        <option>Les deux</option>
+      </select>
+      <label for="details">Date, lieu, salle disponible et ce que vous attendez de la session</label>
+      <textarea id="details" name="details"></textarea>
+      <button class="btn" type="submit">Envoyer ma demande</button>
+      <p class="note">Le bouton ouvre votre messagerie avec votre demande déjà rédigée.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pickleball du Jour · <a href="https://pickleballdujour.fr/">Retour au site</a></span>
+    <span><a href="https://pickleballdujour.fr/">Mentions légales</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('devis').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    if (!f.nom.value.trim() || !f.email.value.trim()) {
+      (f.nom.value.trim() ? f.email : f.nom).focus();
+      return;
+    }
+    var lignes = [
+      'Nom : ' + f.nom.value,
+      'Entreprise : ' + f.entreprise.value,
+      'E-mail : ' + f.email.value,
+      'Téléphone : ' + f.tel.value,
+      'Format : ' + f.format.value,
+      'Participants : ' + f.participants.value,
+      'Option : ' + f.option.value,
+      '',
+      f.details.value
+    ];
+    var sujet = 'Demande de devis pickleball entreprise' + (f.entreprise.value ? ' - ' + f.entreprise.value : '');
+    window.location.href = 'mailto:contact@pickleballdujour.fr?subject=' +
+      encodeURIComponent(sujet) + '&body=' + encodeURIComponent(lignes.join('\n'));
+  });
+</script>
+</body>
+</html>
