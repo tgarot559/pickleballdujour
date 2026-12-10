@@ -12,25 +12,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 
 QUEUE = [
     {
-        "date": "2026-12-10",
-        "fr": (
-            "service-position-pieds",
-            "Règles",
-            "Au service, où mettre les pieds",
-            "Au moment de frapper le service, vos pieds doivent être derrière la ligne de fond et dans le bon couloir. Une faute de pied coûte le service.",
-            "<p>Au moment où la raquette touche la balle, au moins un pied doit toucher le sol derrière la ligne de fond, et aucun pied ne doit toucher la ligne de fond ni le terrain. Vos pieds doivent aussi rester entre le prolongement imaginaire de la ligne centrale et celui de la ligne de côté, du côté où vous servez.</p><p>Le piège fréquent, c'est de poser le pied sur la ligne en avançant pendant le geste. Placez-vous une demi-semelle derrière la ligne avant de servir, et gardez les pieds immobiles jusqu'à la frappe. Vous pouvez avancer juste après, mais attention, en double, votre partenaire et vous devez de toute façon laisser rebondir le retour.</p>",
-            "Servez 20 balles en demandant à quelqu'un de regarder uniquement vos pieds au moment de la frappe. Comptez les services sans faute de pied et qui tombent dans la bonne zone de service. Objectif : 20 sur 20 pour les pieds, 16 sur 20 dans la zone.",
-        ),
-        "en": (
-            "serve-foot-position",
-            "Rules",
-            "On the serve, where to put your feet",
-            "When you strike the serve, your feet must be behind the baseline and within the right area. A foot fault costs you the serve.",
-            "<p>At the moment the paddle contacts the ball, at least one foot must be on the ground behind the baseline, and neither foot may touch the baseline or the court. Your feet must also stay between the imaginary extensions of the centerline and the sideline, on the side you are serving from.</p><p>The common trap is stepping onto the line as you move into the stroke. Stand half a shoe behind the line before serving and keep your feet still until contact. You can move forward right after, but remember that in doubles you and your partner must let the return bounce anyway.</p>",
-            "Serve 20 balls while someone watches only your feet at contact. Count the serves with no foot fault that land in the correct box. Goal: 20 out of 20 for the feet, 16 out of 20 in the box.",
-        ),
-    },
-    {
         "date": "2026-12-11",
         "fr": (
             "simple-replacement",
@@ -201,6 +182,25 @@ QUEUE = [
             "Play with four: the serving team stays back, the other team at the net. On the third shot, drive at the feet, then play the next ball as a drop. Do 20 sequences and count the drops that land in the opponents' kitchen. Goal: 10 out of 20.",
         ),
     },
+    {
+        "date": "2026-12-20",
+        "fr": (
+            'lire-raquette-adverse',
+            'Avancé',
+            'Au filet, lisez la raquette adverse',
+            "La position de la raquette adverse annonce souvent le coup qui arrive. La regarder pendant la préparation vous donne un temps d'avance au filet.",
+            "<p>Au filet, les échanges vont vite. Si vous attendez de voir partir la balle pour réagir, vous êtes souvent en retard. Pendant que l'adversaire prépare son coup, regardez sa raquette : elle dit beaucoup de ce qui va suivre.</p><p>Une raquette basse, sous la balle, annonce le plus souvent un dink ou un lob. Une raquette qui recule derrière une balle prise au-dessus du filet annonce plutôt une accélération : gardez alors la vôtre haute, devant vous. Ce n'est qu'un indice, pas une certitude, mais il vous fait gagner un peu de temps.</p><p>Ne lâchez pas la balle des yeux pour autant. Regardez la raquette pendant la préparation, puis revenez sur la balle au moment de la frappe.</p>",
+            "À deux, chacun à sa ligne de cuisine, jouez des dinks. Votre partenaire choisit quand il accélère vers vous. Dès que vous voyez sa préparation, annoncez à voix haute « dink » ou « vite », avant qu'il frappe. Faites 3 séries de 20 balles et comptez les annonces justes. Objectif : 14 sur 20.",
+        ),
+        "en": (
+            'read-opponent-paddle',
+            'Advanced',
+            "At the net, read your opponent's paddle",
+            "Where your opponent's paddle is often tells you which shot is coming. Watching it during their preparation gives you a head start at the net.",
+            "<p>At the net, rallies move fast. If you wait to see the ball leave before reacting, you are often late. While your opponent prepares their shot, look at their paddle: it says a lot about what comes next.</p><p>A low paddle, under the ball, usually means a dink or a lob. A paddle that goes back behind a ball taken above the net more likely means a speed-up: keep yours high, out in front. It is only a clue, not a certainty, but it buys you a little time.</p><p>Don't take your eyes off the ball, though. Watch the paddle during the preparation, then go back to the ball at contact.</p>",
+            'In pairs, each at your kitchen line, play dinks. Your partner decides when to speed up at you. As soon as you see their preparation, call out “dink” or “fast” before they hit. Do 3 sets of 20 balls and count the correct calls. Goal: 14 out of 20.',
+        ),
+    },
 ]
 
 LETTRES = [
@@ -213,5 +213,10 @@ LETTRES = [
         "date": "2026-12-13",
         "objet": "La lettre du dimanche · Variez le rythme de vos dinks",
         "accroche": "Cette semaine, on varie le rythme de ses dinks, on revoit où mettre les pieds au service, et en simple, on se replace après chaque coup. On termine avec un peu de mental, parce qu'une faute ne devrait coûter qu'un point.",
+    },
+    {
+        "date": "2026-12-20",
+        "objet": 'La lettre du dimanche · Sur une balle courte, montez',
+        "accroche": "Cette semaine, on joue profond au centre en simple, on monte sur la balle courte et on garde le drop pour après le drive. Côté tournoi, on observe l'adversaire dès l'échauffement, et au filet, on apprend à lire sa raquette.",
     },
 ]
