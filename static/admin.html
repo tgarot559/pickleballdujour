@@ -299,7 +299,7 @@ document.querySelectorAll('#vchan .n,#ochan .n').forEach((e,i)=>{if(chr[i])e.tex
 $('kia').textContent=chs.IA||0;
 chart(d);
 const G={},GP={};(d.goals||[]).forEach(r=>G[r.k]=r.n);(d.goals_prev||[]).forEach(r=>GP[r.k]=r.n);
-if(!d.goals){(d.events||[]).forEach(r=>{const e=String(r.k).split(' · ')[0];G[e]=(G[e]||0)+r.n})}
+if(!d.goals){(d.events||[]).forEach(r=>{const e=String(r.k).split(' · ')[0];G[e]=(G[e]||0)+r.n})}G.inscription_newsletter=(d.events||[]).filter(r=>String(r.k).split(' · ')[0]==='inscription').reduce((a,r)=>a+r.n,0);
 const T=d.totals||{};
 $('goals').innerHTML=GL.filter(([k])=>k!=='clic_newsletter'||G[k]||GP[k]).map(([k,l])=>`<div class="goal"><b>${G[k]||0}</b><span>${l}</span> ${d.goals_prev?delta(G[k]||0,GP[k]||0):''}</div>`).join('')+
 (d.totals?`<div class="goal"><b>${T.push||0}</b><span>abonnés aux notifications (total)</span></div><div class="goal"><b>${T.installs||0}</b><span>applis installées (total)</span></div><div class="goal"><b>${T.avis_pub||0}</b><span>avis publiés${T.avis_att?` · ${T.avis_att} en attente`:''}</span></div>`:'');
@@ -456,7 +456,7 @@ async function nlMerge(){if(!NL||!code)return;try{const r=await fetch(`${API}/nl
 setInterval(async()=>{if(NL){await nlMerge();nlDraw()}},60000);
 const nlAct=()=>NL?NL.inscrits.filter(x=>x.ok&&x.e!==MOI):[];
 function nlNew(n){const t=Date.now()-n*864e5;return nlAct().filter(x=>new Date(x.le).getTime()>=t).length}
-async function nlLive(){try{const r=await fetch(`${API}/stats?days=1&k=${encodeURIComponent(code)}`,{cache:'no-store'});if(!r.ok)return;const d=await r.json();const n=(d.events||[]).filter(x=>String(x.k).startsWith('inscription_newsletter')).reduce((a,x)=>a+x.n,0);const el=$('nllive');if(el)el.innerHTML=` <b style="color:#1f8a4c">En direct : ${n} inscription${n>1?'s':''} confirmée${n>1?'s':''} aujourd'hui</b> (page merci du site ; les coordonnées des nouveaux apparaissent au prochain relevé).`}catch(e){}}
+async function nlLive(){try{const r=await fetch(`${API}/stats?days=1&k=${encodeURIComponent(code)}`,{cache:'no-store'});if(!r.ok)return;const d=await r.json();const n=(d.events||[]).filter(x=>String(x.k).split(' · ')[0]==='inscription').reduce((a,x)=>a+x.n,0);const el=$('nllive');if(el)el.innerHTML=` <b style="color:#1f8a4c">En direct : ${n} inscription${n>1?'s':''} confirmée${n>1?'s':''} aujourd'hui</b> (page merci du site ; les coordonnées des nouveaux apparaissent au prochain relevé).`}catch(e){}}
 function nlDraw(){if(!NL)return;const A=nlAct(),off=NL.inscrits.filter(x=>!x.ok);
 $('nlmaj').innerHTML=`Coordonnées relevées dans TinyPages le <b>${new Date(NL.maj).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</b>. Votre propre adresse n'est pas comptée.<span id="nllive"></span>`;nlLive();
 const np=nlNew(days);$('n_tot').textContent=A.length;$('n_per').textContent=np;$('n_perl').textContent=days===1?'nouveaux aujourd\'hui':`nouveaux sur ${days} jours`;const alt=days===1?7:1;$('n_7').textContent=nlNew(alt);$('n_7l').textContent=alt===1?'nouveaux aujourd\'hui':'nouveaux sur 7 jours';
