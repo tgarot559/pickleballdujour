@@ -868,8 +868,12 @@ def fiche_pages():
         ld_tel = None
         if k == "t":
             mo = re.search(r"\(([^()]*)\)\s*$", p["n"]) or re.search(r"\(([^()]*)\)", p["n"])
-            if mo:
-                cand = norm_txt(mo.group(1).split(",")[-1])
+            cands = [mo.group(1).split(",")[-1]] if mo else []
+            if "," in p["n"]:
+                cands.append(p["n"].rsplit(",", 1)[-1])
+            for cand in [norm_txt(c) for c in cands]:
+                if orga_id:
+                    break
                 for q in pts:
                     if q["k"] != "t" and str(q["d"]) == str(p["d"]) and (norm_txt(q["n"]) == cand or (len(cand) > 6 and (cand in norm_txt(q["n"]) or norm_txt(q["n"]) in cand))):
                         orga = f'<p class="forga">Club organisateur : <a href="/fiche/{q["i"]}">{esc(q["n"])}</a></p>'
