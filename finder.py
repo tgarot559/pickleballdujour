@@ -27,9 +27,22 @@ TXT = {
         "near": "cerca de ti", "note": "Torneos homologados por la FFT (K25 a K1000) y torneos de clubes en Francia y países vecinos. Inscripción en Ten'Up o en la página del organizador. Tu ubicación se queda en tu teléfono: no se envía ni se guarda."}
 }
 
+# Adresses qui ne sont pas la page du tournoi (listes générales) : on ne les présente pas comme « site du tournoi »
+GENERIQUES = ("pickledeck.com/tournois", "tournoipickleball.fr/tournois", "pickleballdujour.fr/tournois-pickleball", "bonjourpickleball.fr/tournois-pickleball",
+              "fft.fr/nos-sports/pickleball/competitions-pickleball")
+
+
+def propre(u):
+    v = (u or "").strip()
+    nu = v.lower().rstrip("/").split("://")[-1].replace("www.", "")
+    if not v or any(nu.endswith(g) for g in GENERIQUES) or nu in ("tenup.fft.fr",):
+        return ""
+    return v
+
+
 def data():
     today = datetime.date.today().isoformat()
-    return [dict(y=pays(d), s=a, e=b, n=n, c=c, d=d, g=g, l=lv, la=la, lo=lo, u=u) for (a, b, n, c, d, g, lv, la, lo, u) in LOCAL if b >= today]
+    return [dict(y=pays(d), s=a, e=b, n=n, c=c, d=d, g=g, l=lv, la=la, lo=lo, u=propre(u)) for (a, b, n, c, d, g, lv, la, lo, u) in LOCAL if b >= today]
 
 def finder_html(lang):
     t = TXT[lang]

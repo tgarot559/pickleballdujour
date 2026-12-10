@@ -819,6 +819,11 @@ def fiche_pages():
            "p": '<circle cx="9" cy="14" r="5"/><path d="M12 10l8-4v4l-6 2M9 14h.01"/>'}
     today = TODAY.isoformat()
 
+    def norm_txt(t):
+        import unicodedata
+        t = unicodedata.normalize("NFKD", str(t)).encode("ascii", "ignore").decode().lower()
+        return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
     def km(a, b):
         la1, lo1, la2, lo2 = map(math.radians, (a["la"], a["lo"], b["la"], b["lo"]))
         h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
@@ -857,6 +862,17 @@ def fiche_pages():
         when = f'<p class="fwhen"><b>{esc(quand(p))}</b>{" · " + esc(p["l"]) if p.get("l") else ""}</p>' if k == "t" else ""
         photo = f'<img class="fph1" src="/img/fiches/{esc(p["ph"])}" alt="{esc(p["n"])}" width="900" height="600">' if p.get("ph") else ""
         site = f'<a class="fsite" href="{esc(u)}" target="_blank" rel="nofollow noopener" onclick="window.pbj&&pbj(\'site_fiche\',\'{k}\')">{"Site de l&#39;organisateur" if k == "t" else "Site du club"} ↗</a>' if u else ""
+        orga = ""
+        if k == "t":
+            mo = re.search(r"\(([^()]*)\)\s*$", p["n"]) or re.search(r"\(([^()]*)\)", p["n"])
+            if mo:
+                cand = norm_txt(mo.group(1).split(",")[-1])
+                for q in pts:
+                    if q["k"] != "t" and str(q["d"]) == str(p["d"]) and (norm_txt(q["n"]) == cand or (len(cand) > 6 and (cand in norm_txt(q["n"]) or norm_txt(q["n"]) in cand))):
+                        orga = f'<p class="forga">Club organisateur : <a href="/fiche/{q["i"]}">{esc(q["n"])}</a></p>'
+                        break
+            if not u and re.search(r"\bK(25|100|250|500)\b|FFT|Open d", p["n"]):
+                orga += '<p class="forga">Tournoi homologué FFT : les inscriptions se font sur <a href="https://tenup.fft.fr" target="_blank" rel="noopener">Ten&#39;Up</a> (licence pickleball ou multi-raquettes).</p>'
         fix = "" if k == "t" else f'<p class="ffix">Vous gérez ce lieu ? <a href="/declarer-un-club/?club={esc(p["n"])}">Mettez la fiche à jour gratuitement</a>.</p>'
         nearh = (f'<h2>À proximité</h2><div class="flist">' + "".join(row(q, d) for q, d in near) + '</div>') if near else ""
         tourh = (f'<h2>Prochains tournois autour</h2><div class="flist">' + "".join(row(q, d) for q, d in tour) + '</div>') if tour else ""
@@ -876,13 +892,19 @@ def fiche_pages():
         js = ("<script>(()=>{if(!window.L)return;const P=[%s,%s];const m=L.map('fmap',{scrollWheelZoom:false,zoomControl:true}).setView(P,13);m.attributionControl.setPrefix('');"
               "L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,className:'cpale',attribution:'&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>'}).addTo(m);"
               "L.marker(P,{icon:L.divIcon({className:'',iconSize:[30,38],iconAnchor:[15,37],html:'<div class=\"cpin\"><svg viewBox=\"0 0 30 38\"><path d=\"M15 37c-1-4-13-13-13-22a13 13 0 0 1 26 0c0 9-12 18-13 22z\" fill=\"%s\" stroke=\"#fff\" stroke-width=\"2\"/></svg></div>'})}).addTo(m)})();"
+              "(()=>{const D='%s,%s',S=document.getElementById('itineraire'),F=document.getElementById('fgm'),M=document.getElementById('fitm');"
+              "const go=()=>{S.hidden=false;window.pbj&&pbj('itineraire_fiche','%s');if(!F.src)F.src='https://maps.google.com/maps?q='+D+'&z=14&output=embed';S.scrollIntoView({behavior:'smooth',block:'start'});"
+              "if(navigator.geolocation)navigator.geolocation.getCurrentPosition(x=>{F.src='https://maps.google.com/maps?saddr='+x.coords.latitude+','+x.coords.longitude+'&daddr='+D+'&output=embed'},()=>{M.textContent='Activez la localisation pour voir le trajet depuis chez vous.'},{timeout:8000})};"
+              "document.getElementById('fiti').addEventListener('click',go);if(location.hash==='#itineraire')go()})();"
               "document.getElementById('fsh').addEventListener('click',async ev=>{const u=location.origin+location.pathname;window.pbj&&pbj('partage_fiche','%s');try{if(navigator.share){await navigator.share({title:document.title,url:u});return}await navigator.clipboard.writeText(u);ev.target.textContent='Lien copié'}catch(x){}});</script>"
-              % (p["la"], p["lo"], {"c": "#1F5FBF", "t": "#D6F03F", "p": "#E8590C"}[k], k))
+              % (p["la"], p["lo"], {"c": "#1F5FBF", "t": "#D6F03F", "p": "#E8590C"}[k], p["la"], p["lo"], k, k))
         body = (f'<link rel="stylesheet" href="{LEAFLET}leaflet.css"><div class="wrap page fiche">{cr}<div class="fgrid"><article class="fmain">'
                 f'{photo}<span class="cpk {k}">{LAB[k]}</span><h1>{esc(p["n"])}</h1><p class="lead fl1">{esc(lieu(p))}</p>{when}'
                 f'{f"<p class=fx>{esc(x)}</p>" if x else ""}'
-                f'<div class="fact"><a class="btn fgo" href="https://www.google.com/maps/dir/?api=1&amp;destination={p["la"]},{p["lo"]}" target="_blank" rel="noopener" onclick="window.pbj&&pbj(\'itineraire_fiche\',\'{k}\')">Itinéraire</a>'
-                f'<a class="btn ghost" href="/carte/?club={p["i"]}">Voir sur la carte</a><button type="button" class="btn ghost" id="fsh">Partager</button></div>{site}'
+                f'<div class="fact"><button type="button" class="btn fgo" id="fiti">Itinéraire</button>'
+                f'<a class="btn ghost" href="/carte/?club={p["i"]}">Voir sur la carte</a><button type="button" class="btn ghost" id="fsh">Partager</button></div>{site}{orga}'
+                f'<section class="fitin" id="itineraire" hidden><div class="fitf"><iframe id="fgm" title="Itinéraire Google Maps vers {esc(p["n"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>'
+                f'<p class="fitl"><span id="fitm">Itinéraire depuis votre position.</span> <a href="https://www.google.com/maps/dir/?api=1&amp;destination={p["la"]},{p["lo"]}" target="_blank" rel="noopener">Ouvrir dans l&#39;appli GPS</a></p></section>'
                 f'<div id="fmap" class="fmap" role="img" aria-label="Plan : {esc(p["n"])}"></div>{nearh}{tourh}{fix}</article>'
                 f'<div class="fside">{signup("fr", "fiche")}</div></div></div>'
                 f'<script src="{LEAFLET}leaflet.js"></script>{js}')
