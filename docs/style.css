@@ -688,3 +688,22 @@ table{font-variant-numeric:tabular-nums}
 .cfd{font-size:13px;color:var(--soft);white-space:nowrap}
 .carte button.cpb{width:100%;border:0;cursor:pointer;font:700 15px Inter,sans-serif;display:flex;align-items:center;justify-content:center;margin-top:12px;background:#D6F03F;color:#142A4C;border-radius:999px;min-height:42px}
 @media(max-width:760px){.cfic{order:3;max-height:none;overflow:visible}.carte.cfo .cfic{display:block}}
+
+/* Fiches maison /fiche/<id> (10/12/2026) */
+.fiche .fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:40px;align-items:start}
+.fiche .fmain h1{margin:6px 0 4px}
+.fiche .fl1{margin:0 0 6px}
+.fph1{display:block;width:100%;max-height:380px;object-fit:cover;border-radius:20px;margin:0 0 18px}
+.fwhen{background:var(--tint);border-radius:14px;padding:12px 16px;margin:14px 0}
+.fx{font-size:18px;line-height:1.6;margin:14px 0}
+.fact{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 10px}
+.fact .fgo{background:#D6F03F;color:#142A4C;border-color:#D6F03F}
+.fsite{display:inline-block;font-weight:600;font-size:15px;margin:4px 0 6px}
+.fmap{height:300px;border-radius:18px;border:1px solid var(--line);margin:18px 0 8px;background:light-dark(#C9DAF1,#0A1424);z-index:0}
+.flist{display:grid;gap:2px;margin:4px 0 8px}
+.flist .cit{text-decoration:none}
+.ffix{font-size:15px;color:var(--soft);margin-top:24px}
+.fiche .fside{position:sticky;top:90px}
+.carte a.cpb{color:#142A4C;text-decoration:none}
+.carte .cfull{display:inline-block;margin:0 0 0 8px;font-size:13px;font-weight:700}
+@media(max-width:900px){.fiche .fgrid{grid-template-columns:minmax(0,1fr)}.fiche .fside{position:static}}
