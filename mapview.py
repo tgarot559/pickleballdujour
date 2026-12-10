@@ -46,13 +46,13 @@ def points(lang):
 TXT2 = {
     "fr": {"all": "Tout", "c2": "Clubs", "t2": "Tournois", "p2": "Profs", "zone": "Dans cette zone", "res": "Résultats pour", "lieux": "lieux", "lieu": "lieu",
            "more": "Et {n} autres : zoomez pour affiner.", "empty": "Aucun lieu ici pour l'instant. Dézoomez ou changez de filtre.", "lc": "Club", "lt": "Tournoi", "lp": "Cours et profs",
-           "ph2": "Ville, club ou code postal", "cours": "cours", "gp": "{n} lieux : {c} clubs, {t} tournois, {p} profs"},
+           "back": "Retour à la liste", "iti": "Itinéraire", "site": "Site du club", "siteT": "Site de l'organisateur", "share": "Partager", "copied": "Lien copié", "near": "À proximité", "voir": "Voir la fiche", "dates": "Dates", "km": "km", "ph2": "Ville, club ou code postal", "cours": "cours", "gp": "{n} lieux : {c} clubs, {t} tournois, {p} profs"},
     "en": {"all": "All", "c2": "Clubs", "t2": "Tournaments", "p2": "Coaches", "zone": "In this area", "res": "Results for", "lieux": "places", "lieu": "place",
            "more": "And {n} more: zoom in to narrow down.", "empty": "Nothing here yet. Zoom out or change the filter.", "lc": "Club", "lt": "Tournament", "lp": "Lessons and coaches",
-           "ph2": "Town, club or postcode", "cours": "lessons", "gp": "{n} places: {c} clubs, {t} tournaments, {p} coaches"},
+           "back": "Back to the list", "iti": "Directions", "site": "Club website", "siteT": "Organiser's website", "share": "Share", "copied": "Link copied", "near": "Nearby", "voir": "See details", "dates": "Dates", "km": "km", "ph2": "Town, club or postcode", "cours": "lessons", "gp": "{n} places: {c} clubs, {t} tournaments, {p} coaches"},
     "es": {"all": "Todo", "c2": "Clubes", "t2": "Torneos", "p2": "Profes", "zone": "En esta zona", "res": "Resultados para", "lieux": "lugares", "lieu": "lugar",
            "more": "Y {n} más: acerca el mapa para afinar.", "empty": "Todavía no hay nada aquí. Aleja el mapa o cambia el filtro.", "lc": "Club", "lt": "Torneo", "lp": "Clases y profesores",
-           "ph2": "Ciudad, club o código postal", "cours": "clases", "gp": "{n} lugares: {c} clubes, {t} torneos, {p} profesores"},
+           "back": "Volver a la lista", "iti": "Cómo llegar", "site": "Web del club", "siteT": "Web del organizador", "share": "Compartir", "copied": "Enlace copiado", "near": "Cerca", "voir": "Ver la ficha", "dates": "Fechas", "km": "km", "ph2": "Ciudad, club o código postal", "cours": "clases", "gp": "{n} lugares: {c} clubes, {t} torneos, {p} profesores"},
 }
 
 CARTE_JS = r"""
@@ -82,8 +82,8 @@ let F='all',sel=null,Q='';const P=[],M=[];
 const pinHTML=k=>`<div class="cpin"><svg viewBox="0 0 30 38" aria-hidden="true"><path d="M15 37c-1-4-13-13-13-22a13 13 0 0 1 26 0c0 9-12 18-13 22z" fill="${FILL[k]}" stroke="${k==='t'?'#142A4C':'#fff'}" stroke-width="2"/><g transform="translate(7.5 7) scale(.62)" fill="none" stroke="${INK[k]}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</g></svg></div>`;
 const ICONS={};for(const k in FILL)ICONS[k]=L.divIcon({html:pinHTML(k),className:'',iconSize:[30,38],iconAnchor:[15,37],popupAnchor:[0,-34]});
 const lieu=e=>esc(e.c)+(e.d&&/^[0-9]/.test(e.d)?' ('+esc(e.d)+')':(e.d?' ('+esc(e.d.replace(/^[A-Z]{2}-?/,'')||T.pn[e.y||'FR'])+')':''));
-function pop(e){const u=safe(e.u);const w=e.k==='t'?(e.s===e.e?T.on+' '+fd(e.s):T.from+' '+fd(e.s)+' '+T.to+' '+fd(e.e)):'';
-return `${e.ph?`<img class="cph" src="/img/fiches/${esc(e.ph)}" alt="" loading="lazy">`:''}<span class="cpk ${e.k}">${LAB[e.k]}</span><p class="cpn">${esc(e.n)}</p><p class="cpv">${lieu(e)}</p>${w?`<p class="cpv"><b>${esc(w)}</b>${e.l?' · '+esc(e.l):''}</p>`:''}${e.x?`<p class="cpv cpx">${esc(e.x)}</p>`:''}${u?`<a class="cpb" href="${esc(u)}" target="_blank" rel="nofollow noopener" onclick="window.pbj&&pbj('clic_carte','${e.k}')">${T.link} ↗</a>`:''}${e.k!=='t'?`<a class="cfix" href="${T.fixu}?club=${encodeURIComponent(e.n)}">${T.fix}</a>`:''}`}
+function pop(e){const w=e.k==='t'?(e.s===e.e?T.on+' '+fd(e.s):T.from+' '+fd(e.s)+' '+T.to+' '+fd(e.e)):'';
+return `${e.ph?`<img class="cph" src="/img/fiches/${esc(e.ph)}" alt="" loading="lazy">`:''}<span class="cpk ${e.k}">${LAB[e.k]}</span><p class="cpn">${esc(e.n)}</p><p class="cpv">${lieu(e)}</p>${w?`<p class="cpv"><b>${esc(w)}</b>${e.l?' · '+esc(e.l):''}</p>`:''}<button type="button" class="cpb" data-fi="${e.ix}">${T.voir}</button>`}
 function add(e){e.ix=P.length;P.push(e);const m=L.marker([e.la,e.lo],{icon:ICONS[e.k],keyboard:false,title:e.n});m.bindPopup(pop(e),{maxWidth:280,autoPanPadding:[40,40]});m.p=e;
 m.on('popupopen',()=>mark(e.ix,true));m.on('popupclose',()=>mark(e.ix,false));M.push(m);return m}
 function drop(n){for(let i=0;i<P.length;i++)if(P[i]&&P[i].n===n){P[i]=null;M[i]=null}}
@@ -103,6 +103,26 @@ const ic=L.divIcon({html:`<div class="cclu" style="--s:${s}px;--a:${a}%;--b:${b}
 const cm=L.marker(map.unproject(o.pt,z),{icon:ic,title:T.gp.replace('{n}',N).replace('{c}',n.c).replace('{t}',n.t).replace('{p}',n.p)});
 cm.on('click',()=>{const bb=L.latLngBounds(arr.map(m=>[m.p.la,m.p.lo]));if(bb.getNorthEast().equals(bb.getSouthWest()))map.setView(bb.getCenter(),Math.min(13,z+3));else map.fitBounds(bb.pad(.3),{maxZoom:12})});
 LG.addLayer(cm)})}
+/* fiche ouverte dans le panneau : le visiteur reste sur le site */
+const fic=document.getElementById('cfic');let FI=null;
+function setUrl(id){try{const u=new URL(location.href);id?u.searchParams.set('club',id):u.searchParams.delete('club');history.replaceState(null,'',u)}catch(x){}}
+function fiche(ix){const e=P[ix];if(!e)return;FI=ix;window.pbj&&pbj('fiche_carte',e.k);const u=safe(e.u);
+const w=e.k==='t'?(e.s===e.e?T.on+' '+fd(e.s):T.from+' '+fd(e.s)+' '+T.to+' '+fd(e.e)):'';
+const near=P.filter(p=>p&&p!==e).map(p=>[p,L.latLng(e.la,e.lo).distanceTo([p.la,p.lo])]).sort((a,b)=>a[1]-b[1]).slice(0,4);
+fic.innerHTML=`<button type="button" class="cback" id="cback">‹ ${T.back}</button>${e.ph?`<img class="cfph" src="/img/fiches/${esc(e.ph)}" alt="">`:''}<div class="cfb"><span class="cpk ${e.k}">${LAB[e.k]}</span><h3 class="cfn">${esc(e.n)}</h3><p class="cfl">${lieu(e)}</p>
+${w?`<p class="cfw"><b>${esc(w)}</b>${e.l?'<br>'+esc(e.l):''}</p>`:''}${e.x?`<p class="cfx">${esc(e.x)}</p>`:''}
+<div class="cfa"><a class="cfgo" href="https://www.google.com/maps/dir/?api=1&destination=${e.la},${e.lo}" target="_blank" rel="noopener" onclick="window.pbj&&pbj('itineraire_carte','${e.k}')">${T.iti}</a><button type="button" class="cfsh" id="cfsh">${T.share}</button></div>
+${u?`<a class="cfsite" href="${esc(u)}" target="_blank" rel="nofollow noopener" onclick="window.pbj&&pbj('clic_carte','${e.k}')">${e.k==='t'?T.siteT:T.site} ↗</a>`:''}
+${e.k!=='t'?`<a class="cfix" href="${T.fixu}?club=${encodeURIComponent(e.n)}">${T.fix}</a>`:''}
+${near.length?`<h4 class="cfnh">${T.near}</h4>${near.map(([p,d])=>row(p).replace('</button>',`<span class="cfd">${d<10000?(d/1000).toFixed(1).replace('.',LOC==='en-GB'?'.':','):Math.round(d/1000)} ${T.km}</span></button>`)).join('')}`:''}</div>`;
+document.querySelector('.carte').classList.add('cfo');fic.scrollTop=0;if(e.i)setUrl(e.i);
+if(matchMedia('(max-width:760px)').matches)fic.scrollIntoView({behavior:'smooth',block:'start'});
+document.getElementById('cback').onclick=closeF;
+document.getElementById('cfsh').onclick=async ev=>{const url=e.i?location.origin+location.pathname+'?club='+encodeURIComponent(e.i):location.href;window.pbj&&pbj('partage_carte',e.k);
+try{if(navigator.share){await navigator.share({title:e.n,url});return}await navigator.clipboard.writeText(url);ev.target.textContent=T.copied}catch(x){}}}
+function closeF(){FI=null;document.querySelector('.carte').classList.remove('cfo');setUrl(null);list()}
+fic.addEventListener('click',ev=>{const b=ev.target.closest('.cit');if(!b)return;const m=M[+b.dataset.i];if(!m)return;map.setView([m.p.la,m.p.lo],Math.max(map.getZoom(),12),{animate:false});cluster();fiche(m.p.ix);setTimeout(()=>m.openPopup(),60)});
+el.addEventListener('click',ev=>{const b=ev.target.closest('.cpb');if(b){ev.preventDefault();fiche(+b.dataset.fi)}});
 /* liste qui suit la carte */
 const ls=document.getElementById('cls'),zs=document.getElementById('czs'),zt=document.getElementById('czt');
 function row(p){const dt=p.k==='t'?(()=>{const[d,m]=fdp(p.s);return `<span class="cdt"><em>${d}</em>${esc(m)}</span>`})():'';
@@ -114,7 +134,7 @@ arr.sort((x,y)=>(x.k==='t'&&y.k==='t'?x.s.localeCompare(y.s):0)||(c.distanceTo([
 zs.innerHTML='<b>'+arr.length+'</b> '+(arr.length>1?T.lieux:T.lieu);
 ls.innerHTML=arr.length?arr.slice(0,60).map(row).join('')+(arr.length>60?`<p class="cmore">${T.more.replace('{n}',arr.length-60)}</p>`:''):`<p class="cempty">${T.empty}</p>`}
 ls.addEventListener('click',ev=>{const b=ev.target.closest('.cit');if(!b)return;const m=M[+b.dataset.i];if(!m)return;window.pbj&&pbj('liste_carte',m.p.k);
-map.setView([m.p.la,m.p.lo],Math.max(map.getZoom(),11),{animate:false});cluster();setTimeout(()=>m.openPopup(),60)});
+map.setView([m.p.la,m.p.lo],Math.max(map.getZoom(),11),{animate:false});cluster();setTimeout(()=>m.openPopup(),60);fiche(m.p.ix)});
 function counts(){['all','c','t','p'].forEach(k=>{const x=document.getElementById('cn-'+k);if(x)x.textContent=P.filter(p=>p&&(k==='all'||p.k===k)).length})}
 function refresh(){counts();cluster();list()}
 document.querySelectorAll('.cseg button').forEach(b=>b.addEventListener('click',()=>{F=b.dataset.f;document.querySelectorAll('.cseg button').forEach(x=>x.setAttribute('aria-pressed',x===b));map.closePopup();window.pbj&&pbj('filtre_carte',F);cluster();list()}));
@@ -132,7 +152,7 @@ document.getElementById('cme').addEventListener('click',()=>{if(!navigator.geolo
 navigator.geolocation.getCurrentPosition(p=>{Q='';q.value='';say('');map.setView([p.coords.latitude,p.coords.longitude],10);L.circleMarker([p.coords.latitude,p.coords.longitude],{radius:7,color:'#fff',weight:3,fillColor:'#142A4C',fillOpacity:1}).addTo(map)},()=>say(T.geo_err),{timeout:8000})});
 map.on('zoomend',cluster);map.on('moveend',()=>{if(!Q)list()});
 D.forEach(add);refresh();
-if(FOC){const m=M.find(m=>m&&m.p.i===FOC);if(m){map.setView([m.p.la,m.p.lo],13,{animate:false});cluster();list();setTimeout(()=>m.openPopup(),200)}}
+if(FOC){const m=M.find(m=>m&&m.p.i===FOC);if(m){map.setView([m.p.la,m.p.lo],13,{animate:false});cluster();list();setTimeout(()=>m.openPopup(),200);fiche(m.p.ix)}}
 if(QS.get('moi')==='1')setTimeout(()=>document.getElementById('cme').click(),600);
 fetch(A+'/events/publics').then(x=>{if(!x.ok)throw 0;return x.json()}).then(j=>{const td=new Date().toISOString().slice(0,10);(j.events||[]).forEach(v=>{if(v.la&&v.lo&&(v.fin||v.debut)>=td)add({k:'t',n:v.nom,c:v.ville,d:v.dept||'',la:+v.la,lo:+v.lo,s:v.debut,e:v.fin||v.debut,l:v.niveau||v.club||'',u:v.url||'',x:v.club||''})});refresh()}).catch(()=>{});
 fetch(A+'/profs/publics').then(x=>{if(!x.ok)throw 0;return x.json()}).then(j=>{(j.profs||[]).forEach(p=>{if(p.maj)drop(p.maj);if(p.la&&p.lo&&p.type!=='boutique')add({k:(p.type==='club'||p.type==='salle')?'c':'p',n:p.maj||p.nom,c:p.ville,d:p.dept||'',la:+p.la,lo:+p.lo,x:[p.texte,p.niveaux].filter(Boolean).join(' · '),u:p.url})});refresh()}).catch(()=>{});
@@ -162,7 +182,7 @@ def map_html(lang, api, center=None):
 <div class="cseg" role="group" aria-label="{t["t"]}, {t["c"]}, {t["p"]}">{seg}</div>
 <div class="crow"><button type="button" class="cme" id="cme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>{t["me"]}</button><label class="sr" for="cpays">{t["pays"]}</label><select id="cpays"><option value="">{t["pays"]}</option>{pays_opts}</select></div>
 <p class="cmsg" id="cmsg" aria-live="polite" hidden></p></div>
-<div class="czone" aria-live="polite"><span id="czt">{t["zone"]}</span><span id="czs"></span></div><div class="clist" id="cls"></div></aside>
+<div class="czone" aria-live="polite"><span id="czt">{t["zone"]}</span><span id="czs"></span></div><div class="clist" id="cls"></div><div class="cfic" id="cfic" aria-live="polite"></div></aside>
 <div class="cmapw"><div id="map" role="region" aria-label="{t["t"]}, {t["c"]}, {t["p"]}"></div></div></section>
 <script src="{LEAFLET}leaflet.js"></script>
 <script>{js}</script>'''
