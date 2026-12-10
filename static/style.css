@@ -594,3 +594,9 @@ table{font-variant-numeric:tabular-nums}
 .today{position:relative;isolation:isolate}
 .today::before{content:"";position:absolute;top:-24px;bottom:-16px;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent 0 38%,var(--bg) 53%),linear-gradient(90deg,color-mix(in srgb,var(--bg) 84%,transparent) 0%,color-mix(in srgb,var(--bg) 66%,transparent) 32%,color-mix(in srgb,var(--bg) 50%,transparent) 46%),linear-gradient(0deg,var(--bg) 0%,transparent 28%),url(/img/photos/hero-1400.jpg) calc(50% - 560px) 38%/1300px auto no-repeat,var(--bg)}
 @media(max-width:700px){.today::before{background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 60%,color-mix(in srgb,var(--bg) 60%,transparent) 100%),url(/img/photos/hero-800.jpg) 40% 20%/cover no-repeat,var(--bg);bottom:auto;height:230px}}
+
+/* Page Entreprises (10/12/2026) : onglet du menu et encart d'accueil */
+.nav a.nav-entreprises{border:1.5px solid var(--court,#1F5FBF);color:var(--court,#1F5FBF);border-radius:999px;padding:3px 12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.nav a.nav-entreprises:hover{background:var(--tint,#E8EEF6)}
+.todside .encart-entreprises{grid-column:1/-1}
+.encart-entreprises .rlic{background:#E8EEF6;color:#1F5FBF}
