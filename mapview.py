@@ -46,13 +46,13 @@ def points(lang):
 TXT2 = {
     "fr": {"all": "Tout", "c2": "Clubs", "t2": "Tournois", "p2": "Profs", "zone": "Dans cette zone", "res": "Résultats pour", "lieux": "lieux", "lieu": "lieu",
            "more": "Et {n} autres : zoomez pour affiner.", "empty": "Aucun lieu ici pour l'instant. Dézoomez ou changez de filtre.", "lc": "Club", "lt": "Tournoi", "lp": "Cours et profs",
-           "back": "Retour à la liste", "iti": "Itinéraire", "site": "Site du club", "siteT": "Site de l'organisateur", "share": "Partager", "copied": "Lien copié", "near": "À proximité", "voir": "Voir la fiche", "dates": "Dates", "km": "km", "ph2": "Ville, club ou code postal", "cours": "cours", "gp": "{n} lieux : {c} clubs, {t} tournois, {p} profs"},
+           "full": "Fiche complète", "back": "Retour à la liste", "iti": "Itinéraire", "site": "Site du club", "siteT": "Site de l'organisateur", "share": "Partager", "copied": "Lien copié", "near": "À proximité", "voir": "Voir la fiche", "dates": "Dates", "km": "km", "ph2": "Ville, club ou code postal", "cours": "cours", "gp": "{n} lieux : {c} clubs, {t} tournois, {p} profs"},
     "en": {"all": "All", "c2": "Clubs", "t2": "Tournaments", "p2": "Coaches", "zone": "In this area", "res": "Results for", "lieux": "places", "lieu": "place",
            "more": "And {n} more: zoom in to narrow down.", "empty": "Nothing here yet. Zoom out or change the filter.", "lc": "Club", "lt": "Tournament", "lp": "Lessons and coaches",
-           "back": "Back to the list", "iti": "Directions", "site": "Club website", "siteT": "Organiser's website", "share": "Share", "copied": "Link copied", "near": "Nearby", "voir": "See details", "dates": "Dates", "km": "km", "ph2": "Town, club or postcode", "cours": "lessons", "gp": "{n} places: {c} clubs, {t} tournaments, {p} coaches"},
+           "full": "Full details", "back": "Back to the list", "iti": "Directions", "site": "Club website", "siteT": "Organiser's website", "share": "Share", "copied": "Link copied", "near": "Nearby", "voir": "See details", "dates": "Dates", "km": "km", "ph2": "Town, club or postcode", "cours": "lessons", "gp": "{n} places: {c} clubs, {t} tournaments, {p} coaches"},
     "es": {"all": "Todo", "c2": "Clubes", "t2": "Torneos", "p2": "Profes", "zone": "En esta zona", "res": "Resultados para", "lieux": "lugares", "lieu": "lugar",
            "more": "Y {n} más: acerca el mapa para afinar.", "empty": "Todavía no hay nada aquí. Aleja el mapa o cambia el filtro.", "lc": "Club", "lt": "Torneo", "lp": "Clases y profesores",
-           "back": "Volver a la lista", "iti": "Cómo llegar", "site": "Web del club", "siteT": "Web del organizador", "share": "Compartir", "copied": "Enlace copiado", "near": "Cerca", "voir": "Ver la ficha", "dates": "Fechas", "km": "km", "ph2": "Ciudad, club o código postal", "cours": "clases", "gp": "{n} lugares: {c} clubes, {t} torneos, {p} profesores"},
+           "full": "Ficha completa", "back": "Volver a la lista", "iti": "Cómo llegar", "site": "Web del club", "siteT": "Web del organizador", "share": "Compartir", "copied": "Enlace copiado", "near": "Cerca", "voir": "Ver la ficha", "dates": "Fechas", "km": "km", "ph2": "Ciudad, club o código postal", "cours": "clases", "gp": "{n} lugares: {c} clubes, {t} torneos, {p} profesores"},
 }
 
 CARTE_JS = r"""
@@ -83,7 +83,7 @@ const pinHTML=k=>`<div class="cpin"><svg viewBox="0 0 30 38" aria-hidden="true">
 const ICONS={};for(const k in FILL)ICONS[k]=L.divIcon({html:pinHTML(k),className:'',iconSize:[30,38],iconAnchor:[15,37],popupAnchor:[0,-34]});
 const lieu=e=>esc(e.c)+(e.d&&/^[0-9]/.test(e.d)?' ('+esc(e.d)+')':(e.d?' ('+esc(e.d.replace(/^[A-Z]{2}-?/,'')||T.pn[e.y||'FR'])+')':''));
 function pop(e){const w=e.k==='t'?(e.s===e.e?T.on+' '+fd(e.s):T.from+' '+fd(e.s)+' '+T.to+' '+fd(e.e)):'';
-return `${e.ph?`<img class="cph" src="/img/fiches/${esc(e.ph)}" alt="" loading="lazy">`:''}<span class="cpk ${e.k}">${LAB[e.k]}</span><p class="cpn">${esc(e.n)}</p><p class="cpv">${lieu(e)}</p>${w?`<p class="cpv"><b>${esc(w)}</b>${e.l?' · '+esc(e.l):''}</p>`:''}<button type="button" class="cpb" data-fi="${e.ix}">${T.voir}</button>`}
+return `${e.ph?`<img class="cph" src="/img/fiches/${esc(e.ph)}" alt="" loading="lazy">`:''}<span class="cpk ${e.k}">${LAB[e.k]}</span><p class="cpn">${esc(e.n)}</p><p class="cpv">${lieu(e)}</p>${w?`<p class="cpv"><b>${esc(w)}</b>${e.l?' · '+esc(e.l):''}</p>`:''}${e.i?`<a class="cpb" href="/fiche/${encodeURIComponent(e.i)}" onclick="window.pbj&&pbj('fiche_page','${e.k}')">${T.voir}</a>`:`<button type="button" class="cpb" data-fi="${e.ix}">${T.voir}</button>`}`}
 function add(e){e.ix=P.length;P.push(e);const m=L.marker([e.la,e.lo],{icon:ICONS[e.k],keyboard:false,title:e.n});m.bindPopup(pop(e),{maxWidth:280,autoPanPadding:[40,40]});m.p=e;
 m.on('popupopen',()=>mark(e.ix,true));m.on('popupclose',()=>mark(e.ix,false));M.push(m);return m}
 function drop(n){for(let i=0;i<P.length;i++)if(P[i]&&P[i].n===n){P[i]=null;M[i]=null}}
@@ -109,7 +109,7 @@ function setUrl(id){try{const u=new URL(location.href);id?u.searchParams.set('cl
 function fiche(ix){const e=P[ix];if(!e)return;FI=ix;window.pbj&&pbj('fiche_carte',e.k);const u=safe(e.u);
 const w=e.k==='t'?(e.s===e.e?T.on+' '+fd(e.s):T.from+' '+fd(e.s)+' '+T.to+' '+fd(e.e)):'';
 const near=P.filter(p=>p&&p!==e).map(p=>[p,L.latLng(e.la,e.lo).distanceTo([p.la,p.lo])]).sort((a,b)=>a[1]-b[1]).slice(0,4);
-fic.innerHTML=`<button type="button" class="cback" id="cback">‹ ${T.back}</button>${e.ph?`<img class="cfph" src="/img/fiches/${esc(e.ph)}" alt="">`:''}<div class="cfb"><span class="cpk ${e.k}">${LAB[e.k]}</span><h3 class="cfn">${esc(e.n)}</h3><p class="cfl">${lieu(e)}</p>
+fic.innerHTML=`<button type="button" class="cback" id="cback">‹ ${T.back}</button>${e.ph?`<img class="cfph" src="/img/fiches/${esc(e.ph)}" alt="">`:''}<div class="cfb"><span class="cpk ${e.k}">${LAB[e.k]}</span>${e.i?`<a class="cfull" href="/fiche/${encodeURIComponent(e.i)}">${T.full} →</a>`:''}<h3 class="cfn">${esc(e.n)}</h3><p class="cfl">${lieu(e)}</p>
 ${w?`<p class="cfw"><b>${esc(w)}</b>${e.l?'<br>'+esc(e.l):''}</p>`:''}${e.x?`<p class="cfx">${esc(e.x)}</p>`:''}
 <div class="cfa"><a class="cfgo" href="https://www.google.com/maps/dir/?api=1&destination=${e.la},${e.lo}" target="_blank" rel="noopener" onclick="window.pbj&&pbj('itineraire_carte','${e.k}')">${T.iti}</a><button type="button" class="cfsh" id="cfsh">${T.share}</button></div>
 ${u?`<a class="cfsite" href="${esc(u)}" target="_blank" rel="nofollow noopener" onclick="window.pbj&&pbj('clic_carte','${e.k}')">${e.k==='t'?T.siteT:T.site} ↗</a>`:''}
@@ -122,7 +122,7 @@ document.getElementById('cfsh').onclick=async ev=>{const url=e.i?location.origin
 try{if(navigator.share){await navigator.share({title:e.n,url});return}await navigator.clipboard.writeText(url);ev.target.textContent=T.copied}catch(x){}}}
 function closeF(){FI=null;document.querySelector('.carte').classList.remove('cfo');setUrl(null);list()}
 fic.addEventListener('click',ev=>{const b=ev.target.closest('.cit');if(!b)return;const m=M[+b.dataset.i];if(!m)return;map.setView([m.p.la,m.p.lo],Math.max(map.getZoom(),12),{animate:false});cluster();fiche(m.p.ix);setTimeout(()=>m.openPopup(),60)});
-el.addEventListener('click',ev=>{const b=ev.target.closest('.cpb');if(b){ev.preventDefault();fiche(+b.dataset.fi)}});
+el.addEventListener('click',ev=>{const b=ev.target.closest('button.cpb');if(b){ev.preventDefault();fiche(+b.dataset.fi)}});
 /* liste qui suit la carte */
 const ls=document.getElementById('cls'),zs=document.getElementById('czs'),zt=document.getElementById('czt');
 function row(p){const dt=p.k==='t'?(()=>{const[d,m]=fdp(p.s);return `<span class="cdt"><em>${d}</em>${esc(m)}</span>`})():'';

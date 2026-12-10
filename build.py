@@ -799,6 +799,101 @@ def map_page(lang):
     return path
 
 
+
+def fiche_pages():
+    """Fiches « maison » de Pickleball du Jour (10/12/2026) : une page par club, cours/prof et tournoi de la carte,
+    pour que le visiteur reste sur le site. Fichiers plats /fiche/<id>.html, servis à l'adresse /fiche/<id>.
+    Les fiches dont le pickleball reste « à confirmer » ne sont pas indexées (noindex) pour éviter les pages trop minces."""
+    from mapview import points, LEAFLET
+    from content.pays import NOMS
+    import math
+    pts = [p for p in points("fr") if p.get("i")]
+    seen, uniq = set(), []
+    for p in pts:
+        if p["i"] not in seen:
+            seen.add(p["i"]); uniq.append(p)
+    pts = uniq
+    LAB = {"c": "Club", "t": "Tournoi", "p": "Cours et profs"}
+    ICO = {"c": '<rect x="9" y="2.5" width="11" height="12.5" rx="5.2" transform="rotate(40 14.5 8.75)"/><path d="M9.8 14.2L4.5 19.5"/><circle cx="19" cy="19" r="2.2"/>',
+           "t": '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6l-1-3h-4z"/>',
+           "p": '<circle cx="9" cy="14" r="5"/><path d="M12 10l8-4v4l-6 2M9 14h.01"/>'}
+    today = TODAY.isoformat()
+
+    def km(a, b):
+        la1, lo1, la2, lo2 = map(math.radians, (a["la"], a["lo"], b["la"], b["lo"]))
+        h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+        return 2 * 6371 * math.asin(math.sqrt(h))
+
+    def lieu(p):
+        d = str(p.get("d") or "")
+        if d[:1].isdigit():
+            return f'{p["c"]} ({d})'
+        return f'{p["c"]}, {NOMS.get(p["y"], {}).get("fr", "")}'.rstrip(", ")
+
+    def quand(p):
+        a, b = datetime.date.fromisoformat(p["s"]), datetime.date.fromisoformat(p["e"])
+        f = T["fr"]["date_fmt"]
+        return f"Le {f(a)}" if a == b else f"Du {f(a)} au {f(b)}"
+
+    def row(q, dist):
+        dt = ""
+        if q["k"] == "t":
+            d0 = datetime.date.fromisoformat(q["s"])
+            dt = f'<span class="cdt"><em>{d0.day}</em>{["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."][d0.month - 1]}</span>'
+        return (f'<a class="cit k-{q["k"]}" href="/fiche/{q["i"]}"><span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true">{ICO[q["k"]]}</svg></span>'
+                f'<span class="ctx"><b>{esc(q["n"])}</b><span>{esc(lieu(q))} · {dist:.0f} km</span></span>{dt}</a>')
+
+    out = []
+    for p in pts:
+        path = f'/fiche/{p["i"]}'
+        k = p["k"]
+        x = p.get("x") or ""
+        mince = "confirmer" in x.lower()
+        near = sorted(((q, km(p, q)) for q in pts if q is not p and q["k"] != "t"), key=lambda z: z[1])[:6]
+        tour = sorted(((q, km(p, q)) for q in pts if q is not p and q["k"] == "t" and q["e"] >= today and km(p, q) <= 150), key=lambda z: z[0]["s"])[:4]
+        u = p.get("u") or ""
+        u = u if u.startswith(("http://", "https://")) else ""
+        cr, crld = crumbs("fr", [("Carte", "/carte/"), (p["n"], None)])
+        when = f'<p class="fwhen"><b>{esc(quand(p))}</b>{" · " + esc(p["l"]) if p.get("l") else ""}</p>' if k == "t" else ""
+        photo = f'<img class="fph1" src="/img/fiches/{esc(p["ph"])}" alt="{esc(p["n"])}" width="900" height="600">' if p.get("ph") else ""
+        site = f'<a class="fsite" href="{esc(u)}" target="_blank" rel="nofollow noopener" onclick="window.pbj&&pbj(\'site_fiche\',\'{k}\')">{"Site de l&#39;organisateur" if k == "t" else "Site du club"} ↗</a>' if u else ""
+        fix = "" if k == "t" else f'<p class="ffix">Vous gérez ce lieu ? <a href="/declarer-un-club/?club={esc(p["n"])}">Mettez la fiche à jour gratuitement</a>.</p>'
+        nearh = (f'<h2>À proximité</h2><div class="flist">' + "".join(row(q, d) for q, d in near) + '</div>') if near else ""
+        tourh = (f'<h2>Prochains tournois autour</h2><div class="flist">' + "".join(row(q, d) for q, d in tour) + '</div>') if tour else ""
+        title = (f'{p["n"]}, tournoi de pickleball à {p["c"]} · Pickleball du Jour' if k == "t"
+                 else f'Pickleball à {p["c"]} : {p["n"]} · Pickleball du Jour')
+        desc = (f'{p["n"]} à {lieu(p)} : {quand(p).lower()}{", " + p["l"] if p.get("l") else ""}. Itinéraire, clubs à proximité et prochains tournois.' if k == "t"
+                else f'Où jouer au pickleball à {p["c"]} : {p["n"]}. {x[:110]}').strip()
+        if k == "t":
+            ld = {"@context": "https://schema.org", "@type": "SportsEvent", "name": p["n"], "startDate": p["s"], "endDate": p["e"], "sport": "Pickleball",
+                  "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                  "location": {"@type": "Place", "name": p["c"], "address": {"@type": "PostalAddress", "addressLocality": p["c"], "addressCountry": p["y"]},
+                               "geo": {"@type": "GeoCoordinates", "latitude": p["la"], "longitude": p["lo"]}}, "url": SITE + path}
+        else:
+            ld = {"@context": "https://schema.org", "@type": "SportsActivityLocation", "name": p["n"], "url": SITE + path, "sport": "Pickleball",
+                  "address": {"@type": "PostalAddress", "addressLocality": p["c"], "addressCountry": p["y"]},
+                  "geo": {"@type": "GeoCoordinates", "latitude": p["la"], "longitude": p["lo"]}, **({"sameAs": u} if u else {})}
+        js = ("<script>(()=>{if(!window.L)return;const P=[%s,%s];const m=L.map('fmap',{scrollWheelZoom:false,zoomControl:true}).setView(P,13);m.attributionControl.setPrefix('');"
+              "L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,className:'cpale',attribution:'&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>'}).addTo(m);"
+              "L.marker(P,{icon:L.divIcon({className:'',iconSize:[30,38],iconAnchor:[15,37],html:'<div class=\"cpin\"><svg viewBox=\"0 0 30 38\"><path d=\"M15 37c-1-4-13-13-13-22a13 13 0 0 1 26 0c0 9-12 18-13 22z\" fill=\"%s\" stroke=\"#fff\" stroke-width=\"2\"/></svg></div>'})}).addTo(m)})();"
+              "document.getElementById('fsh').addEventListener('click',async ev=>{const u=location.origin+location.pathname;window.pbj&&pbj('partage_fiche','%s');try{if(navigator.share){await navigator.share({title:document.title,url:u});return}await navigator.clipboard.writeText(u);ev.target.textContent='Lien copié'}catch(x){}});</script>"
+              % (p["la"], p["lo"], {"c": "#1F5FBF", "t": "#D6F03F", "p": "#E8590C"}[k], k))
+        body = (f'<link rel="stylesheet" href="{LEAFLET}leaflet.css"><div class="wrap page fiche">{cr}<div class="fgrid"><article class="fmain">'
+                f'{photo}<span class="cpk {k}">{LAB[k]}</span><h1>{esc(p["n"])}</h1><p class="lead fl1">{esc(lieu(p))}</p>{when}'
+                f'{f"<p class=fx>{esc(x)}</p>" if x else ""}'
+                f'<div class="fact"><a class="btn fgo" href="https://www.google.com/maps/dir/?api=1&amp;destination={p["la"]},{p["lo"]}" target="_blank" rel="noopener" onclick="window.pbj&&pbj(\'itineraire_fiche\',\'{k}\')">Itinéraire</a>'
+                f'<a class="btn ghost" href="/carte/?club={p["i"]}">Voir sur la carte</a><button type="button" class="btn ghost" id="fsh">Partager</button></div>{site}'
+                f'<div id="fmap" class="fmap" role="img" aria-label="Plan : {esc(p["n"])}"></div>{nearh}{tourh}{fix}</article>'
+                f'<div class="fside">{signup("fr", "fiche")}</div></div></div>'
+                f'<script src="{LEAFLET}leaflet.js"></script>{js}')
+        html_ = layout("fr", path, title, desc, body, None, [crld, ld])
+        if mince:
+            html_ = html_.replace('<meta name="description"', '<meta name="robots" content="noindex,follow"><meta name="description"', 1)
+        write(path + ".html", html_)
+        if not mince:
+            out.append(path)
+    return out
+
 NEWS_PATH = {"fr": "/actus/", "en": "/en/news/"}
 REG = {"France": ("France", "France"), "Europe": ("Europe", "Europe"), "Monde": ("Monde", "World")}
 
@@ -1530,6 +1625,8 @@ def main():
             urls.append(game_page_es())
         urls.append(club_page(lang))
         urls.append(map_page(lang))
+        if lang == "fr":
+            urls += fiche_pages()
         urls.append(plus_page(lang))
         if lang == "fr":
             urls.append(quiz_page())
