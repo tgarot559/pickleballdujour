@@ -90,7 +90,8 @@ function drop(n){for(let i=0;i<P.length;i++)if(P[i]&&P[i].n===n){P[i]=null;M[i]=
 function mark(i,on){sel=on?i:null;const m=M[i],x=m&&m.getElement();x&&x.firstChild.classList.toggle('on',on);document.querySelectorAll('.cit').forEach(b=>b.classList.toggle('on',+b.dataset.i===sel))}
 /* regroupement en pastilles, recalculé à chaque zoom */
 const LG=L.layerGroup().addTo(map);
-function cluster(){LG.clearLayers();const z=map.getZoom(),act=M.filter(m=>m&&(F==='all'||m.p.k===F));
+function cluster(){const kp=sel!=null?M[sel]:null;cluster0();if(kp&&LG.hasLayer(kp))kp.openPopup()}
+function cluster0(){LG.clearLayers();const z=map.getZoom(),act=M.filter(m=>m&&(F==='all'||m.p.k===F));
 if(z>=10.5){act.forEach(m=>LG.addLayer(m));return}
 const g=z<6?110:z<8?90:70,cells=new Map();act.forEach(m=>{const pt=map.project([m.p.la,m.p.lo],z),key=Math.floor(pt.x/g)+':'+Math.floor(pt.y/g);(cells.get(key)||cells.set(key,[]).get(key)).push(m)});
 const G=[...cells.values()].map(a=>({a,pt:a.reduce((s,m)=>s.add(map.project([m.p.la,m.p.lo],z)),L.point(0,0)).divideBy(a.length)}));
