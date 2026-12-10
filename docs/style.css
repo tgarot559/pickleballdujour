@@ -707,3 +707,4 @@ table{font-variant-numeric:tabular-nums}
 .carte a.cpb{color:#142A4C;text-decoration:none}
 .carte .cfull{display:inline-block;margin:0 0 0 8px;font-size:13px;font-weight:700}
 @media(max-width:900px){.fiche .fgrid{grid-template-columns:minmax(0,1fr)}.fiche .fside{position:static}}
+.carte .leaflet-pane svg{max-width:none!important;max-height:none!important}
