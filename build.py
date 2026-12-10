@@ -1545,6 +1545,7 @@ def main():
     shutil.copy(os.path.join(ROOT, "static", "style.css"), os.path.join(OUT, "style.css"))
     shutil.copy(os.path.join(ROOT, "static", "widget.js"), os.path.join(OUT, "widget.js"))
     shutil.copy(os.path.join(ROOT, "static", "annonces.js"), os.path.join(OUT, "annonces.js"))
+    shutil.copy(os.path.join(ROOT, "static", "carte-fond.json"), os.path.join(OUT, "carte-fond.json"))  # fond de la carte (Natural Earth, domaine public)
     annonces_json()
     shutil.copy(os.path.join(ROOT, "static", "img", "icone.svg"), os.path.join(OUT, "favicon.svg"))
     os.makedirs(os.path.join(OUT, "admin"), exist_ok=True)
