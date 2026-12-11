@@ -260,8 +260,17 @@ def crumbs(lang, items):
 def villes_html():
     """Liens vers tous les guides « Où jouer au pickleball à <ville> » (content/articles.py)."""
     from content.articles import ARTICLES
+    import datetime as _dt
+    from content.villes import VILLES
+    from content.departements import DEPS
     v = [a for a in ARTICLES if str(a.get("slug", "")).startswith("ou-jouer-au-pickleball-")]
-    return ", ".join(f'<a href="/{a["slug"]}/">{esc(a["h1"].replace("Où jouer au pickleball à ", "pickleball à ").rstrip(" ?"))}</a>' for a in v) or "bientôt en ligne"
+    liens = [(a["h1"].replace("Où jouer au pickleball à ", "").rstrip(" ?"), f'/{a["slug"]}/', "pickleball à " + a["h1"].replace("Où jouer au pickleball à ", "").rstrip(" ?")) for a in v]
+    today = _dt.date.today().isoformat()
+    liens += [(nom, f"/ou-jouer-au-pickleball-{s}", "pickleball " + av) for s, nom, av, *_r, pub in VILLES if pub <= today]
+    liens.sort(key=lambda x: x[0])
+    villes = ", ".join(f'<a href="{u}">{esc(t)}</a>' for _n, u, t in liens) or "bientôt en ligne"
+    deps = " · ".join(f'<a href="{dep_slug(c)}">{esc(n)} ({c})</a>' for c, (n, _p) in sorted(DEPS.items(), key=lambda x: x[1][0]) if dep_slug(c))
+    return villes + (f"</p><p><b>Par département</b> : {deps}" if deps else "")
 
 
 def fill(body, lang):
@@ -859,7 +868,10 @@ def fiche_pages():
         tour = sorted(((q, km(p, q)) for q in pts if q is not p and q["k"] == "t" and q["e"] >= today and km(p, q) <= 150), key=lambda z: z[0]["s"])[:4]
         u = p.get("u") or ""
         u = u if u.startswith(("http://", "https://")) else ""
-        cr, crld = crumbs("fr", [("Carte", "/carte/"), (p["n"], None)])
+        _dp = dep_slug(p["d"]) if p.get("y") == "FR" else None
+        if _dp:
+            from content.departements import DEPS as _DEPS
+        cr, crld = crumbs("fr", [("Carte", "/carte/")] + ([(_DEPS[str(p["d"])][0], _dp)] if _dp else []) + [(p["n"], None)])
         when = f'<p class="fwhen"><b>{esc(quand(p))}</b>{" · " + esc(p["l"]) if p.get("l") else ""}</p>' if k == "t" else ""
         photo = f'<img class="fph1" src="/img/fiches/{esc(p["ph"])}" alt="{esc(p["n"])}" width="900" height="600">' if p.get("ph") else ""
         site = f'<a class="fsite" href="{esc(u)}" target="_blank" rel="nofollow noopener" onclick="window.pbj&&pbj(\'site_fiche\',\'{k}\')">{"Site de l&#39;organisateur" if k == "t" else "Site du club"} ↗</a>' if u else ""
@@ -1250,7 +1262,7 @@ def ville_pages():
     for slug, nom, a_v, la, lo, rayon, z, pub in VILLES:
         if pub > today:
             continue
-        lieux = sorted(((km(la, lo, p["la"], p["lo"]), p) for p in points("fr") if p["k"] in ("c", "p")), key=lambda x: x[0])
+        lieux = sorted(((km(la, lo, p["la"], p["lo"]), p) for p in points("fr") if p["k"] in ("c", "p") and "confirmer" not in (p.get("x") or "").lower()), key=lambda x: x[0])
         lieux = [(d, p) for d, p in lieux if d <= rayon]
         if len(lieux) < MIN_LIEUX:
             continue
@@ -1271,7 +1283,7 @@ def ville_pages():
                ("Faut-il avoir sa raquette pour essayer ?", "Non. La plupart des clubs prêtent une raquette pour une séance découverte. Demandez-le au club avant de venir."),
                (f"Y a-t-il des tournois de pickleball près de {nom} ?", (f"Oui, {len(tours)} dans les quatre prochains mois, le prochain le {fr_jour(tours[0][0])} : {tours[0][2]}." if tours else "Aucun tournoi n'est annoncé dans les quatre prochains mois autour de la ville. L'agenda complet est sur la page des tournois."))]
         faqh = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>" for q, r in faq)
-        path = f"/ou-jouer-au-pickleball-{slug}/"
+        path = f"/ou-jouer-au-pickleball-{slug}"
         body = f'''<div class="wrap page"><div class="read">
 <p class="kicker">Où jouer</p>
 <h1>Où jouer au pickleball {esc(a_v)} ?</h1>
@@ -1291,8 +1303,93 @@ def ville_pages():
 {signup("fr", "ville")}
 </div></div>'''
         ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq]}
-        write(path, layout("fr", path, f"Pickleball {a_v} : {n} clubs, cours et tournois | Pickleball du Jour",
+        write(path + ".html", layout("fr", path, f"Pickleball {a_v} : {n} clubs, cours et tournois | Pickleball du Jour",
                            f"Où jouer au pickleball {a_v} : {n} clubs et salles sur la carte, {len(cours)} avec des cours, les prochains tournois et un bouton « Autour de moi ».", body, None, [ld]))
+        out.append(path)
+    return out
+
+
+def dep_slug(code):
+    """Chemin de la page département /pickleball-<nom>-<code>/ si elle est publiée (au moins MIN_LIEUX lieux), sinon None."""
+    import unicodedata
+    from content.departements import DEPS, MIN_LIEUX
+    from mapview import points
+    code = str(code)
+    if code not in DEPS or code == "75":  # Paris : la page ville couvre déjà la recherche
+        return None
+    global _DEPN
+    try:
+        _DEPN
+    except NameError:
+        _DEPN = {}
+        for p in points("fr"):
+            if p["k"] in ("c", "p") and "confirmer" not in (p.get("x") or "").lower():
+                _DEPN[str(p["d"])] = _DEPN.get(str(p["d"]), 0) + 1
+    if _DEPN.get(code, 0) < MIN_LIEUX:
+        return None
+    n = unicodedata.normalize("NFD", DEPS[code][0].lower()).encode("ascii", "ignore").decode()
+    n = re.sub(r"[^a-z0-9]+", "-", n).strip("-")
+    return f"/pickleball-{n}-{code.lower()}"
+
+
+def departement_pages():
+    """Pages « Pickleball dans le <département> » : tous les lieux du département, carte centrée, tournois, villes. (11/12/2026)"""
+    import datetime as _dt
+    from content.departements import DEPS
+    from content.villes import VILLES
+    from content.local_tourneys import LOCAL
+    from mapview import points, map_html
+    today = _dt.date.today().isoformat()
+    fr_jour = lambda d: T["fr"]["date_fmt"](_dt.date.fromisoformat(d)).rsplit(" ", 1)[0]
+    pts = [p for p in points("fr") if p["k"] in ("c", "p") and "confirmer" not in (p.get("x") or "").lower()]
+    out = []
+    for code, (nom, prep) in DEPS.items():
+        path = dep_slug(code)
+        if not path:
+            continue
+        lieux = sorted((p for p in pts if str(p["d"]) == code), key=lambda p: (p["c"].lower(), p["n"].lower()))
+        n = len(lieux)
+        cours = [p for p in lieux if p["k"] == "p"]
+        villes_n = len({p["c"] for p in lieux})
+        la = sum(p["la"] for p in lieux) / n
+        lo = sum(p["lo"] for p in lieux) / n
+        tours = [t for t in sorted(LOCAL) if t[0] >= today and str(t[4]) == code][:8]
+        vil = [(v[0], v[1]) for v in VILLES if v[7] <= today and any(str(p["d"]) == code and abs(p["la"] - v[3]) < 0.25 and abs(p["lo"] - v[4]) < 0.35 for p in lieux)]
+        lis = "".join(f'<li><a href="/fiche/{p["i"]}"><b>{esc(p["n"])}</b></a> <span class="muted">· {esc(p["c"])}{" · cours" if p["k"] == "p" else ""}</span>'
+                      f'{f"<br><span style=font-size:15px>{esc(p.get(chr(120), chr(32)))}</span>" if p.get("x") else ""}</li>' for p in lieux)
+        tl = "".join(f'<li>{fr_jour(t[0])} : {esc(t[2])}, {esc(t[3])}</li>' for t in tours)
+        vl = " · ".join(f'<a href="/ou-jouer-au-pickleball-{s}">Pickleball à {esc(nv)}</a>' for s, nv in vil)
+        top = sorted({p["c"] for p in lieux}, key=lambda c: -sum(1 for q in lieux if q["c"] == c))[:3]
+        answer = (f"{n} lieux où jouer au pickleball {prep} ({code}), répartis dans {villes_n} communes"
+                  f"{', dont ' + str(len(cours)) + ' qui annoncent des cours' if cours else ''}. On en trouve notamment à {', '.join(top)}.")
+        faq = [(f"Où jouer au pickleball {prep} ?", f"Pickleball du Jour recense {n} clubs et salles {prep}, de {lieux[0]['c']} à {lieux[-1]['c']}. Chaque lieu a sa fiche avec l'itinéraire et, quand le club les publie, ses coordonnées."),
+               (f"Où prendre des cours de pickleball {prep} ?", (f"{len(cours)} lieux annoncent des cours ou des séances encadrées, par exemple {', '.join(p['n'] for p in cours[:3])}." if cours else "Aucun lieu n'annonce encore de cours encadrés publiquement. La plupart des clubs de la liste proposent pourtant des séances découverte : demandez-leur directement.")),
+               (f"Y a-t-il des tournois de pickleball {prep} ?", (f"Oui, {len(tours)} à venir, le prochain le {fr_jour(tours[0][0])} : {tours[0][2]}." if tours else "Aucun tournoi n'est annoncé pour l'instant dans le département. L'agenda complet, avec les départements voisins, est sur la page des tournois.")),
+               ("Faut-il une licence pour jouer ?", "Pas pour une séance découverte : le club prête souvent la raquette. Pour les tournois homologués, il faut une licence FFT (pickleball ou multi-raquettes).")]
+        faqh = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>" for q, r in faq)
+        cr, crld = crumbs("fr", [("Carte", "/carte/"), (f"Pickleball {prep}", None)])
+        body = f'''<div class="wrap page">{cr}<div class="read">
+<p class="kicker">Où jouer · {esc(nom)} ({esc(code)})</p>
+<h1>Pickleball {esc(prep)} : {n} clubs et lieux où jouer</h1>
+<div class="answer"><strong>En bref</strong>{esc(answer)}</div>
+</div>
+{map_html("fr", STATS_API, (round(la, 4), round(lo, 4), 9))}
+<div class="read">
+<h2>Les {n} clubs et salles {esc(prep)}</h2>
+<p class="muted">Classés par commune. Un clic ouvre la fiche du lieu : itinéraire, contact quand le club l\'a publié, clubs voisins.</p>
+<ul class="reglist" style="padding-left:18px">{lis}</ul>
+{f"<p><b>Guides par ville :</b> {vl}</p>" if vl else ""}
+<h2>Les prochains tournois {esc(prep)}</h2>
+{f"<ul>{tl}</ul>" if tl else "<p>Aucun tournoi annoncé pour l\'instant dans le département.</p>"}
+<p><a href="/tournois-pickleball/#recherche">Tout l\'agenda des tournois</a></p>
+<h2>Questions fréquentes</h2>
+{faqh}
+<p class="note">Votre club n\'y est pas, ou une info est fausse ? <a href="/declarer-un-club/">Ajoutez-le ou corrigez sa fiche</a> en deux minutes. Vous organisez un tournoi ? <a href="/declarer-un-tournoi/">Annoncez-le gratuitement</a>. Liste mise à jour le {fr_jour(today)}.</p>
+{signup("fr", "departement")}
+</div></div>'''
+        ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq]}
+        write(path + ".html", layout("fr", path, f"Pickleball {prep} ({code}) : {n} clubs, cours et tournois | Pickleball du Jour",
+                           f"Où jouer au pickleball {prep} : {n} clubs et salles dans {villes_n} communes, {len(cours)} avec des cours, les prochains tournois et la carte.", body, None, [crld, ld]))
         out.append(path)
     return out
 
@@ -1688,6 +1785,7 @@ def main():
             urls.extend(region_pages())
             urls.append(kit_club_page())
             urls.extend(ville_pages())
+            urls.extend(departement_pages())
         if lang == "en":
             urls.append(game_page_en())
         if lang == "es":
