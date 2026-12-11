@@ -138,7 +138,7 @@ async function admin(env, k) {
   const hk = await sha(k);
   if (env.ADMIN_HASH) return hk === env.ADMIN_HASH;
   const c = okCodes.get(hk); if (c && c > now()) return true;
-  const r = await fetch("https://pickleballdujour-stats.thierry-garot-17.workers.dev/nlvilles?k=" + encodeURIComponent(k));
+  const r = await (env.STATS ? env.STATS : globalThis).fetch("https://pickleballdujour-stats.thierry-garot-17.workers.dev/nlvilles?k=" + encodeURIComponent(k));
   if (r.ok) { okCodes.set(hk, now() + 6 * 3600e3); return true; }
   return false;
 }
