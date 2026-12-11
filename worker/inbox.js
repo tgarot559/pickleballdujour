@@ -6,7 +6,7 @@
 //   ADMIN_HASH          facultatif : SHA-256 du code d'accès (sinon le code est vérifié auprès du worker des statistiques)
 //   ICS_TOKEN           mot de passe du flux d'agenda (chaîne aléatoire)
 //   LINKUP_KEY          clé API Linkup                        (secret)
-//   LINKUP_LOGIN_TOKEN  jeton de connexion LinkedIn de Linkup  (secret)
+//   LINKUP_ACCOUNT_ID   identifiant du compte LinkedIn connecté dans LinkupAPI (V2)
 //   META_VERIFY         jeton de vérification du webhook Meta  (facultatif, pour Messenger/Instagram/WhatsApp)
 //   META_PAGE_TOKEN     jeton de la page Facebook              (secret, facultatif)
 //   WA_TOKEN, WA_PHONE_ID  accès WhatsApp Cloud API            (secrets, facultatifs)
@@ -45,41 +45,41 @@ async function message(env, { canal, conv, cid, mid, sens, texte, ts }) {
 }
 
 // ---------- LinkedIn via Linkup API ----------
-const LK = "https://api.linkupapi.com/v1";
-async function linkup(env, path, body) {
-  const r = await fetch(LK + path, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": env.LINKUP_KEY }, body: JSON.stringify({ login_token: env.LINKUP_LOGIN_TOKEN, country: "FR", ...body }) });
+const LK = "https://api.linkupapi.com/v2";
+// LinkupAPI V2 : forfait par compte connecté (usage illimité), identifié par LINKUP_ACCOUNT_ID.
+async function linkup(env, action, params) {
+  const r = await fetch(LK + "/messages", { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": env.LINKUP_KEY }, body: JSON.stringify({ account_id: env.LINKUP_ACCOUNT_ID, action, params }) });
   const t = await r.text(); let j; try { j = JSON.parse(t); } catch (e) { j = { raw: t.slice(0, 500) }; }
-  if (!r.ok) throw new Error("Linkup " + r.status + " " + JSON.stringify(j).slice(0, 300));
-  return j;
+  if (!r.ok || j.success === false) throw new Error("Linkup " + r.status + " " + JSON.stringify(j.error || j).slice(0, 300));
+  return j.data || {};
 }
 const pick = (o, ...ks) => { for (const k of ks) { const v = k.split(".").reduce((a, x) => (a == null ? a : a[x]), o); if (v != null && v !== "") return v; } return null; };
-const arr = (j) => pick(j, "data.conversations", "data.messages", "data.results", "data", "conversations", "messages", "results") || [];
 const tsOf = (v) => { if (!v) return now(); if (typeof v === "number") return v < 1e12 ? v * 1000 : v; const d = Date.parse(v); return isNaN(d) ? now() : d; };
 
 async function syncLinkedIn(env) {
-  if (!env.LINKUP_KEY || !env.LINKUP_LOGIN_TOKEN) return { skip: "linkup non configuré" };
-  const inbox = await linkup(env, "/messages/inbox", { total_results: 20 });
-  const convs = arr(inbox); let n = 0;
+  if (!env.LINKUP_KEY || !env.LINKUP_ACCOUNT_ID) return { skip: "linkup non configuré" };
+  const inbox = await linkup(env, "list_inbox", { count: 25, category: "INBOX" });
+  const convs = Array.isArray(inbox.conversations) ? inbox.conversations : []; let n = 0;
   await env.DB.prepare("INSERT OR REPLACE INTO ib_meta (k, v) VALUES ('linkup_last', ?)").bind(JSON.stringify(inbox).slice(0, 4000)).run();
-  for (const c of (Array.isArray(convs) ? convs : [])) {
-    const convId = pick(c, "conversation_id", "id", "conversationId", "thread_id"); if (!convId) continue;
-    const who = pick(c, "participant", "participants.0", "interlocutor", "recipient", "sender") || c;
-    const nom = pick(who, "name", "full_name", "fullName") || [pick(who, "first_name", "firstName"), pick(who, "last_name", "lastName")].filter(Boolean).join(" ") || pick(c, "name", "title") || "Contact LinkedIn";
-    const url = pick(who, "linkedin_url", "profile_url", "url", "public_profile_url");
-    const ext = url || pick(who, "id", "urn", "public_id") || convId;
-    const cid = await contact(env, "linkedin", ext, nom, { url, avatar: pick(who, "profile_picture", "picture", "avatar") });
-    const last = pick(c, "last_message_date", "last_activity_at", "updated_at", "timestamp", "date");
+  for (const c of convs) {
+    const convId = pick(c, "conversation_id", "id"); if (!convId) continue;
+    const who = c.participant || {};
+    const nom = pick(who, "name", "full_name") || [pick(who, "first_name"), pick(who, "last_name")].filter(Boolean).join(" ") || "Contact LinkedIn";
+    const url = pick(who, "profile_url", "linkedin_url", "url");
+    const cid = await contact(env, "linkedin", url || convId, nom, { url, avatar: pick(who, "profile_picture", "picture") });
+    const last = pick(c, "last_message.timestamp");
     const known = await env.DB.prepare("SELECT dernier FROM ib_convs WHERE id=?").bind("li:" + convId).first();
     if (known && last && tsOf(last) <= known.dernier) continue;
-    const conv = await linkup(env, "/messages/conversation", { conversation_id: convId, total_results: 20 });
-    for (const m of arr(conv)) {
-      const texte = pick(m, "text", "message", "body", "content", "message_text") || "";
-      const mine = !!pick(m, "is_me", "from_me", "is_sender", "isMe") || /me|self|moi/i.test(String(pick(m, "sender_type") || ""));
-      const mid = pick(m, "id", "message_id", "urn") || (convId + ":" + tsOf(pick(m, "date", "timestamp", "created_at")) + ":" + texte.slice(0, 20));
-      if (await message(env, { canal: "linkedin", conv: "li:" + convId, cid, mid: "li:" + mid, sens: mine ? "out" : "in", texte, ts: tsOf(pick(m, "date", "timestamp", "created_at", "sent_at")) })) n++;
+    const conv = await linkup(env, "get_conversation", { conversation_id: convId, count: 20 });
+    for (const m of (conv.messages || [])) {
+      const texte = pick(m, "text") || "";
+      const ts = tsOf(pick(m, "timestamp"));
+      const mine = !!pick(m, "sender_info.is_me");
+      const mid = pick(m, "entity_urn") || (convId + ":" + ts);
+      if (await message(env, { canal: "linkedin", conv: "li:" + convId, cid, mid: "li:" + mid, sens: mine ? "out" : "in", texte, ts })) n++;
     }
   }
-  return { conversations: convs.length || 0, nouveaux: n };
+  return { conversations: convs.length, nouveaux: n };
 }
 
 // ---------- Meta : Messenger, Instagram, WhatsApp (webhook) ----------
@@ -109,8 +109,7 @@ async function send(env, convId, texte) {
   const c = await env.DB.prepare("SELECT c.*, k.url, k.ext FROM ib_convs c JOIN ib_contacts k ON k.id=c.contact WHERE c.id=?").bind(convId).first();
   if (!c) throw new Error("conversation inconnue");
   if (c.canal === "linkedin") {
-    if (!c.url) throw new Error("profil LinkedIn inconnu pour cette personne");
-    await linkup(env, "/messages/send-message", { linkedin_url: c.url, message_text: texte });
+    await linkup(env, "send", { conversation_id: convId.replace(/^li:/, ""), message_text: texte });
   } else if (c.canal === "whatsapp") {
     const r = await fetch(`https://graph.facebook.com/v21.0/${env.WA_PHONE_ID}/messages`, { method: "POST", headers: { Authorization: "Bearer " + env.WA_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify({ messaging_product: "whatsapp", to: c.ext, type: "text", text: { body: texte } }) });
     if (!r.ok) throw new Error("WhatsApp " + r.status + " " + (await r.text()).slice(0, 200));
@@ -160,7 +159,7 @@ export default {
     try {
       if (p === "/inbox") {
         const c = await env.DB.prepare("SELECT c.*, k.nom, k.avatar, k.club, k.ville FROM ib_convs c JOIN ib_contacts k ON k.id=c.contact ORDER BY c.dernier DESC LIMIT 300").all();
-        const cfg = { linkedin: !!(env.LINKUP_KEY && env.LINKUP_LOGIN_TOKEN), meta: !!env.META_PAGE_TOKEN, whatsapp: !!(env.WA_TOKEN && env.WA_PHONE_ID), ics: env.ICS_TOKEN ? url.origin + "/agenda.ics?t=" + env.ICS_TOKEN : null };
+        const cfg = { linkedin: !!(env.LINKUP_KEY && env.LINKUP_ACCOUNT_ID), meta: !!env.META_PAGE_TOKEN, whatsapp: !!(env.WA_TOKEN && env.WA_PHONE_ID), ics: env.ICS_TOKEN ? url.origin + "/agenda.ics?t=" + env.ICS_TOKEN : null };
         return json({ convs: c.results, cfg }, h);
       }
       if (p === "/conv") {
