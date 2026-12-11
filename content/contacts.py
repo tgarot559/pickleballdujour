@@ -146,4 +146,6 @@ CONTACTS = {
     'padel-parc-etoy-ch-vd': dict(tel='+41793371674', mail='etoy@padelparc.ch', src='Swiss Pickleball Association, liste des lieux (pickleballverband.ch/en/clubs/)', date='2026-12-10'),
     'fitness-racket-park-dielsdorf-ch-zh': dict(tel='+41 43 422 06 22', mail='info@fr-park.ch', src='Swiss Pickleball Association, liste des lieux (pickleballverband.ch/en/clubs/)', date='2026-12-10'),
     'skinup-academy-37': dict(tel='02 19 00 05 15', src="Site de l'Open SKINUP", date='2026-12-10'),
+    'tc-de-saint-mandrier-83': dict(fb='https://www.facebook.com/TCsaintmandrier', src='https://www.facebook.com/TCsaintmandrier (page Facebook du club)', date='2026-12-11'),
+    'tc-sollies-pont-83': dict(tel='04 94 28 71 76', fb='https://www.facebook.com/profile.php?id=100057555013638', src='https://www.facebook.com/profile.php?id=100057555013638 (page Facebook du club, rubrique Coordonnées)', date='2026-12-11'),
 }
