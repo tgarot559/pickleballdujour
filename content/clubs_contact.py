@@ -271,7 +271,6 @@ CONTACTS = [
     ('60', 'Gouvieux Tennis Club', '2026-12-07', 'envoyé'),
     ('60', 'Méru Tennis Club', '2026-12-07', 'envoyé'),
     ('57', 'Pickleball Merten', '2026-12-07', 'répondu'),
-    ('60', 'New Padel Club', '2026-12-07', 'envoyé'),
     ('60', 'Pickleball Capellois', '2026-12-07', 'envoyé'),
     ('60', 'Précy-sur-Oise TC', '2026-12-07', 'envoyé'),
     ('60', 'Raquette Club Cirois', '2026-12-07', 'envoyé'),
@@ -436,4 +435,5 @@ CONTACTS = [
     ('95', 'Pickleball Vexin Centre', '2026-12-08', 'envoyé'),
     ('95', 'Viarmes Asnieres TC', '2026-12-08', 'envoyé'),
     ('77', 'Tennis Club de Moissy-Cramayel', '2026-12-08', 'confirmé'),
+    ('60', 'New Padel Club', '2026-12-07', 'répondu'),
 ]
