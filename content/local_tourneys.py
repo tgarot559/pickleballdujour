@@ -82,4 +82,5 @@ LOCAL = [
  ("2026-12-12", "2026-12-13", "K100 Smash Zone", "Le Mans", "72", "Pays de la Loire", "K100", 47.982, 0.196, SRC_BJ),
  ("2026-12-20", "2026-12-20", "K25 de Noël TC Airaines", "Airaines", "80", "Hauts-de-France", "K25", 49.971, 1.951, SRC_PD),
  ("2027-03-05", "2027-03-05", "K100 Laneuveville-devant-Nancy", "Laneuveville-devant-Nancy", "54", "Grand Est", "K100", 48.650, 6.247, SRC_PD),
+ ("2026-12-12", "2026-12-13", "3ème Championnat National de pickleball du Luxembourg, TC Howald", "Hesperange (Howald)", "LU", "Luxembourg", "National", 49.575, 6.148, "https://pickleball.flt.lu/competitions-pickleball/2026-championnat-national"),
 ]
