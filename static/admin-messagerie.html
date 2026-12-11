@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Messagerie · Pickleball du Jour</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fc,#0b1626);--card:light-dark(#fff,#0f1d31);--ink:light-dark(#0f1c2e,#e9eef6);--soft:light-dark(#55657c,#a9b6c8);--line:light-dark(#e1e7f0,#22324a);--court:#1f5fbf;--deep:#0e3a78;--ball:#d6f03f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--deep);color:#fff}header a{color:#fff}header h1{font-size:18px;margin:0;flex:1}
+.btn{background:var(--court);color:#fff;border:0;border-radius:10px;padding:9px 14px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:40px}.btn.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.wrap{display:grid;grid-template-columns:320px 1fr 300px;height:calc(100vh - 64px)}
+.col{overflow:auto;border-right:1px solid var(--line)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;font:600 13px Inter,sans-serif;cursor:pointer}.filters button.on{background:var(--court);color:#fff;border-color:var(--court)}
+.filters input{flex:1 1 100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:14px Inter,sans-serif}
+.cv{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}.cv:hover,.cv.on{background:var(--card)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--line);flex:none;display:grid;place-items:center;font-weight:700;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
+.cv .t{flex:1;min-width:0}.cv b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cv .p{color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;color:#fff}.li{background:#0a66c2}.ms{background:#0866ff}.ig{background:#c13584}.wa{background:#25d366}
+.nl{background:var(--ball);color:#0f1c2e;border-radius:99px;font-size:11px;font-weight:800;padding:0 7px;height:18px}
+.thread{display:flex;flex-direction:column}.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:72%;padding:9px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);white-space:pre-wrap}.m.out{align-self:flex-end;background:var(--court);color:#fff;border-color:var(--court)}.m small{display:block;opacity:.7;font-size:11px;margin-top:4px}
+.compose{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--bg)}.compose textarea{flex:1;min-height:60px;resize:vertical;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:15px Inter,sans-serif}
+.side{padding:14px}.side h2{font-size:16px;margin:0 0 8px}.side label{display:block;font-size:12px;color:var(--soft);margin-top:8px}.side input,.side textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:14px Inter,sans-serif}
+.rd{border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:6px;background:var(--card);font-size:14px}
+.muted{color:var(--soft)}.empty{padding:30px;color:var(--soft);text-align:center}
+.gate{max-width:380px;margin:60px auto;padding:24px;background:var(--card);border-radius:16px;border:1px solid var(--line)}
+.cfg{font-size:13px;padding:10px;border-bottom:1px solid var(--line)}.cfg span{display:inline-block;margin:2px 6px 2px 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;height:auto}.col{border-right:0;max-height:none}.thread{min-height:70vh}.side{border-top:1px solid var(--line)}.wrap.open .list{display:none}.wrap:not(.open) .thread,.wrap:not(.open) .side{display:none}}
+</style>
+</head>
+<body>
+<header><a href="/admin/" aria-label="Retour à la console">←</a><h1>Messagerie</h1><button class="btn s" id="sync">Relever LinkedIn</button></header>
+<div class="gate" id="gate" hidden><h2>Accès</h2><p class="muted">Entrez le code d'accès de la console.</p><form id="gf"><input id="gc" type="password" autocomplete="current-password"><p><button class="btn">Ouvrir</button></p></form></div>
+<div class="wrap" id="wrap" hidden>
+ <div class="col list"><div class="cfg" id="cfg"></div><div class="filters" id="flt"><input id="q" placeholder="Chercher une personne, un club…" aria-label="Chercher"><button data-f="tous" class="on">Tous</button><button data-f="nonlu">Non lus</button><button data-f="linkedin">LinkedIn</button><button data-f="messenger">Messenger</button><button data-f="instagram">Instagram</button><button data-f="whatsapp">WhatsApp</button><button data-f="archive">Archivés</button></div><div id="cl"></div></div>
+ <div class="col thread"><div class="msgs" id="ms"><div class="empty">Choisissez une conversation.</div></div><form class="compose" id="cf" hidden><textarea id="tx" placeholder="Votre réponse…"></textarea><button class="btn">Envoyer</button></form></div>
+ <div class="col side" id="sd"></div>
+</div>
+<script>
+const API='https://pickleballdujour-inbox.thierry-garot-17.workers.dev';
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const CN={linkedin:['LinkedIn','li'],messenger:['Messenger','ms'],instagram:['Instagram','ig'],whatsapp:['WhatsApp','wa']};
+let code='';try{code=localStorage.getItem('pbjk')||''}catch(e){}
+let C=[],F='tous',CUR=null,CT=null;
+const q=(p,o)=>fetch(`${API}${p}${p.includes('?')?'&':'?'}k=${encodeURIComponent(code)}`,{cache:'no-store',...o}).then(async r=>{const j=await r.json().catch(()=>({}));if(r.status===401){$('gate').hidden=false;$('wrap').hidden=true;throw 0}if(!r.ok)throw new Error(j.error||r.status);return j});
+const post=(p,b)=>q(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const dt=t=>new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const ini=n=>esc((n||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase());
+async function load(){const j=await q('/inbox');C=j.convs||[];const c=j.cfg||{};
+ $('cfg').innerHTML=`<span>${c.linkedin?'✅':'⏳'} LinkedIn</span><span>${c.meta?'✅':'⏳'} Messenger / Instagram</span><span>${c.whatsapp?'✅':'⏳'} WhatsApp</span>${c.ics?`<br><span>Agenda : <a href="#" id="icsb">copier le lien d'abonnement</a></span>`:''}`;
+ if(c.ics)$('icsb').onclick=e=>{e.preventDefault();navigator.clipboard.writeText(c.ics);e.target.textContent='lien copié — à ajouter dans Google Agenda (« À partir de l\'URL ») ou sur l\'iPhone (Réglages › Calendrier › Comptes › Calendrier avec abonnement)'};
+ draw()}
+function draw(){const s=($('q').value||'').toLowerCase();
+ const L=C.filter(c=>F==='archive'?c.statut==='archive':c.statut!=='archive').filter(c=>F==='tous'||F==='archive'||(F==='nonlu'?c.non_lu>0:c.canal===F)).filter(c=>!s||[c.nom,c.club,c.ville,c.apercu].join(' ').toLowerCase().includes(s));
+ $('cl').innerHTML=L.map(c=>`<div class="cv${c.id===CUR?' on':''}" data-id="${esc(c.id)}"><div class="av">${c.avatar?`<img src="${esc(c.avatar)}" alt="">`:ini(c.nom)}</div><div class="t"><b>${esc(c.nom)}</b><div class="p"><span class="badge ${CN[c.canal][1]}">${CN[c.canal][0]}</span> ${esc(c.apercu)}</div><div class="p">${dt(c.dernier)}${c.club?' · '+esc(c.club):''}</div></div>${c.non_lu?`<span class="nl">${c.non_lu}</span>`:''}</div>`).join('')||'<div class="empty">Aucune conversation pour l\'instant.</div>'}
+async function open(id){CUR=id;$('wrap').classList.add('open');draw();const j=await q('/conv?id='+encodeURIComponent(id));CT=j.contact;const c=C.find(x=>x.id===id);if(c)c.non_lu=0;draw();
+ $('ms').innerHTML=(j.msgs||[]).map(m=>`<div class="m ${m.sens}">${esc(m.texte)}<small>${dt(m.ts)}</small></div>`).join('')||'<div class="empty">Pas encore de message.</div>';$('ms').scrollTop=1e9;$('cf').hidden=false;
+ const k=CT||{};$('sd').innerHTML=`<h2>${esc(k.nom)}</h2><p class="muted"><span class="badge ${CN[k.canal][1]}">${CN[k.canal][0]}</span> ${k.url?`<a href="${esc(k.url)}" target="_blank" rel="noopener">profil</a>`:''} · fiche créée le ${dt(k.cree)}</p>
+ <form id="kf">${['nom','club','ville','tel','email','tags'].map(f=>`<label>${{nom:'Nom',club:'Club',ville:'Ville',tel:'Téléphone',email:'E-mail',tags:'Étiquettes (joueur, club, entreprise…)'}[f]}<input name="${f}" value="${esc(k[f])}"></label>`).join('')}<label>Notes<textarea name="notes" rows="4">${esc(k.notes)}</textarea></label><p><button class="btn s">Enregistrer la fiche</button> <button type="button" class="btn s" id="arc">${(c||{}).statut==='archive'?'Désarchiver':'Archiver'}</button></p></form>
+ <h2>Rendez-vous</h2>${(j.rdv||[]).map(r=>`<div class="rd"><b>${esc(r.titre)}</b><br>${dt(r.debut)} · ${r.duree} min${r.lieu?' · '+esc(r.lieu):''} <a href="#" data-del="${r.id}">supprimer</a></div>`).join('')||'<p class="muted">Aucun.</p>'}
+ <form id="rf"><label>Objet<input name="titre" value="Pickleball avec ${esc(k.nom)}"></label><label>Date et heure<input name="debut" type="datetime-local" required></label><label>Durée (min)<input name="duree" type="number" value="60"></label><label>Lieu<input name="lieu"></label><p><button class="btn">Ajouter à l'agenda</button></p></form>`;
+ $('kf').onsubmit=async e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target));b.id=k.id;await post('/contact',b);e.submitter.textContent='Fiche enregistrée ✓';load()};
+ $('arc').onclick=async()=>{await post('/statut',{conv:id,statut:(c||{}).statut==='archive'?'ouvert':'archive'});load()};
+ $('rf').onsubmit=async e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target));b.debut=new Date(b.debut).getTime();b.contact=k.id;await post('/rdv',b);open(id)};
+ $('sd').querySelectorAll('[data-del]').forEach(a=>a.onclick=async e=>{e.preventDefault();await post('/rdv',{supprimer:+a.dataset.del});open(id)})}
+$('cl').onclick=e=>{const d=e.target.closest('.cv');if(d)open(d.dataset.id)};
+$('flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.f;$('flt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};$('q').oninput=draw;
+$('cf').onsubmit=async e=>{e.preventDefault();const t=$('tx').value.trim();if(!t||!CUR)return;const b=e.submitter;b.disabled=true;try{await post('/send',{conv:CUR,texte:t});$('tx').value='';await open(CUR);load()}catch(x){alert('Envoi impossible : '+(x.message||x))}b.disabled=false};
+$('sync').onclick=async e=>{e.target.disabled=true;e.target.textContent='Relève en cours…';try{const r=await q('/sync');e.target.textContent=r.skip?'LinkedIn pas encore branché':`${r.nouveaux||0} nouveau(x) message(s)`;load()}catch(x){e.target.textContent='Erreur : '+(x.message||x)}setTimeout(()=>{e.target.disabled=false;e.target.textContent='Relever LinkedIn'},6000)};
+$('gf').onsubmit=e=>{e.preventDefault();code=$('gc').value;try{localStorage.setItem('pbjk',code)}catch(x){}$('gate').hidden=true;$('wrap').hidden=false;load()};
+if(!code)$('gate').hidden=false;else{$('wrap').hidden=false;load().catch(()=>{$('cl').innerHTML='<div class="empty">Le service de messagerie n\'est pas encore en ligne.</div>'})}
+setInterval(()=>{if(code&&!document.hidden)load().catch(()=>{})},60000);
+</script>
+</body>
+</html>
