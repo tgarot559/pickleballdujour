@@ -1442,12 +1442,21 @@ def chiffres_cles():
     items = [(len(CLUBS), "clubs vérifiés", "/carte/", "pin"), (nt, "tournois à venir", "/tournois-pickleball/", "cup"),
              (30000, "joueurs en France*", "/le-pickleball-cest-quoi/", "people")]
     li = "".join(f'<a class="kpi" href="{u}" onclick="window.pbj&&pbj(\'clic_kpi\',\'{k}\')"><svg viewBox="0 0 24 24" aria-hidden="true">{ic[k]}</svg><b data-n="{v}">{f'{v:,}'.replace(',', ' ')}</b><span>{esc(l)}</span>{f'<em class="kpiup">{esc(prog[k])}</em>' if prog.get(k) else ""}</a>' for v, l, u, k in items)
+    from content.pays import NOMS as _NP
+    _cp = {}
+    for c in CLUBS:
+        d = str(c[3]); k = "FR" if d[:2].isdigit() or d[:2] in ("2A", "2B") else d.split("-")[0].upper()
+        _cp[k] = _cp.get(k, 0) + 1
+    _fl = {"FR": "🇫🇷", "BE": "🇧🇪", "CH": "🇨🇭", "LU": "🇱🇺", "ES": "🇪🇸", "DE": "🇩🇪", "IT": "🇮🇹", "NL": "🇳🇱", "PT": "🇵🇹"}
+    pays_ligne = ('<p class="kpipays" style="margin:14px 0 0;font-size:15px;line-height:1.6;text-align:center">Clubs vérifiés par pays&nbsp;: '
+                  + " · ".join(f'<a href="/carte/" style="white-space:nowrap;color:inherit">{_fl.get(k, "")} {esc(_NP.get(k, {}).get("fr", k))}&nbsp;<b>{n}</b></a>' for k, n in sorted(_cp.items(), key=lambda x: -x[1]))
+                  + '</p>')
     js = ("<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;"
           "const r=document.querySelector('.kpis');if(!r)return;const n=r.querySelectorAll('b[data-n]');n.forEach(e=>e.textContent='0');"
           "const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();const t0=performance.now();"
           "const f=t=>{const p=Math.min(1,(t-t0)/1100),q=1-Math.pow(1-p,3);n.forEach(e=>e.textContent=Math.round(e.dataset.n*q).toLocaleString('fr-FR'));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.4});o.observe(r)})()</script>")
     return (f'<section class="kpis" aria-label="Le pickleball en chiffres"><div class="wrap"><p class="kpik">Le pickleball en chiffres</p>'
-            f'<div class="kpirow">{li}</div><p class="kpis-src">* Près de 30 000 pratiquants, dont 3 500 licenciés : estimation de la Fédération française de tennis, janvier 2026.</p></div></section>{js}')
+            f'<div class="kpirow">{li}</div>{pays_ligne}<p class="kpis-src">* Près de 30 000 pratiquants, dont 3 500 licenciés : estimation de la Fédération française de tennis, janvier 2026.</p></div></section>{js}')
 
 def home(lang, pages, tips, otips):
     t = T[lang]
@@ -1709,6 +1718,8 @@ def main():
         json.dump({x["slug"]: {"t": x["title"], "l": x["level"]} for x in SESSIONS}, _f, ensure_ascii=False)
     os.makedirs(os.path.join(OUT, "admin"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "static", "admin.html"), os.path.join(OUT, "admin", "index.html"))
+    os.makedirs(os.path.join(OUT, "admin", "messagerie"), exist_ok=True)
+    shutil.copy(os.path.join(ROOT, "static", "admin-messagerie.html"), os.path.join(OUT, "admin", "messagerie", "index.html"))
     # Page Entreprises (page autonome fournie par Thierry, 10/12/2026), FR uniquement
     os.makedirs(os.path.join(OUT, "entreprises"), exist_ok=True)
     with open(os.path.join(ROOT, "static", "entreprises", "index.html"), encoding="utf-8") as f:
