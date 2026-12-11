@@ -4,6 +4,67 @@ Ajouter un article EN TÊTE de la liste, puis python3 build.py."""
 
 ARTICLES = [
  {
+  "slug": "chaussures-pickleball",
+  "date": "2026-12-11",
+  "kicker": "Matériel",
+  "title": "Quelles chaussures pour le pickleball ? Le guide simple",
+  "h1": "Quelles chaussures pour jouer au pickleball ?",
+  "desc": "Chaussures de pickleball : pourquoi éviter les running, tennis ou padel selon la surface, les modèles dédiés et les prix constatés en France (30 à 100 €).",
+  "answer": "Pour jouer au pickleball, prenez des chaussures de court : tennis, padel, badminton ou modèle spécial pickleball. Elles tiennent le pied dans les déplacements de côté, ce que ne font pas les chaussures de running. Comptez de 30 à 80 € pour une bonne première paire, choisie selon la surface où vous jouez.",
+  "body": """
+<h2>Pourquoi pas vos chaussures de running ?</h2>
+<p>C'est l'erreur la plus fréquente des débutants. Une chaussure de course est conçue pour avancer tout droit : semelle épaisse et souple sous le talon, peu de maintien sur les côtés. Au pickleball, vous passez votre temps à faire des pas chassés, à vous arrêter net devant la cuisine et à repartir de côté. Le fabricant Selkirk va jusqu'à classer les chaussures de running parmi les pires choix pour ce sport, parce qu'elles ne sont pas faites pour les mouvements latéraux.</p>
+<p>Le risque n'est pas théorique. L'hôpital Mass General Brigham, à Boston, rappelle que la cheville et le tendon d'Achille font partie des zones les plus sollicitées au pickleball, et que glisser ou tomber est une cause classique d'entorse. Son conseil tient en une phrase : portez une chaussure dont la semelle accroche bien sur la surface où vous jouez, ni trop serrée ni trop lâche.</p>
+
+<h2>Les chaussures qui conviennent</h2>
+<p>Bonne nouvelle, vous n'êtes pas obligé d'acheter une paire « pickleball ». Plusieurs familles de chaussures font très bien l'affaire :</p>
+<ul>
+<li><strong>Les chaussures de tennis</strong> : pensées pour les déplacements rapides de côté, elles sont le choix le plus courant chez les joueurs venus du tennis.</li>
+<li><strong>Les chaussures de padel</strong> : même logique, avec souvent une semelle très accrocheuse. Beaucoup de clubs français ayant ouvert le pickleball à côté du padel, c'est une option pratique.</li>
+<li><strong>Les chaussures de badminton ou de salle</strong> : idéales en gymnase, sur parquet ou sol synthétique, grâce à leur semelle en gomme qui ne marque pas.</li>
+<li><strong>Les chaussures spéciales pickleball</strong> : Head et Wilson en proposent. Elles ajoutent un maintien renforcé au milieu du pied et une semelle prévue pour toutes les surfaces, mais rien d'indispensable pour débuter.</li>
+</ul>
+<p>Le point commun : une semelle assez plate et large, un bon maintien latéral et un contrefort qui tient le talon. Si vous hésitez en magasin, posez la chaussure sur la table et appuyez sur le côté : elle ne doit pas se coucher.</p>
+
+<h2>Intérieur ou extérieur : choisir selon la surface</h2>
+<p>La surface compte autant que le modèle, exactement comme pour <a href="/balle-pickleball-indoor-ou-outdoor/">les balles indoor et outdoor</a>.</p>
+<ul>
+<li><strong>En gymnase</strong> (parquet, sol PVC ou résine) : une chaussure de salle ou de badminton à semelle claire, non marquante. Les gymnases demandent souvent des chaussures propres, réservées à la salle.</li>
+<li><strong>Dehors sur béton ou résine</strong> : une chaussure de tennis « toutes surfaces » ou « surface dure », avec une gomme épaisse qui résiste à l'abrasion. Une semelle de salle, plus tendre, s'use vite sur le béton.</li>
+<li><strong>Sur un court de tennis en terre battue ou en gazon synthétique</strong> : une semelle à chevrons ou à picots, comme au tennis, pour ne pas glisser.</li>
+</ul>
+<p>Si vous jouez à la fois dedans et dehors, deux paires valent mieux qu'une : gardez la paire de salle propre pour le gymnase, et usez l'autre dehors.</p>
+
+<h2>Combien ça coûte ?</h2>
+<p>Voici les prix relevés le 11 décembre 2026 sur les sites des marques et chez Decathlon. Ils bougent souvent avec les promotions.</p>
+<table>
+<tr><th>Modèle</th><th>Type</th><th class="n">Prix constaté</th></tr>
+<tr><td>Kuikma Comfort Lite (Decathlon)</td><td>Tennis, padel et pickleball</td><td class="n">29,99 €</td></tr>
+<tr><td>Kuikma PS Dynamic (Decathlon)</td><td>Padel</td><td class="n">54,99 à 64,99 €</td></tr>
+<tr><td>Kuikma PS Stab et PS Pro (Decathlon)</td><td>Padel, plus de maintien</td><td class="n">69,99 à 79,99 €</td></tr>
+<tr><td>Wilson Pickle Pro femme</td><td>Spéciale pickleball</td><td class="n">65 € en promotion (100 € prix normal)</td></tr>
+</table>
+<p>Pour vos premiers mois, une paire entre 30 et 80 € suffit largement. Les modèles spécialisés autour de 100 € se justifient quand vous jouez plusieurs fois par semaine. Avec une raquette d'entrée de gamme (voir notre guide pour <a href="/choisir-raquette-pickleball/">choisir sa raquette</a>), l'équipement complet reste sous les 150 €.</p>
+
+<h2>Bien choisir sa paire en magasin</h2>
+<ul>
+<li>Essayez en fin de journée, quand le pied est un peu gonflé, avec les chaussettes de sport que vous porterez.</li>
+<li>Gardez un petit centimètre devant les orteils : au pickleball, on freine souvent vers l'avant en arrivant à la cuisine.</li>
+<li>Faites quelques pas chassés dans le magasin. Le talon ne doit pas se soulever, le pied ne doit pas glisser dans la chaussure.</li>
+<li>Changez de paire quand la semelle est lisse sous l'avant du pied : c'est là qu'on glisse.</li>
+</ul>
+<p>Le reste du matériel et les règles de base sont dans le guide <a href="/debuter-au-pickleball/">débuter au pickleball</a>. Et pour essayer avant d'investir, la <a href="/carte/">carte des clubs</a> vous montre où jouer près de chez vous : beaucoup prêtent une raquette pour la première séance, mais pas les chaussures.</p>
+
+<p class="note">Sources : <a href="https://www.selkirk.com/blogs/paddles-and-product-education/athletic-shoes-types-pickleball-shoes" rel="nofollow">Selkirk, types de chaussures pour le pickleball</a> ; <a href="https://www.massgeneralbrigham.org/es/health-wellness/pickleball-injuries" rel="nofollow">Mass General Brigham, blessures au pickleball</a> ; prix constatés le 11 décembre 2026 sur <a href="https://www.decathlon.fr/tous-les-sports/padel/chaussures-de-padel-kuikma" rel="nofollow">Decathlon (gamme Kuikma)</a> et <a href="https://www.wilson.com/fr-fr/products/pickle-pro-womens-pickleball-shoe-wrs00754" rel="nofollow">Wilson France</a> ; gamme <a href="https://www.head.com/fr_FR/sports/pickleball/footwear" rel="nofollow">Head pickleball</a>. Une info à corriger ? Écrivez-moi sur <a href="https://www.linkedin.com/in/thierry-garot">LinkedIn</a>, je mets à jour.</p>
+""",
+  "faq": [
+   ("Peut-on jouer au pickleball avec des chaussures de running ?", "Ce n'est pas conseillé. Elles sont faites pour courir droit devant et tiennent mal le pied dans les déplacements de côté, ce qui augmente le risque d'entorse de la cheville."),
+   ("Des chaussures de padel conviennent-elles au pickleball ?", "Oui. Elles sont conçues pour les mêmes déplacements latéraux. Vérifiez seulement que la semelle convient à la surface : non marquante en gymnase, plus résistante dehors sur béton."),
+   ("Faut-il acheter des chaussures spéciales pickleball ?", "Non pour débuter. Une bonne chaussure de tennis, de padel ou de badminton suffit. Les modèles dédiés, autour de 100 €, deviennent intéressants si vous jouez plusieurs fois par semaine."),
+   ("Quelles chaussures pour jouer au pickleball en gymnase ?", "Des chaussures de salle ou de badminton à semelle non marquante. Les gymnases demandent souvent des chaussures propres, réservées à la salle."),
+  ],
+ },
+ {
   "slug": "pickleball-a-partir-de-quel-age",
   "date": "2026-12-08",
   "kicker": "Débuter",
