@@ -2,6 +2,7 @@
 (département, nom, motif court). Sert à ne pas les réexaminer. Aucune donnée personnelle."""
 
 ECARTES = [
+    ('60', 'New Padel Club', 'terrain de pickleball fermé pour le moment (message du club, 11/12/2026)'),
     ('33', 'Picklearena Bordeaux', 'doublon de Pickle Arena Bordeaux (annuaire profs)'),
     ('33', 'Bouliac TC', 'aucune source propre'),
     ('33', 'Saint-Médard-en-Jalles AS', 'aucune source propre'),
@@ -293,7 +294,7 @@ ECARTES = [
     ('06', "TC Vallees d'Azur", 'aucune page du club trouvée'),
     ('06', 'TCM Biot', 'aucune page du club trouvée sous ce nom'),
     ('06', 'Tennis Club Acacias', 'aucune page du club trouvée'),
-    ('06', 'Tennis des Baous', 'aucune page du club trouvée'),
+    ('06', 'Tennis des Baous', 'publié sous « Tennis des Baous » (infos du club, 07/12/2026)'),
     ('06', 'Tennis Parc le Cannet', 'aucune page du club trouvée'),
     ('06', 'V.indomitus Padel', 'aucune page du club trouvée'),
     ('67', 'AS Geispolsheim-Gare', 'aucune page du club trouvée'),
