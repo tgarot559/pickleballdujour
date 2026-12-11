@@ -3,7 +3,7 @@
 // avec une fiche par personne et un agenda de rendez-vous (flux iCal pour Google Agenda et l'iPhone).
 //
 // Variables et secrets à définir dans Cloudflare (jamais dans ce dépôt public) :
-//   ADMIN_HASH          SHA-256 du code d'accès de la console (le même que pour les statistiques)
+//   ADMIN_HASH          facultatif : SHA-256 du code d'accès (sinon le code est vérifié auprès du worker des statistiques)
 //   ICS_TOKEN           mot de passe du flux d'agenda (chaîne aléatoire)
 //   LINKUP_KEY          clé API Linkup                        (secret)
 //   LINKUP_LOGIN_TOKEN  jeton de connexion LinkedIn de Linkup  (secret)
@@ -132,6 +132,17 @@ async function ics(env) {
   return new Response(L.join("\r\n"), { headers: { "Content-Type": "text/calendar; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
+// ---------- Accès : le même code que la console (vérifié par le worker des statistiques) ----------
+const okCodes = new Map();
+async function admin(env, k) {
+  const hk = await sha(k);
+  if (env.ADMIN_HASH) return hk === env.ADMIN_HASH;
+  const c = okCodes.get(hk); if (c && c > now()) return true;
+  const r = await fetch("https://pickleballdujour-stats.thierry-garot-17.workers.dev/nlvilles?k=" + encodeURIComponent(k));
+  if (r.ok) { okCodes.set(hk, now() + 6 * 3600e3); return true; }
+  return false;
+}
+
 // ---------- Routeur ----------
 export default {
   async fetch(req, env) {
@@ -145,7 +156,7 @@ export default {
       try { await metaWebhook(env, await req.json()); } catch (e) {} return new Response("ok");
     }
     const k = url.searchParams.get("k") || "";
-    if (!k || (await sha(k)) !== env.ADMIN_HASH) return json({ error: "code" }, h, 401);
+    if (!k || !(await admin(env, k))) return json({ error: "code" }, h, 401);
     try {
       if (p === "/inbox") {
         const c = await env.DB.prepare("SELECT c.*, k.nom, k.avatar, k.club, k.ville FROM ib_convs c JOIN ib_contacts k ON k.id=c.contact ORDER BY c.dernier DESC LIMIT 300").all();
