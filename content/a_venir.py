@@ -12,25 +12,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 
 QUEUE = [
     {
-        "date": "2026-12-11",
-        "fr": (
-            "simple-replacement",
-            "Simple",
-            "En simple, replacez-vous après chaque coup",
-            "En simple, vous couvrez seul tout le terrain. Après chaque frappe, revenez vers le milieu de la zone où la balle adverse peut arriver.",
-            "<p>En double, votre partenaire couvre la moitié du terrain. En simple, personne ne le fait à votre place. Après un coup joué près d'une ligne de côté, rester sur place laisse tout l'autre côté ouvert. Le réflexe à prendre : frapper, puis revenir aussitôt de deux ou trois pas.</p><p>Ne revenez pas forcément au centre exact du terrain. Placez-vous au milieu des retours possibles : si vous avez joué le long de la ligne, l'adversaire a plus d'angle vers la diagonale, alors décalez-vous légèrement de ce côté. Puis arrêtez-vous, pieds écartés, au moment où il frappe.</p>",
-            "Jouez des échanges en simple, sur tout le terrain, avec un partenaire. Après chaque coup, revenez toucher du pied un plot posé au centre de votre ligne de fond avant la frappe adverse. Faites 5 séries de 10 coups. Objectif : toucher le plot à chaque coup sur 3 séries.",
-        ),
-        "en": (
-            "singles-recovery",
-            "Singles",
-            "In singles, recover after every shot",
-            "In singles, you cover the whole court on your own. After each shot, move back to the middle of where your opponent's ball can go.",
-            "<p>In doubles, your partner covers half the court. In singles, nobody does it for you. After a shot near a sideline, staying where you are leaves the other side wide open. The habit to build: hit, then immediately take two or three steps back toward the middle.</p><p>Don't necessarily go back to the exact center of the court. Stand in the middle of the possible returns: if you played down the line, your opponent has more angle cross-court, so shift slightly that way. Then stop, feet apart, as they hit.</p>",
-            "Rally singles on the full court with a partner. After each shot, go back and touch a cone placed at the middle of your baseline with your foot before your partner hits. Do 5 sets of 10 shots. Goal: touch the cone on every shot in 3 sets.",
-        ),
-    },
-    {
         "date": "2026-12-12",
         "fr": (
             "dupr-progresser",
@@ -199,6 +180,25 @@ QUEUE = [
             "Where your opponent's paddle is often tells you which shot is coming. Watching it during their preparation gives you a head start at the net.",
             "<p>At the net, rallies move fast. If you wait to see the ball leave before reacting, you are often late. While your opponent prepares their shot, look at their paddle: it says a lot about what comes next.</p><p>A low paddle, under the ball, usually means a dink or a lob. A paddle that goes back behind a ball taken above the net more likely means a speed-up: keep yours high, out in front. It is only a clue, not a certainty, but it buys you a little time.</p><p>Don't take your eyes off the ball, though. Watch the paddle during the preparation, then go back to the ball at contact.</p>",
             'In pairs, each at your kitchen line, play dinks. Your partner decides when to speed up at you. As soon as you see their preparation, call out “dink” or “fast” before they hit. Do 3 sets of 20 balls and count the correct calls. Goal: 14 out of 20.',
+        ),
+    },
+    {
+        "date": "2026-12-21",
+        "fr": (
+            "simple-service-direction",
+            "Simple",
+            "En simple, variez la direction de votre service",
+            "En simple, un receveur qui sait où arrive le service prépare son retour à l'avance. Gardez la profondeur et changez de direction : vers l'extérieur ou vers le centre.",
+            "<p>En simple, le receveur se place souvent au milieu de sa zone de service, prêt à jouer un coup droit. Si tous vos services arrivent au même endroit, il s'installe et prépare son retour avant même votre frappe. Gardez la profondeur, qui reste la priorité, mais changez la direction : tantôt vers l'extérieur de la zone de service, près de la ligne de côté, tantôt vers le centre, près de la ligne médiane.</p><p>Un service vers l'extérieur fait sortir le receveur du terrain et ouvre l'autre côté pour votre troisième coup. Un service vers le centre lui laisse moins d'angle pour son retour. Ne cherchez pas la ligne au risque de la faute : un service manqué vous fait perdre le service. Visez un peu à l'intérieur des lignes, et ne laissez pas le receveur deviner votre choix à votre placement.</p>",
+            "Placez deux plots dans la zone de service adverse, à un mètre de la ligne de fond : l'un près de la ligne de côté, l'autre près de la ligne médiane. Servez 20 balles depuis chaque côté en alternant les deux cibles. Comptez les services qui retombent à moins d'un mètre du plot visé. Objectif : 10 sur 20 de chaque côté.",
+        ),
+        "en": (
+            "singles-serve-direction",
+            "Singles",
+            "In singles, vary the direction of your serve",
+            "In singles, a receiver who knows where the serve is going gets their return ready early. Keep it deep and change direction: out wide or down the middle.",
+            "<p>In singles, the receiver often stands in the middle of their service court, ready to play a forehand. If all your serves land in the same spot, they settle in and prepare their return before you even hit. Keep the depth, which is still the priority, but change the direction: sometimes toward the outside of the service court, near the sideline, sometimes toward the middle, near the centerline.</p><p>A wide serve pulls the receiver off the court and opens the other side for your third shot. A serve down the middle gives them less angle for their return. Don't go for the line and risk a fault: a missed serve costs you the serve. Aim a little inside the lines, and don't let the receiver guess your choice from where you stand.</p>",
+            "Place two cones in your opponent's service court, one meter from the baseline: one near the sideline, the other near the centerline. Serve 20 balls from each side, alternating between the two targets. Count the serves that land within one meter of the cone you aimed at. Goal: 10 out of 20 from each side.",
         ),
     },
 ]
