@@ -887,7 +887,9 @@ def fiche_pages():
         cbtn = []
         if ct.get("tel"):
             num = re.sub(r"[^0-9+]", "", ct["tel"])
-            num = "+33" + num[1:] if num.startswith("0") else num
+            _dd = str(p.get("d", "")).lower()
+            _cc = "+32" if _dd.startswith("be") else "+41" if _dd.startswith("ch") else "+33"
+            num = _cc + num[1:] if num.startswith("0") else num
             cbtn.append(f'<a class="cbt" href="tel:{num}" onclick="window.pbj&&pbj(\'appel_fiche\',\'{k}\')"><b>Appeler</b><span>{esc(ct["tel"])}</span></a>')
         if ct.get("mail"):
             cbtn.append(f'<a class="cbt" href="mailto:{esc(ct["mail"])}" onclick="window.pbj&&pbj(\'mail_fiche\',\'{k}\')"><b>Écrire</b><span>{esc(ct["mail"])}</span></a>')
