@@ -281,7 +281,7 @@ PAGES = [
 <li><strong>La mairie</strong> : de plus en plus de villes tracent des terrains dans les gymnases et les plateaux sportifs.</li>
 </ol>
 <h2>Par ville</h2>
-<p>Les guides détaillés, avec les clubs, les cours et les prochains tournois autour de chaque ville : {{VILLES}}. D'autres villes arrivent chaque semaine.</p>
+<p><b>Par ville</b>, avec les clubs, les cours et les prochains tournois : {{VILLES}}.</p>
 <h2>Les lieux qui comptent</h2>
 <ul>
 <li><strong>Pickle Arena, Bordeaux</strong> : inaugurée en août 2024, c'est le premier complexe de France entièrement consacré au pickleball, avec trois terrains couverts en résine. Un autre centre du même type a depuis ouvert à Lyon.</li>
