@@ -1829,6 +1829,38 @@ def main():
             _geo.setdefault(f"{_nk(_c)}|{_p['y']}", [round(_p["la"], 3), round(_p["lo"], 3)])
     with open(os.path.join(OUT, "admin", "geo.json"), "w", encoding="utf-8") as _f:
         json.dump(_geo, _f, ensure_ascii=False, separators=(",", ":"))
+    # Bible technique (TECHNIQUE.md) et version en ligne, affichées dans la console (demande du 12/12/2026)
+    from tools.md_html import convert as _md
+    os.makedirs(os.path.join(OUT, "admin", "bible"), exist_ok=True)
+    _bib = _md(open(os.path.join(ROOT, "TECHNIQUE.md"), encoding="utf-8").read())
+    with open(os.path.join(OUT, "admin", "bible", "index.html"), "w", encoding="utf-8") as _f:
+        _f.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+                 '<meta name="robots" content="noindex,nofollow"><title>Bible technique · Pickleball du Jour</title><style>'
+                 'body{font:16px/1.6 Inter,system-ui,sans-serif;color:#1b2430;background:#f6f7f9;margin:0}main{max-width:920px;margin:0 auto;padding:24px 18px 60px}'
+                 'h1{color:#1E3A5F;font-size:30px}h2{color:#1E3A5F;margin-top:36px;border-top:2px solid #F97316;padding-top:14px}h3{color:#1E3A5F}'
+                 'table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;margin:10px 0}td,th{border:1px solid #e3e7ee;padding:7px 9px;text-align:left;vertical-align:top}'
+                 'th{background:#FFF7ED}code{background:#eef1f5;padding:1px 5px;border-radius:5px;font-size:13px}pre{background:#1E3A5F;color:#fff;padding:14px;border-radius:10px;overflow:auto}'
+                 'pre code{background:none;color:inherit}a{color:#c2410c}.top{display:inline-block;margin-bottom:10px}</style></head><body><main>'
+                 '<a class="top" href="/admin/">← Retour à la console</a>' + _bib + '</main></body></html>')
+    import subprocess as _sp, importlib.metadata as _im, re as _re
+    try:
+        _sha = _sp.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except Exception:
+        _sha = ""
+    _deps = {}
+    for _p in ["playwright", "cryptography", "pillow", "numpy", "reportlab", "sherpa-onnx"]:
+        try:
+            _deps[_p] = _im.version(_p)
+        except Exception:
+            _deps[_p] = None
+    _lf = _re.search(r"Leaflet ([0-9.]+)", open(os.path.join(ROOT, "static", "vendor", "leaflet", "leaflet.js"), encoding="utf-8").read(400))
+    _deps["leaflet"] = _lf.group(1) if _lf else None
+    import platform as _pl
+    _deps["python"] = _pl.python_version()
+    with open(os.path.join(OUT, "admin", "versions.json"), "w", encoding="utf-8") as _f:
+        json.dump({"commit": _sha, "build": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                   "depot": "https://github.com/tgarot559/pickleballdujour", "dependances": _deps,
+                   "pages_html": sum(len([x for x in fs if x.endswith(".html")]) for _d, _s, fs in os.walk(OUT))}, _f, ensure_ascii=False, indent=1)
     os.makedirs(os.path.join(OUT, "admin", "messagerie"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "static", "admin-messagerie.html"), os.path.join(OUT, "admin", "messagerie", "index.html"))
     # Page Entreprises (page autonome fournie par Thierry, 10/12/2026), FR uniquement

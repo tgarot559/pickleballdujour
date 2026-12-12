@@ -96,13 +96,14 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header><h1>Pickleball <span>du Jour</span> · console</h1><p id="hsub">Visites, origines, contenus et automatisations</p>
-<nav id="tabs"><button class="on" data-t="vue">Vue d'ensemble</button><button data-t="cal">Calendrier <span id="caln" class="cnt"></span></button><button data-t="nl">Newsletter <span id="nln" class="cnt"></span></button><button data-t="orig">Origines</button><button data-t="pages">Pages</button><button data-t="pub">Public</button><button data-t="vid">Vidéos</button><button data-t="jeu">Jeu</button><button data-t="rech">Recherches</button><button data-t="cont">Contenu</button><button data-t="avis">Avis <span id="avn"></span></button><button data-t="profs">Profs <span id="prn" class="cnt"></span></button><button data-t="evts">Événements <span id="evn" class="cnt"></span></button><button data-t="liens">Liens</button></nav></header>
+<nav id="tabs"><button class="on" data-t="vue">Vue d'ensemble</button><button data-t="couts">Coûts</button><button data-t="cal">Calendrier <span id="caln" class="cnt"></span></button><button data-t="nl">Newsletter <span id="nln" class="cnt"></span></button><button data-t="orig">Origines</button><button data-t="pages">Pages</button><button data-t="pub">Public</button><button data-t="vid">Vidéos</button><button data-t="jeu">Jeu</button><button data-t="rech">Recherches</button><button data-t="cont">Contenu</button><button data-t="avis">Avis <span id="avn"></span></button><button data-t="profs">Profs <span id="prn" class="cnt"></span></button><button data-t="evts">Événements <span id="evn" class="cnt"></span></button><button data-t="liens">Liens</button></nav></header>
 <main>
 <div class="gate" id="gate" hidden><h2>Accès à la console</h2><p class="muted">Entrez le code d'accès. Il reste enregistré sur cet appareil.</p><form id="gf"><label for="gc" class="muted">Code d'accès</label><input id="gc" type="password" autocomplete="current-password"><button class="btn" type="submit">Ouvrir</button></form><p class="muted" id="gerr"></p></div>
 <div id="app">
 <div class="tool"><div class="per" id="per"><button data-d="1">Aujourd'hui</button><button data-d="7" class="on">7 jours</button><button data-d="30">30 jours</button><button data-d="90">90 jours</button><button data-d="365">1 an</button></div><button class="ghost" id="csv" type="button">Exporter (tableur)</button></div>
 <p class="muted" id="state"></p>
 <section id="vue" class="on">
+<div class="card" id="cvue"><h3>Ce que coûte le site</h3><div class="kpis" id="cvk"><div class="kpi"><b>–</b><span>chargement</span></div></div><p class="muted" id="cvb"></p></div>
 <div class="card" id="cmp"><h3>Comparer deux moments</h3><div class="per" id="cmpm"><button data-m="h" class="on" type="button">Aujourd'hui / hier, même heure</button><button data-m="w" type="button">Cette semaine / la précédente</button><button data-m="c" type="button">Période au choix</button></div><div id="cmpc" style="display:none;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0"><label>Du <input type="date" id="cd0"></label><label>au <input type="date" id="cd1"></label><button class="btn" id="cgo" type="button" style="min-height:40px;padding:8px 16px;font-size:14px">Comparer</button></div><div id="cmpt" class="muted" style="margin-top:10px">Chargement…</div></div>
 <div class="sum" id="sum">Chargement du résumé…</div>
 <div class="todo" id="todo" hidden></div>
@@ -120,6 +121,18 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <div class="two"><div class="card"><h3>Canaux d'arrivée</h3><ul class="rank" id="vchan"></ul></div><div class="card"><h3>Pages d'entrée</h3><ul class="rank" id="vland"></ul></div></div>
 <div class="two"><div class="card"><h3>D'où viennent les visiteurs</h3><ul class="rank" id="vsrc"></ul></div><div class="card"><h3>Pages les plus lues</h3><ul class="rank" id="vpages"></ul></div></div>
 <div class="card"><h3>En direct : dernières visites</h3><div class="scroll"><table><thead><tr><th>Heure</th><th>Page</th><th>Origine</th><th>Lieu</th><th>Appareil</th></tr></thead><tbody id="live"></tbody></table></div></div>
+</section>
+<section id="couts"><h2>Coûts et consommation</h2><p class="muted" id="cmaj">Chargement…</p>
+<div class="kpis" id="ck"></div>
+<div class="card"><h3>Services et abonnements</h3><p class="muted" style="margin-top:-4px">Tout ce que le site, la console et les publicités utilisent. Cliquez sur un nom pour ouvrir le service.</p><table><thead><tr><th>Service</th><th>À quoi il sert</th><th class="r">Par mois</th><th>État</th></tr></thead><tbody id="ctab"></tbody></table></div>
+<div class="card"><h3>Tâches automatiques : qui consomme quoi</h3><p class="muted" style="margin-top:-4px">Les tâches ne se paient pas une par une : elles puisent dans ton quota Claude. Le temps de travail par semaine (passages × durée du dernier passage) montre lesquelles pèsent le plus. Opus coûte environ 5 fois plus de quota que Sonnet pour le même temps.</p><table><thead><tr><th>Tâche</th><th>Quand</th><th>Modèle</th><th class="r">Minutes / sem.</th><th>Dernier passage</th></tr></thead><tbody id="ttab"></tbody></table><p class="muted" id="tb"></p></div>
+<div class="card"><h3>Code source et documentation</h3><div class="links">
+<a href="/admin/bible/"><b>Bible technique</b><span>Comment le site est construit, de A à Z</span></a>
+<a href="https://github.com/tgarot559/pickleballdujour" target="_blank" rel="noopener"><b>Code source</b><span>Dépôt GitHub, tous les fichiers</span></a>
+<a href="https://github.com/tgarot559/pickleballdujour/commits/main" target="_blank" rel="noopener"><b>Toutes les versions</b><span>Historique complet, chaque modification</span></a>
+<a href="https://github.com/tgarot559/pickleballdujour/archive/refs/heads/main.zip"><b>Télécharger le code</b><span>Archive ZIP de la version en ligne</span></a>
+<a href="/admin/versions.json" target="_blank"><b>Versions et dépendances</b><span id="vlab">Version en ligne et bibliothèques</span></a>
+</div></div>
 </section>
 <section id="nl"><h2>Newsletter</h2><p class="muted" id="nlmaj">Chargement…</p>
 <div class="kpis">
@@ -172,7 +185,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <section id="rech"><h2>Recherches et actions</h2><p class="muted">Villes cherchées dans « Trouver un tournoi », clics « Autour de moi », clics vers la newsletter et vers les fiches d'inscription des tournois.</p><div class="card"><ul class="rank" id="rev"></ul></div></section>
 <section id="cont"><h2>Contenu et automatisations</h2>
 <div class="kpis"><div class="kpi"><b id="ctips">–</b><span>conseils en ligne</span></div><div class="kpi"><b id="ctour">–</b><span>tournois à venir</span></div><div class="kpi"><b id="clast">–</b><span>dernier conseil</span></div></div>
-<div class="card"><h3>Tâches automatiques</h3><table><tbody><tr><td><b>Conseil du jour</b></td><td>Chaque matin à 6 h 47 (texte écrit à l'avance, visible dans l'onglet Calendrier)</td></tr><tr><td><b>Tournois (grands et locaux)</b></td><td>Chaque lundi à 5 h 13</td></tr><tr><td><b>Newsletter</b></td><td id="nlstate">Chaque dimanche à 8 h 23, seulement si la lettre est validée dans l'onglet Calendrier</td></tr></tbody></table></div>
+<div class="card"><h3>Tâches automatiques</h3><p class="muted" style="margin-top:-4px">La liste complète, avec leur consommation, est dans l'onglet Coûts.</p><table><tbody><tr><td><b>Conseil du jour</b></td><td>Chaque matin à 6 h 47 (texte écrit à l'avance, visible dans l'onglet Calendrier)</td></tr><tr><td><b>Tournois (grands et locaux)</b></td><td>Chaque lundi à 5 h 13</td></tr><tr><td><b>Newsletter</b></td><td id="nlstate">Chaque dimanche à 8 h 23, seulement si la lettre est validée dans l'onglet Calendrier</td></tr></tbody></table></div>
 <div class="card"><h3>Dernières mises à jour du site</h3><ul class="rank" id="commits"></ul></div></section>
 <section id="cal"><h2>Calendrier des publications</h2><p class="muted">Les conseils du jour et les lettres du dimanche, écrits à l'avance. <b>Conseils</b> : ils sont publiés chaque matin, même sans validation ; si vous corrigez un texte, c'est votre version qui part. <b>Lettres</b> : elles ne partent que si vous les avez validées (bouton vert), sinon elles restent en attente. Les conseils, l'avantage lecteurs et les tournois de la lettre sont mis à jour automatiquement au moment de l'envoi.</p>
 <div class="per" id="calf"><button data-s="tout" class="on">Tout</button><button data-s="lettre">Lettres du dimanche</button><button data-s="conseil">Conseils du jour</button></div>
@@ -195,6 +208,17 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <a href="https://github.com/tgarot559/pickleballdujour" target="_blank" rel="noopener"><b>GitHub</b><span>Code et historique du site</span></a>
 <a href="https://app.brevo.com/" target="_blank" rel="noopener"><b>Brevo</b><span>Inscrits et envois de la newsletter</span></a>
 <a href="/admin/messagerie/"><b>Messagerie</b><span>LinkedIn, Messenger, Instagram, WhatsApp</span></a><a href="https://claude.ai/code/scheduled" target="_blank" rel="noopener"><b>Tâches programmées</b><span>Conseil du jour, tournois</span></a>
+<a href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=494101625535424" target="_blank" rel="noopener"><b>Gestionnaire de publicités</b><span>Pubs Facebook, budgets, résultats</span></a>
+<a href="https://www.facebook.com/thierrygarot.pickleball" target="_blank" rel="noopener"><b>Profil Facebook pickleball</b><span>Publications et abonnés</span></a>
+<a href="https://app.tinypages.co/" target="_blank" rel="noopener"><b>TinyPages</b><span>Pages d'inscription, contacts, tags</span></a>
+<a href="https://thierry-garot-qfr5x.tinypages.co/inscription" target="_blank" rel="noopener"><b>Page d'inscription à la lettre</b><span>Compte « Thierry pour pickleballdujour »</span></a>
+<a href="https://thierry-garot.tinypages.co/plan-de-progression-pickleball" target="_blank" rel="noopener"><b>Page du plan de progression</b><span>Inscriptions depuis le bilan</span></a>
+<a href="https://admin.gandi.net/" target="_blank" rel="noopener"><b>Gandi</b><span>Noms de domaine, boîte mail, factures</span></a>
+<a href="https://www.youtube.com/@thierrygarotfr" target="_blank" rel="noopener"><b>Chaîne YouTube</b><span>Shorts et vidéos pickleball</span></a>
+<a href="https://mail.google.com/mail/u/0/#search/subject%3A%22sur+la+carte+du+pickleball%22" target="_blank" rel="noopener"><b>Réponses des clubs</b><span>Dans ta boîte Gmail</span></a>
+<a href="https://claude.ai/settings/billing" target="_blank" rel="noopener"><b>Abonnement Claude</b><span>Quota et facturation</span></a>
+<a href="/admin/bible/"><b>Bible technique</b><span>Documentation complète du site</span></a>
+<a href="https://github.com/tgarot559/pickleballdujour/commits/main" target="_blank" rel="noopener"><b>Toutes les versions du code</b><span>Historique GitHub</span></a>
 </div></section>
 </div>
 </main>
@@ -377,6 +401,24 @@ $('avl').addEventListener('click',async e=>{const b=e.target.closest('button[dat
 $('avf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;avs=b.dataset.s;document.querySelectorAll('#avf button').forEach(x=>x.classList.toggle('on',x===b));drawAvis()});
 let APL={profs:{}};fetch('/admin-avis-profs.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d){APL=d;if(PR.length)drawProfs()}}).catch(()=>{});
 function avProf(a){const fd=t=>new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'});const v=AV.find(x=>(x.page||'').includes('prof='+a.id)||(x.email&&a.email&&x.email.toLowerCase()===a.email.toLowerCase()));if(v)return `<span style="color:#1f8a4c;font-weight:700">★ Avis déposé le ${fd(v.ts)} (${v.note}/5${v.statut==='attente'?', à valider dans l\'onglet Avis':''}) : plus de relance</span>`;const q=APL.profs&&APL.profs[a.id];if(q&&!q.e1&&q.fin)return `<span class="muted">Demande d'avis : non envoyée (${esc(q.fin)})</span>`;if(!q||!q.e1)return '<span class="muted">Demande d\'avis : pas encore envoyée</span>';const T=[`Demande d'avis envoyée le ${fd(q.e1)}`];if(q.r1)T.push(`relance le ${fd(q.r1)}`);if(q.r2)T.push(`dernière relance le ${fd(q.r2)}`);if(q.fin)T.push(`<b>arrêtée : ${esc(q.fin)}</b>`);else if(q.r2)T.push('séquence terminée, plus de relance');else T.push('en attente de son avis');return `<span>✉️ ${T.join(' · ')}</span>`}
+
+// Coûts et consommation (fichier /admin-couts.json, mis à jour à chaque point de coûts)
+let COUTS=null;
+fetch('/admin-couts.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{COUTS=j;if(j)drawCouts(j)}).catch(()=>{});
+fetch('/admin/versions.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&$('vlab'))$('vlab').textContent=`Version ${v.commit||''} du ${v.build?new Date(v.build).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}`}).catch(()=>{});
+function drawCouts(j){const eur=v=>v==null?'?':(+v).toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+ const S=j.services||[],T=j.taches||[];const conn=S.filter(x=>x.mois!=null).reduce((a,x)=>a+x.mois,0),inc=S.filter(x=>x.mois==null).length;
+ const W=t=>t.duree_min==null?null:t.passages_semaine*t.duree_min;const tw=T.reduce((a,t)=>a+(W(t)||0),0);
+ const top=T.filter(t=>W(t)).sort((a,b)=>W(b)-W(a))[0];const ko=T.filter(t=>/ÉCHEC/.test(t.dernier)).length;
+ const kp=`<div class="kpi"><b>${eur(conn)}</b><span>par mois, montants connus</span></div><div class="kpi"><b>${inc}</b><span>montants à confirmer</span></div><div class="kpi"><b>${T.length}</b><span>tâches automatiques</span></div><div class="kpi"><b>${Math.round(tw/60)} h</b><span>de travail automatique par semaine</span></div>`;
+ $('ck').innerHTML=kp;$('cvk').innerHTML=kp;
+ $('cvb').innerHTML=`La pub Facebook pèse le plus (${eur((S.find(x=>/Facebook/.test(x.nom))||{}).mois)} par mois au rythme actuel).${top?` La tâche qui consomme le plus de quota Claude : « ${esc(top.nom)} » (${Math.round(W(top)/tw*100)} % du temps).`:''}${ko?` <b style="color:#b42318">${ko} tâche${ko>1?'s':''} en échec</b>.`:''} <a href="#" id="cgo">Voir le détail</a>`;
+ const g=$('cgo');if(g)g.addEventListener('click',e=>{e.preventDefault();document.querySelector('#tabs button[data-t="couts"]').click()});
+ $('cmaj').textContent=`Point du ${new Date(j.maj).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}. ${j.note||''}`;
+ $('ctab').innerHTML=S.map(x=>`<tr><td><a href="${esc(x.lien)}" target="_blank" rel="noopener"><b>${esc(x.nom)}</b></a></td><td>${esc(x.role)}${x.detail?`<br><span class="muted">${esc(x.detail)}</span>`:''}</td><td class="r"><b>${x.mois==null?'à confirmer':eur(x.mois)}</b></td><td>${esc(x.statut)}</td></tr>`).join('');
+ const mx=Math.max(1,...T.map(t=>W(t)||0));
+ $('ttab').innerHTML=T.slice().sort((a,b)=>(W(b)||0)-(W(a)||0)).map(t=>{const w=W(t);return `<tr><td><b>${esc(t.nom)}</b></td><td>${esc(t.quand)}</td><td>${esc(t.modele)}</td><td class="r">${w==null?'–':`<b>${Math.round(w)}</b><div style="height:5px;border-radius:3px;background:#F97316;margin-top:4px;width:${(w/mx*100).toFixed(0)}%"></div>`}</td><td${/ÉCHEC/.test(t.dernier)?' style="color:#b42318;font-weight:700"':''}>${esc(t.dernier)}</td></tr>`}).join('');
+ $('tb').textContent=`Total : environ ${Math.round(tw)} minutes de travail automatique par semaine (hors tâches sans mesure).`}
 let PUBS=null;fetch('/admin-pubs.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{PUBS=j;if(window.__lastStats)drawPubs(window.__lastStats)}).catch(()=>{});
 // carte des visites (villes géolocalisées une fois, gardées dans le navigateur)
 let VM=null,VL=null,VQ=0;

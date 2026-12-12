@@ -1,0 +1,37 @@
+{
+ "maj": "2026-12-12T18:30:00+01:00",
+ "note": "Coûts du site, de la console et des publicités, et consommation des tâches automatiques. Aucun secret ni donnée personnelle ici (dépôt public). Les montants marqués « estimé » sont à confirmer sur la facture du service.",
+ "services": [
+  {"nom": "Publicités Facebook", "role": "Pub newsletter (15 €/jour jusqu'au 31/01/2027), pub du concours, reel", "type": "variable", "mois": 450, "statut": "en cours", "detail": "Dépensé au 11/12 : 53 € (29,65 € newsletter + 23,35 € reel), pub concours en plus. À 15 €/jour, la pub newsletter coûte environ 450 € par mois. Chiffres détaillés et mis à jour chaque soir dans l'onglet Origines.", "lien": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=494101625535424"},
+  {"nom": "TinyPages (compte « Thierry pour pickleballdujour »)", "role": "Page et formulaire d'inscription à la lettre", "type": "abonnement", "mois": null, "statut": "essai Pro jusqu'au 16/12/2026, puis payant", "detail": "Prix du Pro selon le nombre de contacts (paliers). Le montant exact s'affiche dans TinyPages, Paramètres, Abonnement. Un seul Pro couvre jusqu'à 10 comptes.", "lien": "https://app.tinypages.co/dashboard?showBilling=1"},
+  {"nom": "TinyPages (compte « Thierry Garot »)", "role": "Contacts, tags, page du plan de progression", "type": "gratuit", "mois": 0, "statut": "plan gratuit (1 formulaire, 10 pages)", "detail": "Limite atteinte : le seul formulaire gratuit sert aux avis du livre.", "lien": "https://app.tinypages.co/"},
+  {"nom": "Brevo", "role": "Envoi de la lettre du dimanche (liste « Lettre du dimanche »)", "type": "gratuit", "mois": 0, "statut": "plan gratuit (300 e-mails par jour), à confirmer", "detail": "Au-delà de 300 abonnés, l'envoi du dimanche dépassera le quota gratuit du jour : prévoir le plan Starter.", "lien": "https://app.brevo.com/"},
+  {"nom": "Noms de domaine (Gandi)", "role": "pickleballdujour.fr, .com et .eu", "type": "annuel", "mois": 4, "statut": "payés le 27/11/2026", "detail": "Estimé : environ 45 € par an pour les trois. Montant exact : facture Gandi n° 2026112700368.", "lien": "https://admin.gandi.net/billing/"},
+  {"nom": "Boîte mail contact@pickleballdujour.fr (Gandi)", "role": "Adresse de contact du site", "type": "abonnement", "mois": null, "statut": "créée le 09/12, PAS activée", "detail": "Gandi relance chaque jour : la configuration DNS n'est pas faite. Soit on l'active, soit on la résilie pour ne pas payer pour rien.", "lien": "https://admin.gandi.net/"},
+  {"nom": "Claude (abonnement)", "role": "Toutes les tâches automatiques et le travail sur le site", "type": "abonnement", "mois": null, "statut": "partagé avec tes autres activités", "detail": "Pas de coût par tâche : chaque tâche consomme ton quota. Le 07/12, trois tâches ont échoué faute de quota. Voir le tableau des tâches ci-dessous.", "lien": "https://claude.ai/settings/billing"},
+  {"nom": "LinkUp", "role": "Séquence de prospection LinkedIn pickleball", "type": "abonnement", "mois": null, "statut": "partagé avec getLinora et Sillaj", "detail": "Le même abonnement sert à tes clients LinkedIn.", "lien": "https://app.linkupapi.com"},
+  {"nom": "GitHub", "role": "Code source, historique et hébergement du site (GitHub Pages)", "type": "gratuit", "mois": 0, "statut": "gratuit", "detail": "Dépôt public tgarot559/pickleballdujour.", "lien": "https://github.com/tgarot559/pickleballdujour"},
+  {"nom": "Cloudflare", "role": "Service de statistiques, avis, fiches, file d'e-mails, messagerie (Workers + base D1)", "type": "gratuit", "mois": 0, "statut": "plan gratuit (100 000 requêtes par jour)", "detail": "Largement sous les limites.", "lien": "https://dash.cloudflare.com/"},
+  {"nom": "Gmail", "role": "Envois aux clubs, bienvenue, plans, confirmations", "type": "gratuit", "mois": 0, "statut": "gratuit (limite d'environ 500 e-mails par jour)", "detail": "", "lien": "https://mail.google.com/"},
+  {"nom": "Google Search Console, IndexNow, OpenStreetMap", "role": "Référencement et fonds de carte", "type": "gratuit", "mois": 0, "statut": "gratuit", "detail": "", "lien": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fpickleballdujour.fr%2F"},
+  {"nom": "Lot du concours (pack Joysent)", "role": "Jeu-concours de Noël", "type": "ponctuel", "mois": 0, "statut": "offert par Pickle Master", "detail": "Valeur 89 €, à la charge de Pickle Master.", "lien": "https://picklemaster.fr/"}
+ ],
+ "taches": [
+  {"nom": "Bienvenue, désinscriptions, liste de la console, confirmations aux clubs", "quand": "toutes les heures, 7 h 13 à 23 h 13", "modele": "Sonnet", "passages_semaine": 119, "duree_min": 6.4, "dernier": "réussi le 12/12"},
+  {"nom": "Plan de progression du bilan + synchro Brevo", "quand": "toutes les heures, 7 h 27 à 23 h 27", "modele": "Sonnet", "passages_semaine": 119, "duree_min": 1.3, "dernier": "réussi le 12/12"},
+  {"nom": "Carte : Belgique, Suisse, Luxembourg puis Espagne", "quand": "3 fois par jour jusqu'au 31/12", "modele": "Sonnet", "passages_semaine": 21, "duree_min": 7.0, "dernier": "réussi le 12/12"},
+  {"nom": "Abonnés anglais et espagnols", "quand": "toutes les heures, 7 h 19 à 23 h 19", "modele": "Sonnet", "passages_semaine": 119, "duree_min": 0.4, "dernier": "réussi le 12/12"},
+  {"nom": "Conseil du jour (texte, schémas, livret)", "quand": "chaque matin à 6 h 47", "modele": "Opus", "passages_semaine": 7, "duree_min": 6.6, "dernier": "réussi le 12/12"},
+  {"nom": "Alerte « 1000 visiteurs »", "quand": "chaque soir à 20 h 41", "modele": "Sonnet", "passages_semaine": 7, "duree_min": 5.4, "dernier": "réussi le 11/12"},
+  {"nom": "Chiffres des pubs Facebook dans la console", "quand": "chaque soir à 21 h 47", "modele": "Opus", "passages_semaine": 7, "duree_min": null, "dernier": "nouvelle (12/12)"},
+  {"nom": "Tournois repérés : ajout et contact des organisateurs", "quand": "jours ouvrés à 15 h 17", "modele": "Sonnet", "passages_semaine": 5, "duree_min": 5.7, "dernier": "réussi le 11/12"},
+  {"nom": "Article ciblé (Où jouer…, débuter)", "quand": "mardi et vendredi à 11 h 21", "modele": "Opus", "passages_semaine": 2, "duree_min": 8.3, "dernier": "réussi le 11/12"},
+  {"nom": "Carte des clubs de France (remplissage)", "quand": "6 fois par jour, période finie le 12/12", "modele": "Opus", "passages_semaine": 42, "duree_min": 0.5, "dernier": "réussi le 12/12 (à arrêter)"},
+  {"nom": "Campagne clubs (J0, J7, J17, J27)", "quand": "jours ouvrés à 9 h 43", "modele": "Sonnet", "passages_semaine": 5, "duree_min": 0.4, "dernier": "réussi le 11/12"},
+  {"nom": "Point Search Console du lundi", "quand": "lundi à 10 h 43", "modele": "Opus", "passages_semaine": 1, "duree_min": 2.0, "dernier": "réussi le 07/12"},
+  {"nom": "Actus de la semaine", "quand": "lundi à 7 h 47", "modele": "Opus", "passages_semaine": 1, "duree_min": null, "dernier": "ÉCHEC le 07/12 (quota atteint)"},
+  {"nom": "Mise à jour hebdo des tournois", "quand": "lundi à 5 h 13", "modele": "Opus", "passages_semaine": 1, "duree_min": null, "dernier": "ÉCHEC le 07/12 (quota atteint)"},
+  {"nom": "Vérification de la lettre du dimanche", "quand": "jeudi à 18 h 12", "modele": "Opus", "passages_semaine": 1, "duree_min": 3.0, "dernier": "réussi le 10/12 (à reprogrammer)"},
+  {"nom": "Séquence LinkedIn pickleball", "quand": "jours ouvrés à 9 h 05", "modele": "Opus", "passages_semaine": 5, "duree_min": null, "dernier": "prochain le 14/12"}
+ ]
+}
