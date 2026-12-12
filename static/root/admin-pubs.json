@@ -1,8 +1,8 @@
 {
- "maj": "2026-12-03T15:20:00+01:00",
- "note": "Performances des publicités Facebook, relevées chaque soir dans le Gestionnaire de publicités par la tâche programmée. Aucune donnée personnelle.",
+ "maj": "2026-12-12T16:55:00+01:00",
+ "note": "Performances des publicités Facebook, relevées dans le Gestionnaire de publicités (chiffres arrêtés au 11/12/2026 inclus). Aucune donnée personnelle.",
  "pubs": [
-  {"nom": "Reel « La règle des deux rebonds »", "objectif": "Abonnés et visites du profil", "statut": "active", "debut": "2026-12-03", "fin": "2026-12-10", "budget": 35, "depense": null, "impressions": null, "clics": null, "resultats": null, "libelle": "abonnés gagnés", "cout_resultat": null, "utm": null},
-  {"nom": "Lettre du dimanche (newsletter)", "objectif": "Visites de la page newsletter", "statut": "active", "debut": "2026-12-03", "fin": "2026-12-10", "budget": 35, "depense": null, "impressions": null, "clics": null, "resultats": null, "libelle": "vues de la page", "cout_resultat": null, "utm": "pubnl"}
+  {"nom": "Lettre du dimanche (newsletter)", "objectif": "Visites de la page newsletter · 15 €/jour", "statut": "active", "debut": "2026-12-03", "fin": "2027-01-31", "budget": null, "depense": 29.65, "impressions": 11622, "clics": null, "resultats": 354, "libelle": "vues de la page (selon Facebook)", "cout_resultat": 0.08, "utm": "pubnl"},
+  {"nom": "Reel « La règle des deux rebonds »", "objectif": "Visites de la page Facebook", "statut": "terminée", "debut": "2026-12-03", "fin": "2026-12-10", "budget": 35, "depense": 23.35, "impressions": 3092, "clics": null, "resultats": 367, "libelle": "visites de la page Facebook", "cout_resultat": 0.06, "utm": null}
  ]
 }
