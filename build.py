@@ -1816,6 +1816,19 @@ def main():
         json.dump({x["slug"]: {"t": x["title"], "l": x["level"]} for x in SESSIONS}, _f, ensure_ascii=False)
     os.makedirs(os.path.join(OUT, "admin"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "static", "admin.html"), os.path.join(OUT, "admin", "index.html"))
+    # Coordonnées des communes connues (clubs, profs, tournois) pour la carte des abonnés de la console :
+    # elle place ces villes tout de suite, sans attendre le service de géolocalisation (demande du 12/12/2026)
+    import mapview as _mv, unicodedata as _ud
+    def _nk(s):
+        s = _ud.normalize("NFD", str(s).lower()); s = "".join(ch for ch in s if _ud.category(ch) != "Mn")
+        return " ".join(s.replace("-", " ").replace("'", " ").replace("’", " ").split())
+    _geo = {}
+    for _p in _mv.points("fr"):
+        _c = str(_p["c"]).split("(")[0].strip()
+        if _c and _p.get("la") is not None:
+            _geo.setdefault(f"{_nk(_c)}|{_p['y']}", [round(_p["la"], 3), round(_p["lo"], 3)])
+    with open(os.path.join(OUT, "admin", "geo.json"), "w", encoding="utf-8") as _f:
+        json.dump(_geo, _f, ensure_ascii=False, separators=(",", ":"))
     os.makedirs(os.path.join(OUT, "admin", "messagerie"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "static", "admin-messagerie.html"), os.path.join(OUT, "admin", "messagerie", "index.html"))
     # Page Entreprises (page autonome fournie par Thierry, 10/12/2026), FR uniquement
