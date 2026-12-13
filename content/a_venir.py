@@ -11,26 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-13',
-     'fr': ('routine-apres-faute',
-            'Mental',
-            'Après une faute, une routine de cinq secondes',
-            "Une faute ne coûte qu'un point, sauf si elle vous suit au point suivant. Une petite routine fixe aide à repartir à zéro.",
-            "<p>Après une balle ratée, beaucoup de joueurs rejouent le point dans leur tête pendant le suivant. C'est souvent là que les fautes s'enchaînent. Une routine courte, toujours la même, permet "
-            'de couper : se retourner, souffler une fois lentement, regarder sa raquette, puis revenir en position.</p><p>Choisissez aussi une seule consigne pour le point suivant, simple et positive : '
-            '« balle au fond », « raquette haute », « dink au milieu ». Pas trois consignes, une seule. En double, un regard ou un mot à votre partenaire fait partie de la routine : vous repartez '
-            'ensemble.</p>',
-            "Pendant votre prochain match, appliquez la routine après chaque faute directe (se retourner, souffler, une consigne). Notez combien de fois vous avez fait deux fautes d'affilée. Comparez "
-            'avec un match joué sans routine. Objectif : deux fois moins de fautes enchaînées.'),
-     'en': ('routine-after-error',
-            'Mental',
-            'After an error, a five-second routine',
-            'An error only costs one point, unless it follows you into the next one. A short, fixed routine helps you start fresh.',
-            '<p>After a missed ball, many players replay the point in their head during the next one. That is often when errors pile up. A short routine, always the same, breaks the chain: turn around, '
-            'breathe out slowly once, look at your paddle, then get back into position.</p><p>Also pick a single cue for the next point, simple and positive: "deep ball", "paddle up", "dink to the '
-            'middle". Not three cues, just one. In doubles, a look or a word to your partner is part of the routine: you start again together.</p>',
-            'During your next match, use the routine after every unforced error (turn around, breathe, one cue). Note how many times you made two errors in a row. Compare with a match played without the '
-            'routine. Goal: half as many back-to-back errors.')},
     {'date': '2026-12-14',
      'fr': ('poach-double',
             'Avancé',

@@ -34,7 +34,7 @@ ES = {'Down the line': 'Paralelo', '1 m inside the line': '1 m dentro de la lín
       "Slides over": "Se desliza", "Volley down": "Volea hacia abajo", "Pool play: every point counts": "Grupos: cada punto cuenta", "Lost 11 – 9": "Perdido 11 – 9", "Lost 11 – 2": "Perdido 11 – 2",
       "differential": "diferencia", "Sharp cross-court dink": "Dejada muy cruzada", "Around the post": "Por fuera del poste",
       "Below the net top: allowed": "Bajo el borde de la red: válido", "Fewer angles": "Menos ángulos", "Deep, to the middle": "Profunda, al centro", "Tied? Often the differential": "¿Empate? A menudo, la diferencia",
-      "Backhand dink": "Dejada al revés", "Deep ball": "Pelota profunda", "One weakness per player": "Un punto débil por jugador", "Short ball": "Pelota corta", "Deep approach": "Aproximación profunda", "Hit on the move, then go up": "Golpea avanzando y sube", "3: drive": "3: drive", "Slower block": "Bloqueo más lento", "5: drop": "5: dejada", "The drive sets up, the drop moves you in": "El drive prepara, la dejada te hace subir", "Paddle low: dink": "Pala baja: dejada", "Paddle back: fast": "Pala atrás: rápida", "The paddle, then the ball": "La pala, luego la pelota"}
+      "Backhand dink": "Dejada al revés", "Deep ball": "Pelota profunda", "One weakness per player": "Un punto débil por jugador", "Short ball": "Pelota corta", "Deep approach": "Aproximación profunda", "Hit on the move, then go up": "Golpea avanzando y sube", "3: drive": "3: drive", "Slower block": "Bloqueo más lento", "5: drop": "5: dejada", "The drive sets up, the drop moves you in": "El drive prepara, la dejada te hace subir", "Paddle low: dink": "Pala baja: dejada", "Paddle back: fast": "Pala atrás: rápida", "The paddle, then the ball": "La pala, luego la pelota", "Wide": "Abierto", "Same depth, new direction": "Misma profundidad, otra dirección"}
 
 
 def tr(v, lang):
@@ -454,6 +454,16 @@ def scene(i, lang):
         o += label(CW / 2, KT - 2.6, ("Raquette basse : dink", "Paddle low: dink"), lang, 11, LIME)
         o += label(CW / 2, KT - 1.7, ("Raquette en arrière : vite", "Paddle back: fast"), lang, 11, "#ffd9b8")
         o += bubble(CW / 2, KB + 2.6, ("La raquette, puis la balle", "The paddle, then the ball"), lang, LIME)
+    elif i == 45:  # simple : varier la direction du service
+        o += zone(0.15, 0.45, 1.25, 1.55, LIME, ("Extérieur", "Wide"), lang, 0.3, at=(0.75, 0.05))
+        o += zone(1.85, 0.45, 2.95, 1.55, LIME, ("Centre", "Middle"), lang, 0.3, at=(3.95, 1.0))
+        o += player(2.6, -0.55, OPP, "them", lang)
+        o += player(4.6, CL + 0.55, YOU, "us", lang)
+        o += arrow(4.5, CL + 0.2, 0.7, 1.0, "ball", -0.08)
+        o += bounce(0.7, 1.0)
+        o += arrow(4.6, CL + 0.2, 2.4, 1.0, "ball", 0.06)
+        o += bounce(2.4, 1.0)
+        o += bubble(CW / 2, CL - 0.9, ("Même profondeur, autre direction", "Same depth, new direction"), lang, LIME)
     else:
         return None
     return o
@@ -578,7 +588,8 @@ ORDER = ["service-profond", "retour-et-monter", "troisieme-coup-drop", "raquette
          "simple-passing-ligne", "varier-rythme-dink", "service-position-pieds", "simple-replacement", "dupr-progresser", "routine-apres-faute",
          "tournoi-poules-tableau", "contre-attaque-filet", "poach-double",
          "tour-de-poteau", "simple-centre-profond", "echauffement-observer-adversaire",
-         "simple-balle-courte-monter", "drive-puis-drop", "lire-raquette-adverse"]
+         "simple-balle-courte-monter", "drive-puis-drop", "lire-raquette-adverse",
+         "simple-service-direction"]
 INDEX = {k: n for n, k in enumerate(ORDER)}
 
 FALLBACK = {  # used for new tips without a dedicated drawing, by category
