@@ -28,14 +28,14 @@ TODAY = datetime.date.today()
 import hashlib as _h
 PUSH_READY = True
 CSSV = _h.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "style.css"), "rb").read()).hexdigest()[:8]
-AUTHOR = {"@type": "Person", "@id": "https://thierrygarot.fr/#person", "name": "Thierry Garot", "url": "https://thierrygarot.fr/", "sameAs": ["https://thierrygarot.fr/", "https://www.linkedin.com/in/thierry-garot", "https://www.instagram.com/thierrygarot.fr/", "https://www.facebook.com/profile.php?id=100079488213913"]}
+AUTHOR = {"@type": "Person", "@id": "https://thierrygarot.fr/#person", "name": "Thierry Garot", "url": "https://thierrygarot.fr/", "sameAs": ["https://thierrygarot.fr/", "https://www.linkedin.com/in/thierry-garot", "https://www.instagram.com/thierrygarot.fr/", "https://www.facebook.com/profile.php?id=100079488213913", "https://www.youtube.com/@thierrygarotfr"]}
 
 T = {
  "fr": {"name": "Pickleball du Jour", "lang": "fr", "home": "/", "tips": "conseils", "tips_t": "Conseils", "tip_of_day": "Le conseil du jour",
         "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Raquettes", "/choisir-raquette-pickleball/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Boutiques", "/boutique-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Carte", "/carte/"), ("Actus", "/actus/"), ("Jeu", "/jeu/"), ("Avis", "/avis/")],
         "news": "/newsletter/", "news_t": "Newsletter", "other": "EN", "faq": "Questions fréquentes", "short": "En bref", "try": "À essayer",
         "read": "Lire le conseil", "all_tips": "Tous les conseils", "guides": "Les guides de fond", "updated": "Mis à jour le",
-        "by": "Par <a href=\"https://thierrygarot.fr/\" rel=\"author\">Thierry Garot</a>, joueur de pickleball", "tip_n": "Conseil n°", "home_crumb": "Accueil",
+        "by": "Par <a href=\"/a-propos/\" rel=\"author\">Thierry Garot</a>, joueur de pickleball", "tip_n": "Conseil n°", "home_crumb": "Accueil",
         "hero_h": "Un conseil de pickleball par jour.",
         "hero_p": "Simple, concret, à essayer dès votre prochaine partie. Et des guides complets sur les règles, le matériel et les tournois en France et dans le monde.",
         "cta": "Recevoir les conseils", "about": "/a-propos/", "about_t": "À propos", "legal": "/mentions-legales/", "legal_t": "Mentions légales",
@@ -47,7 +47,7 @@ T = {
         "nav": [("Get started", "/en/how-to-start-pickleball/"), ("Rules", "/en/pickleball-rules/"), ("Paddles", "/en/choosing-a-pickleball-paddle/"), ("Tournaments", "/en/pickleball-tournaments/"), ("Coaches", "/en/find-a-pickleball-coach/"), ("Shops", "/en/pickleball-shops-france/"), ("World", "/en/pickleball-around-the-world/"), ("Map", "/en/map/"), ("Tips", "/en/tips/"), ("Game", "/en/game/"), ("News", "/en/news/")],
         "news": "/en/newsletter/", "news_t": "Newsletter", "other": "FR", "faq": "Frequently asked questions", "short": "In short", "try": "Try this",
         "read": "Read the tip", "all_tips": "All tips", "guides": "In-depth guides", "updated": "Updated",
-        "by": "By <a href=\"https://thierrygarot.fr/\" rel=\"author\">Thierry Garot</a>, pickleball player", "tip_n": "Tip #", "home_crumb": "Home",
+        "by": "By <a href=\"/en/about/\" rel=\"author\">Thierry Garot</a>, pickleball player", "tip_n": "Tip #", "home_crumb": "Home",
         "hero_h": "One pickleball tip a day.",
         "hero_p": "Simple, practical, ready for your next game. Plus complete guides to the rules, gear and tournaments in France and worldwide.",
         "cta": "Get the tips", "about": "/en/about/", "about_t": "About", "legal": "/en/legal/", "legal_t": "Legal notice",
@@ -59,7 +59,7 @@ T = {
         "nav": [("Empezar", "/es/como-empezar-pickleball/"), ("Reglas", "/es/reglas-del-pickleball/"), ("Palas", "/es/elegir-pala-pickleball/"), ("Torneos", "/es/torneos-pickleball/"), ("Profesores", "/es/profesor-de-pickleball/"), ("Tiendas", "/es/tiendas-pickleball-francia/"), ("Mundo", "/es/pickleball-en-el-mundo/"), ("Mapa", "/es/mapa/"), ("Consejos", "/es/consejos/"), ("Juego", "/es/juego/")],
         "news": "/es/newsletter/", "news_t": "Newsletter", "other": "ES", "faq": "Preguntas frecuentes", "short": "En resumen", "try": "Para probar",
         "read": "Leer el consejo", "all_tips": "Todos los consejos", "guides": "Las guías completas", "updated": "Actualizado el",
-        "by": "Por <a href=\"https://thierrygarot.fr/\" rel=\"author\">Thierry Garot</a>, jugador de pickleball", "tip_n": "Consejo n.º ", "home_crumb": "Inicio",
+        "by": "Por <a href=\"/es/acerca-de/\" rel=\"author\">Thierry Garot</a>, jugador de pickleball", "tip_n": "Consejo n.º ", "home_crumb": "Inicio",
         "hero_h": "Un consejo de pickleball al día.",
         "hero_p": "Sencillo, concreto y listo para tu próximo partido. Y guías completas sobre las reglas, el material y los torneos en Francia y en el mundo.",
         "cta": "Recibir los consejos", "about": "/es/acerca-de/", "about_t": "Quiénes somos", "legal": "/es/aviso-legal/", "legal_t": "Aviso legal",
@@ -190,7 +190,7 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <footer class="foot"><div class="wrap cols">
 <div><h4>Pickleball du Jour</h4>{'<p class="baseline-f">Le seul rendez-vous quotidien du pickleball en français.</p>' if lang == "fr" else ''}<p>{t['foot_p']}</p></div>
 <div><h4>{t['guides']}</h4><ul>{''.join(f'<li><a href="{h}">{esc(n)}</a></li>' for n,h in [x for x in t['nav'] if x[1] not in ('/progresser/', '/seances/')][:5])}</ul></div>
-<div><h4>{t['name']}</h4><ul><li><a href="{t['news']}">{t['news_t']}</a></li><li><a href="{t['about']}">{t['about_t']}</a></li>{'<li><a href="/avis/">Avis des joueurs</a></li>' if lang == "fr" else ('<li><a href="/en/reviews/">Player reviews</a></li>' if lang == "en" else "")}<li><a href="{PRE[lang]}/widget/">{tr(lang, 'Widget pour les clubs', 'Widget for clubs', 'Widget para clubes')}</a></li>{'<li><a href="/entreprises/">Pickleball en entreprise</a></li>' if lang == "fr" else ""}<li><a href="{t['legal']}">{t['legal_t']}</a></li><li><a href="{CREDIT_PATH[lang]}">{tr(lang, 'Crédits photos', 'Photo credits', 'Créditos fotográficos')}</a></li><!--LANGFOOT--></ul></div>
+<div><h4>{t['name']}</h4><ul><li><a href="{t['news']}">{t['news_t']}</a></li><li><a href="{t['about']}">{t['about_t']}</a></li><li><a href="https://thierrygarot.fr/{'' if lang == 'fr' else 'en/'}">{tr(lang, 'Le site de Thierry Garot', 'Thierry Garot’s website', 'La web de Thierry Garot')}</a></li>{'<li><a href="/avis/">Avis des joueurs</a></li>' if lang == "fr" else ('<li><a href="/en/reviews/">Player reviews</a></li>' if lang == "en" else "")}<li><a href="{PRE[lang]}/widget/">{tr(lang, 'Widget pour les clubs', 'Widget for clubs', 'Widget para clubes')}</a></li>{'<li><a href="/entreprises/">Pickleball en entreprise</a></li>' if lang == "fr" else ""}<li><a href="{t['legal']}">{t['legal_t']}</a></li><li><a href="{CREDIT_PATH[lang]}">{tr(lang, 'Crédits photos', 'Photo credits', 'Créditos fotográficos')}</a></li><!--LANGFOOT--></ul></div>
 <div><h4>{tr(lang, 'Partenaires', 'Partners', 'Socios')}</h4><ul><li><a href="https://picklemaster.fr/discount/PDJ10" rel="sponsored noopener" target="_blank" onclick="window.pbj&&pbj('clic_partenaire','pickle-master-footer')">Pickle Master</a> · {tr(lang, '-10 % pour les abonnés de la lettre', '10% off for newsletter subscribers', '-10 % para los suscriptores')}</li></ul></div>
 </div><div class="wrap"><p class="note" style="color:#a9bcd8;margin-top:24px">© {TODAY.year} Pickleball du Jour</p></div></footer>
 {tabbar(lang, path)}
@@ -1654,7 +1654,12 @@ def extra_pages(lang):
     for e in EXTRA[lang]:
         cr, crld = crumbs(lang, [(e["h1"], None)])
         body = f'<div class="wrap page">{cr}<div class="read"><h1>{esc(e["h1"])}</h1>{e["body"]}</div></div>'
-        write(e["path"], layout(lang, e["path"], e["title"], e["desc"], body, e["alt"], [crld], og_img=e.get("og")))
+        lds = [crld]
+        if e.get("profile"):
+            lds.append({"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + e["path"], "inLanguage": lang, "name": e["title"],
+                        "mainEntity": dict(AUTHOR, jobTitle=tr(lang, "Fondateur de Pickleball du Jour", "Founder of Pickleball du Jour", "Fundador de Pickleball du Jour"),
+                                           description=e["desc"])})
+        write(e["path"], layout(lang, e["path"], e["title"], e["desc"], body, e["alt"], lds, og_img=e.get("og")))
         out.append(e["path"])
     return out
 

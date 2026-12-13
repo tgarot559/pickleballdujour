@@ -27,6 +27,9 @@ NEWS_EN = """
 ABOUT_FR = """
 <p>Je m'appelle Thierry Garot. Je joue au pickleball régulièrement, et comme beaucoup de joueurs en France, j'ai appris en cherchant mes réponses un peu partout : des vidéos américaines, des forums, des règles traduites à moitié.</p>
 <p>J'ai créé Pickleball du Jour pour avoir, en français, ce que j'aurais aimé trouver en commençant : un conseil simple chaque jour, à essayer dès la partie suivante, et des guides clairs et vérifiés sur les règles, le matériel et les tournois.</p>
+<h2>Qui je suis</h2>
+<p>Je suis porteur de projets depuis 25 ans, installé en Charente-Maritime, où je joue en amicale. J'ai lancé Pickleball du Jour en novembre 2026. Depuis, un nouveau conseil paraît chaque matin, en français, en anglais et en espagnol.</p>
+<ul><li>Mes vidéos de pickleball sont sur ma chaîne YouTube, <a href="https://www.youtube.com/@thierrygarotfr">@thierrygarotfr</a>.</li><li>J'ai raconté pourquoi ce sport m'a accroché sur mon site : <a href="https://thierrygarot.fr/articles/pickleball-debuter-en-france.html">le pickleball, ma bouffée d'air</a>.</li><li>Mes autres projets sont présentés sur <a href="https://thierrygarot.fr/">thierrygarot.fr</a>.</li></ul>
 <h2>Comment le site est fait</h2>
 <ul><li>Chaque chiffre et chaque règle sont vérifiés auprès de sources officielles (Fédération française de tennis, USA Pickleball) ou de la presse, avec la date de vérification.</li><li>Les pages sont mises à jour dès qu'une règle ou un calendrier change.</li><li>Les illustrations sont originales.</li><li>Le site est indépendant : aucune marque ne paie pour un avis.</li></ul>
 <h2>Me contacter</h2>
@@ -36,6 +39,9 @@ ABOUT_FR = """
 ABOUT_EN = """
 <p>I'm Thierry Garot. I play pickleball regularly in France, and like many players here I learned by piecing answers together: American videos, forums, half-translated rules.</p>
 <p>I built Pickleball du Jour to offer what I wish I'd found when I started: one simple tip a day to try in your next game, and clear, checked guides on rules, gear and tournaments, with a view from France and Europe.</p>
+<h2>Who I am</h2>
+<p>I've been building projects for 25 years. I live in Charente-Maritime, on France's Atlantic coast, where I play with a local club. I launched Pickleball du Jour in November 2026, and a new tip has come out every morning since, in French, English and Spanish.</p>
+<ul><li>My pickleball videos are on my YouTube channel, <a href="https://www.youtube.com/@thierrygarotfr">@thierrygarotfr</a>.</li><li>My other projects are on <a href="https://thierrygarot.fr/en/">thierrygarot.fr</a>.</li></ul>
 <h2>How the site is made</h2>
 <ul><li>Every figure and rule is checked against official sources (French Tennis Federation, USA Pickleball) or the press, with the date checked.</li><li>Pages are updated as soon as a rule or calendar changes.</li><li>Illustrations are original.</li><li>The site is independent: no brand pays for a review.</li></ul>
 <h2>Get in touch</h2>
@@ -106,6 +112,9 @@ NEWS_ES = """
 ABOUT_ES = """
 <p>Soy Thierry Garot. Juego al pickleball con regularidad en Francia y, como muchos jugadores, aprendí juntando respuestas por aquí y por allá: vídeos estadounidenses, foros, reglas a medio traducir.</p>
 <p>Creé Pickleball du Jour para ofrecer lo que me habría gustado encontrar cuando empecé: un consejo sencillo al día para probar en tu próximo partido, y guías claras y comprobadas sobre reglas, material y torneos, con una mirada desde Francia y Europa.</p>
+<h2>Quién soy</h2>
+<p>Llevo 25 años impulsando proyectos. Vivo en Charente-Maritime, en la costa atlántica de Francia, donde juego en un club local. Lancé Pickleball du Jour en noviembre de 2026 y desde entonces cada mañana sale un consejo nuevo, en francés, inglés y español.</p>
+<ul><li>Mis vídeos de pickleball están en mi canal de YouTube, <a href="https://www.youtube.com/@thierrygarotfr">@thierrygarotfr</a>.</li><li>Mis otros proyectos están en <a href="https://thierrygarot.fr/en/">thierrygarot.fr</a>.</li></ul>
 <h2>Cómo se hace el sitio</h2>
 <ul><li>Cada cifra y cada regla se comprueban en fuentes oficiales (Federación Francesa de Tenis, USA Pickleball) o en la prensa, con la fecha de comprobación.</li><li>Las páginas se actualizan en cuanto cambia una regla o un calendario.</li><li>Las ilustraciones son originales.</li><li>El sitio es independiente: ninguna marca paga por una reseña.</li></ul>
 <h2>Contacto</h2>
@@ -166,19 +175,19 @@ EXTRA = {
  "fr": [
   {"path": "/concours-noel/", "alt": "/en/", "h1": "Gagnez un pack de 2 raquettes de pickleball pour Noël", "title": "Jeu-concours de Noël : un pack de 2 raquettes de pickleball à gagner · Pickleball du Jour", "desc": "Jeu gratuit sans obligation d'achat, avec Pickle Master : inscrivez-vous à la lettre du dimanche avant le 20 décembre et gagnez un pack Joysent Carbone, 2 raquettes, 4 balles et le sac (valeur 89 €).", "body": CONCOURS_FR, "og": "/img/og-concours-noel.jpg?v=3"},
   {"path": "/newsletter/", "alt": "/en/newsletter/", "h1": "La lettre de Pickleball du Jour", "title": "Newsletter pickleball gratuite · Pickleball du Jour", "desc": "La newsletter pickleball gratuite en français : les conseils de la semaine, les tournois près de chez vous et l'actu, chaque semaine.", "body": NEWS_FR},
-  {"path": "/a-propos/", "alt": "/en/about/", "h1": "À propos", "title": "À propos · Pickleball du Jour", "desc": "Qui fait Pickleball du Jour, comment les informations sont vérifiées, et comment nous contacter.", "body": ABOUT_FR},
+  {"path": "/a-propos/", "alt": "/en/about/", "h1": "Thierry Garot, fondateur de Pickleball du Jour", "title": "Thierry Garot, fondateur de Pickleball du Jour · À propos", "desc": "Thierry Garot, joueur de pickleball et porteur de projets, a créé Pickleball du Jour : qui il est, comment le site est fait, comment le contacter.", "body": ABOUT_FR, "profile": True},
   {"path": "/mentions-legales/", "alt": "/en/legal/", "h1": "Mentions légales", "title": "Mentions légales · Pickleball du Jour", "desc": "Mentions légales du site Pickleball du Jour.", "body": LEGAL_FR},
   {"path": "/widget/", "alt": "/en/widget/", "h1": "Le conseil de pickleball du jour sur le site de votre club", "title": "Widget pickleball gratuit pour les clubs · Pickleball du Jour", "desc": "Un widget gratuit à coller sur le site de votre club : un nouveau conseil de pickleball chaque jour, sans cookie ni publicité.", "body": WIDGET_FR},
  ],
  "en": [
   {"path": "/en/newsletter/", "alt": "/newsletter/", "h1": "The Pickleball du Jour letter", "title": "Free pickleball newsletter · Pickleball du Jour", "desc": "A free weekly pickleball newsletter: the week's tips, upcoming tournaments and news.", "body": NEWS_EN},
-  {"path": "/en/about/", "alt": "/a-propos/", "h1": "About", "title": "About · Pickleball du Jour", "desc": "Who makes Pickleball du Jour, how facts are checked, and how to get in touch.", "body": ABOUT_EN},
+  {"path": "/en/about/", "alt": "/a-propos/", "h1": "Thierry Garot, founder of Pickleball du Jour", "title": "Thierry Garot, founder of Pickleball du Jour · About", "desc": "Thierry Garot, pickleball player and project builder, created Pickleball du Jour: who he is, how the site is made, how to get in touch.", "body": ABOUT_EN, "profile": True},
   {"path": "/en/legal/", "alt": "/mentions-legales/", "h1": "Legal notice", "title": "Legal notice · Pickleball du Jour", "desc": "Legal notice for Pickleball du Jour.", "body": LEGAL_EN},
   {"path": "/en/widget/", "alt": "/widget/", "h1": "The pickleball tip of the day on your club's website", "title": "Free pickleball widget for clubs · Pickleball du Jour", "desc": "A free widget for your club's website: a new pickleball tip every day, no cookies, no ads.", "body": WIDGET_EN},
  ],
  "es": [
   {"path": "/es/newsletter/", "alt": "/en/newsletter/", "h1": "La carta de Pickleball du Jour", "title": "Newsletter de pickleball gratis · Pickleball du Jour", "desc": "Una newsletter de pickleball gratuita cada semana: los consejos de la semana, los próximos torneos y la actualidad.", "body": NEWS_ES},
-  {"path": "/es/acerca-de/", "alt": "/en/about/", "h1": "Quiénes somos", "title": "Quiénes somos · Pickleball du Jour", "desc": "Quién hace Pickleball du Jour, cómo se comprueban los datos y cómo contactar.", "body": ABOUT_ES},
+  {"path": "/es/acerca-de/", "alt": "/en/about/", "h1": "Thierry Garot, fundador de Pickleball du Jour", "title": "Thierry Garot, fundador de Pickleball du Jour · Quiénes somos", "desc": "Thierry Garot, jugador de pickleball e impulsor de proyectos, creó Pickleball du Jour: quién es, cómo se hace el sitio y cómo contactar.", "body": ABOUT_ES, "profile": True},
   {"path": "/es/aviso-legal/", "alt": "/en/legal/", "h1": "Aviso legal", "title": "Aviso legal · Pickleball du Jour", "desc": "Aviso legal de Pickleball du Jour.", "body": LEGAL_ES},
   {"path": "/es/widget/", "alt": "/en/widget/", "h1": "El consejo de pickleball del día en la web de tu club", "title": "Widget de pickleball gratis para clubes · Pickleball du Jour", "desc": "Un widget gratuito para la web de tu club: un consejo de pickleball nuevo cada día, sin cookies ni publicidad.", "body": WIDGET_ES},
  ],
