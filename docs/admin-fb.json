@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-13T19:37:19+01:00",
+ "maj": "2026-12-13T21:22:18+01:00",
  "debut": "2026-12-13",
  "fin": "2027-01-11",
  "note": "Plan de présence dans les groupes Facebook pickleball, 30 jours. Mis à jour par la tâche automatique Facebook (matin et soir). Aucune donnée personnelle.",
@@ -923,12 +923,12 @@
    "nom": "Pickleball in Naples",
    "langue": "en",
    "type": "conseil",
-   "statut": "attente",
-   "url_pub": null,
+   "statut": "publie",
+   "url_pub": "https://www.facebook.com/groups/816024238527896/posts/4118585208271766/",
    "lien": false,
-   "reactions": null,
-   "commentaires": null,
-   "releve": null
+   "reactions": 1,
+   "commentaires": 1,
+   "releve": "2026-12-13"
   },
   {
    "date": "2026-12-13",
@@ -950,12 +950,12 @@
    "nom": "Travel Pickleball Club",
    "langue": "en",
    "type": "conseil",
-   "statut": "attente",
-   "url_pub": null,
+   "statut": "publie",
+   "url_pub": "https://www.facebook.com/groups/1277390919573683/posts/2126271941352239/",
    "lien": false,
-   "reactions": null,
-   "commentaires": null,
-   "releve": null
+   "reactions": 0,
+   "commentaires": 0,
+   "releve": "2026-12-13"
   },
   {
    "date": "2026-12-13",
@@ -966,9 +966,9 @@
    "statut": "publie",
    "url_pub": "https://www.facebook.com/groups/506434120375071/posts/1885473085804494/",
    "lien": true,
-   "reactions": null,
-   "commentaires": null,
-   "releve": null
+   "reactions": 0,
+   "commentaires": 0,
+   "releve": "2026-12-13"
   },
   {
    "date": "2026-12-13",
@@ -2793,6 +2793,15 @@
    "commentaires_utiles": 0,
    "demandes_avis": 0,
    "note": "Rattrapage fait à la main depuis Chrome : 1 publiée (PickleBall, avec lien), 2 en attente de validation admin (Naples, Travel Pickleball Club), 2 sautées (Châtel et Côte d'Azur, publication du 08/12)."
+  },
+  {
+   "date": "2026-12-13",
+   "passage": "soir",
+   "publications": 0,
+   "reponses": 0,
+   "commentaires_utiles": 0,
+   "demandes_avis": 0,
+   "note": "Passage du soir fait à la main depuis Chrome : Naples et Travel Pickleball Club validées par les admins (3 publications en ligne) ; 1 réaction et 1 commentaire à Naples, commentaire non visible (modération), à revoir demain."
   }
  ],
  "alertes": []
