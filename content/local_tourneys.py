@@ -83,4 +83,5 @@ LOCAL = [
  ("2026-12-20", "2026-12-20", "K25 de Noël TC Airaines", "Airaines", "80", "Hauts-de-France", "K25", 49.971, 1.951, SRC_PD),
  ("2027-03-05", "2027-03-05", "K100 Laneuveville-devant-Nancy", "Laneuveville-devant-Nancy", "54", "Grand Est", "K100", 48.650, 6.247, SRC_PD),
  ("2026-12-12", "2026-12-13", "3ème Championnat National de pickleball du Luxembourg, TC Howald", "Hesperange (Howald)", "LU", "Luxembourg", "National", 49.575, 6.148, "https://pickleball.flt.lu/competitions-pickleball/2026-championnat-national"),
+ ("2026-12-27", "2026-12-27", "Grenchen XMAS Fun Tournament", "Granges (Grenchen)", "CH-SO", "Soleure", "Loisir", 47.192, 7.395, "https://pickleballverband.ch/en/grenchen-christmas-fun-tournament-barely-founded-and-the-games-are-already-underway/"),
 ]
