@@ -1,8 +1,51 @@
 {
- "maj": "2026-12-12T16:55:00+01:00",
- "note": "Performances des publicités Facebook, relevées dans le Gestionnaire de publicités (chiffres arrêtés au 11/12/2026 inclus). Aucune donnée personnelle.",
+ "maj": "2026-12-14T14:40:00+01:00",
+ "note": "Performances des publicités Facebook, relevées dans le Gestionnaire de publicités (chiffres arrêtés au 13/12/2026 inclus). Aucune donnée personnelle.",
  "pubs": [
-  {"nom": "Lettre du dimanche (newsletter)", "objectif": "Visites de la page newsletter · 15 €/jour", "statut": "active", "debut": "2026-12-03", "fin": "2027-01-31", "budget": null, "depense": 29.65, "impressions": 11622, "clics": null, "resultats": 354, "libelle": "vues de la page (selon Facebook)", "cout_resultat": 0.08, "utm": "pubnl"},
-  {"nom": "Reel « La règle des deux rebonds »", "objectif": "Visites de la page Facebook", "statut": "terminée", "debut": "2026-12-03", "fin": "2026-12-10", "budget": 35, "depense": 23.35, "impressions": 3092, "clics": null, "resultats": 367, "libelle": "visites de la page Facebook", "cout_resultat": 0.06, "utm": null}
+  {
+   "nom": "Lettre du dimanche (newsletter)",
+   "objectif": "Visites de la page newsletter · 15 €/jour",
+   "statut": "active",
+   "debut": "2026-12-03",
+   "fin": "2027-01-31",
+   "budget": null,
+   "depense": 53.63,
+   "impressions": 25742,
+   "clics": null,
+   "resultats": 522,
+   "libelle": "vues de la page (selon Facebook)",
+   "cout_resultat": 0.1,
+   "utm": "pubnl"
+  },
+  {
+   "nom": "Jeu-concours de Noël",
+   "objectif": "Visites de la page concours · 5 €/jour",
+   "statut": "active",
+   "debut": "2026-12-08",
+   "fin": "2026-12-20",
+   "budget": null,
+   "depense": 23.7,
+   "impressions": 11406,
+   "clics": null,
+   "resultats": 165,
+   "libelle": "vues de la page (selon Facebook)",
+   "cout_resultat": 0.14,
+   "utm": "pubconcours"
+  },
+  {
+   "nom": "Reel « La règle des deux rebonds »",
+   "objectif": "Visites de la page Facebook",
+   "statut": "terminée",
+   "debut": "2026-12-03",
+   "fin": "2026-12-10",
+   "budget": 35,
+   "depense": 23.35,
+   "impressions": 3092,
+   "clics": null,
+   "resultats": 367,
+   "libelle": "visites de la page Facebook",
+   "cout_resultat": 0.06,
+   "utm": null
+  }
  ]
 }

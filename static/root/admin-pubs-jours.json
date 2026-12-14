@@ -1,0 +1,17 @@
+{
+ "maj": "2026-12-14T14:40:00+01:00",
+ "note": "Dépense Meta par jour (journée du compte publicitaire, heure du Pacifique), relevée dans le Gestionnaire de publicités, rapport par jour. Aucune donnée personnelle.",
+ "jours": {
+  "2026-12-03": 10.57,
+  "2026-12-04": 9.54,
+  "2026-12-05": 8.65,
+  "2026-12-06": 8.94,
+  "2026-12-07": 6.2,
+  "2026-12-08": 4.62,
+  "2026-12-09": 5.11,
+  "2026-12-10": 11.73,
+  "2026-12-11": 0.02,
+  "2026-12-12": 17.06,
+  "2026-12-13": 18.24
+ }
+}
