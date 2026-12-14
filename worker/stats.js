@@ -272,7 +272,7 @@ async function avisDepot(req, env) {
 
 // Origine des inscrits d'une journée (heure de Paris), pour le suivi du coût par inscrit des pubs.
 // Public : uniquement des comptes agrégés, aucune donnée personnelle (ni e-mail, ni ville, ni identifiant).
-// Un inscrit = un visiteur du jour (vid) qui a vu la page merci (événement inscription_newsletter).
+// Un inscrit = un visiteur du jour (vid) qui a vu la page merci (/merci/, /en/thanks/, /es/gracias/) ou déclenché inscription_newsletter.
 // « pub » = ce visiteur est arrivé dans la journée par un lien publicitaire (utm pubnl, pubconcours, pubsite).
 // Sinon, son origine = la source de sa première visite du jour hors pages internes et pages TinyPages.
 const PUB_UTM = ["pubnl", "pubconcours", "pubsite"];
@@ -288,14 +288,14 @@ async function attrib(env, jour) {
   if (!b) return [400, { error: "jour=AAAA-MM-JJ" }];
   const [a0, a1] = b, pl = PUB_UTM.map(() => "?").join(",");
   const V = `SELECT vid,
-      MAX(ev LIKE 'inscription_newsletter%') ins,
+      MAX(ev LIKE 'inscription_newsletter%' OR (ev='' AND path IN ('/merci/','/en/thanks/','/es/gracias/'))) ins,
       MAX(CASE WHEN utm IN (${pl}) THEN utm END) pub,
       (SELECT h2.src FROM hits h2 WHERE h2.vid=h.vid AND h2.ts>=? AND h2.ts<? AND h2.ev='' AND h2.src<>'Interne' AND h2.src NOT LIKE 'Site · %tinypages.co' ORDER BY h2.ts LIMIT 1) src
     FROM hits h WHERE ts>=? AND ts<? GROUP BY vid`;
   const args = [...PUB_UTM, a0, a1, a0, a1];
   const [o, t, s, u] = await Promise.all([
     env.DB.prepare(`WITH v AS (${V}) SELECT CASE WHEN pub IS NOT NULL THEN 'Pub · ' || pub ELSE COALESCE(src, 'Inconnu') END k, COUNT(*) n FROM v WHERE ins=1 GROUP BY k ORDER BY n DESC`).bind(...args).all(),
-    env.DB.prepare(`SELECT COUNT(DISTINCT CASE WHEN ev='' THEN vid END) visiteurs, COUNT(DISTINCT CASE WHEN ev LIKE 'inscription_newsletter%' THEN vid END) inscrits FROM hits WHERE ts>=? AND ts<?`).bind(a0, a1).first(),
+    env.DB.prepare(`SELECT COUNT(DISTINCT CASE WHEN ev='' THEN vid END) visiteurs, COUNT(DISTINCT CASE WHEN (ev LIKE 'inscription_newsletter%' OR (ev='' AND path IN ('/merci/','/en/thanks/','/es/gracias/'))) THEN vid END) inscrits FROM hits WHERE ts>=? AND ts<?`).bind(a0, a1).first(),
     env.DB.prepare(`SELECT src k, COUNT(DISTINCT vid) n FROM hits WHERE ts>=? AND ts<? AND ev='' GROUP BY src ORDER BY n DESC LIMIT 15`).bind(a0, a1).all(),
     env.DB.prepare(`SELECT utm k, COUNT(DISTINCT vid) n FROM hits WHERE ts>=? AND ts<? AND ev='' AND utm IN (${pl}) GROUP BY utm`).bind(a0, a1, ...PUB_UTM).all(),
   ]);
