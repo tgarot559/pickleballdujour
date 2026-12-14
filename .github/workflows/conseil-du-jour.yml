@@ -8,6 +8,11 @@ on:
     - cron: "41 4 * * *"   # 5 h 41 (hiver) / 6 h 41 (été), heure de Paris
     - cron: "11 8 * * *"   # filet de sécurité
   workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai complet sans publier"
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: write
@@ -30,7 +35,7 @@ jobs:
           python3 tools/publier_conseil.py
           code=$?
           set -e
-          if [ $code -eq 0 ]; then echo "publie=1" >> $GITHUB_OUTPUT; elif [ $code -eq 3 ]; then echo "publie=0" >> $GITHUB_OUTPUT; else exit $code; fi
+          if [ "${{ inputs.essai }}" = "true" ]; then git checkout -- . ; echo "publie=1" >> $GITHUB_OUTPUT; elif [ $code -eq 0 ]; then echo "publie=1" >> $GITHUB_OUTPUT; elif [ $code -eq 3 ]; then echo "publie=0" >> $GITHUB_OUTPUT; else exit $code; fi
       - name: Outils de génération
         if: steps.q.outputs.publie == '1'
         run: |
@@ -43,7 +48,7 @@ jobs:
           python3 tools/livret.py
           python3 build.py
       - name: Mise en ligne
-        if: steps.q.outputs.publie == '1'
+        if: steps.q.outputs.publie == '1' && inputs.essai != true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
