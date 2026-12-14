@@ -438,4 +438,7 @@ CONTACTS = [
     ('69', '1npick', '2026-12-07', 'confirmé'),
     ('28', 'MSD Chartres Tennis', '2026-12-11', 'stop'),
     ('64', 'Nouvelle-Aquitaine BO Tennis', '2026-12-08', 'répondu'),
+    ('BE-Limbourg', 'Picklebal Club Hasselt (Sporthal Runkst)', '2026-12-14', 'envoyé'),
+    ('BE-Limbourg', 'Pickleball Limburg (Hasselt, Sporthal Rapertingen)', '2026-12-14', 'envoyé'),
+    ('BE-Brabant flamand', 'Pickleball Diest (Sporthal De Prins)', '2026-12-14', 'envoyé'),
 ]
