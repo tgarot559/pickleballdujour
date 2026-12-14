@@ -270,6 +270,42 @@ async function avisDepot(req, env) {
   return [200, { ok: true }];
 }
 
+// Origine des inscrits d'une journée (heure de Paris), pour le suivi du coût par inscrit des pubs.
+// Public : uniquement des comptes agrégés, aucune donnée personnelle (ni e-mail, ni ville, ni identifiant).
+// Un inscrit = un visiteur du jour (vid) qui a vu la page merci (événement inscription_newsletter).
+// « pub » = ce visiteur est arrivé dans la journée par un lien publicitaire (utm pubnl, pubconcours, pubsite).
+// Sinon, son origine = la source de sa première visite du jour hors pages internes et pages TinyPages.
+const PUB_UTM = ["pubnl", "pubconcours", "pubsite"];
+function parisBounds(jour) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(jour || "");
+  if (!m) return null;
+  const off = t => { const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour12: false, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(t)); const g = k => +p.find(x => x.type === k).value; return Date.UTC(g("year"), g("month") - 1, g("day"), g("hour") % 24, g("minute")) - t; };
+  const u0 = Date.UTC(+m[1], +m[2] - 1, +m[3]), u1 = u0 + 864e5;
+  return [u0 - off(u0), u1 - off(u1)];
+}
+async function attrib(env, jour) {
+  const b = parisBounds(jour);
+  if (!b) return [400, { error: "jour=AAAA-MM-JJ" }];
+  const [a0, a1] = b, pl = PUB_UTM.map(() => "?").join(",");
+  const V = `SELECT vid,
+      MAX(ev LIKE 'inscription_newsletter%') ins,
+      MAX(CASE WHEN utm IN (${pl}) THEN utm END) pub,
+      (SELECT h2.src FROM hits h2 WHERE h2.vid=h.vid AND h2.ts>=? AND h2.ts<? AND h2.ev='' AND h2.src<>'Interne' AND h2.src NOT LIKE 'Site · %tinypages.co' ORDER BY h2.ts LIMIT 1) src
+    FROM hits h WHERE ts>=? AND ts<? GROUP BY vid`;
+  const args = [...PUB_UTM, a0, a1, a0, a1];
+  const [o, t, s, u] = await Promise.all([
+    env.DB.prepare(`WITH v AS (${V}) SELECT CASE WHEN pub IS NOT NULL THEN 'Pub · ' || pub ELSE COALESCE(src, 'Inconnu') END k, COUNT(*) n FROM v WHERE ins=1 GROUP BY k ORDER BY n DESC`).bind(...args).all(),
+    env.DB.prepare(`SELECT COUNT(DISTINCT CASE WHEN ev='' THEN vid END) visiteurs, COUNT(DISTINCT CASE WHEN ev LIKE 'inscription_newsletter%' THEN vid END) inscrits FROM hits WHERE ts>=? AND ts<?`).bind(a0, a1).first(),
+    env.DB.prepare(`SELECT src k, COUNT(DISTINCT vid) n FROM hits WHERE ts>=? AND ts<? AND ev='' GROUP BY src ORDER BY n DESC LIMIT 15`).bind(a0, a1).all(),
+    env.DB.prepare(`SELECT utm k, COUNT(DISTINCT vid) n FROM hits WHERE ts>=? AND ts<? AND ev='' AND utm IN (${pl}) GROUP BY utm`).bind(a0, a1, ...PUB_UTM).all(),
+  ]);
+  const par = o.results || [];
+  const pub = par.filter(r => String(r.k).startsWith("Pub · ")).reduce((x, r) => x + r.n, 0);
+  return [200, { jour, fuseau: "Europe/Paris", visiteurs: t ? t.visiteurs : 0, inscrits: t ? t.inscrits : 0, inscrits_pub: pub,
+    inscrits_par_origine: par, visiteurs_par_source: s.results || [], visiteurs_venus_des_pubs: u.results || [],
+    note: "Inscrits mesurés par le site (page merci). Les inscriptions faites sans repasser par le site ne sont pas comptées ici." }];
+}
+
 export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(dailyPush(env)); },
   async fetch(req, env, ctx) {
@@ -300,6 +336,7 @@ export default {
     }
     if (url.pathname === "/avis" && req.method === "POST") { const [st, d] = await avisDepot(req, env); return json(d, h, st); }
     if (url.pathname === "/nlvilles") { const k = url.searchParams.get("k") || ""; if (!k || (await sha(k)) !== ADMIN_HASH) return json({ error: "code" }, h, 401); const r = await env.DB.prepare("SELECT city, country, COUNT(DISTINCT vid||day) n FROM hits WHERE ev='' AND path IN ('/merci/','/en/thanks/','/es/gracias/') AND city<>'' GROUP BY city, country ORDER BY n DESC LIMIT 200").all().catch(() => ({ results: [] })); return json({ villes: r.results }, { ...h, "Cache-Control": "no-store" }); }
+    if (url.pathname === "/attrib") { const [st, d] = await attrib(env, url.searchParams.get("jour") || ""); return json(d, { ...h, "Cache-Control": "no-store" }, st); }
     if (url.pathname === "/compteur") { const since = new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10); const r = await env.DB.prepare("SELECT COUNT(DISTINCT vid) n FROM hits WHERE day>=? AND ev=''").bind(since).first().catch(() => null); return json({ visiteurs_uniques_30j: r ? r.n : null }, { ...h, "Cache-Control": "no-store" }); }
     if (url.pathname === "/avis/publics") {
       const r = await env.DB.prepare("SELECT id, ts, nom, ville, niveau, note, texte FROM avis WHERE statut='publie' ORDER BY ts DESC LIMIT 60").all();

@@ -109,6 +109,7 @@ Adresse : `pickleballdujour-stats.thierry-garot-17.workers.dev`. Base D1 liée s
 | `/stats` | Statistiques pour la console (code d'accès). |
 | `/nlvilles` | Villes d'inscription à la lettre (carte des abonnés). |
 | `/compteur` | Visiteurs uniques sur 30 jours (public). |
+| `/attrib?jour=AAAA-MM-JJ` | Origine des inscrits d'une journée (heure de Paris) : inscrits venus des pubs (utm pubnl, pubconcours, pubsite) et des autres sources. Public, comptes agrégés seulement. Lu chaque soir par la tâche « Suivi coût par inscrit ». |
 | `/avis`, `/avis/publics`, `/avis/admin` | Dépôt, affichage et modération des avis. |
 | `/profs…`, `/events…` | Fiches et événements déclarés, modération dans la console. |
 | `/mailq…` | File des e-mails de confirmation envoyés par la tâche Gmail. |
