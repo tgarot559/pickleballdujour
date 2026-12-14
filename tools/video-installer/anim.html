@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Archivo;src:url(../../static/fonts/archivo-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:Inter;src:url(../../static/fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Inter;src:url(../../static/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Inter;src:url(../../static/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;font-family:Inter,sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,#2a6fd6 0%,#1854ae 45%,#0f3270 100%)}
+.cap{position:absolute;left:30px;right:30px;top:42px;height:190px;color:#fff;text-align:center}
+.cap .k{display:inline-block;background:#d6f03f;color:#0f3270;font:800 17px Archivo;letter-spacing:.04em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:14px}
+.cap .t{font:800 33px/1.15 Archivo}
+.cap .s{font:600 17px/1.35 Inter;opacity:.85;margin-top:10px}
+#phone{position:absolute;left:120px;top:250px;width:300px;height:620px;border-radius:46px;background:#0b0f19;padding:11px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px #2b3345}
+#scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff}
+.notch{position:absolute;top:9px;left:50%;width:92px;height:24px;margin-left:-46px;border-radius:14px;background:#0b0f19;z-index:30}
+.status{position:absolute;top:0;left:0;right:0;height:40px;font:700 12px Inter;color:#111;display:flex;justify-content:space-between;align-items:center;padding:6px 24px 0;z-index:20}
+/* page du site */
+.site{position:absolute;left:0;right:0;top:40px;bottom:0;background:#f3f6fb}
+.site .hd{height:52px;background:#1f5fbf;display:flex;align-items:center;gap:8px;padding:0 14px;color:#fff;font:800 15px Archivo}
+.site .hd img{width:26px;height:26px;border-radius:7px}
+.site .card{margin:14px;background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(20,50,100,.08)}
+.site .card .kk{font:700 10px Inter;color:#1f5fbf;text-transform:uppercase;letter-spacing:.05em}
+.site .card h4{font:800 17px/1.2 Archivo;color:#10213f;margin:6px 0 8px}
+.ln{height:8px;border-radius:4px;background:#e3e9f2;margin:7px 0}
+.court{height:96px;border-radius:10px;background:#2f7d57;margin-top:10px;position:relative}
+.court:before{content:"";position:absolute;inset:10px;border:2px solid rgba(255,255,255,.8);border-radius:2px}
+.court:after{content:"";position:absolute;left:50%;top:10px;bottom:10px;border-left:2px solid #fff}
+/* barre iPhone */
+.ibar{position:absolute;left:0;right:0;bottom:0;height:92px;background:rgba(248,248,250,.97);border-top:1px solid #dcdfe6;z-index:10}
+.ibar .url{margin:8px 12px;height:34px;border-radius:12px;background:#e7e9ee;font:600 13px Inter;color:#111;display:flex;align-items:center;justify-content:center}
+.ibar .tools{display:flex;justify-content:space-around;align-items:center;height:36px;color:#1a73e8}
+.ibar svg{width:22px;height:22px;stroke:#1a73e8;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* feuille de partage iPhone */
+#sheet{position:absolute;left:0;right:0;bottom:0;height:430px;background:#f2f2f7;border-radius:16px 16px 0 0;z-index:15;padding:14px 12px;transform:translateY(100%)}
+#sheet .hdr{display:flex;align-items:center;gap:10px;padding:4px 6px 12px;border-bottom:1px solid #dcdce2}
+#sheet .hdr img{width:38px;height:38px;border-radius:9px}
+#sheet .hdr b{font:700 13px Inter;display:block}#sheet .hdr span{font:400 11px Inter;color:#777}
+.apps{display:flex;gap:12px;padding:12px 4px}
+.apps i{width:50px;height:50px;border-radius:13px;background:#d5d8df;display:block}
+.list{background:#fff;border-radius:12px;margin-top:8px;overflow:hidden}
+.list div{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font:400 14px Inter;color:#111;border-bottom:1px solid #ececf0}
+.list div:last-child{border:0}
+.list svg{width:20px;height:20px;stroke:#111;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hl{position:relative}
+.hl:after{content:"";position:absolute;inset:3px;border:3px solid #f97316;border-radius:9px;opacity:var(--o,0)}
+/* dialogue d'ajout iPhone */
+#idlg{position:absolute;inset:40px 0 0 0;background:#f2f2f7;z-index:16;transform:translateY(100%)}
+#idlg .top{height:46px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font:400 15px Inter;color:#1a73e8;border-bottom:1px solid #dcdce2;background:#f9f9fb}
+#idlg .top b{color:#111;font-weight:700;font-size:11px;white-space:nowrap;margin:0 6px}
+#idlg .top{font-size:14px!important;padding:0 10px!important}
+#idlg .top .add{font-weight:700;position:relative;padding:4px 6px}
+#idlg .box{margin:18px 14px;background:#fff;border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center}
+#idlg .box img{width:56px;height:56px;border-radius:13px}
+#idlg .box b{font:600 15px Inter;display:block;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:8px}
+#idlg .box span{font:400 12px Inter;color:#888}
+/* barre Android */
+.abar{position:absolute;left:0;right:0;top:40px;height:54px;background:#fff;border-bottom:1px solid #e2e5ea;display:flex;align-items:center;padding:0 10px;gap:8px;z-index:10}
+.abar .url{flex:1;height:36px;border-radius:18px;background:#eef1f5;font:600 13px Inter;color:#111;display:flex;align-items:center;padding:0 14px}
+.abar .dots{width:30px;height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.abar .dots i{width:4.5px;height:4.5px;border-radius:50%;background:#333;display:block}
+#amenu{position:absolute;right:6px;top:48px;width:262px;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);z-index:15;padding:6px 0;transform-origin:top right;transform:scale(0);opacity:0}
+#amenu div{height:42px;display:flex;align-items:center;gap:10px;padding:0 12px;font:400 13px Inter;white-space:nowrap;color:#111}
+#amenu svg{width:20px;height:20px;stroke:#444;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#adlg{position:absolute;left:22px;right:22px;top:200px;background:#fff;border-radius:22px;padding:20px;z-index:16;box-shadow:0 10px 40px rgba(0,0,0,.3);opacity:0;transform:scale(.9)}
+#adlg h5{font:600 18px Inter;color:#111;margin-bottom:14px}
+#adlg .r{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+#adlg img{width:46px;height:46px;border-radius:12px}
+#adlg b{font:600 14px Inter;display:block}#adlg span{font:400 12px Inter;color:#777}
+#adlg .btns{display:flex;justify-content:flex-end;gap:22px;font:600 14px Inter;color:#1a73e8}
+#adlg .btns .go{position:relative;padding:4px 6px}
+#shade{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:14;opacity:0}
+/* écran d'accueil */
+#home{position:absolute;inset:0;z-index:25;opacity:0;background:linear-gradient(160deg,#ffb36b 0%,#f97316 35%,#7b4bd6 75%,#2a2f7d 100%);padding:58px 18px 0}
+#home .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 12px}
+#home .ap{display:flex;flex-direction:column;align-items:center;gap:5px}
+#home .ap i{width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.55);display:block}
+#home .ap em{width:40px;height:6px;border-radius:3px;background:rgba(255,255,255,.6);display:block}
+#home .ap.me i{background:url(../../static/img/icon-192.png) center/cover;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#home .ap.me span{font:600 11px Inter;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+#home.android{border-radius:0}
+/* doigt */
+#finger{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.35);z-index:50;opacity:0}
+#ripple{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:4px solid #d6f03f;z-index:49;opacity:0}
+/* intro / fin */
+#intro,#outro{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:40px;background:radial-gradient(120% 80% at 50% 0%,#2a6fd6 0%,#1854ae 45%,#0f3270 100%)}
+#intro img,#outro img{width:150px;height:150px;border-radius:34px;box-shadow:0 20px 50px rgba(0,0,0,.4);margin-bottom:34px}
+#intro h1,#outro h1{font:800 42px/1.1 Archivo}
+#intro p,#outro p{font:600 20px/1.4 Inter;opacity:.9;margin-top:18px}
+#outro .u{margin-top:26px;background:#d6f03f;color:#0f3270;font:800 22px Archivo;padding:12px 22px;border-radius:999px}
+</style></head><body>
+<div id="bg"></div>
+<div class="cap"><div class="k" id="ck"></div><div class="t" id="ct"></div><div class="s" id="cs"></div></div>
+<div id="phone"><div id="scr">
+  <div class="notch"></div>
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="site" id="site">
+    <div class="hd" id="sitehd"><img src="../../static/img/icon-192.png"><span>Pickleball du Jour</span></div>
+    <div class="card"><div class="kk" id="kk"></div><h4 id="h4"></h4><div class="ln" style="width:92%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:86%"></div><div class="court"></div></div>
+    <div class="card"><div class="ln" style="width:60%"></div><div class="ln" style="width:90%"></div></div>
+  </div>
+  <!-- iPhone -->
+  <div class="ibar" id="ibar"><div class="url">pickleballdujour.fr</div><div class="tools">
+    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    <svg viewBox="0 0 24 24" id="sharebtn"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M6 10H5v11h14V10h-1"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="4" y="7" width="12" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg>
+  </div></div>
+  <div id="sheet"><div class="hdr"><img src="../../static/img/icon-192.png"><div><b>Pickleball du Jour</b><span>pickleballdujour.fr</span></div></div>
+    <div class="apps"><i></i><i></i><i></i><i></i></div>
+    <div class="list"><div id="l1"></div><div id="l2"></div><div id="l3"></div></div>
+    <div class="list"><div class="hl" id="ihome"><span id="ihomet"></span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></div><div id="l4"></div></div>
+  </div>
+  <div id="idlg"><div class="top"><span id="cancel1"></span><b id="ititle"></b><span class="add hl" id="iadd"></span></div>
+    <div class="box"><img src="../../static/img/icon-192.png"><div style="flex:1"><b>Pickleball du Jour</b><span>https://pickleballdujour.fr/</span></div></div></div>
+  <!-- Android -->
+  <div class="abar" id="abar"><div class="url">pickleballdujour.fr</div><div class="dots" id="dots"><i></i><i></i><i></i></div></div>
+  <div id="amenu">
+    <div><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span id="m1"></span></div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span id="m2"></span></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="m3"></span></div>
+    <div><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 11l7.6-4.6M8.2 13l7.6 4.6"/></svg><span id="m4"></span></div>
+    <div class="hl" id="ainst"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5"/></svg><span id="m5"></span></div>
+  </div>
+  <div id="shade"></div>
+  <div id="adlg"><h5 id="atitle"></h5><div class="r"><img src="../../static/img/icon-192.png"><div><b>Pickleball du Jour</b><span>pickleballdujour.fr</span></div></div>
+    <div class="btns"><span id="cancel2"></span><span class="go hl" id="ago"></span></div></div>
+  <!-- accueil -->
+  <div id="home"><div class="grid" id="grid"></div></div>
+</div></div>
+<div id="finger"></div><div id="ripple"></div>
+<div id="intro"><img src="../../static/img/icon-192.png"><h1 id="it"></h1><p id="ip"></p></div>
+<div id="outro"><img src="../../static/img/icon-192.png"><h1 id="ot"></h1><p id="op"></p><div class="u">pickleballdujour.fr</div></div>
+<script>
+const L=new URLSearchParams(location.search).get('lang')||'fr';
+const T={
+fr:{it:'Pickleball du Jour sur votre téléphone',ip:'Comme une appli, en 3 gestes.\nGratuit, sans rien télécharger.',
+ ios:'Sur iPhone',iosS:'Ouvrez pickleballdujour.fr dans Safari',a:'Sur Android',aS:'Ouvrez pickleballdujour.fr dans Chrome',
+ s1i:'Touchez Partager',s1iS:'Le carré avec une flèche, en bas de l’écran',s2i:'Choisissez « Sur l’écran d’accueil »',s2iS:'Faites défiler la liste si besoin',s3i:'Touchez « Ajouter »',
+ s1a:'Touchez les 3 points',s1aS:'En haut à droite',s2a:'« Ajouter à l’écran d’accueil »',s2aS:'Ou « Installer l’application »',s3a:'Touchez « Installer »',
+ ok:'C’est prêt !',okS:'L’icône est sur votre écran d’accueil',step:'Étape',
+ kk:'Le conseil du jour',h4:'Le poach : traversez sur la bonne balle',l:['Copier','Ajouter à la liste de lecture','Ajouter un signet','Rechercher dans la page'],home:'Sur l’écran d’accueil',cancel:'Annuler',add:'Ajouter',ititle:'Ajouter à l’écran d’accueil',
+ m:['Nouvel onglet','Historique','Téléchargements','Partager…','Ajouter à l’écran d’accueil'],atitle:'Installer l’application ?',inst:'Installer',
+ ot:'Un conseil chaque matin, en un geste',op:'Touchez l’icône Pickleball : le site s’ouvre en plein écran.'},
+en:{it:'Pickleball du Jour on your phone',ip:'Just like an app, in 3 taps.\nFree, nothing to download.',
+ ios:'On iPhone',iosS:'Open pickleballdujour.fr in Safari',a:'On Android',aS:'Open pickleballdujour.fr in Chrome',
+ s1i:'Tap Share',s1iS:'The square with an arrow, at the bottom',s2i:'Choose “Add to Home Screen”',s2iS:'Scroll down the list if needed',s3i:'Tap “Add”',
+ s1a:'Tap the 3 dots',s1aS:'Top right corner',s2a:'“Add to Home screen”',s2aS:'Or “Install app”',s3a:'Tap “Install”',
+ ok:'You’re all set!',okS:'The icon is on your home screen',step:'Step',
+ kk:'Tip of the day',h4:'The poach: cross on the right ball',l:['Copy','Add to Reading List','Add Bookmark','Find on Page'],home:'Add to Home Screen',cancel:'Cancel',add:'Add',ititle:'Add to Home Screen',
+ m:['New tab','History','Downloads','Share…','Add to Home screen'],atitle:'Install app?',inst:'Install',
+ ot:'One tip every morning, one tap away',op:'Tap the Pickleball icon: the site opens full screen.'},
+es:{it:'Pickleball du Jour en tu móvil',ip:'Como una app, en 3 toques.\nGratis, sin descargar nada.',
+ ios:'En iPhone',iosS:'Abre pickleballdujour.fr en Safari',a:'En Android',aS:'Abre pickleballdujour.fr en Chrome',
+ s1i:'Toca Compartir',s1iS:'El cuadrado con una flecha, abajo',s2i:'Elige «Añadir a pantalla de inicio»',s2iS:'Desliza la lista si hace falta',s3i:'Toca «Añadir»',
+ s1a:'Toca los 3 puntos',s1aS:'Arriba a la derecha',s2a:'«Añadir a pantalla de inicio»',s2aS:'O «Instalar aplicación»',s3a:'Toca «Instalar»',
+ ok:'¡Listo!',okS:'El icono está en tu pantalla de inicio',step:'Paso',
+ kk:'El consejo del día',h4:'El poach: cruza en la bola buena',l:['Copiar','Añadir a la lista de lectura','Añadir marcador','Buscar en la página'],home:'Añadir a pantalla de inicio',cancel:'Cancelar',add:'Añadir',ititle:'Añadir a pantalla de inicio',
+ m:['Nueva pestaña','Historial','Descargas','Compartir…','Añadir a pantalla de inicio'],atitle:'¿Instalar aplicación?',inst:'Instalar',
+ ot:'Un consejo cada mañana, a un toque',op:'Toca el icono Pickleball: la web se abre a pantalla completa.'}}[L];
+const $=id=>document.getElementById(id);
+$('it').textContent=T.it;$('ip').innerText=T.ip;$('ot').textContent=T.ot;$('op').textContent=T.op;
+$('kk').textContent=T.kk;$('h4').textContent=T.h4;['l1','l2','l3','l4'].forEach((k,i)=>$(k).textContent=T.l[i]);
+$('ihomet').textContent=T.home;$('cancel1').textContent=T.cancel;$('cancel2').textContent=T.cancel;$('iadd').textContent=T.add;$('ititle').textContent=T.ititle;
+['m1','m2','m3','m4','m5'].forEach((k,i)=>$(k).textContent=T.m[i]);$('atitle').textContent=T.atitle;$('ago').textContent=T.inst;
+let g='';for(let i=0;i<19;i++)g+=i===13?'<div class="ap me"><i></i><span>Pickleball</span></div>':'<div class="ap"><i></i><em></em></div>';$('grid').innerHTML=g;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,seg=(t,a,b)=>ease(cl((t-a)/(b-a),0,1));
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// positions écran (px page) des cibles
+const P=(el,dx=0,dy=0)=>{const r=$(el).getBoundingClientRect();return[r.left+r.width/2+dx,r.top+r.height/2+dy]};
+function caption(k,t,s){$('ck').textContent=k;$('ct').textContent=t;$('cs').textContent=s||'';$('ck').style.visibility=k?'visible':'hidden'}
+function finger(path,t){ // path: [[t,x,y],...] ; taps: list of t
+  const f=$('finger');let x,y,o=0;
+  for(let i=0;i<path.length-1;i++){const[a,x1,y1]=path[i],[b,x2,y2]=path[i+1];if(t>=a&&t<=b){const e=seg(t,a,b);x=x1+(x2-x1)*e;y=y1+(y2-y1)*e;o=1}}
+  if(t>path[path.length-1][0]&&t<path[path.length-1][0]+.5){[,x,y]=path[path.length-1];o=1-(t-path[path.length-1][0])/.5}
+  if(t<path[0][0]+.3&&t>=path[0][0]){o=(t-path[0][0])/.3}
+  if(x!==undefined){f.style.left=x+'px';f.style.top=y+'px'}f.style.opacity=o;return[x,y]}
+function tap(t,tt,xy){const r=$('ripple');const d=t-tt;const s=$('finger');
+  if(d>=0&&d<.6){r.style.opacity=1-d/.6;r.style.left=xy[0]+'px';r.style.top=xy[1]+'px';r.style.transform=`scale(${1+d*2.2})`;s.style.transform=`scale(${d<.15?1-d*1.5:.78+(d-.15)*.5})`;return true}
+  return false}
+let IOS=1;
+function mode(ios){IOS=ios;$('ibar').style.display=ios?'block':'none';$('sheet').style.display=ios?'block':'none';$('idlg').style.display=ios?'block':'none';
+  $('abar').style.display=ios?'none':'flex';$('amenu').style.display=ios?'none':'block';$('adlg').style.display=ios?'none':'block';
+  $('site').style.top=ios?'40px':'94px';$('site').style.bottom=ios?'92px':'0'}
+window.render=function(t){
+  $('ripple').style.opacity=0;$('finger').style.transform='scale(1)';$('finger').style.opacity=0;
+  // intro
+  const io=t<3.2?1:1-seg(t,3.2,3.8);$('intro').style.opacity=io;$('intro').style.display=io>0?'flex':'none';
+  $('intro').querySelector('img').style.transform=`scale(${back(cl(t/0.8,0,1))})`;
+  const oo=seg(t,29.2,29.8);$('outro').style.opacity=oo;$('outro').style.display=oo>0?'flex':'none';
+  $('outro').querySelector('img').style.transform=`scale(${back(cl((t-29.4)/0.8,0,1))})`;
+  const iosPart=t<17;mode(iosPart);
+  // reset
+  $('sheet').style.transform='translateY(100%)';$('idlg').style.transform='translateY(100%)';$('home').style.opacity=0;
+  $('amenu').style.opacity=0;$('amenu').style.transform='scale(0)';$('adlg').style.opacity=0;$('shade').style.opacity=0;
+  document.querySelectorAll('.hl').forEach(e=>e.style.setProperty('--o',0));
+  const me=document.querySelector('#home .me');me.style.transform='scale(0)';
+  $('phone').style.transform=`translateY(${(1-seg(t,3.2,4.0))*40 + seg(t,16.4,17)*0 }px)`;
+  if(iosPart){
+    if(t<5.6)caption(T.ios,T.iosS,'');
+    else if(t<7.7)caption(T.step+' 1',T.s1i,T.s1iS);
+    else if(t<10.9)caption(T.step+' 2',T.s2i,T.s2iS);
+    else if(t<13.4)caption(T.step+' 3',T.s3i,'');
+    else caption('',T.ok,T.okS);
+    // feuille
+    const sh=seg(t,7.0,7.6);$('sheet').style.transform=`translateY(${(1-sh)*100}%)`;
+    if(t>=10.6&&t<13.4){$('sheet').style.transform='translateY(0)'}
+    const dl=seg(t,10.6,11.1);$('idlg').style.transform=`translateY(${(1-dl)*100}%)`;
+    if(t>9.4&&t<10.9)$('ihome').style.setProperty('--o',1);
+    if(t>11.9&&t<13.3)$('iadd').style.setProperty('--o',1);
+    const hm=seg(t,13.3,13.7);$('home').style.opacity=hm;
+    me.style.transform=`scale(${back(cl((t-13.8)/0.6,0,1))})`;
+    const sb=P('sharebtn'),ih=P('ihome'),ia=P('iadd');
+    if(t>=5.4&&t<7.4){const xy=finger([[5.4,400,820],[6.4,sb[0],sb[1]]],t);tap(t,6.6,sb)}
+    if(t>=8.4&&t<10.8){const xy=finger([[8.4,410,700],[9.8,ih[0],ih[1]]],t);tap(t,10.0,ih)}
+    if(t>=11.4&&t<13.3){const xy=finger([[11.4,330,560],[12.4,ia[0],ia[1]]],t);tap(t,12.6,ia)}
+    $('home').className='';
+  }else{
+    if(t<18.6)caption(T.a,T.aS,'');
+    else if(t<20.6)caption(T.step+' 1',T.s1a,T.s1aS);
+    else if(t<23.6)caption(T.step+' 2',T.s2a,T.s2aS);
+    else if(t<26.1)caption(T.step+' 3',T.s3a,'');
+    else caption('',T.ok,T.okS);
+    $('phone').style.transform=`translateX(${(1-seg(t,17,17.6))*0}px)`;
+    const fadeIn=seg(t,17,17.5);$('scr').style.opacity=.3+.7*fadeIn;
+    const mn=seg(t,20.0,20.4);$('amenu').style.opacity=mn;$('amenu').style.transform=`scale(${.6+.4*mn})`;
+    if(t>=23.2){$('amenu').style.opacity=0;$('amenu').style.transform='scale(0)'}
+    if(t>21.9&&t<23.3)$('ainst').style.setProperty('--o',1);
+    const dg=seg(t,23.2,23.6);$('adlg').style.opacity=dg;$('adlg').style.transform=`scale(${.9+.1*dg})`;$('shade').style.opacity=dg;
+    if(t>24.6&&t<26.0)$('ago').style.setProperty('--o',1);
+    const hm=seg(t,26.0,26.4);$('home').style.opacity=hm;me.style.transform=`scale(${back(cl((t-26.5)/0.6,0,1))})`;
+    if(t>=26.0){$('adlg').style.opacity=0;$('shade').style.opacity=0}
+    const d=P('dots'),ai=P('ainst'),ag=P('ago');
+    if(t>=18.4&&t<20.2){finger([[18.4,300,600],[19.4,d[0],d[1]]],t);tap(t,19.6,d)}
+    if(t>=20.8&&t<23.3){finger([[20.8,330,640],[22.2,ai[0],ai[1]]],t);tap(t,22.5,ai)}
+    if(t>=24.0&&t<26.0){finger([[24.0,300,700],[25.0,ag[0],ag[1]]],t);tap(t,25.2,ag)}
+  }
+};
+window.DUR=32;
+render(0);
+</script></body></html>
