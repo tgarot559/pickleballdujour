@@ -11,30 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-14',
-     'fr': ('poach-double',
-            'Avancé',
-            'En double, le poach : traversez sur la bonne balle',
-            'Le poach consiste à traverser au filet pour volleyer une balle destinée à votre partenaire. Sur la bonne balle, il surprend. Mal préparé, il ouvre un trou.',
-            '<p>Quand vous êtes tous les deux à la cuisine, une balle jouée en diagonale vers votre partenaire passe parfois devant vous, à portée de raquette. Si elle arrive au-dessus de la hauteur du '
-            "filet, vous pouvez traverser et la volleyer vers le bas, au milieu ou dans les pieds de l'adversaire le plus proche. C'est le poach. Il prend l'adversaire de vitesse, parce qu'il attendait "
-            "la réponse de votre partenaire.</p><p>Ne partez pas sur une balle basse : si vous devez la remonter, la surprise ne sert à rien et votre côté reste ouvert. Partez au moment où l'adversaire "
-            "s'engage dans sa frappe, pas avant, sinon il vous voit venir et joue le long de la ligne que vous venez de quitter. Mettez-vous d'accord avant le point : quand vous traversez, votre "
-            "partenaire glisse de l'autre côté pour couvrir votre place.</p>",
-            "À trois joueurs : votre partenaire dinke en diagonale avec un joueur d'en face, vous êtes à la cuisine à côté de lui. Toutes les 4 ou 5 balles, le joueur d'en face remonte volontairement un "
-            'dink un peu haut. Traversez et volleyez-le vers le bas, au milieu. Sur 20 balles hautes, comptez les volées qui retombent dans le terrain adverse. Objectif : 12 sur 20, avec votre '
-            'partenaire qui change de côté à chaque fois.'),
-     'en': ('doubles-poach',
-            'Advanced',
-            'In doubles, the poach: cross over on the right ball',
-            'Poaching means crossing at the net to volley a ball meant for your partner. On the right ball it catches opponents off guard. Badly prepared, it leaves a hole.',
-            '<p>When you are both at the kitchen, a cross-court ball played toward your partner sometimes passes in front of you, within reach of your paddle. If it arrives above net height, you can '
-            "cross over and volley it down, to the middle or at the feet of the nearest opponent. That is a poach. It beats your opponent for time, because they were expecting your partner's "
-            "reply.</p><p>Don't go on a low ball: if you have to lift it, the surprise is wasted and your side is still open. Leave as your opponent commits to their shot, not before, otherwise they see "
-            'you coming and play down the line you just left. Agree on it before the point: when you cross, your partner slides over to cover your spot.</p>',
-            'With three players: your partner dinks cross-court with a player on the other side, and you stand at the kitchen next to your partner. Every 4 or 5 balls, the opposing player deliberately '
-            "pops a dink up a little. Cross over and volley it down, to the middle. Out of 20 high balls, count the volleys that land in the opponents' court. Goal: 12 out of 20, with your partner "
-            'switching sides every time.')},
     {'date': '2026-12-15',
      'fr': ('tour-de-poteau',
             'Avancé',

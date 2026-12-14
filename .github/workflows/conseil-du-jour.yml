@@ -1,0 +1,58 @@
+name: Conseil du jour (publication automatique)
+# Publie chaque matin le conseil prévu dans content/a_venir.py, sans Claude ni ordinateur allumé.
+# Les conseils et leurs schémas sont préparés à l'avance (au moins 10 jours de réserve) par la
+# tâche Claude « nouveau conseil quotidien ». Deux passages : le second rattrape un éventuel retard
+# de GitHub et ne fait rien si le conseil est déjà en ligne.
+on:
+  schedule:
+    - cron: "41 4 * * *"   # 5 h 41 (hiver) / 6 h 41 (été), heure de Paris
+    - cron: "11 8 * * *"   # filet de sécurité
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: publication-main
+  cancel-in-progress: false
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Conseil dû aujourd'hui ?
+        id: q
+        run: |
+          set +e
+          python3 tools/publier_conseil.py
+          code=$?
+          set -e
+          if [ $code -eq 0 ]; then echo "publie=1" >> $GITHUB_OUTPUT; elif [ $code -eq 3 ]; then echo "publie=0" >> $GITHUB_OUTPUT; else exit $code; fi
+      - name: Outils de génération
+        if: steps.q.outputs.publie == '1'
+        run: |
+          pip install -q playwright pillow numpy reportlab cryptography
+          python3 -m playwright install --with-deps chromium
+      - name: Schémas, livret et site
+        if: steps.q.outputs.publie == '1'
+        run: |
+          python3 tools/scene_png.py
+          python3 tools/livret.py
+          python3 build.py
+      - name: Mise en ligne
+        if: steps.q.outputs.publie == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Thierry Garot"
+          git config user.email "thierry.garot.17@gmail.com"
+          git add -A
+          git commit -qm "Conseil du jour : $(python3 -c 'import sys;sys.path.insert(0,"content");import tips_fr;print(tips_fr.TIPS[0][2])')"
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then break; fi
+            git pull -q --rebase -X theirs origin main && python3 build.py && git add -A && (git diff --cached --quiet || git commit -qm "Rebuild")
+          done
+          gh workflow run indexnow.yml || true
