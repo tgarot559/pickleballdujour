@@ -1,6 +1,6 @@
 {
- "commit": "648ed25ae",
- "build": "2026-12-14T18:29:47+00:00",
+ "commit": "6b26380a8",
+ "build": "2026-12-14T18:29:49+00:00",
  "depot": "https://github.com/tgarot559/pickleballdujour",
  "dependances": {
   "playwright": "1.63.0",
