@@ -191,7 +191,7 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <div><h4>Pickleball du Jour</h4>{'<p class="baseline-f">Le seul rendez-vous quotidien du pickleball en français.</p>' if lang == "fr" else ''}<p>{t['foot_p']}</p></div>
 <div><h4>{t['guides']}</h4><ul>{''.join(f'<li><a href="{h}">{esc(n)}</a></li>' for n,h in [x for x in t['nav'] if x[1] not in ('/progresser/', '/seances/')][:5])}</ul></div>
 <div><h4>{t['name']}</h4><ul><li><a href="{t['news']}">{t['news_t']}</a></li><li><a href="{t['about']}">{t['about_t']}</a></li><li><a href="https://thierrygarot.fr/{'' if lang == 'fr' else 'en/'}">{tr(lang, 'Le site de Thierry Garot', 'Thierry Garot’s website', 'La web de Thierry Garot')}</a></li>{'<li><a href="/avis/">Avis des joueurs</a></li>' if lang == "fr" else ('<li><a href="/en/reviews/">Player reviews</a></li>' if lang == "en" else "")}<li><a href="{PRE[lang]}/{tr(lang, 'installer-pickleball-du-jour-telephone', 'install-pickleball-du-jour-phone', 'instalar-pickleball-du-jour-movil')}/">{tr(lang, 'Installer l’appli sur son téléphone', 'Install the app on your phone', 'Instalar la app en el móvil')}</a></li><li><a href="{PRE[lang]}/widget/">{tr(lang, 'Widget pour les clubs', 'Widget for clubs', 'Widget para clubes')}</a></li>{'<li><a href="/entreprises/">Pickleball en entreprise</a></li>' if lang == "fr" else ""}<li><a href="{t['legal']}">{t['legal_t']}</a></li><li><a href="{CREDIT_PATH[lang]}">{tr(lang, 'Crédits photos', 'Photo credits', 'Créditos fotográficos')}</a></li><!--LANGFOOT--></ul></div>
-<div><h4>{tr(lang, 'Partenaires', 'Partners', 'Socios')}</h4><ul><li><a href="https://picklemaster.fr/discount/PDJ10" rel="sponsored noopener" target="_blank" onclick="window.pbj&&pbj('clic_partenaire','pickle-master-footer')">Pickle Master</a> · {tr(lang, '-10 % pour les abonnés de la lettre', '10% off for newsletter subscribers', '-10 % para los suscriptores')}</li></ul></div>
+<div><h4>{tr(lang, 'Partenaires', 'Partners', 'Socios')}</h4><ul><li><a href="https://picklemaster.fr/discount/PDJ10" rel="sponsored noopener" target="_blank" onclick="window.pbj&&pbj('clic_partenaire','pickle-master-footer')">Pickle Master</a> · {tr(lang, '-10 % pour les abonnés de la lettre', '10% off for newsletter subscribers', '-10 % para los suscriptores')}</li><li><a href="{PART_PATH[lang]}">{tr(lang, 'Nos partenaires · devenir partenaire', 'Our partners · become a partner', 'Nuestros socios · hazte socio')}</a></li></ul></div>
 </div><div class="wrap"><p class="note" style="color:#a9bcd8;margin-top:24px">© {TODAY.year} Pickleball du Jour</p></div></footer>
 {tabbar(lang, path)}
 <script>{{const b=document.getElementById('mb'),n=document.getElementById('nv');b.addEventListener('click',()=>{{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}}</script>
@@ -1493,6 +1493,45 @@ def credits_page(lang):
     write(path, layout(lang, path, h1 + " · Pickleball du Jour", intro[:150], body, CREDIT_PATH["fr" if lang == "en" else "en"], [crld]))
     return path
 
+PART_PATH = {"fr": "/partenaires/", "en": "/en/partners/", "es": "/es/socios/"}
+
+
+def partners_page(lang):
+    """Page « Nos partenaires » (demande de Thierry du 14/12/2026). Liens commerciaux toujours en rel=sponsored."""
+    path = PART_PATH[lang]
+    h1 = tr(lang, "Nos partenaires", "Our partners", "Nuestros socios")
+    intro = tr(lang, "Pickleball du Jour est gratuit et indépendant. Quelques partenaires choisis l'accompagnent, pour ce qu'ils apportent concrètement aux joueurs. Ils n'ont aucun droit de regard sur les conseils publiés.",
+               "Pickleball du Jour is free and independent. A few carefully chosen partners support it, for what they actually bring to players. They have no say over the tips we publish.",
+               "Pickleball du Jour es gratuito e independiente. Algunos socios elegidos lo acompañan por lo que aportan de verdad a los jugadores. No tienen ninguna influencia sobre los consejos publicados.")
+    pm = f'''<article style="border:2px solid #e3e9f2;border-radius:18px;padding:20px;margin:22px 0;display:grid;gap:14px">
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><img src="/img/partenaires/pickle-master.png" alt="Pickle Master" width="160" style="max-width:160px;height:auto"><div><h2 style="margin:0">Pickle Master</h2><p style="margin:4px 0 0">{tr(lang, "Boutique en ligne de matériel de pickleball", "Online pickleball equipment shop", "Tienda online de material de pickleball")}</p></div></div>
+<ul style="margin:0">
+<li>{tr(lang, "<strong>Jeu-concours de Noël 2026 :</strong> Pickle Master offre le lot, un pack Joysent Carbone avec 2 raquettes, 4 balles et le sac.", "<strong>2026 Christmas giveaway:</strong> Pickle Master provides the prize, a Joysent Carbon pack with 2 paddles, 4 balls and the bag.", "<strong>Sorteo de Navidad 2026:</strong> Pickle Master ofrece el premio, un pack Joysent Carbon con 2 palas, 4 pelotas y la bolsa.")}</li>
+<li>{tr(lang, "<strong>Un avantage pour les abonnés :</strong> -10 % sur la boutique, avec le code envoyé dans la lettre du dimanche.", "<strong>A perk for subscribers:</strong> 10% off the shop, with the code sent in the Sunday letter.", "<strong>Una ventaja para los suscriptores:</strong> -10 % en la tienda, con el código enviado en la carta del domingo.")}</li>
+</ul>
+<p style="margin:0"><a href="https://picklemaster.fr/" rel="sponsored noopener" target="_blank" onclick="window.pbj&&pbj('clic_partenaire','pickle-master-page')">{tr(lang, "Découvrir la boutique Pickle Master", "Visit the Pickle Master shop", "Descubrir la tienda Pickle Master")} →</a> · <a href="{t_nl(lang)}">{tr(lang, "Recevoir la lettre du dimanche", "Get the Sunday letter", "Recibir la carta del domingo")}</a></p>
+</article>'''
+    join = tr(lang, """<h2>Devenir partenaire</h2>
+<p>Vous êtes une marque, une boutique, un club, un lieu équipé de terrains ou un organisateur de tournois ? Pickleball du Jour s'adresse chaque jour à des joueurs francophones, avec un conseil quotidien, la lettre du dimanche, la carte des clubs et l'agenda des tournois, en français, en anglais et en espagnol.</p>
+<ul><li><strong>Un partenariat utile aux joueurs :</strong> un lot pour un concours, un avantage pour les abonnés, une démonstration, un tournoi.</li><li><strong>Une visibilité claire :</strong> votre présence sur cette page, dans le pied de page du site et, selon le partenariat, dans la lettre du dimanche.</li><li><strong>Une règle simple :</strong> les liens commerciaux sont signalés comme partenaires, et les conseils restent indépendants.</li></ul>
+<p>Pour en parler : <strong>07 56 86 60 00</strong> ou <a href="https://www.linkedin.com/in/thierry-garot" rel="noopener" target="_blank">Thierry Garot sur LinkedIn</a>.</p>""",
+"""<h2>Become a partner</h2>
+<p>Are you a brand, a shop, a club, a venue with courts or a tournament organiser? Pickleball du Jour reaches players every day with a daily tip, the Sunday letter, the club map and the tournament calendar, in French, English and Spanish.</p>
+<ul><li><strong>A partnership that helps players:</strong> a giveaway prize, a subscriber perk, a demo day, a tournament.</li><li><strong>Clear visibility:</strong> a place on this page, in the site footer and, depending on the partnership, in the Sunday letter.</li><li><strong>One simple rule:</strong> commercial links are labelled as partner links, and the tips stay independent.</li></ul>
+<p>To talk about it: <strong>+33 7 56 86 60 00</strong> or <a href="https://www.linkedin.com/in/thierry-garot" rel="noopener" target="_blank">Thierry Garot on LinkedIn</a>.</p>""",
+"""<h2>Hazte socio</h2>
+<p>¿Eres una marca, una tienda, un club, un lugar con pistas o un organizador de torneos? Pickleball du Jour llega cada día a jugadores con un consejo diario, la carta del domingo, el mapa de clubes y el calendario de torneos, en francés, inglés y español.</p>
+<ul><li><strong>Una colaboración útil para los jugadores:</strong> un premio para un sorteo, una ventaja para los suscriptores, una demostración, un torneo.</li><li><strong>Una visibilidad clara:</strong> tu presencia en esta página, en el pie de página del sitio y, según la colaboración, en la carta del domingo.</li><li><strong>Una regla sencilla:</strong> los enlaces comerciales se señalan como de socios y los consejos siguen siendo independientes.</li></ul>
+<p>Para hablarlo: <strong>+33 7 56 86 60 00</strong> o <a href="https://www.linkedin.com/in/thierry-garot" rel="noopener" target="_blank">Thierry Garot en LinkedIn</a>.</p>""")
+    cr, crld = crumbs(lang, [(h1, None)])
+    body = f'<div class="wrap page">{cr}<div class="read"><h1>{h1}</h1><p class="lead">{intro}</p>{pm}{join}</div></div>'
+    write(path, layout(lang, path, h1 + " · Pickleball du Jour", intro[:155], body, PART_PATH["fr" if lang == "en" else "en"], [crld]))
+    return path
+
+
+def t_nl(lang):
+    return {"fr": "/newsletter/", "en": "/en/newsletter/", "es": "/es/newsletter/"}[lang]
+
 # 40e Téléthon (4 et 5/12/2026, dons au 3637 jusqu'au 11/12) : encart sur l'accueil, masqué automatiquement après le 11/12
 CONCOURS_BAND = '''<section class="wrap cnband-w"><a class="cnband" href="/concours-noel/" onclick="window.pbj&&pbj('clic_concours','accueil')"><span class="cnico" aria-hidden="true">🎁</span><span class="cntx"><b>Jeu-concours de Noël</b><span>Un pack de 2 raquettes carbone, 4 balles et le sac à gagner avec Pickle Master. Gratuit, jusqu'au 20 décembre.</span></span><span class="cngo">Je participe</span></a></section>'''
 TELETHON = '''<section class="wrap" id="tlt" style="margin:22px auto;text-align:center"><a href="https://www.telethon.fr/" target="_blank" rel="noopener" onclick="window.pbj&&pbj('clic_telethon','accueil')"><img src="/img/telethon-2026.png" width="600" height="240" alt="40e Téléthon : Pickleball du Jour soutient la recherche sur les maladies rares. Je donne sur telethon.fr" style="max-width:100%;height:auto;border-radius:14px"></a></section>
@@ -1785,6 +1824,7 @@ def main():
         if lang == "fr":
             merci_plan_page()
         urls.append(credits_page(lang))
+        urls.append(partners_page(lang))
         urls.append(event_page(lang))
         if lang == "fr":
             urls.extend(region_pages())
