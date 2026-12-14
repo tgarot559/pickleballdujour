@@ -25,6 +25,7 @@ NEWS_EN = """
 """
 
 ABOUT_FR = """
+<img src="/img/thierry-garot.jpg" width="280" height="280" alt="Thierry Garot, fondateur de Pickleball du Jour" style="border-radius:50%;display:block;margin:0 auto 20px;max-width:60%;height:auto">
 <p>Je m'appelle Thierry Garot. Je joue au pickleball régulièrement, et comme beaucoup de joueurs en France, j'ai appris en cherchant mes réponses un peu partout : des vidéos américaines, des forums, des règles traduites à moitié.</p>
 <p>J'ai créé Pickleball du Jour pour avoir, en français, ce que j'aurais aimé trouver en commençant : un conseil simple chaque jour, à essayer dès la partie suivante, et des guides clairs et vérifiés sur les règles, le matériel et les tournois.</p>
 <h2>Qui je suis</h2>
@@ -37,6 +38,7 @@ ABOUT_FR = """
 """
 
 ABOUT_EN = """
+<img src="/img/thierry-garot.jpg" width="280" height="280" alt="Thierry Garot, founder of Pickleball du Jour" style="border-radius:50%;display:block;margin:0 auto 20px;max-width:60%;height:auto">
 <p>I'm Thierry Garot. I play pickleball regularly in France, and like many players here I learned by piecing answers together: American videos, forums, half-translated rules.</p>
 <p>I built Pickleball du Jour to offer what I wish I'd found when I started: one simple tip a day to try in your next game, and clear, checked guides on rules, gear and tournaments, with a view from France and Europe.</p>
 <h2>Who I am</h2>
@@ -110,6 +112,7 @@ NEWS_ES = """
 """
 
 ABOUT_ES = """
+<img src="/img/thierry-garot.jpg" width="280" height="280" alt="Thierry Garot, fundador de Pickleball du Jour" style="border-radius:50%;display:block;margin:0 auto 20px;max-width:60%;height:auto">
 <p>Soy Thierry Garot. Juego al pickleball con regularidad en Francia y, como muchos jugadores, aprendí juntando respuestas por aquí y por allá: vídeos estadounidenses, foros, reglas a medio traducir.</p>
 <p>Creé Pickleball du Jour para ofrecer lo que me habría gustado encontrar cuando empecé: un consejo sencillo al día para probar en tu próximo partido, y guías claras y comprobadas sobre reglas, material y torneos, con una mirada desde Francia y Europa.</p>
 <h2>Quién soy</h2>

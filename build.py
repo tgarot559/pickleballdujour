@@ -1657,7 +1657,7 @@ def extra_pages(lang):
         lds = [crld]
         if e.get("profile"):
             lds.append({"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + e["path"], "inLanguage": lang, "name": e["title"],
-                        "mainEntity": dict(AUTHOR, jobTitle=tr(lang, "Fondateur de Pickleball du Jour", "Founder of Pickleball du Jour", "Fundador de Pickleball du Jour"),
+                        "mainEntity": dict(AUTHOR, image=SITE + "/img/thierry-garot.jpg", jobTitle=tr(lang, "Fondateur de Pickleball du Jour", "Founder of Pickleball du Jour", "Fundador de Pickleball du Jour"),
                                            description=e["desc"])})
         write(e["path"], layout(lang, e["path"], e["title"], e["desc"], body, e["alt"], lds, og_img=e.get("og")))
         out.append(e["path"])
@@ -1944,9 +1944,10 @@ def main():
         return (f"<video:video><video:thumbnail_loc>{SITE}/seances/{x['slug']}.jpg</video:thumbnail_loc><video:title>{esc(x['title'])}</video:title>"
                 f"<video:description>{esc(x['desc'])}</video:description><video:content_loc>{SITE}/seances/{x['slug']}.mp4</video:content_loc><video:duration>{x['dur']}</video:duration>"
                 f"<video:publication_date>{x.get('date', '2026-11-27')}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>")
-    sm = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{TODAY.isoformat()}</lastmod>{vsm(u)}</url>" for u in urls)
+    ism = lambda u: f"<image:image><image:loc>{SITE}/img/thierry-garot.jpg</image:loc></image:image>" if u in ("/a-propos/", "/en/about/", "/es/acerca-de/") else ""
+    sm = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{TODAY.isoformat()}</lastmod>{vsm(u)}{ism(u)}</url>" for u in urls)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
-        f.write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">{sm}</urlset>')
+        f.write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">{sm}</urlset>')
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nUser-agent: Bingbot\nAllow: /\nDisallow: /admin/\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Perplexity-User\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: Applebot-Extended\nAllow: /\n\nUser-agent: MistralAI-User\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     llms = ["# Pickleball du Jour", "", "> Site indépendant du pickleball en français (et en anglais et en espagnol) créé par Thierry Garot, joueur de pickleball en France. Un conseil pratique chaque jour, des guides complets (règles FFT 2026, terrain, raquettes, débuter, pickleball ou padel), le calendrier des tournois en France et dans le monde.", "", "## Guides (FR)"]
