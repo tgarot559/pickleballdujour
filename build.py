@@ -922,8 +922,20 @@ def fiche_pages():
         fix = "" if k == "t" else f'<p class="ffix">Vous gérez ce lieu ? <a href="/declarer-un-club/?club={esc(p["n"])}">Mettez la fiche à jour gratuitement</a>.</p>'
         nearh = (f'<h2>À proximité</h2><div class="flist">' + "".join(row(q, d) for q, d in near) + '</div>') if near else ""
         tourh = (f'<h2>Prochains tournois autour</h2><div class="flist">' + "".join(row(q, d) for q, d in tour) + '</div>') if tour else ""
-        title = (f'{p["n"]}, tournoi de pickleball à {p["c"]} · Pickleball du Jour' if k == "t"
-                 else f'Pickleball à {p["c"]} : {p["n"]} · Pickleball du Jour')
+        def _court(base, nom, maxi=62):  # titres courts (audit SEO 14/12/2026) : on coupe le nom au mot, puis la marque si besoin
+            t = base.replace("§", nom)
+            if len(t) + 21 <= maxi + 3:
+                return t + " · Pickleball du Jour"
+            if len(t) > maxi:
+                reste = maxi - len(base) + 1
+                coupe = nom[:max(12, reste)].rsplit(" ", 1)[0].rstrip(" ,-–") + "…"
+                t = base.replace("§", coupe)
+            return t
+        if k == "t":
+            _d = p["s"][8:10] + "/" + p["s"][5:7] + "/" + p["s"][:4]
+            title = _court(f'§, {p["c"]}, {_d}', p["n"])
+        else:
+            title = _court(f'Pickleball à {p["c"]} : §', p["n"])
         desc = (f'{p["n"]} à {lieu(p)} : {quand(p).lower()}{", " + p["l"] if p.get("l") else ""}. Itinéraire, clubs à proximité et prochains tournois.' if k == "t"
                 else f'Où jouer au pickleball à {p["c"]} : {p["n"]}. {x[:110]}').strip()
         if k == "t":
@@ -1021,6 +1033,21 @@ def faq_html(lang, faq):
     return f"<h2>{t['faq']}</h2>{items}", ld
 
 
+def ou_jouer_bloc():
+    """Bloc « Où jouer près de chez vous » sous les guides FR : relie les guides aux pages ville (audit SEO du 14/12/2026)."""
+    import datetime as _dt
+    from content.villes import VILLES
+    today = _dt.date.today().isoformat()
+    pub = {v[0]: v[1] for v in VILLES if v[7] <= today}
+    ordre = ["paris", "lyon", "marseille", "toulouse", "bordeaux", "nantes", "lille", "montpellier", "grenoble", "annecy", "rouen", "toulon"]
+    lst = [(s, pub[s]) for s in ordre if s in pub][:12]
+    if not lst:
+        return ""
+    liens = " · ".join(f'<a href="/ou-jouer-au-pickleball-{s}">{esc(n)}</a>' for s, n in lst)
+    return (f'<div class="note" style="margin:22px 0"><b>Où jouer près de chez vous ?</b> {liens} · '
+            f'<a href="/ou-jouer-au-pickleball/">toutes les villes et tous les départements</a> · <a href="/carte/">la carte</a></div>')
+
+
 def pillar(lang, p, other_slug):
     t = T[lang]
     pre = PRE[lang]
@@ -1057,6 +1084,7 @@ def pillar(lang, p, other_slug):
 {share_bar(lang, path, p["h1"], True)}
 {fill(p["body"], lang)}
 {cta}
+{ou_jouer_bloc() if lang == "fr" else ""}
 {share_bar(lang, path, p["h1"])}
 {parcours_nav(lang, lst, gi, pre)}
 {suite}
@@ -1588,9 +1616,9 @@ def chiffres_cles():
                   + " · ".join(f'<a href="/carte/" style="white-space:nowrap;color:inherit">{_fl.get(k, "")} {esc(_NP.get(k, {}).get("fr", k))}&nbsp;<b>{n}</b></a>' for k, n in sorted(_cp.items(), key=lambda x: -x[1]))
                   + '</p>')
     js = ("<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;"
-          "const r=document.querySelector('.kpis');if(!r)return;const n=r.querySelectorAll('b[data-n]');n.forEach(e=>e.textContent='0');"
+          "const r=document.querySelector('.kpis');if(!r)return;const n=r.querySelectorAll('b[data-n]');"
           "const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();const t0=performance.now();"
-          "const f=t=>{const p=Math.min(1,(t-t0)/1100),q=1-Math.pow(1-p,3);n.forEach(e=>e.textContent=Math.round(e.dataset.n*q).toLocaleString('fr-FR'));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.4});o.observe(r)})()</script>")
+          "const f=t=>{const p=Math.min(1,(t-t0)/1100),q=.5+.5*(1-Math.pow(1-p,3));n.forEach(e=>e.textContent=Math.round(e.dataset.n*q).toLocaleString('fr-FR'));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.4});o.observe(r)})()</script>")
     return (f'<section class="kpis" aria-label="Le pickleball en chiffres"><div class="wrap"><p class="kpik">Le pickleball en chiffres</p>'
             f'<div class="kpirow">{li}</div>{pays_ligne}<p class="kpis-src">* Près de 30 000 pratiquants, dont 3 500 licenciés : estimation de la Fédération française de tennis, janvier 2026.</p></div></section>{js}')
 
@@ -1989,7 +2017,7 @@ def main():
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">{sm}</urlset>')
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
-        f.write(f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nUser-agent: Bingbot\nAllow: /\nDisallow: /admin/\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Perplexity-User\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: Applebot-Extended\nAllow: /\n\nUser-agent: MistralAI-User\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+        f.write(f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nUser-agent: Bingbot\nAllow: /\nDisallow: /admin/\n\nUser-agent: GPTBot\nAllow: /\nDisallow: /admin/\n\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /admin/\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /admin/\n\nUser-agent: ClaudeBot\nAllow: /\nDisallow: /admin/\n\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /admin/\n\nUser-agent: Claude-User\nAllow: /\nDisallow: /admin/\n\nUser-agent: PerplexityBot\nAllow: /\nDisallow: /admin/\n\nUser-agent: Perplexity-User\nAllow: /\nDisallow: /admin/\n\nUser-agent: Google-Extended\nAllow: /\nDisallow: /admin/\n\nUser-agent: Applebot-Extended\nAllow: /\nDisallow: /admin/\n\nUser-agent: MistralAI-User\nAllow: /\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n")
     llms = ["# Pickleball du Jour", "", "> Site indépendant du pickleball en français (et en anglais et en espagnol) créé par Thierry Garot, joueur de pickleball en France. Un conseil pratique chaque jour, des guides complets (règles FFT 2026, terrain, raquettes, débuter, pickleball ou padel), le calendrier des tournois en France et dans le monde.", "", "## Guides (FR)"]
     llms += [f"- [{p['h1']}]({SITE}/{p['slug']}/): {p['answer']}" for p in PFR]
     llms += ["", "## Guides (EN)"] + [f"- [{p['h1']}]({SITE}/en/{p['slug']}/): {p['answer']}" for p in PEN]
@@ -2007,7 +2035,7 @@ def main():
         json.dump(tdata(), f, ensure_ascii=False)
     with open(os.path.join(OUT, "llms.txt"), "w") as f:
         f.write("\n".join(llms) + "\n")
-    nf = layout("fr", "/404.html", "Page introuvable · Pickleball du Jour", "Page introuvable", '<div class="wrap page"><h1>Balle dehors !</h1><p>Cette page n\'existe pas. <a href="/">Retour à l\'accueil</a> · <a href="/en/">English</a></p></div>', "/en/")
+    nf = layout("fr", "/404.html", "Page introuvable · Pickleball du Jour", "Page introuvable", '<div class="wrap page"><h1>Balle dehors !</h1><p>Cette page n\'existe pas. <a href="/">Retour à l\'accueil</a> · <a href="/en/">English</a></p></div><script>(()=>{const p=location.pathname;if(p.length>1&&p.endsWith("/")){const u=p.replace(/[/]+$/,"");fetch(u,{method:"HEAD"}).then(r=>{if(r.ok)location.replace(u+location.search+location.hash)}).catch(()=>{})}})()</script>', "/en/")
     write("/404.html", nf)
     langlinks([])
     print(f"{len(urls)} pages built")
