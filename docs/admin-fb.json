@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-13T21:22:18+01:00",
+ "maj": "2026-12-14T10:41:53+01:00",
  "debut": "2026-12-13",
  "fin": "2027-01-11",
  "note": "Plan de présence dans les groupes Facebook pickleball, 30 jours. Mis à jour par la tâche automatique Facebook (matin et soir). Aucune donnée personnelle.",
@@ -2802,6 +2802,15 @@
    "commentaires_utiles": 0,
    "demandes_avis": 0,
    "note": "Passage du soir fait à la main depuis Chrome : Naples et Travel Pickleball Club validées par les admins (3 publications en ligne) ; 1 réaction et 1 commentaire à Naples, commentaire non visible (modération), à revoir demain."
+  },
+  {
+   "date": "2026-12-14",
+   "passage": "matin",
+   "publications": 0,
+   "reponses": 0,
+   "commentaires_utiles": 0,
+   "demandes_avis": 0,
+   "note": "Chrome injoignable, rien fait : la tâche tourne dans le cloud sans accès à l'ordinateur de Thierry. Les 5 publications du 14/12 restent prévues et seront rattrapées."
   }
  ],
  "alertes": []
