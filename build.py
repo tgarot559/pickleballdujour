@@ -32,7 +32,7 @@ AUTHOR = {"@type": "Person", "@id": "https://thierrygarot.fr/#person", "name": "
 
 T = {
  "fr": {"name": "Pickleball du Jour", "lang": "fr", "home": "/", "tips": "conseils", "tips_t": "Conseils", "tip_of_day": "Le conseil du jour",
-        "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Matériel", "/materiel/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Boutiques", "/boutique-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Carte", "/carte/"), ("Actus", "/actus/"), ("Jeu", "/jeu/"), ("Avis", "/avis/")],
+        "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Matériel", "/materiel/"), ("Carnet", "/mon-carnet/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Boutiques", "/boutique-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Carte", "/carte/"), ("Actus", "/actus/"), ("Jeu", "/jeu/"), ("Avis", "/avis/")],
         "news": "/newsletter/", "news_t": "Newsletter", "other": "EN", "faq": "Questions fréquentes", "short": "En bref", "try": "À essayer",
         "read": "Lire le conseil", "all_tips": "Tous les conseils", "guides": "Les guides de fond", "updated": "Mis à jour le",
         "by": "Par <a href=\"/a-propos/\" rel=\"author\">Thierry Garot</a>, joueur de pickleball", "tip_n": "Conseil n°", "home_crumb": "Accueil",
@@ -122,7 +122,7 @@ def plus_page(lang):
     ico = {"book": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/>', "pin": '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/>',
            "mail": '<path d="M3 6h18v12H3zM3 7l9 6 9-6"/>', "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'}
     near = {"/tournois-pickleball/", "/prof-de-pickleball/", "/boutique-pickleball/", "/en/pickleball-tournaments/", "/en/find-a-pickleball-coach/", "/en/pickleball-shops-france/", "/es/torneos-pickleball/", "/es/profesor-de-pickleball/", "/es/tiendas-pickleball-francia/"}
-    skip = {"/carte/", "/en/map/", "/es/mapa/", "/en/game/", "/es/juego/", "/progresser/", "/avis/"} | (set() if lang == "fr" else {"/jeu/"})
+    skip = {"/carte/", "/en/map/", "/es/mapa/", "/en/game/", "/es/juego/", "/progresser/", "/avis/", "/mon-carnet/"} | (set() if lang == "fr" else {"/jeu/"})
     learn = [(n, h) for n, h in t["nav"] if h not in near and h not in skip]
     nearl = [(n, h) for n, h in t["nav"] if h in near]
     comm = [(t["news_t"] if lang != "fr" else "La lettre du dimanche", t["news"])]
