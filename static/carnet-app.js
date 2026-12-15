@@ -247,7 +247,7 @@
       (REEL ? '' : '<div class="ck-card"><h3>Découvrir le carnet</h3><p>Un exemple rempli avec des données fictives, sans toucher aux vôtres.</p><button type="button" class="btn ghost" data-demo="1">Voir un exemple</button></div>');
   };
 
-  var TABS = [['accueil', 'Accueil'], ['partie', '+ Partie'], ['joueurs', 'Joueurs'], ['analyses', 'Analyses'], ['rapport', 'Rapport du mois'], ['progression', 'Progression'], ['equipement', 'Équipement'], ['donnees', 'Données']];
+  var TABS = [['accueil', 'Accueil'], ['partie', '+ Partie'], ['joueurs', 'Joueurs'], ['analyses', 'Analyses'], ['rapport', 'Rapport'], ['progression', 'Progrès'], ['equipement', 'Matériel'], ['donnees', 'Données']];
   function draw(focusTab) {
     root.innerHTML = (REEL ? '<div class="ck-demo" role="status"><span><b>Exemple</b> : données fictives, vos données ne sont pas modifiées.</span><button type="button" class="ck-btn2" data-quitdemo="1">Revenir à mon carnet</button></div>' : '') +
       '<div class="ck-tabs" role="tablist" aria-label="Rubriques du carnet">' + TABS.map(function (t) { return '<button type="button" role="tab" id="ckt-' + t[0] + '" aria-controls="ck-view" aria-selected="' + (VUE === t[0]) + '" tabindex="' + (VUE === t[0] ? 0 : -1) + '" data-vue="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
