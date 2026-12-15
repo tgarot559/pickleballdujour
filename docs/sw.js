@@ -1,7 +1,7 @@
 // Service worker de Pickleball du Jour : pages lues disponibles hors connexion, notifications du conseil du jour.
-const V = "a01d9065";
+const V = "a01d9065-e61250";
 const PAGES = "pbj-pages-v1", STATIC = "pbj-static-" + V;
-const PRECACHE = ["/", "/conseils/", "/seances/", "/progresser/", "/hors-ligne/", "/style.css?v=" + V, "/favicon.svg", "/img/icon-192.png"];
+const PRECACHE = ["/", "/conseils/", "/seances/", "/progresser/", "/hors-ligne/", "/style.css?v=" + V.split("-")[0], "/favicon.svg", "/img/icon-192.png"].concat(["/mon-carnet/", "/carnet.css?v=cc4e709b", "/carnet.js?v=8a6cee89", "/carnet-app.js?v=72b5deab"]);
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(STATIC).then((c) => c.addAll(PRECACHE).catch(() => {})).then(() => self.skipWaiting()));
@@ -19,6 +19,19 @@ self.addEventListener("fetch", (e) => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;
   if (u.pathname.startsWith("/admin") || /\.(mp4|xml)$/.test(u.pathname) || u.pathname === "/tip-du-jour.json") return;
+  if (r.mode === "navigate" && u.pathname === "/mon-carnet/") {
+    // Carnet : utilisable en salle même avec un réseau faible. Réseau d'abord, mais copie locale au bout de 3 s ou sans réseau
+    e.respondWith((async () => {
+      const copie = (await caches.match("/mon-carnet/", { ignoreSearch: true })) || null;
+      const reseau = fetch(r.url, { cache: "no-cache", credentials: "same-origin" }).then((res) => {
+        if (res.ok && !res.redirected) { const cp = res.clone(); caches.open(STATIC).then((c) => c.put("/mon-carnet/", cp)); }
+        return res;
+      });
+      if (!copie) return reseau.catch(async () => (await caches.match("/hors-ligne/")) || Response.error());
+      return Promise.race([reseau.catch(() => copie), new Promise((ok) => setTimeout(() => ok(copie), 3000))]);
+    })());
+    return;
+  }
   if (r.mode === "navigate") {
     // Réseau d'abord (contenu toujours à jour), copie gardée pour la lecture hors connexion
     e.respondWith(fetch(r.url, { cache: "no-cache", credentials: "same-origin" }).then((res) => {
