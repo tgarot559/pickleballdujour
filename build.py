@@ -1440,6 +1440,87 @@ CARNET_CSS = """<style>
 </style>"""
 
 
+def barometre_page():
+    """Baromètre du pickleball français : chiffres officiels sourcés + données collectées par Pickleball du Jour (carte)."""
+    from mapview import points
+    from content.barometre import OFFICIELS, DEP_REGION
+    from content.departements import DEPS
+    from collections import Counter
+    P = {}
+    for q in points("fr"):
+        if q.get("i"):
+            P[q["i"]] = q
+    P = list(P.values())
+    today = TODAY.isoformat()
+    fr = [q for q in P if q.get("y") == "FR"]
+    lieux = [q for q in fr if q["k"] in ("c", "p")]
+    conf = [q for q in lieux if "confirmer" not in (q.get("x") or "").lower()]
+    tours = sorted([q for q in fr if q["k"] == "t" and (q.get("e") or "") >= today], key=lambda q: q.get("s") or "")
+    reg = Counter(DEP_REGION.get(str(q.get("d")), "Non classé") for q in lieux)
+    dep = Counter(str(q.get("d")) for q in lieux if q.get("d"))
+    cat = Counter((q.get("l") or "Autre") for q in tours)
+    mois = Counter((q.get("s") or "")[:7] for q in tours)
+    etr = Counter(q.get("y") for q in P if q.get("y") != "FR" and q["k"] in ("c", "p"))
+    snap = {"mois": today[:7], "date": today, "lieux_fr": len(lieux), "lieux_confirmes": len(conf), "tournois_a_venir": len(tours), "departements": len(dep), "regions": len([r for r in reg if r != "Non classé"])}
+    hp = os.path.join(ROOT, "content", "barometre_historique.json")
+    try:
+        H = json.load(open(hp, encoding="utf-8"))
+    except Exception:
+        H = []
+    if not H or H[-1]["mois"] != snap["mois"]:
+        H.append(snap)
+    else:
+        H[-1] = snap
+    with open(hp, "w", encoding="utf-8") as _f:
+        json.dump(H, _f, ensure_ascii=False, indent=1)
+    def bars(rows, lab=lambda k: k):
+        m = max([n for _, n in rows] or [1])
+        return '<div class="bbars">' + "".join(f'<div class="bb"><span class="bk">{esc(lab(k))}</span><span class="bt"><i style="width:{n / m * 100:.1f}%"></i></span><b>{n}</b></div>' for k, n in rows) + "</div>"
+    MO = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+    mlab = lambda k: f"{MO[int(k[5:7]) - 1]} {k[:4]}" if len(k) == 7 else k
+    off = "".join(f'<div class="bcard"><b>{esc(o["chiffre"])}</b><p>{esc(o["texte"])}</p><small><span class="bnat">{esc(o["nature"])}</span> {esc(o["source"])}. <a href="{esc(o["url"])}" rel="noopener" target="_blank">Source</a></small></div>' for o in OFFICIELS)
+    hist = "".join(f'<tr><td>{mlab(h["mois"])}</td><td class="r">{h["lieux_fr"]}</td><td class="r">{h["lieux_confirmes"]}</td><td class="r">{h["departements"]}</td><td class="r">{h["tournois_a_venir"]}</td></tr>' for h in reversed(H))
+    css = """<style>.baro .bkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}.baro .bkpis div,.baro .bcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.baro .bkpis b,.baro .bcard>b{display:block;font:800 30px Archivo,Inter,sans-serif;color:var(--court)}.baro .bkpis span{color:var(--soft);font-size:15px}.baro .bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.baro .bcard p{margin:6px 0}.baro .bcard small{color:var(--soft)}.bnat{display:inline-block;font-weight:700;font-size:12px;background:var(--tint);border-radius:999px;padding:1px 8px;margin-right:4px}
+.bbars{margin:12px 0}.bb{display:grid;grid-template-columns:minmax(120px,210px) 1fr 44px;gap:10px;align-items:center;margin:6px 0;font-size:15px}.bt{height:12px;background:var(--tint);border-radius:999px;overflow:hidden}.bt i{display:block;height:100%;background:var(--court);border-radius:999px}.bb b{text-align:right}
+.baro table{width:100%;border-collapse:collapse}.baro td,.baro th{padding:8px;border-bottom:1px solid var(--line);text-align:left}.baro .r{text-align:right}
+@media(max-width:560px){.bb{grid-template-columns:1fr 44px}.bb .bt{grid-column:1/-1;grid-row:2}}</style>"""
+    path = "/barometre-pickleball-france/"
+    cr, crld = crumbs("fr", [("Baromètre du pickleball français", None)])
+    body = f"""{css}<div class="wrap page baro">{cr}<div class="read">
+<p class="kicker">Baromètre · mis à jour le {TODAY.strftime("%d/%m/%Y")}</p>
+<h1>Le baromètre du pickleball français</h1>
+<p class="lead">Où en est le pickleball en France ? Les chiffres officiels, avec leur source, et ce que nous observons sur la carte de Pickleball du Jour, mise à jour chaque jour.</p>
+<h2>Les chiffres officiels</h2>
+<p class="note">Chiffres publiés par la fédération ou par des études, avec leur date. Nous ne les modifions pas.</p>
+<div class="bgrid">{off}</div>
+<h2>Ce que nous observons</h2>
+<p class="note">Données collectées par Pickleball du Jour : clubs, cours et tournois référencés sur <a href="/carte/">notre carte</a>. Elles ne sont pas exhaustives et ne remplacent pas les chiffres fédéraux.</p>
+<div class="bkpis"><div><b>{len(lieux)}</b><span>lieux de pratique référencés en France</span></div><div><b>{len(conf)}</b><span>dont pratique du pickleball confirmée</span></div><div><b>{len(dep)}</b><span>départements représentés</span></div><div><b>{len(tours)}</b><span>tournois à venir référencés</span></div></div>
+<h3>Lieux de pratique par région</h3>
+{bars(sorted(((r, n) for r, n in reg.items()), key=lambda x: -x[1]))}
+<h3>Les 10 départements les plus équipés</h3>
+{bars(dep.most_common(10), lambda d: f"{DEPS[d][0]} ({d})" if d in DEPS else d)}
+<h3>Tournois à venir</h3>
+{bars(sorted(mois.items()), mlab) if mois else '<p>Aucun tournoi à venir référencé pour l’instant.</p>'}
+{('<p>Par catégorie : ' + ", ".join(f"{esc(k)} : {n}" for k, n in cat.most_common()) + '. <a href="/tournois-pickleball/">Voir le calendrier</a>.</p>') if cat else ''}
+{('<h3>Chez nos voisins</h3><p>Nous référençons aussi ' + ", ".join(f"{n} lieux en {dict(BE='Belgique', CH='Suisse', LU='Luxembourg').get(k, k)}" for k, n in etr.most_common()) + ".</p>") if etr else ''}
+<h2>Historique</h2>
+<p class="note">Un relevé par mois, à partir de décembre 2026.</p>
+<div class="scroll"><table><thead><tr><th>Mois</th><th class="r">Lieux référencés</th><th class="r">Confirmés</th><th class="r">Départements</th><th class="r">Tournois à venir</th></tr></thead><tbody>{hist}</tbody></table></div>
+<h2>Méthode</h2>
+<ul><li><b>Chiffres officiels</b> : repris tels que publiés, avec leur source et leur date. Une estimation fédérale reste une estimation.</li>
+<li><b>Données Pickleball du Jour</b> : lieux, cours et tournois de notre carte, déclarés par les clubs ou trouvés sur leurs sites, la FFT et les offices de tourisme. Un lieu « confirmé » a une source qui mentionne le pickleball ; les autres sont à vérifier.</li>
+<li>Les variations d'un mois à l'autre reflètent aussi notre travail de recensement, pas seulement l'essor du sport.</li>
+<li>Une erreur ou un club manquant ? <a href="/declarer-un-club/">Déclarez-le</a>.</li></ul>
+</div></div>"""
+    ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "Baromètre du pickleball français", "description": "Lieux de pratique, tournois et chiffres officiels du pickleball en France, mis à jour chaque jour.",
+          "url": SITE + path, "creator": {"@type": "Organization", "name": "Pickleball du Jour"}, "dateModified": today, "spatialCoverage": "France", "isAccessibleForFree": True}
+    write(path, layout("fr", path, "Baromètre du pickleball en France : chiffres 2026 | PDJ", "Combien de clubs et de tournois de pickleball en France ? Chiffres officiels de la FFT et données de la carte Pickleball du Jour, par région et par département.", body, None, [crld, ld]))
+    return path
+
+
 def carnet_page():
     from content.materiel import RAQUETTES
     rq = json.dumps([{"id": r["id"], "n": f'{r["marque"]} {r["modele"]}'} for r in RAQUETTES], ensure_ascii=False)
@@ -2306,6 +2387,7 @@ def main():
             urls.extend(departement_pages())
             urls.extend(materiel_pages())
             urls.append(carnet_page())
+            urls.append(barometre_page())
         if lang == "en":
             urls.append(game_page_en())
         if lang == "es":
