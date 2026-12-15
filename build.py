@@ -103,7 +103,8 @@ def tabbar(lang, path):
     items = [(pre + "/", tr(lang, "Aujourd'hui", "Today", "Hoy"), '<path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"/>'),
              (prog[0], prog[1], '<path d="M4 20V14M10 20V9M16 20V4M2 20h20"/>'),
              (MAP_PATH[lang], tr(lang, "Carte", "Map", "Mapa"), '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
-             (tr(lang, "/jeu/", "/en/game/", "/es/juego/"), tr(lang, "Jeu", "Game", "Juego"), '<path d="M9 3h6a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16v5"/>'),
+             (("/mon-carnet/", "Carnet", '<path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM6 3v18M9.5 8h6M9.5 12h6"/>') if lang == "fr" else
+              (tr(lang, "/jeu/", "/en/game/", "/es/juego/"), tr(lang, "Jeu", "Game", "Juego"), '<path d="M9 3h6a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16v5"/>')),
              (PLUS_PATH[lang], tr(lang, "Plus", "More", "Más"), '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>')]
     out = []
     for href, lab, ic in items:
@@ -121,7 +122,7 @@ def plus_page(lang):
     ico = {"book": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/>', "pin": '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/>',
            "mail": '<path d="M3 6h18v12H3zM3 7l9 6 9-6"/>', "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'}
     near = {"/tournois-pickleball/", "/prof-de-pickleball/", "/boutique-pickleball/", "/en/pickleball-tournaments/", "/en/find-a-pickleball-coach/", "/en/pickleball-shops-france/", "/es/torneos-pickleball/", "/es/profesor-de-pickleball/", "/es/tiendas-pickleball-francia/"}
-    skip = {"/carte/", "/en/map/", "/es/mapa/", "/jeu/", "/en/game/", "/es/juego/", "/progresser/", "/avis/"}
+    skip = {"/carte/", "/en/map/", "/es/mapa/", "/en/game/", "/es/juego/", "/progresser/", "/avis/"} | (set() if lang == "fr" else {"/jeu/"})
     learn = [(n, h) for n, h in t["nav"] if h not in near and h not in skip]
     nearl = [(n, h) for n, h in t["nav"] if h in near]
     comm = [(t["news_t"] if lang != "fr" else "La lettre du dimanche", t["news"])]
