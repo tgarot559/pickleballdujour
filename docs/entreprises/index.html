@@ -404,6 +404,55 @@
   </div>
 </section>
 
+<section id="simulateur">
+  <div class="wrap">
+    <p style="font-weight:700;color:var(--court);margin:0 0 6px">Pickleball Xperience · La cohésion d'équipe entre en jeu</p>
+    <h2>Préparez votre projet en 1 minute</h2>
+    <p class="intro">Huit questions pour obtenir une première proposition indicative : le format adapté, le nombre de terrains et le déroulé. Ce n'est pas un devis : je le construis ensuite avec vous, selon votre lieu et vos contraintes.</p>
+    <form class="card" id="xp" style="max-width:760px">
+      <div class="xp-g">
+        <label>Nombre de participants<input type="number" name="n" min="4" max="500" value="20" required></label>
+        <label>Ville ou région<input name="lieu" maxlength="60" placeholder="Ex. : Lyon, Bordeaux…"></label>
+        <label>Durée envisagée<select name="duree"><option value="1">1 h 30</option><option value="2" selected>2 heures</option><option value="3">Une demi-journée</option><option value="4">Une journée</option></select></label>
+        <label>Objectif principal<select name="obj"><option value="detente">Se détendre ensemble</option><option value="cohesion" selected>Renforcer la cohésion</option><option value="codir">Faire réfléchir un comité de direction</option><option value="integration">Intégrer de nouveaux collaborateurs</option><option value="evenement">Animer un événement, une convention</option></select></label>
+        <label>Date envisagée<input type="month" name="date"></label>
+        <label>Lieu pour jouer<select name="salle"><option value="oui">Nous avons une salle ou un terrain</option><option value="hotel">Notre hôtel ou lieu de séminaire en a un</option><option value="non">À trouver</option></select></label>
+        <label>Animation complémentaire<select name="plus"><option value="non">Aucune</option><option value="conf">Conférence ou temps d'échange en salle</option><option value="tournoi">Tournoi et remise des prix</option><option value="les2">Les deux</option></select></label>
+        <label>Budget indicatif<select name="budget"><option value="">Je ne sais pas encore</option><option>Moins de 1 000 € HT</option><option>De 1 000 à 2 000 € HT</option><option>De 2 000 à 5 000 € HT</option><option>Plus de 5 000 € HT</option></select></label>
+      </div>
+      <button class="btn" type="submit">Voir ma proposition indicative</button>
+    </form>
+    <div id="xpr" aria-live="polite" style="max-width:760px"></div>
+  </div>
+</section>
+<style>
+.xp-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}#xp label{display:block;font-weight:700;font-size:15px}
+#xp input,#xp select{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:16px var(--texte);background:#fff;color:var(--ink)}
+#xpr .card{margin-top:18px;background:var(--card)}#xpr .btn{white-space:normal}#xpr h3{margin-top:0}#xpr ul{padding-left:20px}
+@media(max-width:640px){.xp-g{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+var f=document.getElementById('xp'),out=document.getElementById('xpr');
+function hit(v){try{if(localStorage.getItem('pbj_optout'))return;navigator.sendBeacon('https://pickleballdujour-stats.thierry-garot-17.workers.dev/hit',JSON.stringify({p:'/entreprises/',r:document.referrer,l:navigator.language,w:innerWidth,u:'',e:'xperience',v:v}))}catch(e){}}
+var started=false;f.addEventListener('input',function(){if(!started){started=true;hit('simulateur_debut')}});
+function T(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+f.addEventListener('submit',function(e){e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
+var n=Math.max(4,+d.n||4),ter=Math.ceil(n/8),surf=ter<=3?'environ 15 × '+(ter*8)+' m':'environ 30 × '+(Math.ceil(ter/2)*8)+' m',fmt,why,der;
+if(d.obj==='codir'||d.plus==='conf'){fmt='Conférence + terrain';why='Votre objectif demande un temps de réflexion : le jeu en double sert de miroir à la coopération, puis on en parle en salle.';der=['20 minutes de conférence participative','1 h 30 de jeu en double, équipes mélangées','10 minutes de retour en salle : ce que chacun a observé']}
+else if(+d.duree>=3||d.plus==='tournoi'||d.plus==='les2'||d.obj==='evenement'){fmt='Tournoi d’entreprise';why='Vous avez le temps d’aller jusqu’au tournoi : c’est le format le plus fédérateur.';der=['Conférence d’ouverture','Initiation, puis tournoi par équipes','Podium, photos et clôture conviviale']}
+else{fmt='Initiation cohésion';why='Une pause active qui rassemble tout le groupe, sans prérequis sportif.';der=['Les règles en dix minutes','Jeu en double, équipes mélangées','Mini-tournoi et remise des prix']}
+if(d.plus==='les2'&&fmt!=='Conférence + terrain')der.unshift('Temps d’échange en salle, en ouverture');
+var lieu=d.salle==='non'?'Je vous propose des lieux équipés près de '+(d.lieu?T(d.lieu):'votre site')+' (salle de sport, club, hôtel avec terrain).':(d.salle==='hotel'?'Nous vérifions ensemble que la salle de votre lieu de séminaire convient (hauteur, surface, sol).':'Nous vérifions ensemble que votre salle ou votre terrain convient (surface, sol, hauteur).');
+var brief='Pickleball Xperience · demande indicative\n- Participants : '+n+'\n- Lieu : '+(d.lieu||'non précisé')+'\n- Durée : '+f.duree.options[f.duree.selectedIndex].text+'\n- Objectif : '+f.obj.options[f.obj.selectedIndex].text+'\n- Date : '+(d.date||'non précisée')+'\n- Lieu pour jouer : '+f.salle.options[f.salle.selectedIndex].text+'\n- Animation : '+f.plus.options[f.plus.selectedIndex].text+'\n- Budget : '+(d.budget||'non précisé')+'\n- Format suggéré : '+fmt+', '+(n>32?'sur mesure (4 terrains ou plus)':ter+' terrain'+(ter>1?'s':''));
+out.innerHTML='<div class="card"><p style="font-weight:700;color:var(--court);margin:0">Proposition indicative</p><h3>'+fmt+'</h3><p>'+why+'</p><ul>'+(n>32?'<li><b>Sur mesure</b> pour '+n+' participants : au moins 4 terrains (environ 30 × 16 m), puis des terrains supplémentaires ou des groupes en alternance avec un autre temps du séminaire, selon le lieu</li>':'<li><b>'+ter+' terrain'+(ter>1?'s':'')+'</b> pour '+n+' participants ('+surf+', dégagements compris)</li>')+''+der.map(function(x){return'<li>'+x+'</li>'}).join('')+'<li>'+lieu+'</li></ul><p class="note">Proposition indicative, sans valeur de devis. Le tarif dépend du format, du nombre de participants et du lieu : vous recevez un devis détaillé sous 48 heures après notre échange.</p><p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="xpd" href="https://thierry-garot.tinypages.co/pickleball-entreprises?utm_source=pickleballdujour&amp;utm_medium=simulateur" target="_blank" rel="noopener">Demander mon devis personnalisé</a><button class="btn" type="button" id="xpc" style="background:transparent;border:2px solid var(--ink)">Copier mon brief</button></p><p class="note" id="xpok"></p></div>';
+hit('simulateur_fin|'+fmt);out.scrollIntoView({behavior:'smooth',block:'start'});
+document.getElementById('xpd').addEventListener('click',function(){hit('devis_clic')});
+document.getElementById('xpc').addEventListener('click',function(){var ok=document.getElementById('xpok');(navigator.clipboard?navigator.clipboard.writeText(brief):Promise.reject()).then(function(){ok.textContent='Brief copié : collez-le dans votre demande ou dans un e-mail.'},function(){ok.textContent=brief})});
+});
+})();
+</script>
+
 <section id="contact">
   <div class="wrap contact">
     <div class="direct">
