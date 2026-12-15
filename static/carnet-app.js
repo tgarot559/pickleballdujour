@@ -4,7 +4,7 @@
   'use strict';
   var C = window.PBJC, root = document.getElementById('carnet');
   if (!C || !root) return;
-  var D = C.load(), VUE = 'accueil', JSEL = null, RMOIS = null, REEL = null;
+  var D = C.load(), VUE = 'accueil', JSEL = null, RMOIS = null, REEL = null, APRES = null;
   var AX = { service: 'Service', revers: 'Revers', dink: 'Dink', volee: 'Volée', placement: 'Placement', deplacements: 'Déplacements', regularite: 'Régularité', strategie: 'Stratégie' };
   var CONSEIL = { service: ['/conseils/service-profond/', 'Servez profond, pas fort'], revers: ['/conseils/grip-continental/', 'Une seule prise pour tout jouer'],
     dink: ['/conseils/patience-dink/', 'Le dink, c’est de la patience'], volee: ['/conseils/raquette-haute/', 'Raquette haute, toujours'],
@@ -70,6 +70,17 @@
     });
     var best = Object.keys(cpt).filter(function (a) { return cpt[a] >= 2 && cpt[a] / def.length >= 0.3; }).sort(function (a, b) { return cpt[b] - cpt[a]; })[0];
     return best ? { axe: best, n: cpt[best], total: def.length } : null;
+  }
+  function axeNote(t) { t = (t || '').toLowerCase(); return Object.keys(MOTS).filter(function (a) { return MOTS[a].some(function (w) { return t.indexOf(w) >= 0; }); })[0] || null; }
+  function apresPartie(p) {
+    var s = series(), a = (p.resultat === 'd' && axeNote(p.note)) || (D.focus && D.focus.axe) || axeNote(p.note) || axeFaible(), msg;
+    if (p.resultat === 'v') msg = s.typ === 'v' && s.cur > 1 ? 'Victoire : ' + s.cur + ' d’affilée.' + (s.cur >= s.best ? ' C’est votre meilleure série.' : '') : 'Victoire enregistrée.';
+    else if (p.resultat === 'd') msg = ecart(p) != null && ecart(p) <= 4 ? 'Défaite à ' + ecart(p) + ' point' + (ecart(p) > 1 ? 's' : '') + ' près : c’était serré.' : 'Défaite enregistrée. On en tire quelque chose ?';
+    else msg = 'Entraînement enregistré.';
+    var txt = (p.resultat === 'v' ? 'Victoire' : p.resultat === 'd' ? 'Défaite' : 'Entraînement') + ' en ' + FMT[p.format].toLowerCase() + (score(p) ? ' (' + score(p) + ')' : '') + ', notée dans Mon Carnet Pickleball.';
+    return '<div class="ck-card ck-hl ck-apres" tabindex="-1" id="ck-apres"><h3>' + msg + '</h3>' +
+      (a ? '<p>' + (p.resultat === 'd' && axeNote(p.note) === a ? 'Votre note parle de <b>' + AX[a].toLowerCase() + '</b>. ' : 'Pour votre prochaine séance, travaillez <b>' + AX[a].toLowerCase() + '</b>. ') + 'Le conseil à lire : ' + conseilLien(a) + '.</p>' : '<p>Évaluez vos axes dans « Progression » pour recevoir le bon conseil après chaque partie.</p>') +
+      '<p class="ck-row-b"><button type="button" class="ck-btn2" data-partager="' + T(txt) + '">Partager</button><button type="button" class="ck-link" data-vue="partie">Noter une autre partie</button></p></div>';
   }
   function axeFaible() {
     var s = Object.keys(AX).map(function (a) { var h = D.axes[a] || []; return { a: a, n: h.length ? h[h.length - 1].niveau : null }; }).filter(function (x) { return x.n != null; });
@@ -144,16 +155,18 @@
     return h;
   };
   V.partie = function () {
-    var F = freq().slice(0, 6), dern = chrono().reverse()[0] || {}, lieux = [];
+    var dern = chrono().reverse()[0] || {}, prio = (dern.partenaires || []).concat(dern.adversaires || []), lieux = [];
+    var F = D.joueurs.filter(function (j) { return prio.indexOf(j.id) >= 0; }).concat(freq().filter(function (j) { return prio.indexOf(j.id) < 0; })).slice(0, Math.max(6, prio.length));
     D.parties.forEach(function (p) { if (p.lieu && lieux.indexOf(p.lieu) < 0) lieux.push(p.lieu); });
-    var h = '<form class="ck-card" id="ck-f" novalidate><h3>Noter une partie</h3><p class="note">Tout est facultatif sauf le format. Le résultat se déduit du score.</p>' +
+    var h = (APRES || '') + '<form class="ck-card" id="ck-f" novalidate><h3>Noter une partie</h3><p class="note">Tout est facultatif sauf le format. Le résultat se déduit du score.</p>' +
+      (dern.id ? '<p><button type="button" class="ck-btn2" id="ck-meme">↺ Comme la dernière fois</button> <small class="ck-muted">' + FMT[dern.format] + (dern.partenaires && dern.partenaires.length ? ' avec ' + T(noms(dern.partenaires)) : '') + (dern.adversaires && dern.adversaires.length ? ' contre ' + T(noms(dern.adversaires)) : '') + '</small></p>' : '') +
       '<fieldset class="ck-seg"><legend>Format</legend>' + ['double', 'simple', 'mixte'].map(function (f) { return '<label><input type="radio" name="format" value="' + f + '"' + ((dern.format || 'double') === f ? ' checked' : '') + '><span>' + FMT[f] + '</span></label>'; }).join('') + '</fieldset>' +
       '<fieldset><legend>Score <small>(vous d’abord)</small></legend><div id="ck-sets"></div><button type="button" class="ck-link" id="ck-addset">+ Ajouter un set</button></fieldset>' +
       '<fieldset class="ck-seg"><legend>Résultat</legend>' + ['v', 'd', 'e'].map(function (r) { return '<label><input type="radio" name="resultat" value="' + r + '"' + (r === 'e' ? ' checked' : '') + '><span>' + RES[r] + '</span></label>'; }).join('') + '</fieldset>' +
       '<fieldset><legend>Partenaire</legend><div class="ck-chips" id="ck-cp">' + chips('partenaires', F) + '</div></fieldset>' +
       '<fieldset><legend>Adversaires</legend><div class="ck-chips" id="ck-ca">' + chips('adversaires', F) + '</div></fieldset>' +
       '<div class="ck-new"><label for="ck-nj">Nouveau joueur</label><div class="ck-inl"><input id="ck-nj" maxlength="30" autocomplete="off" placeholder="Prénom"><button type="button" class="ck-btn2" data-nj="partenaires">Partenaire</button><button type="button" class="ck-btn2" data-nj="adversaires">Adversaire</button></div></div>' +
-      (D.joueurs.length > 6 ? '<details><summary>Tous mes joueurs (' + D.joueurs.length + ')</summary><p class="note">Partenaires</p><div class="ck-chips">' + chips('partenaires', freq().slice(6)) + '</div><p class="note">Adversaires</p><div class="ck-chips">' + chips('adversaires', freq().slice(6)) + '</div></details>' : '') +
+      (D.joueurs.length > F.length ? (function () { var R = freq().filter(function (j) { return F.indexOf(j) < 0; }); return '<details><summary>Tous mes joueurs (' + D.joueurs.length + ')</summary><p class="note">Partenaires</p><div class="ck-chips">' + chips('partenaires', R) + '</div><p class="note">Adversaires</p><div class="ck-chips">' + chips('adversaires', R) + '</div></details>'; })() : '') +
       '<fieldset class="ck-seg ck-emo"><legend>Ressenti</legend>' + ['super', 'correct', 'complique'].map(function (r) { return '<label><input type="radio" name="ressenti" value="' + r + '"><span><span aria-hidden="true">' + RS[r][0] + '</span> ' + RS[r][1] + '</span></label>'; }).join('') + '</fieldset>' +
       '<label for="ck-note">Note d’une ligne</label><input id="ck-note" name="note" maxlength="120" placeholder="Ex. : trop de fautes en revers">' +
       '<details><summary>Date, lieu et durée</summary><div class="ck-row"><label>Date<input type="date" name="date" value="' + C.today() + '"></label><label>Durée<select name="dureeMin"><option value="">—</option><option value="30">30 min</option><option value="60" selected>1 h</option><option value="90">1 h 30</option><option value="120">2 h</option><option value="180">3 h</option></select></label></div><label>Lieu<input name="lieu" maxlength="60" list="ck-lieux" value="' + T(dern.lieu || '') + '"></label><datalist id="ck-lieux">' + lieux.map(function (l) { return '<option value="' + T(l) + '">'; }).join('') + '</datalist></details>' +
@@ -238,11 +251,13 @@
   function draw(focusTab) {
     root.innerHTML = (REEL ? '<div class="ck-demo" role="status"><span><b>Exemple</b> : données fictives, vos données ne sont pas modifiées.</span><button type="button" class="ck-btn2" data-quitdemo="1">Revenir à mon carnet</button></div>' : '') +
       '<div class="ck-tabs" role="tablist" aria-label="Rubriques du carnet">' + TABS.map(function (t) { return '<button type="button" role="tab" id="ckt-' + t[0] + '" aria-controls="ck-view" aria-selected="' + (VUE === t[0]) + '" tabindex="' + (VUE === t[0] ? 0 : -1) + '" data-vue="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-      '<div id="ck-view" role="tabpanel" aria-labelledby="ckt-' + VUE + '">' + V[VUE]() + '</div>';
+      '<div id="ck-view" role="tabpanel" aria-labelledby="ckt-' + VUE + '">' + V[VUE]() + '</div>' +
+      (VUE !== 'partie' ? '<button type="button" class="ck-fab" data-vue="partie" aria-label="Noter une partie"><span aria-hidden="true">+</span> Partie</button>' : '');
     if (VUE === 'partie') { addSet(); addSet(); }
+    try { history.replaceState(null, '', location.pathname + location.search + (VUE === 'accueil' ? '' : '#' + VUE)); } catch (e) {}
     if (focusTab) { var b = document.getElementById('ckt-' + VUE); if (b) b.focus(); }
   }
-  function go(v, keep) { VUE = v; draw(!keep); C.ev('vue_' + v); var t = root.querySelector('.ck-tabs [aria-selected=true]'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+  function go(v, keep) { if (v !== 'partie') APRES = null; VUE = v; draw(!keep); C.ev('vue_' + v); var t = root.querySelector('.ck-tabs [aria-selected=true]'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'center' }); }
   function addSet() {
     var box = document.getElementById('ck-sets'); if (!box) return;
     var n = box.children.length + 1; if (n > 5) return;
@@ -265,6 +280,20 @@
     if (ds.demo) { demo(true); return; }
     if (ds.quitdemo) { demo(false); return; }
     if (b.id === 'ck-addset') { addSet(); return; }
+    if (b.id === 'ck-meme') {
+      var dn = chrono().reverse()[0]; if (!dn) return;
+      var fr = root.querySelector('input[name=format][value=' + dn.format + ']'); if (fr) fr.checked = true;
+      root.querySelectorAll('input[name=partenaires]').forEach(function (i) { i.checked = (dn.partenaires || []).indexOf(i.value) >= 0; });
+      root.querySelectorAll('input[name=adversaires]').forEach(function (i) { i.checked = (dn.adversaires || []).indexOf(i.value) >= 0; });
+      var li = root.querySelector('input[name=lieu]'); if (li && dn.lieu) li.value = dn.lieu;
+      b.textContent = '✓ Repris : il reste le score'; var s1 = document.getElementById('ck-s1a'); if (s1) s1.focus(); return;
+    }
+    if (ds.partager) {
+      var u = 'https://pickleballdujour.fr/mon-carnet/', t2 = ds.partager;
+      if (navigator.share) navigator.share({ title: 'Mon Carnet Pickleball', text: t2, url: u }).then(function () { C.ev('partage'); }).catch(function () {});
+      else { (navigator.clipboard ? navigator.clipboard.writeText(t2 + ' ' + u) : Promise.reject()).then(function () { b.textContent = '✓ Copié'; }, function () {}); }
+      return;
+    }
     if (ds.nj) {
       var inp = document.getElementById('ck-nj'), nom = inp.value.trim(); if (!nom) { inp.focus(); return; }
       var j = { id: C.uid('j'), prenom: nom, note: '', creeLe: C.today() }; D.joueurs.push(j); sauver();
@@ -288,12 +317,27 @@
     if (b.id === 'ck-exp') { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 1)], { type: 'application/json' })); a.download = 'mon-carnet-pickleball-' + C.today() + '.json'; document.body.appendChild(a); a.click(); a.remove(); C.ev('export'); return; }
     if (b.id === 'ck-rst') { if (confirm('Effacer définitivement tout le carnet de cet appareil ?')) { try { localStorage.removeItem(C.K); localStorage.removeItem(C.K1); } catch (er) {} D = C.vide(); VUE = 'accueil'; draw(); } return; }
   });
+  var sx = null, sy = 0;
+  root.addEventListener('touchstart', function (e) {
+    var t = e.target; sx = null;
+    if (e.touches.length !== 1 || t.closest('input,select,textarea,.ck-tabs,.ck-scroll,.ck-chips,.ck-seg,.ck-svg')) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  root.addEventListener('touchend', function (e) {
+    if (sx == null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
+    var i = TABS.findIndex(function (t) { return t[0] === VUE; }), n = i + (dx < 0 ? 1 : -1);
+    if (n < 0 || n >= TABS.length) return;
+    JSEL = null; go(TABS[n][0], true); C.ev('swipe'); root.scrollIntoView({ block: 'start' });
+  }, { passive: true });
   root.addEventListener('keydown', function (e) {
     if (!e.target.matches('.ck-tabs [role=tab]') || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
     var i = TABS.findIndex(function (t) { return t[0] === VUE; }); i = (i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length; e.preventDefault(); go(TABS[i][0]);
   });
   root.addEventListener('input', function (e) {
     if (!e.target.matches('.ck-set input')) return;
+    if (e.target.value.length >= 2) { var all = [].slice.call(root.querySelectorAll('.ck-set input')), k = all.indexOf(e.target); if (all[k + 1] && all[k + 1].value === '') all[k + 1].focus(); }
     var g = C.gagnantSets(lireSets()); if (!g) return;
     var r = root.querySelector('input[name=resultat][value=' + g + ']'); if (r) r.checked = true;
   });
@@ -322,7 +366,8 @@
         lieu: String(fd2.get('lieu') || '').trim(), dureeMin: +fd2.get('dureeMin') || null, ressenti: fd2.get('ressenti') || null, note: String(fd2.get('note') || '').trim() };
       p.partenaires = p.partenaires.filter(function (x, i, a) { return a.indexOf(x) === i; }); p.adversaires = p.adversaires.filter(function (x, i, a) { return a.indexOf(x) === i && p.partenaires.indexOf(x) < 0; });
       D.parties.push(p); sauver(); C.ev('partie');
-      draw(); var ok = document.getElementById('ck-ok'); if (ok) { ok.textContent = '✓ Partie enregistrée : ' + RES[p.resultat].toLowerCase() + (score(p) ? ' (' + score(p) + ')' : '') + '. ' + D.parties.length + ' au total.'; ok.focus && ok.setAttribute('tabindex', '-1'); ok.focus(); }
+      try { if (navigator.vibrate) navigator.vibrate(15); } catch (er) {}
+      APRES = apresPartie(p); draw(); var ap = document.getElementById('ck-apres'); if (ap) { ap.focus({ preventScroll: true }); ap.scrollIntoView({ block: 'start' }); }
     } else if (f.id === 'ck-jadd' || f.id === 'ck-jf') {
       var x = new FormData(f), nom = String(x.get('prenom') || '').trim(); if (!nom) return;
       if (f.id === 'ck-jadd') D.joueurs.push({ id: C.uid('j'), prenom: nom, note: String(x.get('note') || '').trim(), creeLe: C.today() });
@@ -364,6 +409,8 @@
     draw(); root.scrollIntoView({ block: 'start' });
   }
 
+  var h0 = location.hash.slice(1); if (V[h0]) VUE = h0;
   if (/[?&]demo\b/.test(location.search)) demo(true); else draw();
+  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (V[h] && h !== VUE) go(h, true); });
   var bd = document.getElementById('ck-demo-btn'); if (bd) bd.addEventListener('click', function () { demo(true); });
 })();
