@@ -1,0 +1,45 @@
+/* Mon Carnet Pickleball : reprend les variables et composants du site (voir DESIGN-SYSTEM.md). Aucune animation, aucun zoom. */
+.ck{max-width:760px}
+.ck-tabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0 16px;padding:2px 2px 6px;scrollbar-width:thin}
+.ck-tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.ck-tabs button[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.ck :focus-visible{outline:3px solid var(--court);outline-offset:2px}
+.ck-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.ck-card h3{margin:0 0 10px}.ck-hl{border-color:var(--court);box-shadow:inset 4px 0 0 var(--court)}
+.ck-card label,.ck-card legend{display:block;font-weight:600;margin:12px 0 4px}
+.ck-card fieldset{border:0;padding:0;margin:12px 0 0;min-width:0}
+.ck-card input:not([type=radio]):not([type=checkbox]),.ck-card select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);min-height:44px}
+.ck-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ck-row-b{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ck-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.ck-kpis div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.ck-kpis b{display:block;font:800 26px Archivo,Inter,sans-serif;color:var(--court)}.ck-kpis span{font-size:14px;color:var(--soft)}
+.ck-seg{display:flex;flex-wrap:wrap;gap:6px}.ck-seg legend{width:100%}
+.ck-seg label,.ck-chip{position:relative;display:inline-flex!important;align-items:center;margin:0!important;font-weight:500!important}
+.ck-seg label>span,.ck-chip>span{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;box-sizing:border-box;cursor:pointer;background:var(--card);color:var(--ink)}
+.ck-seg input,.ck-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.ck-seg input:checked+span,.ck-chip input:checked+span{background:var(--court);color:#fff;border-color:var(--court)}
+.ck-seg input:focus-visible+span,.ck-chip input:focus-visible+span{outline:3px solid var(--court);outline-offset:2px}
+.ck-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ck-set{display:flex;align-items:center;gap:8px;margin:6px 0}.ck-set>span:first-child{min-width:48px;color:var(--soft);font-size:14px}
+.ck-card .ck-set input{width:72px!important;display:inline-block!important;margin:0!important;text-align:center}
+.ck-new{margin-top:12px}.ck-inl{display:flex;gap:6px;flex-wrap:wrap}.ck-card .ck-inl input{flex:1 1 140px;width:auto!important}
+.ck-btn2{display:inline-flex;align-items:center;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font:700 15px Inter,sans-serif;min-height:44px;cursor:pointer;margin:0!important}
+.ck-link{background:none;border:0;padding:4px 0;color:var(--court);font:600 15px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+.ck-danger{color:#b42318}.ck-small{font-weight:500;font-size:14px;margin-left:6px}
+.ck-list{margin:0;padding-left:18px}.ck-list li{margin:8px 0}.ck-list small{color:var(--soft)}
+.ck-jl{list-style:none;padding:0}.ck-jn{font-size:17px}
+.ck-r{font-weight:700}.ck-r-v{color:#1b6e3f}.ck-r-d{color:#b42318}.ck-r-e{color:var(--soft)}
+.ck-serie{background:var(--tint);border-radius:12px;padding:12px 14px}
+.ck-card details{margin-top:14px}.ck-card summary{cursor:pointer;font-weight:600;color:var(--court);min-height:32px}
+.ck-check{display:flex!important;gap:8px;align-items:center}
+.ck-scroll{overflow-x:auto}.ck-t{width:100%;border-collapse:collapse}.ck-t th,.ck-t td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.ck-t td{white-space:nowrap}
+.ck-dl dt{font-weight:700;margin-top:12px}.ck-dl dd{margin:4px 0 0}
+.ck-svg{width:100%;height:auto;max-width:560px;display:block;color:var(--ink)}
+.ck-bar-v{fill:var(--court)}.ck-line{stroke:var(--kitchen,#2F7D57);stroke-width:2.5}.ck-dot{fill:var(--kitchen,#2F7D57)}.ck-tx{font:11px Inter,sans-serif;fill:var(--soft)}
+.ck-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)}.ck-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ck-lv{background:var(--court)}.ck-ll{background:var(--kitchen,#2F7D57)}
+.ck-ax{margin-top:16px!important}.ck-ax label>span{font-size:14px;padding:6px 10px;min-height:40px}.ck-hist{width:100%;color:var(--soft);font-size:13px}
+.ck-demo{background:#fff4d6;color:#4a3500;border:1px solid #e5c56b;border-radius:12px;padding:12px 14px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ck-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:560px){.ck-row{grid-template-columns:1fr}}
+.ck-card label.ck-btn2{display:inline-flex;margin:0}
