@@ -2,7 +2,7 @@
 
 Document de référence pour comprendre, maintenir et reprendre le site pickleballdujour.fr, sa console et ses automatisations. Il est versionné avec le code (fichier `TECHNIQUE.md` à la racine du dépôt) et affiché dans la console à l'adresse `/admin/bible/`.
 
-Dernière mise à jour : 12/12/2026. À mettre à jour à chaque changement d'architecture, de service ou de tâche automatique.
+Dernière mise à jour : 15/12/2026. La direction artistique est décrite dans `DESIGN-SYSTEM.md` (verrouillée). À mettre à jour à chaque changement d'architecture, de service ou de tâche automatique.
 
 ## 1. Vue d'ensemble
 
@@ -96,6 +96,41 @@ Toutes les pages sont générées par `build.py` à partir de `layout()` (en-tê
 - Profs, boutiques, séances vidéo, jeu (`/jeu/`), bilan de niveau (`/progresser/`, fichier `static/quiz.html` : ne pas modifier sans l'accord de Thierry).
 - Newsletter, merci, merci-plan, concours, avis, kit club, entreprises.
 - Console (`/admin/`), messagerie (`/admin/messagerie/`), bible (`/admin/bible/`).
+
+### 4 bis. Matériel et Pickle Master (phase 1, 15/12/2026)
+
+- **Données** : `content/materiel.py`.
+  - `PARTENAIRE` : nom, site, code PDJ10 confirmé, droits visuels confirmés le 15/12/2026. Rémunération, exclusivité et flux catalogue sont inconnus et restent à `None`.
+  - `RAQUETTES` : un dictionnaire par produit, avec la source, la date de vérification et les images (URL du CDN Shopify de Pickle Master, texte alternatif).
+  - Une donnée que le fabricant ne publie pas reste à `None` et s'affiche « non communiqué ».
+- **Import et export** : `python3 tools/raquettes_csv.py export fichier.csv` ou `import fichier.csv`.
+  - Séparateur `;`. Listes séparées par `|`. Images au format `url :: alt|url :: alt`.
+  - L'import valide les champs, puis réécrit le bloc `RAQUETTES`. Relancer ensuite `build.py`.
+- **Pages** (fonction `materiel_pages()` de `build.py`) :
+  - `/materiel/` ;
+  - `/materiel/raquettes/<id>/` : JSON-LD Product et Offer, galerie ;
+  - `/materiel/trouver-ma-raquette/` : sélecteur en 7 questions, sans compte, profil gardé dans `localStorage` sous `pbj_selecteur` ;
+  - `/materiel/comparer/?r=a,b,c` : 3 raquettes au plus, lien partageable ;
+  - `/materiel/guides/<slug>/` : Article et FAQPage.
+- **Algorithme du sélecteur** :
+  - indice sur 100, détaillé à l'écran : niveau 40, priorité 30, préférence 15, expérience 15 ;
+  - le budget est un filtre strict, et le prix n'entre pas dans le score ;
+  - en dessous de 45, la raquette n'est pas recommandée. Entre 25 et 45, la meilleure s'affiche en « correspondance partielle ». Sinon, le site dit clairement qu'aucune ne correspond.
+- **Liens commerciaux** : `https://picklemaster.fr/discount/PDJ10?redirect=/products/<handle>`, avec `rel="sponsored"`. Une mention de transparence figure sur chaque page.
+- **Suivi** (`pbj()`, worker de statistiques) :
+  - `selecteur` : debut, abandon_qN, fin_<profil> ;
+  - `comparateur` ;
+  - `clic_partenaire` : `pm-<id>-<emplacement>` ;
+  - `materiel` : cta_selecteur.
+- **Disponibilité** : relevée dans `https://picklemaster.fr/products.json` (champ `available` des variantes). « commande » veut dire achetable, souvent expédié de Chine ; « epuise » veut dire non achetable.
+- **Le joueur d'abord** :
+  - le sélecteur recommande d'abord les modèles disponibles. Les modèles adaptés mais épuisés sont signalés à part, avec l'alerte de retour en stock ;
+  - une fiche épuisée propose les alternatives disponibles du même niveau ;
+  - une raquette non homologuée renvoie vers l'équivalent homologué, et n'est jamais recommandée pour la compétition ;
+  - au-delà de 30 jours sans vérification, un message demande de vérifier le prix et la disponibilité chez Pickle Master ;
+  - si rien ne convient chez Pickle Master, le site le dit, donne les critères à chercher et renvoie vers les autres boutiques.
+- **Photos** : uniquement des photos réelles (produit, en main, en jeu). Pas d'infographies ni de bannières.
+- **Reste à faire** : module de la console (catalogue, tableau des clics), 10 guides d'achat, sous-rubriques balles, filets, chaussures et sacs (pas de données à ce jour).
 
 ## 5. Les services dynamiques (Cloudflare)
 

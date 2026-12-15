@@ -32,7 +32,7 @@ AUTHOR = {"@type": "Person", "@id": "https://thierrygarot.fr/#person", "name": "
 
 T = {
  "fr": {"name": "Pickleball du Jour", "lang": "fr", "home": "/", "tips": "conseils", "tips_t": "Conseils", "tip_of_day": "Le conseil du jour",
-        "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Raquettes", "/choisir-raquette-pickleball/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Boutiques", "/boutique-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Carte", "/carte/"), ("Actus", "/actus/"), ("Jeu", "/jeu/"), ("Avis", "/avis/")],
+        "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Matériel", "/materiel/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Boutiques", "/boutique-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Carte", "/carte/"), ("Actus", "/actus/"), ("Jeu", "/jeu/"), ("Avis", "/avis/")],
         "news": "/newsletter/", "news_t": "Newsletter", "other": "EN", "faq": "Questions fréquentes", "short": "En bref", "try": "À essayer",
         "read": "Lire le conseil", "all_tips": "Tous les conseils", "guides": "Les guides de fond", "updated": "Mis à jour le",
         "by": "Par <a href=\"/a-propos/\" rel=\"author\">Thierry Garot</a>, joueur de pickleball", "tip_n": "Conseil n°", "home_crumb": "Accueil",
@@ -173,7 +173,7 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <meta property="og:type" content="{og_type}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="Pickleball du Jour"><meta property="og:locale" content="{dict(fr='fr_FR', en='en_GB', es='es_ES')[lang]}">
 <meta name="theme-color" content="#1f5fbf">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
-<meta property="og:image" content="{SITE}{og_img}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{og_img if og_img.startswith('http') else SITE + og_img}"><meta name="twitter:card" content="summary_large_image">
 {FONTS}
 <link rel="stylesheet" href="/style.css?v={CSSV}">
 <link rel="alternate" type="application/rss+xml" title="Pickleball du Jour" href="{t['home'].rstrip('/')}/{t['tips']}/feed.xml">
@@ -1422,6 +1422,314 @@ def departement_pages():
     return out
 
 
+# ====================== Rubrique Matériel (phase 1, 15/12/2026) ======================
+MAT_CSS = """<style>
+.mat .qz{max-width:680px}.mat .qopt{font-size:16px}
+.mgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:16px 0}
+.mcard{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);text-decoration:none}
+.mcard:hover{border-color:var(--court)}
+.mcard .mimg{display:block;aspect-ratio:1/1;margin:-6px -6px 4px;border-radius:12px;overflow:hidden;background:#fff}.mcard .mimg img{width:100%;height:100%;max-height:none;object-fit:contain;display:block}
+.mgal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:760px;margin:18px 0 6px;padding-bottom:4px}.mgal a{flex:0 0 calc(25% - 8px);scroll-snap-align:start}.mgal img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;display:block}.mcred{font-size:12px;color:var(--soft);margin:0 0 14px}
+@media(max-width:640px){.mgal a{flex:0 0 72%}}
+.mcard .k{font-size:13px;font-weight:700;color:var(--court)}.mcard b{font:800 19px Archivo,Inter,sans-serif}
+.mprix{font:800 22px Archivo,Inter,sans-serif}.mdispo{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;display:inline-block;width:max-content}
+.mdispo.epuise{background:#fde8e1;color:#9a3412}.mdispo.stock{background:#e3f4e8;color:#166534}
+.mtags{display:flex;flex-wrap:wrap;gap:6px}.mtags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.mpart{border:2px solid var(--line);border-radius:18px;padding:20px;margin:22px 0}
+.mdisc{font-size:13px;color:var(--soft)}
+.mscore{font:800 15px Inter,sans-serif;color:var(--court)}
+.mwhy{margin:6px 0 0;padding-left:18px;font-size:15px}.mwhy li{margin:3px 0}
+.mcmp{overflow-x:auto}.mcmp table{min-width:560px}.mcmp th:first-child{position:sticky;left:0;background:var(--tint)}
+.mpick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.mpick label{border:2px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:15px}
+.mpick input{margin-right:6px}.mpick label:has(input:checked){border-color:var(--court);background:var(--tint)}
+</style>"""
+
+
+def mat_data():
+    from content.materiel import RAQUETTES, PARTENAIRE, lien_partenaire, NIVEAU_LIB, ORIENT_LIB, DISPO_LIB
+    return RAQUETTES, PARTENAIRE, lien_partenaire, NIVEAU_LIB, ORIENT_LIB, DISPO_LIB
+
+
+def mat_euro(x):
+    return ("%.2f" % x).replace(".", ",").replace(",00", "") + " €" if x is not None else "non communiqué"
+
+
+def mat_disclosure():
+    _, P, *_ = mat_data()
+    rem = ("" if P["remuneration"] is None else f" {P['remuneration']}")
+    return (f'<p class="mdisc">Transparence : {esc(P["nom"])} est partenaire commercial de Pickleball du Jour. Les liens vers sa boutique sont des liens partenaires, '
+            f'signalés comme tels, et le code {esc(P["code"])} y est appliqué automatiquement ({esc(P["code_avantage"])}).{esc(rem)} '
+            f'Si Pickleball du Jour est rémunéré sur certaines ventes, cela ne change rien à nos recommandations : elles sont calculées à partir de vos réponses et des caractéristiques publiées par les fabricants. '
+            f'Pickle Master n\'est pas la seule boutique : <a href="/boutique-pickleball/">voir toutes les boutiques</a>.</p>')
+
+
+def mat_btn(r, where):
+    _, P, lien, *_ = mat_data()
+    lab = "Être prévenu du retour en stock chez Pickle Master" if r["dispo"] == "epuise" else "Découvrir chez Pickle Master"
+    return (f'<a class="btn" href="{lien(r["handle"])}" rel="sponsored noopener" target="_blank" '
+            f'onclick="window.pbj&&pbj(\'clic_partenaire\',\'pm-{r["id"]}-{where}\')">{lab}</a>')
+
+
+def mat_card(r):
+    R, P, lien, NL, OL, DL = mat_data()
+    tags = "".join(f"<span>{esc(OL[o])}</span>" for o in r["orientation"])
+    im = r.get("images") or []
+    thumb = f'<span class="mimg"><img src="{esc(im[0][0])}&amp;width=480" alt="{esc(im[0][1])}" loading="lazy" width="480" height="480"></span>' if im else ""
+    return (f'<a class="mcard" href="/materiel/raquettes/{r["id"]}/">{thumb}<span class="k">{esc(r["marque"])} · {esc(", ".join(NL[n] for n in r["niveaux"]))}</span>'
+            f'<b>{esc(r["modele"])}</b><span class="mprix">{mat_euro(r["prix"])}</span>'
+            f'<span class="mdispo {r["dispo"]}">{esc(DL[r["dispo"]])} au {r["verif"][8:10]}/{r["verif"][5:7]}</span><span class="mtags">{tags}</span></a>')
+
+
+def mat_json():
+    R, P, lien, NL, OL, DL = mat_data()
+    keep = ["id", "marque", "modele", "type", "prix", "dispo", "poids_g", "epaisseur_mm", "epaisseur_note", "longueur_cm", "largeur_cm", "forme", "manche_cm", "grip_cm",
+            "surface", "noyau", "homologation", "niveaux", "orientation", "forts", "limites", "verif", "images"]
+    out = []
+    for r in R:
+        d = {k: r[k] for k in keep}
+        d["lien"] = lien(r["handle"])
+        out.append(d)
+    return json.dumps({"r": out, "nl": NL, "ol": OL, "dl": {k or "": v for k, v in DL.items()}}, ensure_ascii=False)
+
+
+MAT_GUIDES = [
+    ("carbone-ou-fibre-de-verre", "Raquette de pickleball : carbone ou fibre de verre ?",
+     "Fibre de verre pour débuter à petit prix et en douceur, carbone pour gagner en contrôle et en effet dès que vous jouez chaque semaine.",
+     """<h2>Ce que change la surface</h2>
+<p>La surface est la couche qui touche la balle. La fibre de verre est plus souple : la balle reste un peu plus longtemps sur la raquette et repart avec de la vitesse sans gros effort. Le carbone est plus rigide : la balle part plus nette, ce qui aide à placer les dinks et les volées au centimètre, et une surface carbone texturée accroche mieux la balle pour donner de l'effet.</p>
+<h2>Fibre de verre : pour qui ?</h2>
+<p>Pour vos premières parties, et si vous jouez quelques fois par mois. Elle pardonne les balles mal centrées et coûte moins cher. Exemple dans le catalogue partenaire : la Joysent Horizon S1, en fibre de verre, à 39 € (prix relevé le 15/12/2026).</p>
+<h2>Carbone : pour qui ?</h2>
+<p>Dès que vous jouez chaque semaine et que vous cherchez à placer la balle plutôt qu'à la frapper fort. Les modèles carbone d'entrée de gamme sont devenus abordables : la Joysent Arcus S1 (carbone T300) est à 59 €, la Halo X5 (carbone T700 texturé, 16 mm) à 64,90 €.</p>
+<h2>Et le reste ?</h2>
+<p>La surface ne fait pas tout : l'épaisseur du noyau compte autant pour le contrôle (voir <a href="/materiel/guides/epaisseur-raquette-13-14-16-mm/">13, 14 ou 16 mm</a>), et la forme et la longueur du manche changent la maniabilité. Pour un avis adapté à votre jeu, <a href="/materiel/trouver-ma-raquette/">répondez aux 7 questions du sélecteur</a>.</p>""",
+     [("La fibre de verre est-elle interdite en tournoi ?", "Non. Ce qui compte en tournoi, c'est que la raquette figure sur la liste officielle des raquettes homologuées (USA Pickleball, reprise par la FFT). La Joysent Horizon S1, en fibre de verre, est homologuée."),
+      ("Le carbone fait-il mal au bras ?", "Pas plus que la fibre de verre si la raquette a un noyau assez épais : un noyau de 16 mm absorbe davantage les vibrations. Les douleurs viennent surtout d'un geste trop crispé ou d'un grip mal adapté.")]),
+    ("epaisseur-raquette-13-14-16-mm", "Raquette de 13, 14 ou 16 mm : quelles différences ?",
+     "Un noyau de 16 mm donne plus de stabilité et de contrôle, un noyau de 13 ou 14 mm plus de vitesse de balle et de réactivité.",
+     """<h2>Le noyau, c'est quoi ?</h2>
+<p>Entre les deux surfaces se trouve le noyau, le plus souvent un nid d'abeille en polypropylène, parfois une mousse. Son épaisseur se mesure en millimètres et change la sensation à l'impact.</p>
+<h2>16 mm : stabilité et contrôle</h2>
+<p>Un noyau épais amortit davantage la balle : elle repart un peu moins vite mais de façon plus prévisible, ce qui aide aux dinks, aux resets et aux retours de smash. C'est le choix le plus courant pour progresser. Exemple : la Joysent Halo X5, 16 mm.</p>
+<h2>13 à 14 mm : vitesse et réactivité</h2>
+<p>Un noyau plus fin renvoie la balle plus vite, au prix d'un peu moins de tolérance. Les joueurs qui attaquent beaucoup l'apprécient. Exemples : Horizon S1 (environ 13 mm), Arcus S1 et Gearfoam Max (14 mm annoncés).</p>
+<h2>Attention aux chiffres</h2>
+<p>L'épaisseur annoncée par la marque et celle mesurée par USA Pickleball peuvent différer : 13,2 mm mesurés pour la Gearfoam Max annoncée à 14 mm, par exemple. Nos fiches indiquent les deux quand elles sont connues.</p>
+<p>Pour trouver l'épaisseur adaptée à votre jeu, <a href="/materiel/trouver-ma-raquette/">faites le sélecteur</a>, ou comparez directement les modèles dans le <a href="/materiel/comparer/">comparateur</a>.</p>""",
+     [("Quelle épaisseur pour débuter ?", "Une épaisseur entre 13 et 16 mm convient. Si vous hésitez, 16 mm est le choix le plus tolérant pour le contrôle, 13 mm le plus simple pour envoyer la balle loin sans forcer."),
+      ("Une raquette plus épaisse est-elle plus lourde ?", "Pas forcément : le poids dépend surtout des matériaux de surface. Dans le catalogue partenaire, les modèles de 13 à 16 mm pèsent tous entre 220 et 240 g.")]),
+]
+
+
+def materiel_pages():
+    R, P, lien, NL, OL, DL = mat_data()
+    out = []
+    rq = [r for r in R if r["type"] == "raquette"]
+    kits = [r for r in R if r["type"] == "kit"]
+    # ---- Page principale
+    path = "/materiel/"
+    cr, crld = crumbs("fr", [("Matériel", None)])
+    par_niv = [("Pour débuter", "decouverte", "Tolérance, petit prix, et un kit pour se lancer à deux."),
+               ("Pour les joueurs réguliers", "regulier", "Passer au carbone pour le contrôle et l'effet."),
+               ("Pour la compétition", "competition", "Homologuées, stables, pour gagner les points serrés.")]
+    sel = "".join(f'<h3>{esc(t)}</h3><p class="note">{esc(d)}</p><div class="mgrid">' + "".join(mat_card(r) for r in R if n in r["niveaux"]) + "</div>" for t, n, d in par_niv)
+    gl = "".join(f'<a class="card" href="/materiel/guides/{s}/"><span class="k">Guide d\'achat</span><h3>{esc(t)}</h3><p>{esc(a)}</p></a>' for s, t, a, _b, _f in MAT_GUIDES)
+    gl += '<a class="card" href="/choisir-raquette-pickleball/"><span class="k">Guide</span><h3>Comment choisir sa raquette de pickleball</h3><p>Poids, forme, prise en main : le guide complet.</p></a>'
+    gl += '<a class="card" href="/debuter-au-pickleball/"><span class="k">Guide</span><h3>Débuter au pickleball</h3><p>Le matériel qu\'il faut vraiment pour votre première partie.</p></a>'
+    autres = ("<ul><li><b>Balles, filets, sacs et chaussures :</b> la rubrique s'enrichit. En attendant, toutes les boutiques françaises sont sur <a href=\"/boutique-pickleball/\">la carte des boutiques</a>.</li>"
+              "<li><b>Kits de découverte :</b> " + ", ".join(f'<a href="/materiel/raquettes/{k["id"]}/">{esc(k["modele"])}</a> ({mat_euro(k["prix"])})' for k in kits) + ".</li></ul>")
+    body = f'''{MAT_CSS}<div class="wrap page mat">{cr}<div class="read">
+<p class="kicker">Matériel</p>
+<h1>Le matériel de pickleball : bien choisir sa raquette</h1>
+<div class="answer"><strong>En bref</strong>Pour débuter, une raquette tolérante de 40 à 70 € suffit. Quand vous jouez chaque semaine, une surface carbone et un noyau de 16 mm vous donnent plus de contrôle. En compétition, vérifiez que la raquette est homologuée.</div>
+<p>Pickleball du Jour vous conseille et vous oriente : nous ne vendons rien nous-mêmes. Les prix et disponibilités viennent des boutiques et sont vérifiés à la date indiquée sur chaque fiche.</p>
+<p style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0"><a class="btn" href="/materiel/trouver-ma-raquette/" onclick="window.pbj&&pbj('materiel','cta_selecteur')">Trouver la raquette faite pour moi</a><a class="btn ghost" href="/materiel/comparer/">Comparer des raquettes</a></p>
+<h2>Les raquettes, par type de joueur</h2>
+{sel}
+<h2>Les guides d'achat</h2>
+<div class="cards">{gl}</div>
+<h2>Balles, filets, sacs et kits</h2>
+{autres}
+<div class="mpart"><h2 style="margin-top:0">Notre partenaire : {esc(P["nom"])}</h2>
+<p>{esc(P["description"])} Pickle Master offre le lot du jeu-concours de Noël et un avantage aux abonnés de la lettre du dimanche : {esc(P["code_avantage"])} avec le code {esc(P["code"])}.</p>
+<p><a class="btn" href="{P["lien_code"]}" rel="sponsored noopener" target="_blank" onclick="window.pbj&&pbj('clic_partenaire','pm-materiel')">Découvrir Pickle Master</a></p>
+{mat_disclosure()}</div>
+<p class="note">Catalogue vérifié le {R[0]["verif"][8:10]}/{R[0]["verif"][5:7]}/{R[0]["verif"][:4]}. Vous êtes une marque ou une boutique et souhaitez voir vos raquettes ici ? <a href="/partenaires/">Contactez-nous</a>.</p>
+{signup("fr", "materiel")}
+</div></div>'''
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Matériel de pickleball", "url": SITE + path,
+          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/materiel/raquettes/{r['id']}/", "name": f"{r['marque']} {r['modele']}"} for i, r in enumerate(R)]}}
+    write(path, layout("fr", path, "Matériel de pickleball : choisir sa raquette | Pickleball du Jour", "Quelle raquette de pickleball choisir ? Sélecteur en 7 questions, comparateur, fiches détaillées et guides d'achat, par niveau et par budget.", body, None, [crld, ld]))
+    out.append(path)
+    # ---- Fiches produits
+    for r in R:
+        p = f"/materiel/raquettes/{r['id']}/"
+        cr, crld = crumbs("fr", [("Matériel", "/materiel/"), (f"{r['marque']} {r['modele']}", None)])
+        def val(x, unit=""):
+            return "non communiqué" if x is None else (f"{x[0]} à {x[1]}{unit}" if isinstance(x, tuple) else f"{str(x).replace('.', ',')}{unit}")
+        rows = [("Prix relevé", mat_euro(r["prix"])), ("Disponibilité", f'{DL[r["dispo"]]} chez {P["nom"]} au {r["verif"][8:10]}/{r["verif"][5:7]}/{r["verif"][:4]}'),
+                ("Poids", val(r["poids_g"], " g")), ("Épaisseur", val(r["epaisseur_mm"], " mm") + (f' ({r["epaisseur_note"]})' if r.get("epaisseur_note") else "")),
+                ("Dimensions", "non communiquées" if r["longueur_cm"] is None else f'{val(r["longueur_cm"], " cm")} × {val(r["largeur_cm"], " cm")}'),
+                ("Forme", val(r["forme"])), ("Longueur du manche", val(r["manche_cm"], " cm")), ("Circonférence du grip", val(r["grip_cm"], " cm")),
+                ("Surface", val(r["surface"])), ("Noyau", val(r["noyau"])), ("Homologation", val(r["homologation"]))]
+        tab = "<table>" + "".join(f"<tr><th>{esc(a)}</th><td>{esc(b)}</td></tr>" for a, b in rows) + "</table>"
+        sim = sorted([x for x in R if x["id"] != r["id"] and set(x["niveaux"]) & set(r["niveaux"])], key=lambda x: (x["dispo"] == "epuise", abs(x["prix"] - r["prix"])))[:3]
+        im = r.get("images") or []
+        alts = [x for x in R if x["id"] != r["id"] and x["dispo"] != "epuise" and set(x["niveaux"]) & set(r["niveaux"])]
+        alts.sort(key=lambda x: (-len(set(x["orientation"]) & set(r["orientation"])), abs(x["prix"] - r["prix"])))
+        alth = ('<div class="qcard" style="margin:18px 0"><h2 style="margin-top:0">Épuisée : les alternatives disponibles</h2><p>Ce modèle n\'est pas disponible chez ' + esc(P["nom"]) + ' en ce moment. Voici les raquettes disponibles les plus proches, pour le même niveau de jeu.</p><div class="mgrid">' + "".join(mat_card(x) for x in alts[:3]) + '</div></div>') if r["dispo"] == "epuise" and alts else ""
+        if not r.get("homologation", "").startswith("USA"):
+            hom = [x for x in R if x["id"] != r["id"] and x["type"] == "raquette" and (x.get("homologation") or "").startswith("USA") and x["dispo"] != "epuise" and set(x["orientation"]) & set(r["orientation"])]
+            hom.sort(key=lambda x: abs(x["prix"] - r["prix"]))
+            alth += (f'<p class="note">Vous visez les tournois ? Cette raquette n\'est pas homologuée. L\'équivalent homologué le plus proche : <a href="/materiel/raquettes/{hom[0]["id"]}/">{esc(hom[0]["marque"] + " " + hom[0]["modele"])}</a> ({mat_euro(hom[0]["prix"])}).</p>') if hom else ""
+        fresh = f'<p class="note" id="mfrais" data-verif="{r["verif"]}" hidden></p><script>(()=>{{const e=document.getElementById("mfrais"),d=Math.floor((Date.now()-Date.parse(e.dataset.verif))/864e5);if(d>30){{e.textContent="Prix et disponibilité relevés il y a "+d+" jours : vérifiez-les chez {P["nom"]} avant d\u2019acheter.";e.hidden=false}}}})()</script>'
+        gal = ('<div class="mgal">' + "".join(f'<a href="{esc(u)}" target="_blank" rel="noopener"><img src="{esc(u)}&amp;width={900 if k == 0 else 360}" alt="{esc(a)}" loading="{"eager" if k == 0 else "lazy"}" width="{900 if k == 0 else 360}" height="{900 if k == 0 else 360}"></a>' for k, (u, a) in enumerate(im)) + f'</div><p class="mcred">Photos : {esc(P["nom"])}, reproduites avec son autorisation.</p>') if im else ""
+        simh = '<div class="mgrid">' + "".join(mat_card(x) for x in sim) + "</div>" if sim else ""
+        body = f'''{MAT_CSS}<div class="wrap page mat">{cr}<div class="read">
+<p class="kicker">{esc(r["marque"])} · {esc(", ".join(NL[n] for n in r["niveaux"]))}</p>
+<h1>{esc(r["marque"])} {esc(r["modele"])}</h1>
+<p class="lead">{esc(r["description"])}</p>
+{gal}
+<p><span class="mprix">{mat_euro(r["prix"])}</span> <span class="mdispo {r["dispo"]}">{esc(DL[r["dispo"]])}</span></p>
+{fresh}{alth}
+<p style="display:flex;gap:10px;flex-wrap:wrap">{mat_btn(r, "fiche")}<a class="btn ghost" href="/materiel/comparer/?r={r["id"]}">Ajouter au comparateur</a></p>
+<h2>Pour qui ?</h2><p>{esc(r["profil"])}</p>
+<h2>Caractéristiques du fabricant</h2>
+{tab}
+<p class="note">Source : <a href="{r["source"]}" rel="sponsored noopener" target="_blank">fiche produit publiée par {esc(P["nom"])}</a>, consultée le {r["verif"][8:10]}/{r["verif"][5:7]}/{r["verif"][:4]}. Aucune donnée n'est ajoutée : ce qui n'est pas publié est noté « non communiqué ».</p>
+<h2>L'avis de Pickleball du Jour</h2>
+<p class="note">Analyse rédigée à partir des caractéristiques publiées. Ce n'est pas un test sur le terrain, et aucune note n'est attribuée.</p>
+<h3>Points forts</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in r["forts"])}</ul>
+<h3>Limites</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in r["limites"])}</ul>
+<h3>Notre conseil</h3><p>{esc(r["conseil"])}</p>
+<p style="display:flex;gap:10px;flex-wrap:wrap">{mat_btn(r, "fiche-bas")}<a class="btn ghost" href="/materiel/trouver-ma-raquette/">Est-ce la bonne pour moi ?</a></p>
+{f"<h2>Raquettes similaires</h2>{simh}" if simh else ""}
+{mat_disclosure()}
+</div></div>'''
+        avail = {"epuise": "https://schema.org/OutOfStock", "stock": "https://schema.org/InStock", "commande": "https://schema.org/InStock"}.get(r["dispo"], "https://schema.org/LimitedAvailability")
+        ld = {"@context": "https://schema.org", "@type": "Product", "name": f"{r['marque']} {r['modele']}", "brand": {"@type": "Brand", "name": r["marque"]},
+              "description": r["description"], "category": "Raquette de pickleball" if r["type"] == "raquette" else "Kit de pickleball",
+              "offers": {"@type": "Offer", "price": f"{r['prix']:.2f}", "priceCurrency": "EUR", "availability": avail, "url": r["source"],
+                         "seller": {"@type": "Organization", "name": P["nom"]}, "priceValidUntil": "2027-01-31"}}
+        if im:
+            ld["image"] = [u for u, a in im]
+        if r["poids_g"]:
+            ld["weight"] = {"@type": "QuantitativeValue", "minValue": r["poids_g"][0], "maxValue": r["poids_g"][1], "unitCode": "GRM"}
+        write(p, layout("fr", p, f"{r['marque']} {r['modele']} : avis, caractéristiques, prix"[:58] + " | PDJ", f"{r['marque']} {r['modele']} : {r['description']} Caractéristiques du fabricant, points forts, limites et prix relevé le {r['verif'][8:10]}/{r['verif'][5:7]}.", body, None, [crld, ld], "product", (im[0][0] + "&width=1200") if im else None))
+        out.append(p)
+    # ---- Sélecteur
+    path = "/materiel/trouver-ma-raquette/"
+    cr, crld = crumbs("fr", [("Matériel", "/materiel/"), ("Trouver ma raquette", None)])
+    qs = [("niv", "Votre niveau", ["Je découvre le pickleball", "Je joue occasionnellement", "Je joue régulièrement", "Je participe à des compétitions"]),
+          ("freq", "Votre fréquence de jeu", ["Quelques fois par an", "Une fois par semaine", "Plusieurs fois par semaine", "Pratique intensive"]),
+          ("prio", "Votre priorité", ["Contrôle", "Puissance", "Précision", "Maniabilité", "Confort", "Polyvalence"]),
+          ("exp", "Votre expérience sportive", ["Aucun sport de raquette", "Tennis", "Padel", "Badminton", "Tennis de table", "Autre"]),
+          ("bud", "Votre budget", ["Moins de 50 €", "Entre 50 et 100 €", "Entre 100 et 150 €", "Entre 150 et 200 €", "Plus de 200 €"]),
+          ("pref", "Vos préférences éventuelles", ["Raquette légère", "Raquette équilibrée", "Raquette apportant davantage de stabilité", "Sans préférence particulière"]),
+          ("obj", "Votre objectif", ["Découvrir", "Jouer pour le plaisir", "Progresser techniquement", "Participer à des compétitions"])]
+    qjson = json.dumps([{"k": k, "t": t, "o": o} for k, t, o in qs], ensure_ascii=False)
+    _qcss = re.search(r'<style>.*?</style>', open(os.path.join(ROOT, 'static', 'quiz.html'), encoding='utf-8').read(), re.S).group(0)
+    body = f'''{_qcss}{MAT_CSS}<div class="wrap page qz mat">{cr}
+<p class="qkick">Sélecteur · 7 questions, 1 minute, sans inscription</p>
+<h1>Trouvez la raquette faite pour vous</h1>
+<div id="sel" aria-live="polite"><p class="qlead">Répondez à 7 questions : vous obtenez votre profil, les caractéristiques à chercher et jusqu'à trois raquettes qui y correspondent vraiment.</p>
+<p><button class="btn" id="go">Commencer</button></p></div>
+{mat_disclosure()}
+<p class="note">Comment ça marche : chaque raquette du catalogue reçoit un indice de correspondance sur 100, détaillé point par point (niveau 40, priorité 30, préférence 15, expérience 15). Le budget est un filtre strict. Aucune raquette n'est mise en avant pour des raisons commerciales.</p>
+</div>
+<script>
+(()=>{{const D={mat_json()},Q={qjson};const el=document.getElementById('sel');let i=0,A={{}};
+const T=s=>s.replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
+const eur=x=>x==null?'non communiqué':(Math.round(x*100)/100).toString().replace('.',',')+' €';
+function step(){{const q=Q[i];el.innerHTML=`<p class="qstep">Question ${{i+1}} sur ${{Q.length}}</p><div class="qbar"><i style="width:${{(i/Q.length)*100}}%"></i></div><h2>${{q.t}}</h2><ul class="qopts">${{q.o.map((o,j)=>`<li><button class="qopt" data-j="${{j}}" aria-pressed="${{A[q.k]===j}}"><span class="qck">✓</span>${{T(o)}}</button></li>`).join('')}}</ul><div class="qnav">${{i?'<button class="qlink" id="bk">← Retour</button>':'<span></span>'}}</div>`;
+el.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{{A[q.k]=+b.dataset.j;i++;if(i<Q.length)step();else res()}});const bk=document.getElementById('bk');if(bk)bk.onclick=()=>{{i--;step()}};el.querySelector('h2').focus&&el.scrollIntoView({{block:'start'}})}}
+document.getElementById('go').onclick=()=>{{window.pbj&&pbj('selecteur','debut');step()}};
+window.addEventListener('pagehide',()=>{{if(i>0&&i<Q.length&&window.pbj)pbj('selecteur','abandon_q'+(i+1))}});
+function cible(){{if(A.niv===3||A.obj===3)return'competition';if(A.niv===2||A.freq>=2||A.obj===2)return'regulier';if(A.niv===1||A.obj===1)return'loisir';return'decouverte'}}
+const HOM=r=>/^USA/.test(r.homologation||'');const DISPO=r=>r.dispo!=='epuise';const AGE=r=>Math.floor((Date.now()-Date.parse(r.verif))/864e5);const FRAIS=r=>AGE(r)>30?`<p class="note">Prix et disponibilité relevés il y a ${{AGE(r)}} jours : vérifiez-les chez Pickle Master avant d'acheter.</p>`:'';
+const ORD=['decouverte','loisir','regulier','competition'];const PRIO=['controle','puissance','precision','maniabilite','confort','polyvalence'];const BMAX=[50,100,150,200,1e9];const BMIN=[0,50,100,150,200];
+function score(r,c){{let s=0,w=[];const n=r.niveaux;
+if(n.includes(c)){{s+=40;w.push('Niveau conseillé : '+D.nl[c]+' (+40)')}}else{{const d=Math.min(...n.map(x=>Math.abs(ORD.indexOf(x)-ORD.indexOf(c))));if(d===1){{s+=20;w.push('Niveau proche du vôtre ('+n.map(x=>D.nl[x]).join(', ')+') (+20)')}}else w.push('Niveau éloigné du vôtre (+0)')}}
+const p=PRIO[A.prio];if(p==='maniabilite'){{if(r.poids_g&&r.poids_g[0]<=220){{s+=20;w.push('Maniabilité : poids annoncé dès '+r.poids_g[0]+' g (+20)')}}else w.push('Maniabilité : rien dans la fiche ne l\\'indique particulièrement (+0)')}}
+else if(r.orientation.includes(p)){{s+=30;w.push(D.ol[p]+' : mis en avant par la fiche fabricant (+30)')}}else if(r.orientation.includes('polyvalence')){{s+=12;w.push('Raquette polyvalente, sans être spécialisée en '+D.ol[p].toLowerCase()+' (+12)')}}else w.push(D.ol[p]+' : pas le point fort de ce modèle (+0)');
+if(A.pref===0){{if(r.poids_g&&r.poids_g[0]<=220){{s+=15;w.push('Légèreté : dès '+r.poids_g[0]+' g (+15)')}}else w.push('Légèreté : poids non inférieur à 220 g (+0)')}}
+else if(A.pref===2){{if(r.epaisseur_mm>=16||/mousse/i.test(r.noyau||'')){{s+=15;w.push('Stabilité : '+(r.epaisseur_mm>=16?'noyau de '+r.epaisseur_mm+' mm':'noyau en mousse')+' (+15)')}}else w.push('Stabilité : noyau plus fin, moins stable (+0)')}}
+else{{s+=15;w.push('Préférence de poids ouverte : aucun modèle écarté (+15)')}}
+if(A.exp===1||A.exp===2){{if(r.manche_cm&&r.manche_cm>=14){{s+=15;w.push('Venant du '+(A.exp===1?'tennis':'padel')+' : manche long ('+String(r.manche_cm).replace('.',',')+' cm), pratique pour le revers à deux mains (+15)')}}else{{s+=5;w.push('Manche '+(r.manche_cm?'de '+String(r.manche_cm).replace('.',',')+' cm':'non communiqué')+', plus court que ce qu\\'un joueur de '+(A.exp===1?'tennis':'padel')+' a l\\'habitude (+5)')}}}}
+else if(A.exp===3||A.exp===4){{if(r.poids_g&&r.poids_g[1]<=235){{s+=15;w.push('Habitué aux raquettes légères : poids contenu (+15)')}}else{{s+=8;w.push('Poids jusqu\\'à '+(r.poids_g?r.poids_g[1]+' g':'non communiqué')+' (+8)')}}}}
+else{{if(n.includes('decouverte')||n.includes('loisir')){{s+=15;w.push('Sans habitude de raquette : modèle tolérant (+15)')}}else{{s+=6;w.push('Modèle exigeant pour qui n\\'a pas joué à un sport de raquette (+6)')}}}}
+if(c==='competition'||A.obj===3){{if(HOM(r))w.push('Homologuée : '+r.homologation);else{{s=Math.min(s,20);w.push('Non homologuée : incompatible avec la compétition, écartée')}}}}return{{s,w}}}}
+function profil(c){{return{{decouverte:'Vous découvrez le pickleball : il vous faut une raquette tolérante, légère et abordable.',loisir:'Vous jouez pour le plaisir : une raquette polyvalente et confortable fera l\\'affaire longtemps.',regulier:'Vous jouez régulièrement : une surface carbone et un noyau épais vous aideront à placer la balle.',competition:'Vous visez la compétition : raquette homologuée, stable et précise.'}}[c]}}
+function carac(c){{const p=PRIO[A.prio];const l=[];l.push(c==='decouverte'||c==='loisir'?'Surface fibre de verre ou carbone d\\'entrée de gamme, pour la tolérance':'Surface carbone, pour le contrôle et l\\'effet');
+l.push(A.pref===2||p==='controle'||p==='precision'?'Noyau de 16 mm, pour la stabilité':(p==='puissance'?'Noyau de 13 à 14 mm, pour la vitesse de balle':'Noyau de 14 à 16 mm'));
+l.push(A.pref===0||p==='maniabilite'?'Poids autour de 220 g':'Poids entre 220 et 240 g');if(c==='competition'||A.obj===3)l.push('Homologation USA Pickleball (liste officielle)');if(A.exp===1||A.exp===2)l.push('Manche de 14 cm ou plus si vous jouez le revers à deux mains');return l}}
+function res(){{const c=cible(),bmax=BMAX[A.bud],bmin=BMIN[A.bud];const all=D.r.filter(r=>r.type==='raquette'||(c==='decouverte'||c==='loisir'||A.obj===0));
+let ok=all.filter(r=>r.prix<=bmax).map(r=>Object.assign({{}},r,score(r,c))).sort((a,b)=>b.s-a.s||a.prix-b.prix);const fit=ok.filter(r=>r.s>=45);const top=fit.filter(DISPO).slice(0,3);const ko=fit.filter(r=>!DISPO(r));
+window.pbj&&pbj('selecteur','fin_'+c);try{{localStorage.setItem('pbj_selecteur',JSON.stringify({{A,c,t:Date.now()}}))}}catch(e){{}}
+let h=`<div class="qprofile"><p class="qkick">Votre profil</p><h2>${{D.nl[c]}}</h2><p>${{profil(c)}}</p></div><div class="qcard"><h3>Ce qu'il vous faut</h3><ul>${{carac(c).map(x=>'<li>'+x+'</li>').join('')}}</ul></div>`;
+if(!top.length&&ko.length){{top.push(...ko.slice(0,2));ko.length=0;h+=`<p class="note">Les raquettes qui vous correspondent sont épuisées pour le moment chez Pickle Master. Inscrivez-vous à l'alerte de retour en stock, ou regardez la plus proche disponible ci-dessous.</p>`;const alt=ok.filter(r=>DISPO(r)&&r.s>=25)[0];if(alt)top.push(alt)}}
+if(!top.length&&ok.length&&ok[0].s>=25){{const b=ok.filter(DISPO)[0]||ok[0];top.push(b);h+=`<p class="note">Correspondance partielle : aucune raquette de ce budget ne coche toutes vos cases. Voici la plus proche, avec le détail de ce qui manque.</p>`}}
+if(!top.length){{const near=all.filter(r=>r.prix>bmax).map(r=>Object.assign({{}},r,score(r,c))).sort((a,b)=>b.s-a.s)[0];
+h+=`<div class="qcard"><h3>Pickle Master n'a pas aujourd'hui de raquette adaptée à votre demande</h3><p>${{bmin>=150?'Le catalogue partenaire ne compte pas encore de raquette dans cette gamme de prix.':'Aucune raquette de ce budget ne correspond assez à votre profil.'}} Nous préférons vous le dire plutôt que de vous proposer un modèle inadapté.</p><p>Ce qu'il vous faut est résumé plus haut : gardez ces critères en main. Vous pouvez élargir votre budget, choisir « Polyvalence » comme priorité, ou chercher un modèle qui les remplit dans <a href="/boutique-pickleball/">les autres boutiques françaises</a>.</p>${{near?`<p>Le modèle le plus proche hors budget : <a href="/materiel/raquettes/${{near.id}}/">${{T(near.marque+' '+near.modele)}}</a> (${{eur(near.prix)}}).</p>`:''}}</div>`}}
+else{{if(bmin>=150&&top.every(r=>r.prix<bmin))h+=`<p class="note">Aucune raquette du catalogue n'atteint votre budget : voici les meilleures en dessous, vous ferez des économies.</p>`;
+h+='<h2>Vos raquettes</h2>'+top.map((r,k)=>`<div class="qcard">${{r.images&&r.images.length?`<img src="${{r.images[0][0]}}&width=360" alt="${{T(r.images[0][1])}}" loading="lazy" style="float:right;width:96px;height:96px;object-fit:contain;background:#fff;border-radius:12px;margin:0 0 8px 12px">`:''}}<p class="mscore">Correspondance : ${{r.s}}/100${{DISPO(r)?'':' · épuisée'}}</p><h3><a href="/materiel/raquettes/${{r.id}}/">${{T(r.marque+' '+r.modele)}}</a></h3><p><span class="mprix">${{eur(r.prix)}}</span> <span class="mdispo ${{r.dispo}}">${{D.dl[r.dispo]}} au ${{r.verif.slice(8,10)}}/${{r.verif.slice(5,7)}}</span></p>${{FRAIS(r)}}<p><b>Pourquoi :</b></p><ul class="mwhy">${{r.w.map(x=>'<li>'+T(x)+'</li>').join('')}}</ul><p><b>Avantages :</b> ${{T(r.forts.join(' · '))}}</p><p><b>Limites :</b> ${{T(r.limites.join(' · '))}}</p><p style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${{r.lien}}" rel="sponsored noopener" target="_blank" onclick="window.pbj&&pbj('clic_partenaire','pm-${{r.id}}-selecteur')">${{r.dispo==='epuise'?'Être prévenu du retour en stock':'Découvrir chez Pickle Master'}}</a><a class="btn ghost" href="/materiel/raquettes/${{r.id}}/">La fiche</a></p></div>`).join('');
+if(ko.length)h+=`<p class="note">Aussi adaptée${{ko.length>1?'s':''}} à votre profil, mais épuisée${{ko.length>1?'s':''}} : ${{ko.map(r=>`<a href="/materiel/raquettes/${{r.id}}/">${{T(r.marque+' '+r.modele)}}</a>`).join(', ')}}. La fiche permet d'être prévenu du retour en stock.</p>`;
+h+=`<p><a class="btn ghost" href="/materiel/comparer/?r=${{top.map(r=>r.id).join(',')}}" onclick="window.pbj&&pbj('comparateur','depuis_selecteur')">Comparer ces raquettes</a></p>`}}
+h+=`<div class="qcta"><p><b>Gardez vos recommandations</b> : elles sont enregistrées sur ce téléphone. Pour recevoir chaque dimanche nos conseils matériel et technique, inscrivez-vous à la lettre (facultatif).</p><a class="btn" href="/newsletter/">Recevoir la lettre du dimanche</a></div><p><button class="qlink" id="again">Refaire le sélecteur</button></p>`;
+el.innerHTML=h;window.scrollTo({{top:el.offsetTop-80}});document.getElementById('again').onclick=()=>{{i=0;A={{}};step()}}}}
+}})()</script>'''
+    ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Trouvez la raquette faite pour vous", "applicationCategory": "SportsApplication", "operatingSystem": "Web",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": SITE + path}
+    write(path, layout("fr", path, "Quelle raquette de pickleball choisir ? Le sélecteur | PDJ", "7 questions, 1 minute, sans inscription : votre profil de joueur, les caractéristiques à chercher et jusqu'à 3 raquettes qui vous correspondent, avec le détail du calcul.", body, None, [crld, ld]))
+    out.append(path)
+    # ---- Comparateur
+    path = "/materiel/comparer/"
+    cr, crld = crumbs("fr", [("Matériel", "/materiel/"), ("Comparer", None)])
+    picks = "".join(f'<label><input type="checkbox" value="{r["id"]}">{esc(r["marque"] + " " + r["modele"])}</label>' for r in R)
+    body = f'''{MAT_CSS}<div class="wrap page mat">{cr}<div class="read">
+<h1>Comparer des raquettes de pickleball</h1>
+<p class="lead">Choisissez jusqu'à trois raquettes. Les caractéristiques sont celles publiées par les fabricants, sans note inventée ; l'orientation de jeu est notre lecture de ces fiches.</p>
+<div class="mpick" id="pk">{picks}</div>
+<p class="note" id="lim"></p>
+<div class="mcmp" id="cmp"></div>
+<p><button class="btn ghost" id="sh" hidden>Copier le lien de cette comparaison</button></p>
+{mat_disclosure()}
+</div></div>
+<script>(()=>{{const D={mat_json()};const pk=document.getElementById('pk'),cmp=document.getElementById('cmp'),sh=document.getElementById('sh'),lim=document.getElementById('lim');
+const T=s=>String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));const v=(x,u='')=>x==null?'non communiqué':(Array.isArray(x)?x[0]+' à '+x[1]+u:String(x).replace('.',',')+u);
+const eur=x=>x==null?'non communiqué':String(Math.round(x*100)/100).replace('.',',')+' €';
+let sel=(new URLSearchParams(location.search).get('r')||'').split(',').filter(id=>D.r.some(r=>r.id===id)).slice(0,3);
+function draw(){{pk.querySelectorAll('input').forEach(c=>{{c.checked=sel.includes(c.value);c.disabled=!c.checked&&sel.length>=3}});lim.textContent=sel.length>=3?'Trois raquettes au maximum : décochez-en une pour en choisir une autre.':'';
+const rs=sel.map(id=>D.r.find(r=>r.id===id));if(!rs.length){{cmp.innerHTML='<p>Cochez au moins une raquette pour commencer.</p>';sh.hidden=true;return}}
+const rows=[['',r=>r.images&&r.images.length?`<img src="${{r.images[0][0]}}&width=360" alt="${{T(r.images[0][1])}}" loading="lazy" style="width:100%;max-width:160px;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:12px">`:''],['Prix relevé',r=>eur(r.prix)],['Disponibilité',r=>D.dl[r.dispo]+' au '+r.verif.slice(8,10)+'/'+r.verif.slice(5,7)],['Poids',r=>v(r.poids_g,' g')],['Épaisseur',r=>v(r.epaisseur_mm,' mm')],['Surface',r=>v(r.surface)],['Noyau',r=>v(r.noyau)],['Forme',r=>v(r.forme)],['Manche',r=>v(r.manche_cm,' cm')],['Grip',r=>v(r.grip_cm,' cm')],['Niveau conseillé',r=>r.niveaux.map(n=>D.nl[n]).join(', ')],['Orientation (notre lecture)',r=>r.orientation.map(o=>D.ol[o]).join(', ')],['Homologation',r=>v(r.homologation)],['Avantages',r=>r.forts.join(' · ')],['Limites',r=>r.limites.join(' · ')],['',r=>`<a class="btn" href="${{r.lien}}" rel="sponsored noopener" target="_blank" onclick="window.pbj&&pbj('clic_partenaire','pm-${{r.id}}-comparateur')">${{r.dispo==='epuise'?'Retour en stock':'Voir chez Pickle Master'}}</a>`]];
+cmp.innerHTML='<table><tr><th></th>'+rs.map(r=>`<th><a href="/materiel/raquettes/${{r.id}}/">${{T(r.marque+' '+r.modele)}}</a></th>`).join('')+'</tr>'+rows.map(([l,f])=>'<tr><th>'+l+'</th>'+rs.map(r=>'<td>'+(l?T(f(r)):f(r))+'</td>').join('')+'</tr>').join('')+'</table>';
+sh.hidden=false;history.replaceState(null,'','?r='+sel.join(','))}}
+pk.addEventListener('change',e=>{{const id=e.target.value;sel=e.target.checked?[...sel,id].slice(0,3):sel.filter(x=>x!==id);window.pbj&&pbj('comparateur',sel.join('+'));draw()}});
+sh.onclick=()=>{{navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{{sh.textContent='Lien copié'}})}};draw()}})()</script>'''
+    write(path, layout("fr", path, "Comparateur de raquettes de pickleball | Pickleball du Jour", "Comparez jusqu'à trois raquettes de pickleball : prix, poids, épaisseur, surface, noyau, homologation, avantages et limites. Données des fabricants, sans note inventée.", body, None, [crld]))
+    out.append(path)
+    # ---- Guides d'achat
+    for s, t, a, html_, faq in MAT_GUIDES:
+        p = f"/materiel/guides/{s}/"
+        cr, crld = crumbs("fr", [("Matériel", "/materiel/"), (t, None)])
+        fq = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>" for q, r in faq)
+        body = f'''{MAT_CSS}<div class="wrap page mat">{cr}<div class="read">
+<p class="kicker">Guide d'achat</p><h1>{esc(t)}</h1>
+<div class="answer"><strong>En bref</strong>{esc(a)}</div>
+{html_}
+<p style="margin:22px 0"><a class="btn" href="/materiel/trouver-ma-raquette/">Trouver ma raquette en 7 questions</a></p>
+<h2>Questions fréquentes</h2>{fq}
+<p class="meta byline">Guide d'achat · mis à jour le <time datetime="{TODAY.isoformat()}">{T["fr"]["date_fmt"](TODAY)}</time> · par <a href="/a-propos/">Thierry Garot</a></p>
+{mat_disclosure()}
+{signup("fr", "guide-materiel")}
+</div></div>'''
+        lds = [crld, {"@context": "https://schema.org", "@type": "Article", "headline": t, "datePublished": "2026-12-15", "dateModified": TODAY.isoformat(), "author": {"@type": "Person", "name": "Thierry Garot", "url": SITE + "/a-propos/"}, "publisher": {"@type": "Organization", "name": "Pickleball du Jour", "url": SITE}},
+               {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq]}]
+        write(p, layout("fr", p, t if len(t) <= 60 else t[:57] + "…", a, body, None, lds, "article"))
+        out.append(p)
+    return out
+
+
 def kit_club_page():
     """Kit à destination des clubs : message à transférer aux adhérents + affiche avec QR code (05/12/2026)."""
     path = "/kit-club/"
@@ -1859,6 +2167,7 @@ def main():
             urls.append(kit_club_page())
             urls.extend(ville_pages())
             urls.extend(departement_pages())
+            urls.extend(materiel_pages())
         if lang == "en":
             urls.append(game_page_en())
         if lang == "es":
