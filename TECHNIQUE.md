@@ -130,7 +130,8 @@ Toutes les pages sont générées par `build.py` à partir de `layout()` (en-tê
   - au-delà de 30 jours sans vérification, un message demande de vérifier le prix et la disponibilité chez Pickle Master ;
   - si rien ne convient chez Pickle Master, le site le dit, donne les critères à chercher et renvoie vers les autres boutiques.
 - **Photos** : uniquement des photos réelles (produit, en main, en jeu). Pas d'infographies ni de bannières.
-- **Reste à faire** : module de la console (catalogue, tableau des clics), 10 guides d'achat, sous-rubriques balles, filets, chaussures et sacs (pas de données à ce jour).
+- **Guides** : 6 publiés (carbone ou fibre, épaisseur, homologuée, poids, débuter et budget, entretien et changement).
+- **Reste à faire** : sous-rubriques balles, filets, chaussures et sacs (pas de données à ce jour).
 
 ### 4 ter. Mon Carnet Pickleball (phase 2, 15/12/2026)
 

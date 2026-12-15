@@ -1529,6 +1529,75 @@ def mat_json():
 
 
 MAT_GUIDES = [
+    ("raquette-homologuee", "Raquette homologuée : quand est-ce obligatoire ?",
+     "Une raquette « homologuée » figure sur la liste de USA Pickleball. Les tournois USA Pickleball l'exigent ; en France, vérifiez le règlement du tournoi, et choisissez une raquette homologuée si vous visez la compétition : c'est la seule qui passe partout.",
+     """<h2>Ce que veut dire « homologuée »</h2>
+<p>USA Pickleball, l'organisme qui écrit les règles du jeu, teste les raquettes et publie la liste de celles qui respectent ses normes. Une raquette « homologuée » (en anglais <i>USA Pickleball Approved</i>) figure sur cette liste avec la mention « Pass ». Elle porte en général le logo sur le manche ou sur l'emballage.</p>
+<h2>Les normes à respecter</h2>
+<ul><li>Longueur et largeur additionnées, protège-tranche et capuchon compris : 60,96 cm (24 pouces) au maximum.</li>
+<li>Longueur : 43,18 cm (17 pouces) au maximum.</li>
+<li>Pas de limite d'épaisseur ni de poids.</li>
+<li>Une surface sans trou, fissure, délaminage ni relief qui donnerait un effet excessif à la balle.</li></ul>
+<h2>Quand est-ce obligatoire ?</h2>
+<p>Dans les tournois USA Pickleball, le joueur doit vérifier que sa raquette est sur la liste ; sinon il doit en changer. En France, le règlement sportif de la FFT que nous avons consulté impose des <b>balles</b> homologuées USA Pickleball mais ne dit rien des raquettes. Certains organisateurs l'exigent quand même : lisez le règlement de votre tournoi.</p>
+<p>Notre conseil : si vous pensez faire des tournois, prenez une raquette homologuée. Elle ne coûte pas plus cher (la Joysent Horizon S1, homologuée, est à 39 €) et vous évite une mauvaise surprise le jour J.</p>
+<h2>Comment vérifier ?</h2>
+<p>Cherchez la marque et le modèle exact sur la liste en ligne de USA Pickleball. Dans notre <a href="/materiel/comparer/">comparateur</a>, la ligne « Homologation » indique pour chaque raquette si elle figure sur la liste, et depuis quand.</p>
+<p class="note">Sources : règles officielles USA Pickleball, section 2 (2.E « Paddle Specifications » et 2.F « USA Pickleball-Approved Paddle List ») ; règlements sportifs pickleball de la FFT, article 287 (balles). Consultés le 15/12/2026.</p>""",
+     [("Une raquette non homologuée est-elle de moins bonne qualité ?", "Pas forcément. L'homologation coûte cher aux fabricants, et certaines raquettes de loisir ne sont jamais testées. Elle ne pose un problème que dans les tournois qui exigent la liste."),
+      ("Ma raquette peut-elle perdre son homologation ?", "Oui, si la surface est abîmée (fissure, délaminage) ou si vous la modifiez au point de sortir des normes. Le modèle reste sur la liste, mais votre raquette n'est plus conforme."),
+      ("Les balles aussi doivent-elles être homologuées ?", "En tournoi FFT, oui : le règlement impose des balles homologuées par USA Pickleball, fournies par l'organisation.")]),
+    ("poids-raquette-pickleball", "Quel poids de raquette de pickleball choisir ?",
+     "Pour la plupart des joueurs, une raquette de 210 à 235 g est le bon compromis. Plus légère, vous gagnez en vitesse de main au filet ; plus lourde, en puissance et en stabilité, au prix d'un bras plus vite fatigué.",
+     """<h2>Il n'y a pas de poids officiel</h2>
+<p>Les règles ne fixent aucun poids. Les fabricants et les boutiques classent les raquettes en trois familles, avec des limites qui varient d'une source à l'autre :</p>
+<ul><li><b>Légère</b> : moins de 207 à 220 g environ (7,3 à 7,75 onces).</li>
+<li><b>Intermédiaire</b> : de 207–220 g à 230–235 g environ.</li>
+<li><b>Lourde</b> : au-delà de 235 g environ (8,3 onces).</li></ul>
+<h2>Ce que change le poids</h2>
+<p>Une raquette légère se manie plus vite : utile au filet en double, quand les échanges de volées s'accélèrent, et moins fatigante pour le coude et l'épaule. Une raquette lourde emmagasine plus d'énergie : la balle part plus fort avec le même geste, et la raquette bouge moins sur les frappes décentrées.</p>
+<h2>Comment choisir</h2>
+<ul><li>Vous débutez ou vous avez le coude ou l'épaule sensibles : restez autour de 220 g.</li>
+<li>Vous venez du tennis avec une raquette plutôt lourde : une intermédiaire (225–235 g) vous semblera naturelle.</li>
+<li>Vous jouez surtout en double, au filet : privilégiez la maniabilité, donc une légère ou une intermédiaire.</li></ul>
+<p>Toutes les raquettes de notre catalogue partenaire sont entre 220 et 235 g : ce sont des intermédiaires. Le poids exact est indiqué sur chaque fiche.</p>
+<h2>Ajuster sans racheter</h2>
+<p>Un surgrip ajoute quelques grammes dans le manche. Une bande de plomb collée sur le cadre ajoute du poids là où vous la posez : en haut pour la puissance, sur les côtés pour la stabilité. Allez-y par petites touches, et vérifiez que votre raquette reste conforme si vous jouez en tournoi.</p>
+<p class="note">Sources : règles officielles USA Pickleball, 2.E.4 (pas de restriction de poids) ; guides de poids publiés par les fabricants et boutiques spécialisées (Paddletek, Tennis Warehouse, JustPaddles), dont les seuils diffèrent. Consultés le 15/12/2026.</p>""",
+     [("Une raquette lourde fait-elle mal au bras ?", "Elle fatigue plus vite le bras, surtout sur de longues séances. Si vous ressentez une douleur, essayez d'abord plus léger et vérifiez votre prise : un grip trop serré est une cause fréquente."),
+      ("Le poids indiqué est-il exact ?", "Les fabricants donnent une fourchette (par exemple 225 à 235 g) : deux raquettes du même modèle peuvent différer de quelques grammes.")]),
+    ("debuter-quel-materiel-quel-budget", "Débuter au pickleball : quel matériel et quel budget ?",
+     "Pour commencer, il vous faut une raquette, quelques balles et des chaussures de sport à semelle adaptée. Comptez 40 à 70 € pour une personne, ou moins de 90 € pour équiper deux joueurs avec un pack.",
+     """<h2>La raquette</h2>
+<p>Pour débuter, prenez une raquette tolérante, autour de 220 g, en fibre de verre ou en carbone d'entrée de gamme. Inutile de dépenser plus de 60 € pour vos premiers mois. Dans le catalogue partenaire (prix relevés le 15/12/2026) : la Joysent Horizon S1, fibre de verre et homologuée, à 39 € ; l'Arcus S1, carbone, à 59 €.</p>
+<h2>À deux ? Le pack</h2>
+<p>Les packs regroupent deux raquettes, des balles et un sac. Le Pack Découverte Joysent (fibre de verre) est à 69 € mais ses raquettes ne sont pas homologuées ; le Pack carbone Joysent (deux Arcus S1 homologuées) est à 89 €.</p>
+<h2>Les balles</h2>
+<p>Les balles d'extérieur ont environ 40 petits trous et sont plus dures ; celles d'intérieur ont de plus gros trous (souvent 26) et sont plus légères. Prenez celles qui correspondent au terrain où vous jouez. Exemples chez Pickle Master : un lot de 3 balles d'extérieur à 12,90 €, un lot de 12 balles d'intérieur à 32,90 €. Beaucoup de clubs prêtent des balles pour les premières séances.</p>
+<h2>Les chaussures</h2>
+<p>Pas besoin de chaussures spéciales : des chaussures de tennis (en extérieur) ou de salle (en intérieur), qui tiennent bien la cheville sur les déplacements latéraux. Évitez les chaussures de course, faites pour avancer droit.</p>
+<h2>Et avant d'acheter ?</h2>
+<p>Essayez ! De nombreux clubs prêtent des raquettes pour une séance découverte. <a href="/carte/">Trouvez un club près de chez vous</a>, puis faites <a href="/materiel/trouver-ma-raquette/">le sélecteur</a> pour savoir quoi chercher.</p>
+<p class="note">Sources : fiches produits et prix publiés par Pickle Master, relevés le 15/12/2026 ; règlement sportif FFT (balles homologuées en tournoi).</p>""",
+     [("Puis-je jouer avec une raquette de padel ?", "Non : la raquette de padel est percée et plus épaisse, et elle n'est pas faite pour la balle de pickleball. Prenez une vraie raquette de pickleball, même d'entrée de gamme."),
+      ("Faut-il une licence pour jouer ?", "Pas pour jouer en loisir. La licence FFT n'est demandée que pour les compétitions homologuées et selon le fonctionnement de chaque club.")]),
+    ("entretenir-changer-raquette", "Entretenir sa raquette et savoir quand la changer",
+     "Nettoyez la surface après le jeu, rangez la raquette à l'abri de la chaleur et changez le grip quand il glisse. Changez de raquette seulement si la surface est lisse et usée, fissurée, ou si le noyau sonne creux.",
+     """<h2>Entretenir sa raquette</h2>
+<ul><li><b>La surface</b> : essuyez-la avec un chiffon légèrement humide après le jeu. Sur une surface carbone texturée, une gomme de nettoyage retire les traces de balle qui réduisent l'effet (Pickle Master en vend une à 19,90 €).</li>
+<li><b>La chaleur</b> : ne laissez pas votre raquette dans une voiture au soleil. La chaleur peut abîmer la colle et le noyau.</li>
+<li><b>Le grip</b> : quand il devient lisse ou humide, posez un surgrip par-dessus. C'est le moyen le moins cher de retrouver une bonne prise.</li>
+<li><b>Le rangement</b> : une housse protège le cadre et la surface des chocs.</li></ul>
+<h2>Les vrais signes qu'il faut changer</h2>
+<ul><li>La surface est devenue lisse : la balle n'accroche plus et vous perdez de l'effet.</li>
+<li>Une fissure, une bosse ou un décollement (délaminage) apparaît sur la surface. En tournoi, une telle raquette n'est d'ailleurs plus conforme aux règles.</li>
+<li>Le noyau sonne creux ou « mort » à certains endroits, ou une zone renvoie la balle nettement plus fort que le reste.</li>
+<li>Votre jeu a changé et la raquette ne vous convient plus (par exemple, vous passez à la compétition et elle n'est pas homologuée).</li></ul>
+<h2>Les mauvaises raisons</h2>
+<p>Une nouvelle couleur, un nouveau modèle ou une mauvaise série de matchs ne sont pas des raisons de changer. Avant de racheter, essayez un nouveau surgrip ou ajustez le poids : c'est souvent suffisant. Si vous hésitez, notez vos sensations dans <a href="/mon-carnet/">Mon Carnet Pickleball</a> : il garde la date d'achat et votre satisfaction.</p>
+<p class="note">Sources : règles officielles USA Pickleball, 2.E.2 (surface sans délaminage, fissure ni indentation). Prix relevé chez Pickle Master le 15/12/2026.</p>""",
+     [("Combien de temps dure une raquette ?", "Cela dépend surtout du nombre d'heures de jeu et du soin qu'on lui apporte. Plutôt que de suivre une durée fixe, surveillez les signes d'usure de la surface et du noyau."),
+      ("Peut-on réparer une raquette fissurée ?", "Non, pas de façon fiable : une fissure fragilise la structure et rend la raquette non conforme en tournoi.")]),
     ("carbone-ou-fibre-de-verre", "Raquette de pickleball : carbone ou fibre de verre ?",
      "Fibre de verre pour débuter à petit prix et en douceur, carbone pour gagner en contrôle et en effet dès que vous jouez chaque semaine.",
      """<h2>Ce que change la surface</h2>
@@ -1539,7 +1608,7 @@ MAT_GUIDES = [
 <p>Dès que vous jouez chaque semaine et que vous cherchez à placer la balle plutôt qu'à la frapper fort. Les modèles carbone d'entrée de gamme sont devenus abordables : la Joysent Arcus S1 (carbone T300) est à 59 €, la Halo X5 (carbone T700 texturé, 16 mm) à 64,90 €.</p>
 <h2>Et le reste ?</h2>
 <p>La surface ne fait pas tout : l'épaisseur du noyau compte autant pour le contrôle (voir <a href="/materiel/guides/epaisseur-raquette-13-14-16-mm/">13, 14 ou 16 mm</a>), et la forme et la longueur du manche changent la maniabilité. Pour un avis adapté à votre jeu, <a href="/materiel/trouver-ma-raquette/">répondez aux 7 questions du sélecteur</a>.</p>""",
-     [("La fibre de verre est-elle interdite en tournoi ?", "Non. Ce qui compte en tournoi, c'est que la raquette figure sur la liste officielle des raquettes homologuées (USA Pickleball, reprise par la FFT). La Joysent Horizon S1, en fibre de verre, est homologuée."),
+     [("La fibre de verre est-elle interdite en tournoi ?", "Non. Le matériau n'est pas en cause : ce qui compte, c'est l'homologation de la raquette par USA Pickleball, exigée par certains tournois (voir notre guide sur la raquette homologuée). La Joysent Horizon S1, en fibre de verre, est homologuée."),
       ("Le carbone fait-il mal au bras ?", "Pas plus que la fibre de verre si la raquette a un noyau assez épais : un noyau de 16 mm absorbe davantage les vibrations. Les douleurs viennent surtout d'un geste trop crispé ou d'un grip mal adapté.")]),
     ("epaisseur-raquette-13-14-16-mm", "Raquette de 13, 14 ou 16 mm : quelles différences ?",
      "Un noyau de 16 mm donne plus de stabilité et de contrôle, un noyau de 13 ou 14 mm plus de vitesse de balle et de réactivité.",
@@ -1699,7 +1768,7 @@ else{{s+=15;w.push('Préférence de poids ouverte : aucun modèle écarté (+15)
 if(A.exp===1||A.exp===2){{if(r.manche_cm&&r.manche_cm>=14){{s+=15;w.push('Venant du '+(A.exp===1?'tennis':'padel')+' : manche long ('+String(r.manche_cm).replace('.',',')+' cm), pratique pour le revers à deux mains (+15)')}}else{{s+=5;w.push('Manche '+(r.manche_cm?'de '+String(r.manche_cm).replace('.',',')+' cm':'non communiqué')+', plus court que ce qu\\'un joueur de '+(A.exp===1?'tennis':'padel')+' a l\\'habitude (+5)')}}}}
 else if(A.exp===3||A.exp===4){{if(r.poids_g&&r.poids_g[1]<=235){{s+=15;w.push('Habitué aux raquettes légères : poids contenu (+15)')}}else{{s+=8;w.push('Poids jusqu\\'à '+(r.poids_g?r.poids_g[1]+' g':'non communiqué')+' (+8)')}}}}
 else{{if(n.includes('decouverte')||n.includes('loisir')){{s+=15;w.push('Sans habitude de raquette : modèle tolérant (+15)')}}else{{s+=6;w.push('Modèle exigeant pour qui n\\'a pas joué à un sport de raquette (+6)')}}}}
-if(c==='competition'||A.obj===3){{if(HOM(r))w.push('Homologuée : '+r.homologation);else{{s=Math.min(s,20);w.push('Non homologuée : incompatible avec la compétition, écartée')}}}}return{{s,w}}}}
+if(c==='competition'||A.obj===3){{if(HOM(r))w.push('Homologuée : '+r.homologation);else{{s=Math.min(s,20);w.push('Non homologuée USA Pickleball : écartée, car certains tournois refusent les raquettes absentes de la liste')}}}}return{{s,w}}}}
 function profil(c){{return{{decouverte:'Vous découvrez le pickleball : il vous faut une raquette tolérante, légère et abordable.',loisir:'Vous jouez pour le plaisir : une raquette polyvalente et confortable fera l\\'affaire longtemps.',regulier:'Vous jouez régulièrement : une surface carbone et un noyau épais vous aideront à placer la balle.',competition:'Vous visez la compétition : raquette homologuée, stable et précise.'}}[c]}}
 function carac(c){{const p=PRIO[A.prio];const l=[];l.push(c==='decouverte'||c==='loisir'?'Surface fibre de verre ou carbone d\\'entrée de gamme, pour la tolérance':'Surface carbone, pour le contrôle et l\\'effet');
 l.push(A.pref===2||p==='controle'||p==='precision'?'Noyau de 16 mm, pour la stabilité':(p==='puissance'?'Noyau de 13 à 14 mm, pour la vitesse de balle':'Noyau de 14 à 16 mm'));
