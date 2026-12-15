@@ -94,6 +94,36 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .cal-it{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:#fff}.cal-it h4{margin:4px 0 6px;font-size:17px}.cal-it .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}.cal-it details{margin-top:8px}.cal-it .prev p{margin:6px 0}.cal-it label{display:block;font-size:12px;color:var(--soft);margin:10px 0 3px}.cal-it input,.cal-it textarea{width:100%;box-sizing:border-box;font:15px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.cal-it textarea{min-height:90px}.cal-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cal-act button{border-radius:999px;border:1px solid var(--line);background:#fff;padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer}.cal-act button.v{background:#1f8a4c;color:#fff;border-color:#1f8a4c}.lt{border-left:5px solid var(--ball)}.st-v{background:#e5f4e4;color:#1f6b3a;border-color:#bfe3c3}.st-a{background:#fff4e0;color:#8a5a00;border-color:#f3d9a8}.st-c{background:#e7f1fb;color:#1d4f8a;border-color:#bcd6f2}
 #nlmapc .nlhd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}#nlmapc .nlbt{display:flex;gap:8px}#nlmapc .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}#nlmapc .seg button,#nlmapc .seg1{border:0;background:#fff;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}#nlmapc .seg1{border:1px solid var(--line);border-radius:10px}#nlmapc .seg button.on{background:#1E3A5F;color:#fff}#nlmapc.full{position:fixed;inset:0;z-index:2000;margin:0;border-radius:0;overflow:auto}#nlmapc.full #nlmap{height:calc(100vh - 170px)!important}
 
+
+/* ===== Rapport du jour ===== */
+#rap .rp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#rap .rp-head h2{margin:0}
+.rp-act{display:flex;gap:8px;flex-wrap:wrap}
+.rp-btn{background:var(--ball);color:#0f1c2e;border:0;border-radius:999px;padding:10px 18px;font:800 15px Inter,sans-serif;cursor:pointer}
+.rp-btn2{background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 16px;font:700 14px Inter,sans-serif;cursor:pointer}
+.rp-hero{background:linear-gradient(135deg,var(--court),#0e3a78);color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:14px;font-size:16.5px;line-height:1.5}
+.rp-hero b{color:var(--ball)}
+.rp-alerts{display:grid;gap:8px;margin-bottom:14px}
+.rp-al{border-radius:12px;padding:10px 14px;font-weight:600}
+.rp-al.ok{background:light-dark(#e7f6ec,#12301e);color:light-dark(#14532d,#9be3b4)}
+.rp-al.warn{background:light-dark(#fff4e0,#3a2a0c);color:light-dark(#7a4a00,#ffd58a)}
+.rp-al.bad{background:light-dark(#fde8e8,#3a1414);color:light-dark(#8a1c1c,#ffb3b3)}
+.rp-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.rp-k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.rp-k b{display:block;font:800 26px Archivo,Inter,sans-serif;color:var(--ink)}
+.rp-k span{font-size:13.5px;color:var(--soft)}
+.rp-k em{font-style:normal;font-size:12.5px;display:block;margin-top:2px}
+.rp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.rp-c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.rp-c h3{margin:0 0 10px;font-size:16px}
+.rp-c ul{list-style:none;margin:0;padding:0}
+.rp-c li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.rp-c li:last-child{border-bottom:0}
+.rp-c li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-c li b{flex:none}
+.rp-c .muted{font-size:14px}
+.rp-ok{color:light-dark(#15803d,#86efac)}.rp-ko{color:light-dark(#b91c1c,#fca5a5)}
+
 /* ===== Menu de la console, version conviviale (15/12/2026) ===== */
 #tabs{position:sticky;top:0;z-index:20;background:var(--court);margin:12px calc(-1*max(4vw,16px)) -12px;padding:8px max(4vw,16px) 10px;gap:6px;scrollbar-width:none}
 #tabs::-webkit-scrollbar{display:none}
@@ -126,7 +156,7 @@ header{padding-left:32px}
 </head>
 <body>
 <header><h1>Pickleball <span>du Jour</span> · console</h1><p id="hsub">Visites, origines, contenus et automatisations</p>
-<nav id="tabs" aria-label="Rubriques de la console"><div class="nv-hi" id="nvhi"></div><div class="tg">Audience</div><button class="on" data-t="vue"><i class="ti" aria-hidden="true">🏠</i><span class="tl">Vue d'ensemble</span></button><button data-t="orig"><i class="ti" aria-hidden="true">🧭</i><span class="tl">Origines</span></button><button data-t="pages"><i class="ti" aria-hidden="true">📄</i><span class="tl">Pages</span></button><button data-t="pub"><i class="ti" aria-hidden="true">🌍</i><span class="tl">Public</span></button><button data-t="rech"><i class="ti" aria-hidden="true">🔎</i><span class="tl">Recherches</span></button><div class="tg">Communauté</div><button data-t="nl"><i class="ti" aria-hidden="true">✉️</i><span class="tl">Newsletter</span> <span id="nln" class="cnt"></span></button><button data-t="fb"><i class="ti" aria-hidden="true">👍</i><span class="tl">Facebook</span> <span id="fbn" class="cnt"></span></button><button data-t="avis"><i class="ti" aria-hidden="true">⭐</i><span class="tl">Avis</span> <span id="avn"></span></button><button data-t="liens"><i class="ti" aria-hidden="true">🔗</i><span class="tl">Liens</span></button><div class="tg">Produits</div><button data-t="carnet"><i class="ti" aria-hidden="true">📒</i><span class="tl">Carnet</span></button><button data-t="mat"><i class="ti" aria-hidden="true">🏓</i><span class="tl">Matériel</span></button><button data-t="jeu"><i class="ti" aria-hidden="true">🎮</i><span class="tl">Jeu</span></button><button data-t="vid"><i class="ti" aria-hidden="true">🎬</i><span class="tl">Vidéos</span></button><button data-t="cont"><i class="ti" aria-hidden="true">✍️</i><span class="tl">Contenu</span></button><div class="tg">Terrain</div><button data-t="cal"><i class="ti" aria-hidden="true">🗓️</i><span class="tl">Calendrier</span> <span id="caln" class="cnt"></span></button><button data-t="evts"><i class="ti" aria-hidden="true">🏆</i><span class="tl">Événements</span> <span id="evn" class="cnt"></span></button><button data-t="profs"><i class="ti" aria-hidden="true">🎓</i><span class="tl">Profs</span> <span id="prn" class="cnt"></span></button><div class="tg">Business</div><button data-t="pilot"><i class="ti" aria-hidden="true">🚀</i><span class="tl">Pilotage</span></button><button data-t="couts"><i class="ti" aria-hidden="true">💶</i><span class="tl">Coûts</span></button></nav></header>
+<nav id="tabs" aria-label="Rubriques de la console"><div class="nv-hi" id="nvhi"></div><div class="tg">Audience</div><button data-t="rap"><i class="ti" aria-hidden="true">📋</i><span class="tl">Rapport du jour</span></button><button class="on" data-t="vue"><i class="ti" aria-hidden="true">🏠</i><span class="tl">Vue d'ensemble</span></button><button data-t="orig"><i class="ti" aria-hidden="true">🧭</i><span class="tl">Origines</span></button><button data-t="pages"><i class="ti" aria-hidden="true">📄</i><span class="tl">Pages</span></button><button data-t="pub"><i class="ti" aria-hidden="true">🌍</i><span class="tl">Public</span></button><button data-t="rech"><i class="ti" aria-hidden="true">🔎</i><span class="tl">Recherches</span></button><div class="tg">Communauté</div><button data-t="nl"><i class="ti" aria-hidden="true">✉️</i><span class="tl">Newsletter</span> <span id="nln" class="cnt"></span></button><button data-t="fb"><i class="ti" aria-hidden="true">👍</i><span class="tl">Facebook</span> <span id="fbn" class="cnt"></span></button><button data-t="avis"><i class="ti" aria-hidden="true">⭐</i><span class="tl">Avis</span> <span id="avn"></span></button><button data-t="liens"><i class="ti" aria-hidden="true">🔗</i><span class="tl">Liens</span></button><div class="tg">Produits</div><button data-t="carnet"><i class="ti" aria-hidden="true">📒</i><span class="tl">Carnet</span></button><button data-t="mat"><i class="ti" aria-hidden="true">🏓</i><span class="tl">Matériel</span></button><button data-t="jeu"><i class="ti" aria-hidden="true">🎮</i><span class="tl">Jeu</span></button><button data-t="vid"><i class="ti" aria-hidden="true">🎬</i><span class="tl">Vidéos</span></button><button data-t="cont"><i class="ti" aria-hidden="true">✍️</i><span class="tl">Contenu</span></button><div class="tg">Terrain</div><button data-t="cal"><i class="ti" aria-hidden="true">🗓️</i><span class="tl">Calendrier</span> <span id="caln" class="cnt"></span></button><button data-t="evts"><i class="ti" aria-hidden="true">🏆</i><span class="tl">Événements</span> <span id="evn" class="cnt"></span></button><button data-t="profs"><i class="ti" aria-hidden="true">🎓</i><span class="tl">Profs</span> <span id="prn" class="cnt"></span></button><div class="tg">Business</div><button data-t="pilot"><i class="ti" aria-hidden="true">🚀</i><span class="tl">Pilotage</span></button><button data-t="couts"><i class="ti" aria-hidden="true">💶</i><span class="tl">Coûts</span></button></nav></header>
 <main>
 <div class="gate" id="gate" hidden><h2>Accès à la console</h2><p class="muted">Entrez le code d'accès. Il reste enregistré sur cet appareil.</p><form id="gf"><label for="gc" class="muted">Code d'accès</label><input id="gc" type="password" autocomplete="current-password"><button class="btn" type="submit">Ouvrir</button></form><p class="muted" id="gerr"></p></div>
 <div id="app">
@@ -212,6 +242,8 @@ header{padding-left:32px}
 <div class="two"><div class="card"><h3>Adversaires choisis</h3><ul class="rank" id="jopp"></ul></div><div class="card"><h3>Vitesse, affichage, mode</h3><ul class="rank" id="jopt"></ul></div><div class="card"><h3>Téléphone ou ordinateur</h3><ul class="rank" id="japp"></ul></div></div>
 <div class="two"><div class="card"><h3>Scores les plus fréquents</h3><ul class="rank" id="jsc"></ul></div><div class="card"><h3>Défis du jour réussis</h3><ul class="rank" id="jdf"></ul></div><div class="card"><h3>Boutique du jeu : « ça m'intéresse »</h3><p class="muted" style="margin-top:-4px" id="jbq"></p><ul class="rank" id="jint"></ul></div></div>
 </section>
+<section id="rap"><div class="rp-head"><div><h2>📋 Rapport du jour</h2><p class="muted" id="rpmaj">Touchez « Actualiser » pour le générer.</p></div><div class="rp-act"><button class="rp-btn" id="rpgo">↻ Actualiser</button><button class="rp-btn2" id="rpcp">Copier le rapport</button></div></div>
+<div id="rpbody"></div></section>
 <section id="carnet"><h2>Mon Carnet Pickleball</h2><p class="muted">Usage du carnet (<a href="/mon-carnet/" target="_blank" rel="noopener">/mon-carnet/</a>) sur la période choisie. Les parties restent sur le téléphone des joueurs : on ne compte que des actions, jamais leur contenu. Une même personne peut noter plusieurs parties. Limite actuelle : le service de statistiques ne renvoie que les 60 événements les plus fréquents, les petits chiffres peuvent manquer.</p>
 <div class="kpis">
 <div class="kpi"><b id="ckv">–</b><span>visiteurs du carnet</span><small id="ckvs"></small></div>
@@ -614,6 +646,100 @@ rank('mab',by(E.filter(r=>r.e==='selecteur'&&r.v.startsWith('abandon_q')),r=>r.v
 let MATCAT={};fetch('/admin/materiel.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{j.produits.forEach(p=>MATCAT[p.id]=p);const td=Date.now();
 $('mcat').innerHTML=j.produits.map(p=>{const old=(td-Date.parse(p.verif))/864e5>30;return `<tr${old?' style="background:#fff3e0"':''}><td><a href="/materiel/raquettes/${esc(p.id)}/" target="_blank" rel="noopener">${esc(p.modele)}</a></td><td class="r">${esc(p.prix)}</td><td>${esc(p.dispo)}</td><td>${esc(p.homologation)}</td><td>${esc(p.verif.split('-').reverse().join('/'))}</td></tr>`}).join('');
 $('mpart').innerHTML=`Partenaire : <b>${esc(j.partenaire.nom)}</b> · code ${esc(j.partenaire.code)} (${esc(j.partenaire.avantage)}) · rémunération : ${esc(j.partenaire.remuneration||'non communiquée')} · exclusivité : ${j.partenaire.exclusivite?'oui':'non'} · photos : ${esc(j.partenaire.visuels||'non confirmées')}`;if(D)matDraw(D)}).catch(()=>{});
+
+// ===== Rapport du jour : tout le site en un écran, régénéré à la demande =====
+let RPT='';
+async function rapLoad(){
+  const B=$('rpbody');if(!B)return;
+  if(!code){B.innerHTML='<p class="muted">Entrez d\'abord votre code d\'accès.</p>';return}
+  $('rpgo').disabled=true;$('rpmaj').textContent='Génération du rapport…';
+  const J=(u,o)=>fetch(u,o||{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const now=new Date(),today=now.toISOString().slice(0,10);
+  const SANTE=[['Accueil','/'],['Conseils','/conseils/'],['Mon carnet','/mon-carnet/'],['Matériel','/materiel/'],['Tournois','/tournois-pickleball/'],['Carte','/carte/'],['Boutiques','/boutique-pickleball/'],['Monde (APP)','/pickleball-dans-le-monde/'],['Entreprises','/entreprises/'],['Version anglaise','/en/'],['Version espagnole','/es/'],['Appli (service worker)','/sw.js']];
+  const [t,two,ver,tour,feed,gh,...hs]=await Promise.all([
+    J(`${API}/stats?days=1&k=${encodeURIComponent(code)}`),J(`${API}/stats?days=2&k=${encodeURIComponent(code)}`),
+    J('/admin/versions.json?t='+Date.now()),J('/tournois.json?t='+Date.now()),
+    fetch('/conseils/feed.xml?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=>''),
+    J('https://api.github.com/repos/tgarot559/pickleballdujour/commits?per_page=40',{cache:'no-store'}),
+    ...SANTE.map(([n,u])=>{const t0=performance.now();return fetch(u+(u.includes('?')?'&':'?')+'rp='+Date.now(),{cache:'no-store'}).then(r=>({n,u,ok:r.ok,s:r.status,ms:Math.round(performance.now()-t0)})).catch(()=>({n,u,ok:false,s:'réseau',ms:0}))})]);
+  $('rpgo').disabled=false;
+  if(!t){B.innerHTML='<p class="muted">Le service de statistiques ne répond pas pour le moment. Réessayez dans un instant.</p>';$('rpmaj').textContent='';return}
+  // hier
+  const y=(two&&two.series||[]).filter(x=>x.day<t.since).reduce((a,x)=>({visitors:a.visitors+x.visitors,views:a.views+x.views}),{visitors:0,views:0});
+  const dl=(n,o)=>o?delta(n,o)+' <small style="color:var(--soft)">vs hier ('+o+')</small>':'';
+  // événements du jour, par famille
+  const EV={};(t.events||[]).forEach(r=>{const a=String(r.k).split(' · ');if(a[0].startsWith('_'))return;EV[a[0]]=(EV[a[0]]||0)+r.n});
+  const evs=(f)=>(t.events||[]).filter(r=>f(String(r.k).split(' · '))).reduce((a,r)=>a+r.n,0);
+  const insc=EV.inscription||0;
+  const parties=evs(a=>a[0]==='carnet'&&['partie','partie_express','lien_importe'].includes(a[1]));
+  const carnetV=(t.pages||[]).filter(r=>String(r.k).startsWith('/mon-carnet')).reduce((a,r)=>a+(r.u||r.n||0),0);
+  const mat=(t.pages||[]).filter(r=>String(r.k).startsWith('/materiel')).reduce((a,r)=>a+(r.n||0),0);
+  const clicsBout=evs(a=>/boutique|picklemaster|achat|clic_produit/i.test(a[0]+' '+(a[1]||'')));
+  const nlTot=(typeof nlAct==='function'&&NL)?nlAct().length:null, nlJ=(typeof nlNew==='function'&&NL)?nlNew(1):null;
+  // contenu
+  let conseil=null;try{const dm=new DOMParser().parseFromString(feed,'text/xml');const it=dm.querySelector('item');if(it)conseil={t:it.querySelector('title')?.textContent||'',d:new Date(it.querySelector('pubDate')?.textContent||0),l:it.querySelector('link')?.textContent||''}}catch(e){}
+  const conseilOk=conseil&&conseil.d.toDateString()===now.toDateString();
+  const build=ver&&ver.build?new Date(ver.build):null,buildH=build?(now-build)/36e5:null;
+  const commitsJ=(gh||[]).filter(c=>(c.commit?.committer?.date||'').slice(0,10)===today);
+  const T7=new Date(now.getTime()+7*864e5).toISOString().slice(0,10);
+  const tAv=(tour||[]).filter(x=>(x.e||x.s)>=today),t7=tAv.filter(x=>x.s<=T7);
+  // santé
+  const ko=hs.filter(x=>!x.ok),lent=hs.filter(x=>x.ok&&x.ms>2500);
+  // alertes
+  const AL=[];
+  if(ko.length)AL.push(['bad',`⚠️ ${ko.length} page${ko.length>1?'s':''} en erreur : ${ko.map(x=>x.n+' ('+x.s+')').join(', ')}`]);
+  if(!conseilOk)AL.push(['warn','⚠️ Le conseil du jour n\'apparaît pas encore dans le flux'+(conseil?` (dernier : ${conseil.d.toLocaleDateString('fr-FR')})`:'')+'. Il est normalement publié vers 5 h 45.']);
+  if(buildH!=null&&buildH>26)AL.push(['warn',`⚠️ Le site n'a pas été reconstruit depuis ${Math.round(buildH)} h.`]);
+  if(lent.length)AL.push(['warn',`🐢 Pages lentes à répondre : ${lent.map(x=>x.n+' ('+(x.ms/1000).toFixed(1)+' s)').join(', ')}`]);
+  const todoEl=$('todo');if(todoEl&&!todoEl.hidden&&todoEl.textContent.trim())AL.push(['warn','📌 '+todoEl.innerHTML.replace(/^À voir : /,'À traiter : ')]);
+  {const C=[...document.querySelectorAll('#tabs button')].map(b=>{const c=b.querySelector('.cnt');return c&&c.textContent.trim()?`<a href="#" data-rpgo="${b.dataset.t}">${esc(b.querySelector('.tl')?.textContent.replace(c.textContent,'').trim()||b.dataset.t)} : ${esc(c.textContent.trim())}</a>`:''}).filter(Boolean);if(C.length)AL.push(['warn','🔔 En attente dans la console : '+C.join(' · ')])}
+  if(!AL.length)AL.push(['ok','✅ Tout est en ordre : site en ligne, conseil du jour publié, rien en attente.']);
+  // listes
+  const li=(rows,f)=>rows.length?'<ul>'+rows.map(f).join('')+'</ul>':'<p class="muted">Rien pour l\'instant aujourd\'hui.</p>';
+  const pages=(t.pages||[]).slice().sort((a,b)=>b.n-a.n).slice(0,8);
+  const chs={};(t.channels||(t.sources||[]).map(s=>({k:s.k,n:s.n}))).forEach(r=>{const c=chan(r.k);chs[c]=(chs[c]||0)+r.n});const chr=Object.entries(chs).sort((a,b)=>b[1]-a[1]);
+  let RN=null;try{RN=new Intl.DisplayNames(['fr'],{type:'region'})}catch(e){}
+  const LBL={};(typeof GL!=='undefined'?GL:[]).forEach(([k,l])=>LBL[k]=l);LBL.inscription='inscriptions newsletter';LBL.carnet='actions dans le carnet';
+  const evr=Object.entries(EV).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const hh=now.getHours(),moment=hh<12?'ce matin':hh<18?'cet après-midi':'ce soir';
+  const per=t.visitors?`<b>${t.visitors} visiteur${t.visitors>1?'s':''}</b> ${moment}`:'Pas encore de visiteur aujourd\'hui';
+  B.innerHTML=
+   `<div class="rp-hero">${per}${y.visitors?` (hier : ${y.visitors} sur la journée)`:''}, <b>${t.views}</b> pages vues${insc?`, <b>${insc}</b> inscription${insc>1?'s':''} à la newsletter`:''}${parties?`, <b>${parties}</b> partie${parties>1?'s':''} notée${parties>1?'s':''} dans le carnet`:''}. ${conseilOk?`Conseil du jour en ligne : « ${esc(conseil.t)} ».`:''}</div>`+
+   `<div class="rp-alerts">${AL.map(([c,m])=>`<div class="rp-al ${c}">${m}</div>`).join('')}</div>`+
+   `<div class="rp-kpis">
+     <div class="rp-k"><b>${t.visitors}</b><span>visiteurs</span><em>${dl(t.visitors,y.visitors)}</em></div>
+     <div class="rp-k"><b>${t.views}</b><span>pages vues</span><em>${dl(t.views,y.views)}</em></div>
+     <div class="rp-k"><b>${fmtd(t.dur)}</b><span>temps moyen par page</span></div>
+     <div class="rp-k"><b>${t.bounce!=null?Math.round(t.bounce*100)+' %':'–'}</b><span>repartis après une page</span></div>
+     <div class="rp-k"><b>${insc}</b><span>inscriptions newsletter</span><em>${nlTot!=null?nlTot+' abonnés actifs':''}</em></div>
+     <div class="rp-k"><b>${parties}</b><span>parties notées (carnet)</span><em>${carnetV} visiteur${carnetV>1?'s':''} du carnet</em></div>
+     <div class="rp-k"><b>${mat}</b><span>pages Matériel vues</span><em>${clicsBout?clicsBout+' clic'+(clicsBout>1?'s':'')+' vers les boutiques':''}</em></div>
+     <div class="rp-k"><b>${tAv.length}</b><span>tournois à venir</span><em>${t7.length} dans les 7 jours</em></div>
+   </div>`+
+   `<div class="rp-grid">
+     <div class="rp-c"><h3>📄 Pages les plus vues</h3>${li(pages,r=>`<li><span>${esc(pl(r.k))}</span><b>${r.n}</b></li>`)}</div>
+     <div class="rp-c"><h3>🧭 D'où viennent les visiteurs</h3>${li(chr,([k,n])=>`<li><span>${esc(CHL[k]||k)}</span><b>${n}</b></li>`)}</div>
+     <div class="rp-c"><h3>🎯 Ce qu'ils ont fait</h3>${li(evr,([k,n])=>`<li><span>${esc(LBL[k]||k.replace(/_/g,' '))}</span><b>${n}</b></li>`)}</div>
+     <div class="rp-c"><h3>🌍 Pays et appareils</h3>${li((t.countries||[]).slice(0,5),r=>{let n=r.k;try{n=RN&&r.k?RN.of(r.k):r.k}catch(e){}return `<li><span>${esc(n)}</span><b>${r.n}</b></li>`})}${li((t.devices||[]).slice(0,3),r=>`<li><span>${esc(r.k)}</span><b>${r.n}</b></li>`)}</div>
+     <div class="rp-c"><h3>👀 Dernières visites</h3>${li((t.live||[]).slice(0,8),v=>`<li><span>${new Date(v.ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})} · ${esc(pl(v.path))}</span><b>${esc(v.city||v.country||'')}</b></li>`)}</div>
+     <div class="rp-c"><h3>📝 Contenu et mises en ligne</h3><ul>
+       <li><span>Conseil du jour</span><b class="${conseilOk?'rp-ok':'rp-ko'}">${conseilOk?'publié':'pas encore'}</b></li>
+       ${conseil?`<li><span>${esc(conseil.t)}</span><b>${conseil.d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</b></li>`:''}
+       <li><span>Dernière reconstruction du site</span><b>${build?build.toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'–'}</b></li>
+       <li><span>Modifications publiées aujourd'hui</span><b>${gh?commitsJ.length:'–'}</b></li>
+       <li><span>Pages du site</span><b>${ver&&ver.pages_html?ver.pages_html:'–'}</b></li>
+       <li><span>Tournois dans les 7 jours</span><b>${t7.length}</b></li>
+     </ul>${t7.length?'<ul style="margin-top:8px">'+t7.slice(0,5).map(x=>`<li><span>${esc(x.n)} · ${esc(x.c)}</span><b>${x.s.slice(8,10)}/${x.s.slice(5,7)}</b></li>`).join('')+'</ul>':''}</div>
+     <div class="rp-c"><h3>🩺 Santé du site</h3><ul>${hs.map(x=>`<li><span>${esc(x.n)}</span><b class="${x.ok?'rp-ok':'rp-ko'}">${x.ok?'✓ '+(x.ms/1000).toFixed(1)+' s':'✗ '+x.s}</b></li>`).join('')}</ul></div>
+     <div class="rp-c"><h3>📰 Dernières modifications</h3>${li(commitsJ.slice(0,8),c=>`<li><span>${esc((c.commit?.message||'').split('\n')[0])}</span><b>${new Date(c.commit.committer.date).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</b></li>`)}</div>
+   </div>`;
+  $('rpmaj').textContent=`Rapport du ${now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}, généré à ${now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}. Données du jour depuis minuit.`;
+  RPT=`Rapport Pickleball du Jour — ${now.toLocaleDateString('fr-FR')} ${now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}\n`+B.innerText.replace(/\n{3,}/g,'\n\n');
+}
+$('rpgo').addEventListener('click',rapLoad);
+$('rpbody').addEventListener('click',e=>{const a=e.target.closest('[data-rpgo],[data-go]');if(!a)return;e.preventDefault();const t=a.dataset.rpgo||a.dataset.go;const b=document.querySelector(`#tabs button[data-t="${t}"]`);if(b)b.click()});
+$('rpcp').addEventListener('click',async()=>{if(!RPT)await rapLoad();try{await navigator.clipboard.writeText(RPT);$('rpcp').textContent='✓ Copié'}catch(e){$('rpcp').textContent='Copie impossible'}setTimeout(()=>$('rpcp').textContent='Copier le rapport',2000)});
+document.querySelector('#tabs button[data-t="rap"]').addEventListener('click',()=>{if(!RPT)rapLoad()});
 {const _d0=draw;draw=function(d){_d0(d);try{matDraw(d)}catch(e){console.error(e)}}}
 function ckDraw(d){if(!$('ckv'))return;const E=(d.events||[]).map(r=>{const a=String(r.k).split(' · ');return{e:a[0],v:a[1]||'',n:r.n}});const C=E.filter(r=>r.e==='carnet');const s=f=>C.filter(f).reduce((a,r)=>a+r.n,0);
 const pg=(d.pages||[]).filter(r=>String(r.k).startsWith('/mon-carnet'));$('ckv').textContent=pg.reduce((a,r)=>a+(r.u||0),0);const vues=pg.reduce((a,r)=>a+(r.n||0),0);$('ckvs').textContent=vues?vues+' pages vues':'';
