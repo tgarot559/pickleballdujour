@@ -1,0 +1,36 @@
+name: Reconstruire le site (à la demande)
+# Reconstruit tout le site depuis les sources et le met en ligne, sans attendre le conseil du lendemain.
+# Lancement : onglet Actions > « Reconstruire le site (à la demande) » > Run workflow.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: publication-main
+  cancel-in-progress: false
+jobs:
+  reconstruire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Construire le site
+        run: python3 build.py
+      - name: Mise en ligne
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Thierry Garot"
+          git config user.email "thierry.garot.17@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Rien à publier"; exit 0; fi
+          git commit -qm "Rebuild"
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then break; fi
+            git pull -q --rebase -X theirs origin main && python3 build.py && git add -A && (git diff --cached --quiet || git commit -qm "Rebuild")
+          done
+          gh workflow run indexnow.yml || true
