@@ -135,6 +135,7 @@ def plus_page(lang):
         return f'<section class="pgrp"><h2>{title}</h2><ul>{li}</ul></section>'
     body = (f'<div class="wrap page plus"><h1>{tr(lang, "Plus", "More", "Más")}</h1>'
             + (group("Entreprises", [("Entreprises · séminaires", "/entreprises/")], "#2F7D57", "info") if lang == "fr" else "")
+            + (group("Mon espace", [("Mon Carnet Pickleball", "/mon-carnet/")], "#142A4C", "book") if lang == "fr" else "")
             + group(tr(lang, "Apprendre", "Learn", "Aprender"), learn, "#1F5FBF", "book")
             + group(tr(lang, "Près de chez moi", "Near me", "Cerca de mí"), nearl, "#2F7D57", "pin")
             + group(tr(lang, "La communauté", "Community", "Comunidad"), comm, "#142A4C", "mail")
@@ -964,12 +965,12 @@ def fiche_pages():
                 f'{photo}<span class="cpk {k}">{LAB[k]}</span><h1>{esc(p["n"])}</h1><p class="lead fl1">{esc(lieu(p))}</p>{when}'
                 f'{f"<p class=fx>{esc(x)}</p>" if x else ""}'
                 f'<div class="fact"><button type="button" class="btn fgo" id="fiti">Itinéraire</button>'
-                f'<a class="btn ghost" href="/carte/?club={p["i"]}">Voir sur la carte</a><button type="button" class="btn ghost" id="fsh">Partager</button></div>{site}{orga}{contact}'
+                f'<a class="btn ghost" href="/carte/?club={p["i"]}">Voir sur la carte</a><button type="button" class="btn ghost" id="fsh">Partager</button><button type="button" class="btn ghost" data-carnet=\'{esc(json.dumps({"t": "competition" if k == "t" else "club", "id": p["i"], "n": p["n"], "u": path}, ensure_ascii=False))}\'>♡ Ajouter à mon carnet</button></div>{site}{orga}{contact}'
                 f'<section class="fitin" id="itineraire" hidden><div class="fitf"><iframe id="fgm" title="Itinéraire Google Maps vers {esc(p["n"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>'
                 f'<p class="fitl"><span id="fitm">Itinéraire depuis votre position.</span> <a href="https://www.google.com/maps/dir/?api=1&amp;destination={p["la"]},{p["lo"]}" target="_blank" rel="noopener">Ouvrir dans l&#39;appli GPS</a></p></section>'
                 f'<div id="fmap" class="fmap" role="img" aria-label="Plan : {esc(p["n"])}"></div>{nearh}{tourh}{fix}</article>'
                 f'<div class="fside">{signup("fr", "fiche")}</div></div></div>'
-                f'<script src="{LEAFLET}leaflet.js"></script>{js}')
+                f'<script src="{LEAFLET}leaflet.js"></script>{js}<script src="/carnet.js?v=1" defer></script>')
         html_ = layout("fr", path, title, desc, body, None, [crld, ld])
         if mince:
             html_ = html_.replace('<meta name="description"', '<meta name="robots" content="noindex,follow"><meta name="description"', 1)
@@ -1422,6 +1423,41 @@ def departement_pages():
     return out
 
 
+CARNET_CSS = """<style>
+.ck{max-width:760px}.ck-tabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0 16px;padding-bottom:4px}
+.ck-tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.ck-tabs button[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.ck-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}.ck-card h3{margin:0 0 10px}
+.ck-card label{display:block;font-weight:600;margin:10px 0 4px}.ck-card input:not([type=radio]):not([type=checkbox]),.ck-card select,.ck-card textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:16px inherit;background:var(--bg);color:var(--ink)}
+.ck-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ck-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.ck-kpis div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}.ck-kpis b{display:block;font:800 26px Archivo,Inter,sans-serif;color:var(--court)}.ck-kpis span{font-size:14px;color:var(--soft)}
+.ck-seg{border:0;padding:0;margin:12px 0;display:flex;flex-wrap:wrap;gap:6px}.ck-seg legend{font-weight:600;margin-bottom:6px}.ck-card .ck-seg label{display:inline-flex;align-items:center;margin:0;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px;box-sizing:border-box}
+.ck-seg input{position:absolute;opacity:0;pointer-events:none}.ck-seg label:has(input:checked){background:var(--court);color:#fff;border-color:var(--court)}.ck-seg label:has(input:focus-visible){outline:2px solid var(--court);outline-offset:2px}
+.ck-bar{display:grid;grid-template-columns:110px 1fr 120px;gap:10px;align-items:center;margin:6px 0;font-size:15px}.ck-bar i{height:10px;background:var(--tint);border-radius:999px;overflow:hidden}.ck-bar em{display:block;height:100%;background:var(--kitchen,#2F7D57)}.ck-bar small{color:var(--soft)}
+.ck-list{margin:0;padding-left:18px}.ck-list li{margin:6px 0}.ck-obj{margin:14px 0}.ck-obj .ck-seg{margin:6px 0}.ck-obj small{color:var(--soft)}
+.ck .qlink{background:none;border:0;padding:4px 0;color:var(--court);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer}.ck-card details{margin-top:12px}.ck-card summary{cursor:pointer;font-weight:600;color:var(--court)}.ck-check{display:flex!important;gap:8px;align-items:center}
+@media(max-width:560px){.ck-row{grid-template-columns:1fr}.ck-bar{grid-template-columns:90px 1fr}.ck-bar small{grid-column:2}}
+</style>"""
+
+
+def carnet_page():
+    from content.materiel import RAQUETTES
+    rq = json.dumps([{"id": r["id"], "n": f'{r["marque"]} {r["modele"]}'} for r in RAQUETTES], ensure_ascii=False)
+    path = "/mon-carnet/"
+    cr, crld = crumbs("fr", [("Mon carnet", None)])
+    body = f"""{CARNET_CSS}<div class="wrap page"><div class="ck">{cr}
+<p class="kicker">Mon espace · gratuit, sans inscription</p>
+<h1>Mon Carnet Pickleball</h1>
+<p class="lead">Notez vos parties en quelques secondes, suivez vos objectifs, gardez votre équipement et vos favoris au même endroit. Tout reste sur votre téléphone.</p>
+<div id="carnet" aria-live="polite"><p class="note">Chargement du carnet…</p></div>
+<noscript><p>Le carnet a besoin de JavaScript.</p></noscript>
+</div></div><script>window.PBJ_RQ={rq};</script><script src="/carnet.js?v=1" defer></script>"""
+    ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Mon Carnet Pickleball", "applicationCategory": "SportsApplication", "operatingSystem": "Web",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": SITE + path}
+    write(path, layout("fr", path, "Mon Carnet Pickleball : parties, objectifs, équipement | PDJ", "Carnet de pickleball gratuit et sans inscription : notez vos parties en 30 secondes, suivez votre progression, votre équipement et vos favoris.", body, None, [crld, ld]))
+    return path
+
+
 # ====================== Rubrique Matériel (phase 1, 15/12/2026) ======================
 MAT_CSS = """<style>
 .mat .qz{max-width:680px}.mat .qopt{font-size:16px}
@@ -1592,7 +1628,7 @@ def materiel_pages():
 {gal}
 <p><span class="mprix">{mat_euro(r["prix"])}</span> <span class="mdispo {r["dispo"]}">{esc(DL[r["dispo"]])}</span></p>
 {fresh}{alth}
-<p style="display:flex;gap:10px;flex-wrap:wrap">{mat_btn(r, "fiche")}<a class="btn ghost" href="/materiel/comparer/?r={r["id"]}">Ajouter au comparateur</a></p>
+<p style="display:flex;gap:10px;flex-wrap:wrap">{mat_btn(r, "fiche")}<a class="btn ghost" href="/materiel/comparer/?r={r["id"]}">Ajouter au comparateur</a><button class="btn ghost" type="button" data-carnet='{esc(json.dumps({"t": "raquette", "id": r["id"], "n": r["marque"] + " " + r["modele"], "u": p}, ensure_ascii=False))}'>♡ Ajouter à mon carnet</button></p>
 <h2>Pour qui ?</h2><p>{esc(r["profil"])}</p>
 <h2>Caractéristiques du fabricant</h2>
 {tab}
@@ -1605,7 +1641,7 @@ def materiel_pages():
 <p style="display:flex;gap:10px;flex-wrap:wrap">{mat_btn(r, "fiche-bas")}<a class="btn ghost" href="/materiel/trouver-ma-raquette/">Est-ce la bonne pour moi ?</a></p>
 {f"<h2>Raquettes similaires</h2>{simh}" if simh else ""}
 {mat_disclosure()}
-</div></div>'''
+</div></div><script src="/carnet.js?v=1" defer></script>'''
         avail = {"epuise": "https://schema.org/OutOfStock", "stock": "https://schema.org/InStock", "commande": "https://schema.org/InStock"}.get(r["dispo"], "https://schema.org/LimitedAvailability")
         ld = {"@context": "https://schema.org", "@type": "Product", "name": f"{r['marque']} {r['modele']}", "brand": {"@type": "Brand", "name": r["marque"]},
               "description": r["description"], "category": "Raquette de pickleball" if r["type"] == "raquette" else "Kit de pickleball",
@@ -1617,6 +1653,11 @@ def materiel_pages():
             ld["weight"] = {"@type": "QuantitativeValue", "minValue": r["poids_g"][0], "maxValue": r["poids_g"][1], "unitCode": "GRM"}
         write(p, layout("fr", p, f"{r['marque']} {r['modele']} : avis, caractéristiques, prix"[:58] + " | PDJ", f"{r['marque']} {r['modele']} : {r['description']} Caractéristiques du fabricant, points forts, limites et prix relevé le {r['verif'][8:10]}/{r['verif'][5:7]}.", body, None, [crld, ld], "product", (im[0][0] + "&width=1200") if im else None))
         out.append(p)
+    # ---- Catalogue pour la console (pas de secret, données publiques)
+    os.makedirs(os.path.join(OUT, "admin"), exist_ok=True)
+    with open(os.path.join(OUT, "admin", "materiel.json"), "w", encoding="utf-8") as _f:
+        json.dump({"partenaire": {"nom": P["nom"], "code": P["code"], "avantage": P["code_avantage"], "remuneration": P.get("remuneration"), "exclusivite": P.get("exclusivite"), "visuels": P.get("droits_visuels")},
+                   "produits": [{"id": r["id"], "modele": f'{r["marque"]} {r["modele"]}', "prix": mat_euro(r["prix"]), "dispo": DL[r["dispo"]], "homologation": "oui" if (r.get("homologation") or "").startswith("USA") else "non", "verif": r["verif"]} for r in R]}, _f, ensure_ascii=False)
     # ---- Sélecteur
     path = "/materiel/trouver-ma-raquette/"
     cr, crld = crumbs("fr", [("Matériel", "/materiel/"), ("Trouver ma raquette", None)])
@@ -1665,7 +1706,7 @@ l.push(A.pref===2||p==='controle'||p==='precision'?'Noyau de 16 mm, pour la stab
 l.push(A.pref===0||p==='maniabilite'?'Poids autour de 220 g':'Poids entre 220 et 240 g');if(c==='competition'||A.obj===3)l.push('Homologation USA Pickleball (liste officielle)');if(A.exp===1||A.exp===2)l.push('Manche de 14 cm ou plus si vous jouez le revers à deux mains');return l}}
 function res(){{const c=cible(),bmax=BMAX[A.bud],bmin=BMIN[A.bud];const all=D.r.filter(r=>r.type==='raquette'||(c==='decouverte'||c==='loisir'||A.obj===0));
 let ok=all.filter(r=>r.prix<=bmax).map(r=>Object.assign({{}},r,score(r,c))).sort((a,b)=>b.s-a.s||a.prix-b.prix);const fit=ok.filter(r=>r.s>=45);const top=fit.filter(DISPO).slice(0,3);const ko=fit.filter(r=>!DISPO(r));
-window.pbj&&pbj('selecteur','fin_'+c);try{{localStorage.setItem('pbj_selecteur',JSON.stringify({{A,c,t:Date.now()}}))}}catch(e){{}}
+window.pbj&&pbj('selecteur','fin_'+c);if(window.pbj)top.forEach(r=>pbj('selecteur','reco_'+r.id));try{{localStorage.setItem('pbj_selecteur',JSON.stringify({{A,c,t:Date.now()}}))}}catch(e){{}}
 let h=`<div class="qprofile"><p class="qkick">Votre profil</p><h2>${{D.nl[c]}}</h2><p>${{profil(c)}}</p></div><div class="qcard"><h3>Ce qu'il vous faut</h3><ul>${{carac(c).map(x=>'<li>'+x+'</li>').join('')}}</ul></div>`;
 if(!top.length&&ko.length){{top.push(...ko.slice(0,2));ko.length=0;h+=`<p class="note">Les raquettes qui vous correspondent sont épuisées pour le moment chez Pickle Master. Inscrivez-vous à l'alerte de retour en stock, ou regardez la plus proche disponible ci-dessous.</p>`;const alt=ok.filter(r=>DISPO(r)&&r.s>=25)[0];if(alt)top.push(alt)}}
 if(!top.length&&ok.length&&ok[0].s>=25){{const b=ok.filter(DISPO)[0]||ok[0];top.push(b);h+=`<p class="note">Correspondance partielle : aucune raquette de ce budget ne coche toutes vos cases. Voici la plus proche, avec le détail de ce qui manque.</p>`}}
@@ -1675,7 +1716,7 @@ else{{if(bmin>=150&&top.every(r=>r.prix<bmin))h+=`<p class="note">Aucune raquett
 h+='<h2>Vos raquettes</h2>'+top.map((r,k)=>`<div class="qcard">${{r.images&&r.images.length?`<img src="${{r.images[0][0]}}&width=360" alt="${{T(r.images[0][1])}}" loading="lazy" style="float:right;width:96px;height:96px;object-fit:contain;background:#fff;border-radius:12px;margin:0 0 8px 12px">`:''}}<p class="mscore">Correspondance : ${{r.s}}/100${{DISPO(r)?'':' · épuisée'}}</p><h3><a href="/materiel/raquettes/${{r.id}}/">${{T(r.marque+' '+r.modele)}}</a></h3><p><span class="mprix">${{eur(r.prix)}}</span> <span class="mdispo ${{r.dispo}}">${{D.dl[r.dispo]}} au ${{r.verif.slice(8,10)}}/${{r.verif.slice(5,7)}}</span></p>${{FRAIS(r)}}<p><b>Pourquoi :</b></p><ul class="mwhy">${{r.w.map(x=>'<li>'+T(x)+'</li>').join('')}}</ul><p><b>Avantages :</b> ${{T(r.forts.join(' · '))}}</p><p><b>Limites :</b> ${{T(r.limites.join(' · '))}}</p><p style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${{r.lien}}" rel="sponsored noopener" target="_blank" onclick="window.pbj&&pbj('clic_partenaire','pm-${{r.id}}-selecteur')">${{r.dispo==='epuise'?'Être prévenu du retour en stock':'Découvrir chez Pickle Master'}}</a><a class="btn ghost" href="/materiel/raquettes/${{r.id}}/">La fiche</a></p></div>`).join('');
 if(ko.length)h+=`<p class="note">Aussi adaptée${{ko.length>1?'s':''}} à votre profil, mais épuisée${{ko.length>1?'s':''}} : ${{ko.map(r=>`<a href="/materiel/raquettes/${{r.id}}/">${{T(r.marque+' '+r.modele)}}</a>`).join(', ')}}. La fiche permet d'être prévenu du retour en stock.</p>`;
 h+=`<p><a class="btn ghost" href="/materiel/comparer/?r=${{top.map(r=>r.id).join(',')}}" onclick="window.pbj&&pbj('comparateur','depuis_selecteur')">Comparer ces raquettes</a></p>`}}
-h+=`<div class="qcta"><p><b>Gardez vos recommandations</b> : elles sont enregistrées sur ce téléphone. Pour recevoir chaque dimanche nos conseils matériel et technique, inscrivez-vous à la lettre (facultatif).</p><a class="btn" href="/newsletter/">Recevoir la lettre du dimanche</a></div><p><button class="qlink" id="again">Refaire le sélecteur</button></p>`;
+h+=`<div class="qcta"><p><b>Gardez vos recommandations</b> : elles sont enregistrées sur ce téléphone et visibles dans <a href="/mon-carnet/">Mon Carnet Pickleball</a>. Pour recevoir chaque dimanche nos conseils matériel et technique, inscrivez-vous à la lettre (facultatif).</p><a class="btn" href="/newsletter/">Recevoir la lettre du dimanche</a></div><p><button class="qlink" id="again">Refaire le sélecteur</button></p>`;
 el.innerHTML=h;window.scrollTo({{top:el.offsetTop-80}});document.getElementById('again').onclick=()=>{{i=0;A={{}};step()}}}}
 }})()</script>'''
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Trouvez la raquette faite pour vous", "applicationCategory": "SportsApplication", "operatingSystem": "Web",
@@ -1692,9 +1733,9 @@ el.innerHTML=h;window.scrollTo({{top:el.offsetTop-80}});document.getElementById(
 <div class="mpick" id="pk">{picks}</div>
 <p class="note" id="lim"></p>
 <div class="mcmp" id="cmp"></div>
-<p><button class="btn ghost" id="sh" hidden>Copier le lien de cette comparaison</button></p>
+<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="sh" hidden>Copier le lien de cette comparaison</button><button class="btn ghost" type="button" id="cmp-save">♡ Enregistrer dans mon carnet</button></p>
 {mat_disclosure()}
-</div></div>
+</div></div><script src="/carnet.js?v=1" defer></script>
 <script>(()=>{{const D={mat_json()};const pk=document.getElementById('pk'),cmp=document.getElementById('cmp'),sh=document.getElementById('sh'),lim=document.getElementById('lim');
 const T=s=>String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));const v=(x,u='')=>x==null?'non communiqué':(Array.isArray(x)?x[0]+' à '+x[1]+u:String(x).replace('.',',')+u);
 const eur=x=>x==null?'non communiqué':String(Math.round(x*100)/100).replace('.',',')+' €';
@@ -2168,6 +2209,7 @@ def main():
             urls.extend(ville_pages())
             urls.extend(departement_pages())
             urls.extend(materiel_pages())
+            urls.append(carnet_page())
         if lang == "en":
             urls.append(game_page_en())
         if lang == "es":
@@ -2276,6 +2318,7 @@ def main():
         os.makedirs(os.path.join(OUT, short), exist_ok=True)
         with open(os.path.join(OUT, short, "index.html"), "w") as f:
             f.write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={_u}"><title>Pickleball du Jour</title></head><body><script>location.replace("{_u}")</script><p><a href="{_u}">→</a></p></body></html>')
+    shutil.copy(os.path.join(ROOT, "static", "carnet.js"), os.path.join(OUT, "carnet.js"))
     shutil.copytree(os.path.join(ROOT, "static", "img"), os.path.join(OUT, "img"))
     shutil.copytree(os.path.join(ROOT, "static", "fonts"), os.path.join(OUT, "fonts"), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(ROOT, "static", "seances")):

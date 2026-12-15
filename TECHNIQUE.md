@@ -132,6 +132,29 @@ Toutes les pages sont générées par `build.py` à partir de `layout()` (en-tê
 - **Photos** : uniquement des photos réelles (produit, en main, en jeu). Pas d'infographies ni de bannières.
 - **Reste à faire** : module de la console (catalogue, tableau des clics), 10 guides d'achat, sous-rubriques balles, filets, chaussures et sacs (pas de données à ce jour).
 
+### 4 ter. Mon Carnet Pickleball (phase 2, 15/12/2026)
+
+- **Page** : `/mon-carnet/`, générée par `carnet_page()` dans `build.py`. Le script est `static/carnet.js`, copié à la racine du site sous `/carnet.js`.
+- **Sans compte et sans serveur** : tout est enregistré sur l'appareil du joueur (`localStorage`, clé `pbj_carnet`). Export et import en JSON, et bouton « Tout effacer ». Rien n'est envoyé au site, à part des événements anonymes `carnet` (partie, objectif, equipement, fav_*, comparaison, export).
+- **Contenu** :
+  - tableau de bord : parties, temps de jeu, victoires, niveau déclaré (indicatif, pas fédéral), objectif de saison, progression, dernière partie, équipement, dernier résultat du sélecteur ;
+  - saisie d'une partie : 4 touches (date, durée, format, résultat), puis des détails facultatifs ;
+  - objectifs : 8 compétences notées de 0 à 4, avec historique daté, plus « premier tournoi fait » ;
+  - équipement : raquette du catalogue ou autre, date d'achat, satisfaction. Le carnet ne pousse jamais à racheter sans raison ;
+  - favoris : raquettes, clubs, compétitions, articles, comparaisons.
+- **Boutons « ♡ Ajouter à mon carnet »** : attribut `data-carnet` sur les fiches raquettes, les fiches clubs et tournois (`/fiche/…`) et le comparateur (`#cmp-save`). Les pages qui en ont chargent `/carnet.js`.
+- **Accès** : page Plus (groupe « Mon espace »), lien depuis les résultats du sélecteur. Pas d'entrée dans le menu principal.
+- **Plus tard** : synchronisation entre appareils, seulement avec un compte facultatif (à décider).
+
+### 4 quater. Console : onglet Matériel
+
+- **Contenu** :
+  - indicateurs du parcours matériel : visiteurs, fiches vues, sélecteurs démarrés et terminés, comparaisons, clics vers Pickle Master, clics pour 1 000 visiteurs ;
+  - classements par raquette, par emplacement, par raquette recommandée, par profil et par question d'abandon ;
+  - le catalogue publié, lu dans `/admin/materiel.json` généré par le build.
+- **Ventes et commissions** : affichées « non disponible » ou « non communiqué » tant que Pickle Master ne transmet rien.
+- **Limite** : le worker de statistiques ne renvoie que les 60 événements et les 60 pages les plus fréquents.
+
 ## 5. Les services dynamiques (Cloudflare)
 
 ### Worker « statistiques » (`worker/stats.js`)
