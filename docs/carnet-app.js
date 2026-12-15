@@ -4,7 +4,12 @@
   'use strict';
   var C = window.PBJC, root = document.getElementById('carnet');
   if (!C || !root) return;
-  var D = C.load(), VUE = 'accueil', JSEL = null, RMOIS = null, REEL = null, APRES = null;
+  var D = C.load(), VUE = 'accueil', JSEL = null, RMOIS = null, REEL = null, APRES = null, EDIT = null, RECU = null, MSG = null, EXPRESS = false;
+  // Réglages d'affichage (bandeaux vus, dernière sauvegarde) : à part, pour ne jamais toucher au carnet lui-même
+  var UK = 'pbj_carnet_ui', UI = (function () { try { return JSON.parse(localStorage.getItem(UK)) || {}; } catch (e) { return {}; } })();
+  function uiSave() { try { localStorage.setItem(UK, JSON.stringify(UI)); } catch (e) {} }
+  var APPLI = (function () { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } })();
+  var TACTILE = (function () { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
   var AX = { service: 'Service', revers: 'Revers', dink: 'Dink', volee: 'Volée', placement: 'Placement', deplacements: 'Déplacements', regularite: 'Régularité', strategie: 'Stratégie' };
   var CONSEIL = { service: ['/conseils/service-profond/', 'Servez profond, pas fort'], revers: ['/conseils/grip-continental/', 'Une seule prise pour tout jouer'],
     dink: ['/conseils/patience-dink/', 'Le dink, c’est de la patience'], volee: ['/conseils/raquette-haute/', 'Raquette haute, toujours'],
@@ -21,8 +26,14 @@
 
   function T(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fd(s) { return s ? s.split('-').reverse().join('/') : ''; }
+  function hier() { var d = new Date(Date.now() - 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function fdr(s) { return s === C.today() ? 'Aujourd’hui' : s === hier() ? 'Hier' : fd(s); }
+  function dateLong(s) { var x = s.split('-'); return (+x[2] === 1 ? '1er' : +x[2]) + ' ' + MO[+x[1] - 1] + ' ' + x[0]; }
   function moisLab(m) { return MO[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4); }
-  function sauver() { C.save(D); }
+  function sauver() {
+    C.save(D);
+    if (!C.demo && !UI.persist && navigator.storage && navigator.storage.persist) { UI.persist = 1; uiSave(); try { navigator.storage.persist().catch(function () {}); } catch (e) {} }
+  }
   function jn(id) { var j = D.joueurs.filter(function (x) { return x.id === id; })[0]; return j ? j.prenom : '?'; }
   function noms(ids) { return (ids || []).map(jn).join(', '); }
   function score(p) { return (p.sets || []).map(function (s) { return s[0] + '-' + s[1]; }).join(', '); }
@@ -77,10 +88,10 @@
     if (p.resultat === 'v') msg = s.typ === 'v' && s.cur > 1 ? 'Victoire : ' + s.cur + ' d’affilée.' + (s.cur >= s.best ? ' C’est votre meilleure série.' : '') : 'Victoire enregistrée.';
     else if (p.resultat === 'd') msg = ecart(p) != null && ecart(p) <= 4 ? 'Défaite à ' + ecart(p) + ' point' + (ecart(p) > 1 ? 's' : '') + ' près : c’était serré.' : 'Défaite enregistrée. On en tire quelque chose ?';
     else msg = 'Entraînement enregistré.';
-    var txt = (p.resultat === 'v' ? 'Victoire' : p.resultat === 'd' ? 'Défaite' : 'Entraînement') + ' en ' + FMT[p.format].toLowerCase() + (score(p) ? ' (' + score(p) + ')' : '') + ', notée dans Mon Carnet Pickleball.';
     return '<div class="ck-card ck-hl ck-apres" tabindex="-1" id="ck-apres"><h3>' + msg + '</h3>' +
       (a ? '<p>' + (p.resultat === 'd' && axeNote(p.note) === a ? 'Votre note parle de <b>' + AX[a].toLowerCase() + '</b>. ' : 'Pour votre prochaine séance, travaillez <b>' + AX[a].toLowerCase() + '</b>. ') + 'Le conseil à lire : ' + conseilLien(a) + '.</p>' : '<p>Évaluez vos axes dans « Progression » pour recevoir le bon conseil après chaque partie.</p>') +
-      '<p class="ck-row-b"><button type="button" class="ck-btn2" data-partager="' + T(txt) + '">Partager</button><button type="button" class="ck-link" data-vue="partie">Noter une autre partie</button></p></div>';
+      '<p class="ck-row-b"><button type="button" class="btn" data-imgp="' + p.id + '">Partager en image</button>' + (p.partenaires.length || p.adversaires.length ? '<button type="button" class="ck-btn2" data-lienp="' + p.id + '">L’envoyer à mes partenaires</button>' : '') + '</p>' +
+      '<p class="ck-row-b">' + (!p.sets.length ? '<button type="button" class="ck-link" data-editp="' + p.id + '">Compléter (score, adversaires…)</button>' : '') + '<button type="button" class="ck-link" data-vue="partie">Noter une autre partie</button></p></div>';
   }
   function axeFaible() {
     var s = Object.keys(AX).map(function (a) { var h = D.axes[a] || []; return { a: a, n: h.length ? h[h.length - 1].niveau : null }; }).filter(function (x) { return x.n != null; });
@@ -114,38 +125,173 @@
 
   // ---------- Graphique mensuel (SVG à plat, sans animation)
   function graphe(M) {
-    var w = 320, h = 150, pad = 24, bw = (w - pad * 2) / M.length, pts = [];
+    var w = 320, h = 160, pad = 8, bw = (w - pad * 2) / M.length, pts = [];
     var s = '<svg class="ck-svg" viewBox="0 0 ' + w + ' ' + (h + 24) + '" role="img" aria-labelledby="ckg-t ckg-d"><title id="ckg-t">Victoires et ressenti par mois</title><desc id="ckg-d">' +
       M.map(function (x) { return moisLab(x.m) + ' : ' + (x.b.n ? x.b.pct + ' % de victoires sur ' + x.b.n + ' parties' : 'aucune partie comptée') + (x.res ? ', ressenti ' + x.res.toFixed(1).replace('.', ',') + ' sur 3' : ''); }).join(' ; ') + '</desc>';
     s += '<line x1="' + pad + '" y1="' + h + '" x2="' + (w - pad) + '" y2="' + h + '" stroke="currentColor" stroke-opacity=".25"/>';
     M.forEach(function (x, i) {
       var cx = pad + i * bw + bw / 2;
-      if (x.b.n) { var bh = (h - 20) * x.b.pct / 100; s += '<rect x="' + (cx - bw * 0.3) + '" y="' + (h - bh) + '" width="' + bw * 0.6 + '" height="' + bh + '" rx="3" class="ck-bar-v"/>'; s += '<text x="' + cx + '" y="' + (h - bh - 4) + '" class="ck-tx" text-anchor="middle">' + x.b.pct + '%</text>'; }
+      if (x.b.n) { var bh = Math.max(2, (h - 20) * x.b.pct / 100); s += '<rect x="' + (cx - bw * 0.34) + '" y="' + (h - bh) + '" width="' + bw * 0.68 + '" height="' + bh + '" rx="4" class="ck-bar-v"/>'; s += bh > 24 ? '<text x="' + cx + '" y="' + (h - 8) + '" class="ck-tx ck-tx-in" text-anchor="middle">' + x.b.pct + '%</text>' : '<text x="' + cx + '" y="' + (h - bh - 5) + '" class="ck-tx" text-anchor="middle">' + x.b.pct + '%</text>'; }
       if (x.res) pts.push([cx, h - (h - 20) * (x.res - 1) / 2]);
       s += '<text x="' + cx + '" y="' + (h + 16) + '" class="ck-tx" text-anchor="middle">' + ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][+x.m.slice(5, 7) - 1] + '</text>';
     });
     if (pts.length > 1) s += '<polyline points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" class="ck-line" fill="none"/>';
-    pts.forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" class="ck-dot"/>'; });
+    pts.forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.5" class="ck-dot"/>'; });
     return s + '</svg><p class="ck-leg"><span><i class="ck-lv"></i>Victoires (%)</span><span><i class="ck-ll"></i>Ressenti moyen (de 😕 à 😄)</span></p>';
   }
 
   // ---------- Morceaux d'interface
   function ligneP(p, del) {
-    return '<li><b>' + fd(p.date) + '</b> · ' + FMT[p.format] + ' · <span class="ck-r ck-r-' + p.resultat + '">' + RES[p.resultat] + '</span>' + (score(p) ? ' (' + score(p) + ')' : '') +
+    return '<li><b>' + fdr(p.date) + '</b> · ' + FMT[p.format] + ' · <span class="ck-r ck-r-' + p.resultat + '">' + RES[p.resultat] + '</span>' + (score(p) ? ' (' + score(p) + ')' : '') +
       (p.ressenti ? ' ' + RS[p.ressenti][0] : '') + (p.partenaires && p.partenaires.length ? '<br><small>Avec ' + T(noms(p.partenaires)) + '</small>' : '') +
       (p.adversaires && p.adversaires.length ? '<br><small>Contre ' + T(noms(p.adversaires)) + '</small>' : '') + (p.lieu ? '<br><small>' + T(p.lieu) + '</small>' : '') +
-      (p.note ? '<br><small>« ' + T(p.note) + ' »</small>' : '') + (del ? ' <button type="button" class="ck-link" data-delp="' + p.id + '">Supprimer</button>' : '') + '</li>';
+      (p.note ? '<br><small>« ' + T(p.note) + ' »</small>' : '') + (del ? '<br><button type="button" class="ck-link" data-editp="' + p.id + '">Modifier</button> · <button type="button" class="ck-link" data-imgp="' + p.id + '">Image</button> · <button type="button" class="ck-link" data-delp="' + p.id + '">Supprimer</button>' : '') + '</li>';
   }
   function conseilLien(a) { var c = CONSEIL[a]; return '<a href="' + c[0] + '">' + T(c[1]) + '</a>'; }
   function chips(name, list, sel) {
     return list.map(function (j) { return '<label class="ck-chip"><input type="checkbox" name="' + name + '" value="' + j.id + '"' + (sel && sel.indexOf(j.id) >= 0 ? ' checked' : '') + '><span>' + T(j.prenom) + '</span></label>'; }).join('');
   }
 
+  // ---------- Protection des données
+  function protection() {
+    if (REEL || RECU) return '';
+    var n = D.parties.length;
+    if (!APPLI && n >= 3 && !(UI.raccPlusTard && Date.now() - UI.raccPlusTard < 14 * 864e5))
+      return '<div class="ck-card ck-hl ck-prot"><h3>Protégez votre carnet</h3><p>Votre carnet est enregistré dans le navigateur. Sur iPhone notamment, Safari peut effacer les données d’un site que vous n’ouvrez pas pendant une semaine. Avec le raccourci Pickleball du Jour sur votre écran d’accueil, le carnet est conservé et s’ouvre en un geste.</p><p class="ck-row-b"><a class="btn" href="/installer-pickleball-du-jour-telephone/">Ajouter le raccourci (1 min)</a><button type="button" class="ck-link" data-racc="1">Plus tard</button></p></div>';
+    if (n >= 5 && (!UI.sauveLe || Date.now() - UI.sauveLe > 30 * 864e5)) {
+      var j = UI.sauveLe ? Math.floor((Date.now() - UI.sauveLe) / 864e5) : null;
+      return '<div class="ck-card ck-hl ck-prot"><h3>Sauvegardez votre carnet</h3><p>' + (j == null ? 'Vous ne l’avez encore jamais sauvegardé.' : 'Dernière sauvegarde il y a ' + j + ' jours.') + ' Un fichier à vous envoyer par e-mail ou WhatsApp : en cas de changement de téléphone, vous ne perdez rien.</p><p><button type="button" class="btn" data-sauv="1">Sauvegarder maintenant</button></p></div>';
+    }
+    return '';
+  }
+  function telecharger(blob, nom) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
+  function sauvegarder(btn) {
+    var nom = 'mon-carnet-pickleball-' + C.today() + '.json', blob = new Blob([JSON.stringify(D, null, 1)], { type: 'application/json' }), f = null;
+    function ok() { UI.sauveLe = Date.now(); uiSave(); C.ev('sauvegarde'); if (btn) btn.textContent = '✓ Sauvegardé'; setTimeout(function () { if (VUE === 'accueil' || VUE === 'donnees') draw(); }, 1200); }
+    try { f = new File([blob], nom, { type: 'application/json' }); } catch (e) {}
+    if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
+      navigator.share({ files: [f], title: 'Sauvegarde de mon carnet de pickleball' }).then(ok, function (er) { if (er && er.name !== 'AbortError') { telecharger(blob, nom); ok(); } });
+    } else { telecharger(blob, nom); ok(); }
+  }
+
+  // ---------- Images à partager (1080 × 1350, couleurs de Pickleball du Jour)
+  function ajuster(x, txt, poids, taille, max, famille) { do { x.font = poids + ' ' + taille + 'px ' + famille; taille -= 4; } while (x.measureText(txt).width > max && taille > 20); }
+  function carte(o) {
+    var c = document.createElement('canvas'); c.width = 1080; c.height = 1350; var x = c.getContext('2d'), AR = 'Archivo, Inter, sans-serif', IN = 'Inter, sans-serif';
+    x.fillStyle = '#1F5FBF'; x.fillRect(0, 0, 1080, 1350);
+    [[930, 150, 120, .9], [1010, 330, 50, .55], [990, 900, 64, .3]].forEach(function (b) {
+      x.globalAlpha = b[3]; x.fillStyle = '#D6F03F'; x.beginPath(); x.arc(b[0], b[1], b[2], 0, 7); x.fill();
+      x.fillStyle = '#1F5FBF'; [[-.35, -.3], [.3, -.25], [0, .1], [-.3, .38], [.35, .35]].forEach(function (t) { x.beginPath(); x.arc(b[0] + t[0] * b[2], b[1] + t[1] * b[2], b[2] * .1, 0, 7); x.fill(); });
+    }); x.globalAlpha = 1;
+    x.font = '800 38px ' + AR; var pw = x.measureText(o.pill).width + 64;
+    x.fillStyle = '#D6F03F'; x.beginPath(); x.roundRect ? x.roundRect(80, 110, pw, 74, 37) : x.rect(80, 110, pw, 74); x.fill();
+    x.fillStyle = '#142A4C'; x.textBaseline = 'middle'; x.fillText(o.pill, 112, 149);
+    x.textBaseline = 'alphabetic'; x.fillStyle = '#D6F03F'; ajuster(x, o.big, 800, 230, 920, AR); x.fillText(o.big, 76, 520);
+    x.fillStyle = '#fff'; ajuster(x, o.titre, 800, 84, 920, AR); x.fillText(o.titre, 80, 640);
+    x.font = '600 46px ' + IN; var y = 760;
+    (o.lignes || []).forEach(function (l) { if (!l) return; ajuster(x, l, 600, 46, 920, IN); x.fillStyle = 'rgba(255,255,255,.92)'; x.fillText(l, 80, y); y += 76; });
+    if (o.bas) { x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(80, 1040, 920, 2); x.fillStyle = '#fff'; ajuster(x, o.bas, 700, 40, 920, IN); x.fillText(o.bas, 80, 1105); }
+    x.fillStyle = '#142A4C'; x.fillRect(0, 1160, 1080, 190);
+    if (LOGO.complete && LOGO.naturalWidth) x.drawImage(LOGO, 72, 1200, 110, 110);
+    x.fillStyle = '#fff'; x.font = '800 50px ' + AR; x.fillText('Pickleball du Jour', 210, 1250);
+    x.fillStyle = '#D6F03F'; x.font = '600 32px ' + IN; x.fillText('Mon carnet gratuit : pickleballdujour.fr/mon-carnet', 210, 1300);
+    return c;
+  }
+  function imagePartie(p) {
+    var s = series(), dern = chrono().filter(function (q) { return q.resultat !== 'e'; }).pop(), serie = dern && dern.id === p.id && s.typ === 'v' && s.cur > 1 ? s.cur + 'e victoire d’affilée' : '';
+    return carte({ pill: 'MON CARNET PICKLEBALL', big: RES[p.resultat], titre: score(p) ? score(p).replace(/, /g, ' · ') : 'en ' + FMT[p.format].toLowerCase(),
+      lignes: [(score(p) ? 'En ' + FMT[p.format].toLowerCase() : '') + (p.partenaires.length ? (score(p) ? ' avec ' : 'Avec ') + noms(p.partenaires) : ''), dateLong(p.date), serie],
+      bas: (function () { var b = bilan(joues()); return b.n >= 3 ? 'Mon bilan : ' + b.n + ' parties, ' + b.pct + ' % de victoires' : ''; })() });
+  }
+  function imageMois(m) {
+    var r = rapport(m), s = series();
+    return carte({ pill: 'MON MOIS DE ' + MO[+m.slice(5, 7) - 1].toUpperCase(), big: r.b.n ? r.b.pct + ' %' : String(r.L.length), titre: r.b.n ? 'de victoires' : 'parties jouées',
+      lignes: [r.L.length + ' partie' + (r.L.length > 1 ? 's' : '') + (r.b.n ? ' · ' + r.b.v + ' victoire' + (r.b.v > 1 ? 's' : '') : ''), s.best > 1 ? 'Meilleure série : ' + s.best + ' victoires' : '', r.axe ? 'Axe de travail : ' + AX[r.axe].toLowerCase() : ''], bas: 'Le rapport du mois de Mon Carnet Pickleball' });
+  }
+  function versFichier(c) { var u = c.toDataURL('image/png'), bin = atob(u.split(',')[1]), arr = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); return { url: u, file: new File([arr], 'mon-carnet-pickleball.png', { type: 'image/png' }) }; }
+  function fermerApercu() { var o = document.getElementById('ck-ov'); if (o) o.remove(); document.documentElement.classList.remove('ck-noscroll'); }
+  function apercu(c, type) {
+    var F = versFichier(c), o = document.createElement('div'); fermerApercu();
+    o.id = 'ck-ov'; o.className = 'ck-ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Image à partager');
+    o.innerHTML = '<div class="ck-ov-in"><img src="' + F.url + '" alt="Image de votre ' + (type === 'mois' ? 'mois' : 'partie') + ' à partager"><p class="ck-row-b"><button type="button" class="btn" id="ck-ov-go">Partager</button><button type="button" class="ck-btn2" id="ck-ov-dl">Enregistrer l’image</button><button type="button" class="ck-link" id="ck-ov-x">Fermer</button></p></div>';
+    document.body.appendChild(o); document.documentElement.classList.add('ck-noscroll');
+    var go2 = document.getElementById('ck-ov-go');
+    if (!(navigator.canShare && navigator.canShare({ files: [F.file] }))) go2.remove();
+    else go2.addEventListener('click', function () { navigator.share({ files: [F.file], text: 'Noté dans Mon Carnet Pickleball, gratuit : https://pickleballdujour.fr/mon-carnet/?utm_source=partage&utm_medium=image' }).then(function () { C.ev('partage_image_' + type); fermerApercu(); }, function () {}); });
+    document.getElementById('ck-ov-dl').addEventListener('click', function () { var a = document.createElement('a'); a.href = F.url; a.download = 'mon-carnet-pickleball.png'; document.body.appendChild(a); a.click(); a.remove(); C.ev('image_enregistree_' + type); });
+    document.getElementById('ck-ov-x').addEventListener('click', fermerApercu);
+    o.addEventListener('click', function (e) { if (e.target === o) fermerApercu(); });
+    o.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerApercu(); });
+    (go2.isConnected ? go2 : document.getElementById('ck-ov-dl')).focus();
+    C.ev('apercu_image_' + type);
+  }
+
+  // ---------- Envoyer une partie à ses partenaires : tout est dans le lien (après #), rien ne passe par un serveur
+  function encoder(o) { var b = new TextEncoder().encode(JSON.stringify(o)), s = ''; b.forEach(function (c) { s += String.fromCharCode(c); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function decoder(t) {
+    try { var s = atob(t.replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+      var o = JSON.parse(new TextDecoder().decode(a));
+      if (o.v !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(o.d) || !FMT[o.f] || !RES[o.r] || typeof o.de !== 'string') return null;
+      o.de = o.de.slice(0, 30); o.i = String(o.i || '').slice(0, 20); o.pa = (o.pa || []).slice(0, 3).map(function (x) { return String(x).slice(0, 30); }); o.ad = (o.ad || []).slice(0, 3).map(function (x) { return String(x).slice(0, 30); });
+      o.s = (o.s || []).slice(0, 5).filter(function (x) { return Array.isArray(x) && x.length === 2; }).map(function (x) { return [Math.min(30, Math.max(0, +x[0] || 0)), Math.min(30, Math.max(0, +x[1] || 0))]; });
+      return o; } catch (e) { return null; }
+  }
+  function envoyerLien(id, prenom) {
+    var p = D.parties.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    if (prenom) { D.profil.prenom = prenom; sauver(); }
+    if (!D.profil.prenom) {
+      fermerApercu(); var o = document.createElement('div'); o.id = 'ck-ov'; o.className = 'ck-ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Votre prénom');
+      o.innerHTML = '<form class="ck-ov-in ck-card" id="ck-pf"><h3>Votre prénom</h3><p>Pour que vos partenaires sachent qui leur envoie la partie. Il est gardé sur ce téléphone.</p><input name="pr" maxlength="30" required autocomplete="given-name" autocapitalize="words"><p class="ck-row-b"><button class="btn" type="submit">Continuer</button><button type="button" class="ck-link" id="ck-ov-x">Annuler</button></p></form>';
+      document.body.appendChild(o); document.documentElement.classList.add('ck-noscroll');
+      document.getElementById('ck-ov-x').addEventListener('click', fermerApercu);
+      document.getElementById('ck-pf').addEventListener('submit', function (e) { e.preventDefault(); var v = String(new FormData(e.target).get('pr') || '').trim(); if (!v) return; fermerApercu(); envoyerLien(id, v); });
+      o.querySelector('input').focus(); return;
+    }
+    var o2 = { v: 1, i: p.id.slice(-8), d: p.date, f: p.format, r: p.resultat, s: p.sets, de: D.profil.prenom, pa: p.partenaires.map(jn), ad: p.adversaires.map(jn) };
+    var url = 'https://pickleballdujour.fr/mon-carnet/#recevoir=' + encoder(o2);
+    var txt = 'Notre partie ' + (p.date === C.today() ? 'd’aujourd’hui' : 'du ' + fd(p.date)) + (score(p) ? ' (' + score(p) + ')' : '') + ' : ajoute-la à ton carnet de pickleball en un geste, c’est gratuit et sans inscription.';
+    if (navigator.share) navigator.share({ title: 'Notre partie de pickleball', text: txt, url: url }).then(function () { C.ev('lien_envoye'); }, function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(txt + ' ' + url).then(function () { var b = root.querySelector('[data-lienp="' + id + '"]'); if (b) b.textContent = '✓ Lien copié : collez-le dans WhatsApp ou par SMS'; C.ev('lien_copie'); });
+    else prompt('Copiez ce lien et envoyez-le à vos partenaires :', url);
+  }
+  function equipe(L) { return L.length ? L.join(' et ') : ''; }
+  function recuCarte() {
+    if (!RECU) return '';
+    var o = RECU, src = o.de + '|' + o.i + '|' + o.d;
+    if (!REEL && D.parties.some(function (p) { return p.src === src; })) return '<div class="ck-card ck-hl"><h3>Cette partie est déjà dans votre carnet</h3><p><button type="button" class="ck-link" data-recuno="1">OK</button></p></div>';
+    var eq1 = [o.de].concat(o.pa), sc = o.s.map(function (x) { return x[0] + '-' + x[1]; }).join(', ');
+    var opts = o.pa.map(function (n, i) { return ['pa', i, n]; }).concat(o.ad.map(function (n, i) { return ['ad', i, n]; }));
+    if (!o.pa.length && o.f !== 'simple') opts.push(['pa', -1, 'Son ou sa partenaire']);
+    if (!o.ad.length) opts.push(['ad', -1, o.f === 'simple' ? 'Son adversaire' : 'Un de ses adversaires']);
+    return '<div class="ck-card ck-hl ck-recu"><h3>' + T(o.de) + ' vous envoie une partie</h3><p>' + fd(o.d) + ' · ' + FMT[o.f] + ' · ' + (o.r === 'e' ? 'entraînement' : (o.r === 'v' ? 'victoire' : 'défaite') + ' de ' + T(equipe(eq1))) + (o.ad.length ? ' contre ' + T(equipe(o.ad)) : '') + (sc ? ' (' + sc + ')' : '') + '.</p>' +
+      '<fieldset class="ck-seg"><legend>Qui êtes-vous dans cette partie ?</legend>' + opts.map(function (x, k) { return '<label><input type="radio" name="recu_moi" value="' + x[0] + ':' + x[1] + '"' + (k === 0 ? ' checked' : '') + '><span>' + T(x[2]) + '</span></label>'; }).join('') + '</fieldset>' +
+      '<p class="ck-row-b"><button type="button" class="btn" data-recu="1">Ajouter à mon carnet</button><button type="button" class="ck-link" data-recuno="1">Non merci</button></p><p class="note">Rien n’est envoyé : la partie était dans le lien, elle s’enregistre seulement sur ce téléphone.</p></div>';
+  }
+  function joueurNom(n) {
+    var k = n.trim().toLowerCase(), j = D.joueurs.filter(function (x) { return x.prenom.trim().toLowerCase() === k; })[0];
+    if (!j) { j = { id: C.uid('j'), prenom: n.trim(), note: '', creeLe: C.today() }; D.joueurs.push(j); }
+    return j.id;
+  }
+  function importerRecu() {
+    var o = RECU; if (!o) return;
+    if (REEL) demo(false);
+    var ch = root.querySelector('input[name=recu_moi]:checked'), v = ch ? ch.value.split(':') : ['ad', '-1'], role = v[0], idx = +v[1];
+    var moi = idx >= 0 ? o[role][idx] : null, eq1 = [o.de].concat(o.pa), eq2 = o.ad.slice();
+    var mien = role === 'pa' ? eq1 : eq2, eux = role === 'pa' ? eq2 : eq1;
+    mien = mien.filter(function (n) { return n !== moi; });
+    var p = { id: C.uid('p'), date: o.d, format: o.f, resultat: role === 'pa' || o.r === 'e' ? o.r : (o.r === 'v' ? 'd' : 'v'), sets: role === 'pa' ? o.s : o.s.map(function (x) { return [x[1], x[0]]; }),
+      partenaires: mien.map(joueurNom), adversaires: eux.map(joueurNom), lieu: '', dureeMin: null, ressenti: null, note: '', src: o.de + '|' + o.i + '|' + o.d };
+    D.parties.push(p); sauver(); C.ev('lien_importe');
+    RECU = null; try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    MSG = '<div class="ck-card ck-hl" tabindex="-1" id="ck-msg"><h3>✓ Partie ajoutée à votre carnet</h3><p class="ck-row-b"><button type="button" class="ck-link" data-editp="' + p.id + '">Compléter (ressenti, note…)</button>' + (D.parties.length === 1 ? '<span class="note">Bienvenue dans votre carnet : notez vos prochaines parties avec le bouton « + ».</span>' : '') + '</p></div>';
+    VUE = 'accueil'; draw(); remonter();
+  }
+
   // ---------- Vues
   var V = {};
   V.accueil = function () {
     var J = joues(), b = bilan(J), mins = D.parties.reduce(function (a, p) { return a + (+p.dureeMin || 0); }, 0), s = series(), rp = rapportPret();
-    var h = '<div class="ck-kpis"><div><b>' + D.parties.length + '</b><span>parties</span></div><div><b>' + (mins >= 60 ? Math.floor(mins / 60) + ' h ' + String(mins % 60).padStart(2, '0') : mins + ' min') + '</b><span>de jeu</span></div><div><b>' + pct(b) + '</b><span>de victoires</span></div></div>';
+    var h = (MSG || '') + recuCarte() + protection() + '<div class="ck-kpis"><div><b>' + D.parties.length + '</b><span>parties</span></div><div><b>' + (mins >= 60 ? Math.round(mins / 60) + ' h' : mins + ' min') + '</b><span>de jeu</span></div><div><b>' + pct(b) + '</b><span>de victoires</span></div></div>';
     if (rp) h += '<div class="ck-card ck-hl"><h3>Votre rapport de ' + moisLab(rp) + ' est prêt</h3><p>Meilleure victoire, match le plus serré, axe à travailler et joueurs à rejouer.</p><button type="button" class="btn" data-vue="rapport" data-mois="' + rp + '">Voir mon rapport</button></div>';
     if (D.focus && D.focus.axe) h += '<div class="ck-card"><h3>Votre focus : ' + AX[D.focus.axe].toLowerCase() + '</h3><p>Le conseil à relire : ' + conseilLien(D.focus.axe) + '.</p><p><button type="button" class="ck-link" data-finfocus="1">Terminer ce focus</button></p></div>';
     if (s.cur) h += '<p class="ck-serie">' + (s.typ === 'v' ? 'Série en cours : <b>' + s.cur + ' victoire' + (s.cur > 1 ? 's' : '') + '</b> d’affilée.' : 'Série en cours : ' + s.cur + ' défaite' + (s.cur > 1 ? 's' : '') + '. Une partie suffit pour l’arrêter.') + (s.best > 1 ? ' Meilleure série : ' + s.best + ' victoires.' : '') + '</p>';
@@ -155,23 +301,27 @@
     return h;
   };
   V.partie = function () {
-    var dern = chrono().reverse()[0] || {}, prio = (dern.partenaires || []).concat(dern.adversaires || []), lieux = [];
-    var F = D.joueurs.filter(function (j) { return prio.indexOf(j.id) >= 0; }).concat(freq().filter(function (j) { return prio.indexOf(j.id) < 0; })).slice(0, Math.max(6, prio.length));
+    var P0 = EDIT ? D.parties.filter(function (x) { return x.id === EDIT; })[0] : null; if (!P0) EDIT = null;
+    var dern = chrono().reverse()[0] || {}, base = P0 || {}, ref = P0 || dern, prio = (ref.partenaires || []).concat(ref.adversaires || []), lieux = [];
+    var nb = D.joueurs.length <= 10 ? D.joueurs.length : 8;
+    var F = D.joueurs.filter(function (j) { return prio.indexOf(j.id) >= 0; }).concat(freq().filter(function (j) { return prio.indexOf(j.id) < 0; })).slice(0, Math.max(nb, prio.length));
     D.parties.forEach(function (p) { if (p.lieu && lieux.indexOf(p.lieu) < 0) lieux.push(p.lieu); });
-    var h = (APRES || '') + '<form class="ck-card" id="ck-f" novalidate><h3>Noter une partie</h3><p class="note">Tout est facultatif sauf le format. Le résultat se déduit du score.</p>' +
-      (dern.id ? '<p><button type="button" class="ck-btn2" id="ck-meme">↺ Comme la dernière fois</button> <small class="ck-muted">' + FMT[dern.format] + (dern.partenaires && dern.partenaires.length ? ' avec ' + T(noms(dern.partenaires)) : '') + (dern.adversaires && dern.adversaires.length ? ' contre ' + T(noms(dern.adversaires)) : '') + '</small></p>' : '') +
-      '<fieldset class="ck-seg"><legend>Format</legend>' + ['double', 'simple', 'mixte'].map(function (f) { return '<label><input type="radio" name="format" value="' + f + '"' + ((dern.format || 'double') === f ? ' checked' : '') + '><span>' + FMT[f] + '</span></label>'; }).join('') + '</fieldset>' +
+    var fmt0 = base.format || dern.format || 'double', res0 = base.resultat || 'e';
+    var h = (APRES || '') + '<form class="ck-card" id="ck-f" novalidate><h3>' + (P0 ? 'Modifier la partie du ' + fd(P0.date) : 'Noter une partie') + '</h3>' +
+      (P0 ? '' : '<div class="ck-express"><p class="ck-lab">Pressé ? Un geste suffit :</p><div class="ck-xp"><button type="button" class="ck-xp-v" data-express="v">Victoire</button><button type="button" class="ck-xp-d" data-express="d">Défaite</button></div><p class="note">Le format et les joueurs cochés plus bas sont repris. Vous compléterez le score plus tard si vous voulez.</p></div>') +
+      (!P0 && dern.id ? '<div class="ck-meme"><button type="button" class="ck-btn2" id="ck-meme">↺ Comme la dernière fois</button><small class="ck-muted">' + FMT[dern.format] + (dern.partenaires && dern.partenaires.length ? ' avec ' + T(noms(dern.partenaires)) : '') + (dern.adversaires && dern.adversaires.length ? ' contre ' + T(noms(dern.adversaires)) : '') + '</small></div>' : '') +
+      '<fieldset class="ck-seg"><legend>Format</legend>' + ['double', 'simple', 'mixte'].map(function (f) { return '<label><input type="radio" name="format" value="' + f + '"' + (fmt0 === f ? ' checked' : '') + '><span>' + FMT[f] + '</span></label>'; }).join('') + '</fieldset>' +
       '<fieldset><legend>Score <small>(vous d’abord)</small></legend><div id="ck-sets"></div><button type="button" class="ck-link" id="ck-addset">+ Ajouter un set</button></fieldset>' +
-      '<fieldset class="ck-seg"><legend>Résultat</legend>' + ['v', 'd', 'e'].map(function (r) { return '<label><input type="radio" name="resultat" value="' + r + '"' + (r === 'e' ? ' checked' : '') + '><span>' + RES[r] + '</span></label>'; }).join('') + '</fieldset>' +
-      '<fieldset><legend>Partenaire</legend><div class="ck-chips" id="ck-cp">' + chips('partenaires', F) + '</div></fieldset>' +
-      '<fieldset><legend>Adversaires</legend><div class="ck-chips" id="ck-ca">' + chips('adversaires', F) + '</div></fieldset>' +
-      '<div class="ck-new"><label for="ck-nj">Nouveau joueur</label><div class="ck-inl"><input id="ck-nj" maxlength="30" autocomplete="off" placeholder="Prénom"><button type="button" class="ck-btn2" data-nj="partenaires">Partenaire</button><button type="button" class="ck-btn2" data-nj="adversaires">Adversaire</button></div></div>' +
-      (D.joueurs.length > F.length ? (function () { var R = freq().filter(function (j) { return F.indexOf(j) < 0; }); return '<details><summary>Tous mes joueurs (' + D.joueurs.length + ')</summary><p class="note">Partenaires</p><div class="ck-chips">' + chips('partenaires', R) + '</div><p class="note">Adversaires</p><div class="ck-chips">' + chips('adversaires', R) + '</div></details>'; })() : '') +
-      '<fieldset class="ck-seg ck-emo"><legend>Ressenti</legend>' + ['super', 'correct', 'complique'].map(function (r) { return '<label><input type="radio" name="ressenti" value="' + r + '"><span><span aria-hidden="true">' + RS[r][0] + '</span> ' + RS[r][1] + '</span></label>'; }).join('') + '</fieldset>' +
-      '<label for="ck-note">Note d’une ligne</label><input id="ck-note" name="note" maxlength="120" placeholder="Ex. : trop de fautes en revers">' +
-      '<details><summary>Date, lieu et durée</summary><div class="ck-row"><label>Date<input type="date" name="date" value="' + C.today() + '"></label><label>Durée<select name="dureeMin"><option value="">—</option><option value="30">30 min</option><option value="60" selected>1 h</option><option value="90">1 h 30</option><option value="120">2 h</option><option value="180">3 h</option></select></label></div><label>Lieu<input name="lieu" maxlength="60" list="ck-lieux" value="' + T(dern.lieu || '') + '"></label><datalist id="ck-lieux">' + lieux.map(function (l) { return '<option value="' + T(l) + '">'; }).join('') + '</datalist></details>' +
-      '<p><button class="btn" type="submit">Enregistrer la partie</button></p><p id="ck-ok" class="note" role="status"></p></form>';
-    if (D.parties.length) h += '<div class="ck-card"><h3>Toutes mes parties</h3><ul class="ck-list">' + chrono().reverse().map(function (p) { return ligneP(p, true); }).join('') + '</ul></div>';
+      '<fieldset class="ck-seg"><legend>Résultat <small>(déduit du score)</small></legend>' + ['v', 'd', 'e'].map(function (r) { return '<label><input type="radio" name="resultat" value="' + r + '"' + (r === res0 ? ' checked' : '') + '><span>' + RES[r] + '</span></label>'; }).join('') + '</fieldset>' +
+      '<fieldset><legend>Partenaire</legend><div class="ck-chips" id="ck-cp">' + chips('partenaires', F, base.partenaires) + '</div></fieldset>' +
+      '<fieldset><legend>Adversaires</legend><div class="ck-chips" id="ck-ca">' + chips('adversaires', F, base.adversaires) + '</div></fieldset>' +
+      '<div class="ck-new"><label for="ck-nj">Nouveau joueur</label><div class="ck-inl"><input id="ck-nj" maxlength="30" autocomplete="off" autocapitalize="words" placeholder="Prénom"><button type="button" class="ck-btn2" data-nj="partenaires">Partenaire</button><button type="button" class="ck-btn2" data-nj="adversaires">Adversaire</button></div></div>' +
+      (D.joueurs.length > F.length ? (function () { var R = freq().filter(function (j) { return F.indexOf(j) < 0; }); return '<details><summary>Tous mes joueurs (' + D.joueurs.length + ')</summary><p class="note">Partenaires</p><div class="ck-chips">' + chips('partenaires', R, base.partenaires) + '</div><p class="note">Adversaires</p><div class="ck-chips">' + chips('adversaires', R, base.adversaires) + '</div></details>'; })() : '') +
+      '<fieldset class="ck-seg ck-emo"><legend>Ressenti</legend>' + ['super', 'correct', 'complique'].map(function (r) { return '<label><input type="radio" name="ressenti" value="' + r + '"' + (base.ressenti === r ? ' checked' : '') + '><span><span aria-hidden="true">' + RS[r][0] + '</span> ' + RS[r][1] + '</span></label>'; }).join('') + '</fieldset>' +
+      '<label for="ck-note">Note d’une ligne</label><input id="ck-note" name="note" maxlength="120" value="' + T(base.note || '') + '" placeholder="Ex. : trop de fautes en revers">' +
+      '<details' + (P0 ? ' open' : '') + '><summary>Date, lieu et durée</summary><div class="ck-row"><label>Date<input type="date" name="date" value="' + (base.date || C.today()) + '"></label><label>Durée<select name="dureeMin"><option value="">—</option>' + [[30, '30 min'], [60, '1 h'], [90, '1 h 30'], [120, '2 h'], [180, '3 h']].map(function (o) { return '<option value="' + o[0] + '"' + ((P0 ? P0.dureeMin : 60) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div><label>Lieu<input name="lieu" maxlength="60" list="ck-lieux" value="' + T((P0 ? P0.lieu : dern.lieu) || '') + '"></label><datalist id="ck-lieux">' + lieux.map(function (l) { return '<option value="' + T(l) + '">'; }).join('') + '</datalist></details>' +
+      '<div class="ck-save"><button class="btn" type="submit">' + (P0 ? 'Enregistrer les modifications' : 'Enregistrer la partie') + '</button>' + (P0 ? '<button type="button" class="ck-link" data-annuledit="1">Annuler</button>' : '') + '</div><p id="ck-ok" class="note" role="status"></p></form>';
+    if (D.parties.length && !P0) h += '<div class="ck-card"><h3>Toutes mes parties</h3><ul class="ck-list">' + chrono().reverse().map(function (p) { return ligneP(p, true); }).join('') + '</ul></div>';
     return h;
   };
   V.joueurs = function () {
@@ -188,8 +338,10 @@
     }
     var pa = {}, ad = {};
     parJoueur('partenaires').forEach(function (x) { pa[x.id] = x.b; }); parJoueur('adversaires').forEach(function (x) { ad[x.id] = x.b; });
-    return '<div class="ck-card"><h3>Mes joueurs</h3><p class="note">Bilan victoires–défaites, avec et contre chaque joueur. Touchez un nom pour voir sa fiche.</p>' +
-      (D.joueurs.length ? '<ul class="ck-list ck-jl">' + freq().map(function (j) { var a = pa[j.id] || { v: 0, d: 0 }, c = ad[j.id] || { v: 0, d: 0 }; return '<li><button type="button" class="ck-link ck-jn" data-j="' + j.id + '">' + T(j.prenom) + '</button>' + (j.note ? ' <small>' + T(j.note) + '</small>' : '') + '<br><small>Avec : ' + a.v + '–' + a.d + ' · Contre : ' + c.v + '–' + c.d + '</small></li>'; }).join('') + '</ul>' : '<p>Aucun joueur pour l’instant. Ajoutez-en un ici ou pendant la saisie d’une partie.</p>') +
+    return '<div class="ck-card"><h3>Mes joueurs</h3><p class="note">Vos bilans avec et contre chacun, du plus fréquent au plus rare. Touchez un joueur pour voir sa fiche.</p>' +
+      (D.joueurs.length ? '<ul class="ck-jcards">' + freq().map(function (j) { var a = pa[j.id], c = ad[j.id], st = [];
+        if (a && a.n) st.push('Ensemble ' + a.v + '–' + a.d); if (c && c.n) st.push('Contre ' + c.v + '–' + c.d);
+        return '<li><button type="button" class="ck-jc" data-j="' + j.id + '"><span class="ck-av ck-av' + (j.prenom.charCodeAt(0) % 3) + '" aria-hidden="true">' + T(j.prenom.charAt(0).toUpperCase()) + '</span><span class="ck-jt"><b>' + T(j.prenom) + '</b>' + (j.note ? '<small>' + T(j.note) + '</small>' : '') + '<small class="ck-js">' + (st.length ? st.join(' · ') : 'Pas encore de partie comptée') + '</small></span><span class="ck-chev" aria-hidden="true">›</span></button></li>'; }).join('') + '</ul>' : '<p>Aucun joueur pour l’instant. Ajoutez-en un ici ou pendant la saisie d’une partie.</p>') +
       '</div><form class="ck-card" id="ck-jadd"><h3>Ajouter un joueur</h3><div class="ck-row"><label>Prénom<input name="prenom" maxlength="30" required></label><label>Note (facultatif)<input name="note" maxlength="80" placeholder="Ex. : gaucher, aime le lob"></label></div><p><button class="ck-btn2" type="submit">Ajouter</button></p></form>';
   };
   V.analyses = function () {
@@ -218,7 +370,7 @@
       '<dt>Axe prioritaire</dt><dd>' + (r.axe ? AX[r.axe] + (r.mo ? ' : il revient dans ' + r.mo.n + ' défaites sur ' + r.mo.total + '.' : D.focus && D.focus.axe === r.axe ? ' : votre focus en cours.' : ' : votre axe le moins avancé.') : 'Notez vos sensations dans les défaites, ou évaluez vos axes dans « Progression ».') + '</dd>' +
       '<dt>Conseil recommandé</dt><dd>' + (r.axe ? conseilLien(r.axe) : '<a href="/conseils/">Tous les conseils</a>') + '</dd>' +
       '<dt>3 joueurs à rejouer</dt><dd>' + (r.rejouer.length ? r.rejouer.map(function (x) { return '<button type="button" class="ck-link" data-j="' + x.id + '">' + T(jn(x.id)) + '</button>' + (x.d ? ' (' + x.d + ' défaite' + (x.d > 1 ? 's' : '') + ')' : ''); }).join(', ') : 'Notez vos adversaires pour avoir cette suggestion.') + '</dd></dl>' +
-      (r.axe && (!D.focus || D.focus.axe !== r.axe) ? '<p><button type="button" class="btn" data-focus="' + r.axe + '">Travailler cet axe</button></p>' : '') + '</div>';
+      '<p class="ck-row-b">' + (r.b.n ? '<button type="button" class="btn" data-imgmois="' + m + '">Partager mon mois en image</button>' : '') + (r.axe && (!D.focus || D.focus.axe !== r.axe) ? '<button type="button" class="ck-btn2" data-focus="' + r.axe + '">Travailler cet axe</button>' : '') + '</p></div>';
     return h;
   };
   V.progression = function () {
@@ -242,22 +394,43 @@
     return h;
   };
   V.donnees = function () {
-    return '<div class="ck-card"><h3>Mes données</h3><p>Votre carnet reste sur cet appareil : rien n’est envoyé à Pickleball du Jour. Pour le garder ou le passer sur un autre téléphone, exportez-le, puis importez le fichier.</p><p class="ck-row-b"><button type="button" class="ck-btn2" id="ck-exp">Exporter</button><label class="ck-btn2">Importer<input type="file" id="ck-imp" accept="application/json,.json" class="ck-sr"></label></p>' +
+    return '<div class="ck-card"><h3>Mes données</h3><p>Votre carnet reste sur cet appareil : rien n’est envoyé à Pickleball du Jour. Pour ne rien perdre, sauvegardez-le de temps en temps : vous recevez un fichier à vous envoyer par e-mail ou WhatsApp. Sur un nouveau téléphone, il suffit de l’importer.</p><p class="ck-row-b"><button type="button" class="btn" id="ck-exp">Sauvegarder mon carnet</button><label class="ck-btn2">Importer une sauvegarde<input type="file" id="ck-imp" accept="application/json,.json" class="ck-sr"></label></p>' +
+      '<p class="note">Dernière sauvegarde : ' + (UI.sauveLe ? new Date(UI.sauveLe).toLocaleDateString('fr-FR') : 'jamais') + '.' + (APPLI ? '' : ' Ajouter le raccourci sur votre écran d’accueil protège aussi le carnet : <a href="/installer-pickleball-du-jour-telephone/">voir comment</a>.') + '</p>' +
       (D.majLe ? '<p class="note">Dernière modification : ' + new Date(D.majLe).toLocaleString('fr-FR') + '.</p>' : '') + '<p><button type="button" class="ck-link ck-danger" id="ck-rst">Tout effacer</button></p></div>' +
       (REEL ? '' : '<div class="ck-card"><h3>Découvrir le carnet</h3><p>Un exemple rempli avec des données fictives, sans toucher aux vôtres.</p><button type="button" class="btn ghost" data-demo="1">Voir un exemple</button></div>');
   };
 
-  var TABS = [['accueil', 'Accueil'], ['partie', '+ Partie'], ['joueurs', 'Joueurs'], ['analyses', 'Analyses'], ['rapport', 'Rapport'], ['progression', 'Progrès'], ['equipement', 'Matériel'], ['donnees', 'Données']];
+  // Navigation : 5 onglets sur une ligne ; Stats et Profil ont des sous-rubriques
+  var TABS = [['accueil', 'Accueil'], ['partie', '+ Partie'], ['joueurs', 'Joueurs'], ['stats', 'Stats'], ['profil', 'Profil']];
+  var SOUS = { stats: [['analyses', 'Analyses'], ['rapport', 'Rapport du mois']], profil: [['progression', 'Progrès'], ['equipement', 'Matériel'], ['donnees', 'Sauvegarde']] };
+  var PARENT = { analyses: 'stats', rapport: 'stats', progression: 'profil', equipement: 'profil', donnees: 'profil' };
+  var ORDRE = ['accueil', 'partie', 'joueurs', 'analyses', 'rapport', 'progression', 'equipement', 'donnees'];
+  function haut(v) { return PARENT[v] || v; }
+  function feuille(v) { return SOUS[v] ? (UI['s_' + v] && PARENT[UI['s_' + v]] === v ? UI['s_' + v] : SOUS[v][0][0]) : v; }
   function draw(focusTab) {
-    root.innerHTML = (REEL ? '<div class="ck-demo" role="status"><span><b>Exemple</b> : données fictives, vos données ne sont pas modifiées.</span><button type="button" class="ck-btn2" data-quitdemo="1">Revenir à mon carnet</button></div>' : '') +
-      '<div class="ck-tabs" role="tablist" aria-label="Rubriques du carnet">' + TABS.map(function (t) { return '<button type="button" role="tab" id="ckt-' + t[0] + '" aria-controls="ck-view" aria-selected="' + (VUE === t[0]) + '" tabindex="' + (VUE === t[0] ? 0 : -1) + '" data-vue="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-      '<div id="ck-view" role="tabpanel" aria-labelledby="ckt-' + VUE + '">' + V[VUE]() + '</div>' +
+    var H = haut(VUE), wrap = root.closest('.ck');
+    if (wrap) wrap.classList.toggle('ck-has', D.parties.length > 0);
+    root.innerHTML = (REEL ? '<div class="ck-demo" role="status"><span><b>Exemple fictif</b> : vos données ne sont pas touchées.</span><button type="button" class="ck-link" data-quitdemo="1">Quitter l’exemple</button></div>' : '') +
+      '<div class="ck-tabs" role="tablist" aria-label="Rubriques du carnet">' + TABS.map(function (t) { return '<button type="button" role="tab" id="ckt-' + t[0] + '" aria-controls="ck-view" aria-selected="' + (H === t[0]) + '" tabindex="' + (H === t[0] ? 0 : -1) + '" data-vue="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+      (TACTILE && !UI.swipe ? '<p class="ck-astuce"><span>Astuce : glissez vers la gauche ou la droite pour changer de rubrique.</span><button type="button" class="ck-link" data-astuce="1" aria-label="Fermer l’astuce">OK</button></p>' : '') +
+      '<div id="ck-view" role="tabpanel" aria-labelledby="ckt-' + H + '">' +
+      (SOUS[H] ? '<div class="ck-sous" role="group" aria-label="Sous-rubriques">' + SOUS[H].map(function (t) { return '<button type="button" data-vue="' + t[0] + '" aria-pressed="' + (VUE === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' : '') +
+      V[VUE]() + '</div>' +
       (VUE !== 'partie' ? '<button type="button" class="ck-fab" data-vue="partie" aria-label="Noter une partie"><span aria-hidden="true">+</span> Partie</button>' : '');
-    if (VUE === 'partie') { addSet(); addSet(); }
+    if (VUE === 'partie') {
+      var P0 = EDIT ? D.parties.filter(function (x) { return x.id === EDIT; })[0] : null, n = Math.max(2, P0 ? P0.sets.length : 0);
+      for (var i = 0; i < n; i++) addSet();
+      if (P0) P0.sets.forEach(function (st, k) { var a = document.getElementById('ck-s' + (k + 1) + 'a'), b = document.getElementById('ck-s' + (k + 1) + 'b'); if (a) a.value = st[0]; if (b) b.value = st[1]; });
+    }
     try { history.replaceState(null, '', location.pathname + location.search + (VUE === 'accueil' ? '' : '#' + VUE)); } catch (e) {}
-    if (focusTab) { var b = document.getElementById('ckt-' + VUE); if (b) b.focus(); }
+    if (focusTab) { var b2 = document.getElementById('ckt-' + H); if (b2) b2.focus({ preventScroll: true }); }
   }
-  function go(v, keep) { if (v !== 'partie') APRES = null; VUE = v; draw(!keep); C.ev('vue_' + v); var t = root.querySelector('.ck-tabs [aria-selected=true]'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+  function remonter() { var r = root.getBoundingClientRect(); if (r.top < 0) root.scrollIntoView({ block: 'start' }); }
+  function go(v, keep) {
+    v = feuille(v); if (v !== 'partie') { APRES = null; EDIT = null; } if (v !== 'accueil') MSG = null;
+    if (PARENT[v]) { UI['s_' + PARENT[v]] = v; uiSave(); }
+    VUE = v; draw(!keep); C.ev('vue_' + v); remonter();
+  }
   function addSet() {
     var box = document.getElementById('ck-sets'); if (!box) return;
     var n = box.children.length + 1; if (n > 5) return;
@@ -276,7 +449,18 @@
     var b = e.target.closest('button'); if (!b || !root.contains(b)) return;
     var ds = b.dataset;
     if (ds.vue) { if (ds.mois) RMOIS = ds.mois; go(ds.vue); return; }
-    if (ds.j !== undefined) { JSEL = ds.j || null; VUE = 'joueurs'; draw(); root.scrollIntoView({ block: 'start' }); return; }
+    if (ds.j !== undefined) { JSEL = ds.j || null; VUE = 'joueurs'; draw(); remonter(); return; }
+    if (ds.express) { var fx = document.getElementById('ck-f'), rx = fx && fx.querySelector('input[name=resultat][value=' + ds.express + ']'); if (rx) { rx.checked = true; EXPRESS = true; fx.requestSubmit ? fx.requestSubmit() : fx.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); } return; }
+    if (ds.editp) { EDIT = ds.editp; APRES = null; VUE = 'partie'; draw(); remonter(); return; }
+    if (ds.annuledit) { EDIT = null; draw(); return; }
+    if (ds.imgp) { var pi = D.parties.filter(function (x) { return x.id === ds.imgp; })[0]; if (pi) apercu(imagePartie(pi), 'partie'); return; }
+    if (ds.imgmois) { apercu(imageMois(ds.imgmois), 'mois'); return; }
+    if (ds.lienp) { envoyerLien(ds.lienp); return; }
+    if (ds.astuce) { UI.swipe = 1; uiSave(); var as = root.querySelector('.ck-astuce'); if (as) as.remove(); return; }
+    if (ds.racc) { UI.raccPlusTard = Date.now(); uiSave(); draw(); return; }
+    if (ds.sauv) { sauvegarder(b); return; }
+    if (ds.recu) { importerRecu(ds.recu); return; }
+    if (ds.recuno) { RECU = null; draw(); return; }
     if (ds.demo) { demo(true); return; }
     if (ds.quitdemo) { demo(false); return; }
     if (b.id === 'ck-addset') { addSet(); return; }
@@ -314,7 +498,7 @@
     if (ds.focus) { D.focus = { axe: ds.focus, depuis: C.today(), source: 'notes' }; sauver(); C.ev('focus_' + ds.focus); VUE = 'accueil'; draw(true); return; }
     if (ds.finfocus) { D.focus = null; sauver(); draw(); return; }
     if (ds.unfav) { var p = ds.unfav.split('|'); D.favoris[p[0]] = (D.favoris[p[0]] || []).filter(function (x) { return x.id !== p[1]; }); sauver(); draw(); return; }
-    if (b.id === 'ck-exp') { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 1)], { type: 'application/json' })); a.download = 'mon-carnet-pickleball-' + C.today() + '.json'; document.body.appendChild(a); a.click(); a.remove(); C.ev('export'); return; }
+    if (b.id === 'ck-exp') { sauvegarder(b); return; }
     if (b.id === 'ck-rst') { if (confirm('Effacer définitivement tout le carnet de cet appareil ?')) { try { localStorage.removeItem(C.K); localStorage.removeItem(C.K1); } catch (er) {} D = C.vide(); VUE = 'accueil'; draw(); } return; }
   });
   var sx = null, sy = 0;
@@ -327,13 +511,14 @@
     if (sx == null) return;
     var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
     if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
-    var i = TABS.findIndex(function (t) { return t[0] === VUE; }), n = i + (dx < 0 ? 1 : -1);
-    if (n < 0 || n >= TABS.length) return;
-    JSEL = null; go(TABS[n][0], true); C.ev('swipe'); root.scrollIntoView({ block: 'start' });
+    var i = ORDRE.indexOf(VUE), n = i + (dx < 0 ? 1 : -1);
+    if (n < 0 || n >= ORDRE.length) return;
+    if (!UI.swipe) { UI.swipe = 1; uiSave(); }
+    JSEL = null; go(ORDRE[n], true); C.ev('swipe');
   }, { passive: true });
   root.addEventListener('keydown', function (e) {
     if (!e.target.matches('.ck-tabs [role=tab]') || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
-    var i = TABS.findIndex(function (t) { return t[0] === VUE; }); i = (i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length; e.preventDefault(); go(TABS[i][0]);
+    var i = TABS.findIndex(function (t) { return t[0] === haut(VUE); }); i = (i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length; e.preventDefault(); go(TABS[i][0]);
   });
   root.addEventListener('input', function (e) {
     if (!e.target.matches('.ck-set input')) return;
@@ -362,10 +547,13 @@
     if (f.id === 'ck-f') {
       var fd2 = new FormData(f), sets = lireSets(), res = fd2.get('resultat') || 'e', g = C.gagnantSets(sets);
       if (g && res !== 'e') res = g;
-      var p = { id: C.uid('p'), date: fd2.get('date') || C.today(), format: fd2.get('format') || 'double', resultat: res, sets: sets, partenaires: fd2.getAll('partenaires'), adversaires: fd2.getAll('adversaires'),
+      var P0 = EDIT ? D.parties.filter(function (x) { return x.id === EDIT; })[0] : null;
+      var p = { id: P0 ? P0.id : C.uid('p'), date: fd2.get('date') || C.today(), format: fd2.get('format') || 'double', resultat: res, sets: sets, partenaires: fd2.getAll('partenaires'), adversaires: fd2.getAll('adversaires'),
         lieu: String(fd2.get('lieu') || '').trim(), dureeMin: +fd2.get('dureeMin') || null, ressenti: fd2.get('ressenti') || null, note: String(fd2.get('note') || '').trim() };
       p.partenaires = p.partenaires.filter(function (x, i, a) { return a.indexOf(x) === i; }); p.adversaires = p.adversaires.filter(function (x, i, a) { return a.indexOf(x) === i && p.partenaires.indexOf(x) < 0; });
-      D.parties.push(p); sauver(); C.ev('partie');
+      if (P0) { if (P0.src) p.src = P0.src; D.parties[D.parties.indexOf(P0)] = p; EDIT = null; C.ev('partie_modif'); }
+      else { D.parties.push(p); C.ev(EXPRESS ? 'partie_express' : 'partie'); }
+      EXPRESS = false; sauver();
       try { if (navigator.vibrate) navigator.vibrate(15); } catch (er) {}
       APRES = apresPartie(p); draw(); var ap = document.getElementById('ck-apres'); if (ap) { ap.focus({ preventScroll: true }); ap.scrollIntoView({ block: 'start' }); }
     } else if (f.id === 'ck-jadd' || f.id === 'ck-jf') {
@@ -409,8 +597,16 @@
     draw(); root.scrollIntoView({ block: 'start' });
   }
 
-  var h0 = location.hash.slice(1); if (V[h0]) VUE = h0;
+  function lireHash() { var h = location.hash.slice(1); if (h.indexOf('recevoir=') === 0) { RECU = decoder(h.slice(9)); VUE = 'accueil'; C.ev(RECU ? 'lien_recu' : 'lien_illisible'); return true; } if (V[h] || SOUS[h]) { VUE = feuille(h); } return false; }
+  lireHash();
   if (/[?&]demo\b/.test(location.search)) demo(true); else draw();
-  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (V[h] && h !== VUE) go(h, true); });
+  if (RECU) remonter();
+  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (h.indexOf('recevoir=') === 0) { lireHash(); draw(); remonter(); } else if ((V[h] || SOUS[h]) && h !== VUE) go(h, true); });
+  // En-tête collant : la barre d'onglets se cale juste dessous
+  function calerHaut() { var hd = document.querySelector('header.top'); if (hd) document.documentElement.style.setProperty('--ck-top', Math.round(hd.getBoundingClientRect().height) + 'px'); }
+  calerHaut(); window.addEventListener('resize', calerHaut);
+  // Préchargement pour les images à partager (pour que le partage parte au premier geste)
+  var LOGO = new Image(); LOGO.src = '/img/icon-192.png';
+  try { document.fonts && document.fonts.load('800 80px Archivo'); document.fonts && document.fonts.load('700 40px Inter'); } catch (e) {}
   var bd = document.getElementById('ck-demo-btn'); if (bd) bd.addEventListener('click', function () { demo(true); });
 })();
