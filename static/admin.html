@@ -96,7 +96,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header><h1>Pickleball <span>du Jour</span> · console</h1><p id="hsub">Visites, origines, contenus et automatisations</p>
-<nav id="tabs"><button class="on" data-t="vue">Vue d'ensemble</button><button data-t="couts">Coûts</button><button data-t="fb">Facebook <span id="fbn" class="cnt"></span></button><button data-t="cal">Calendrier <span id="caln" class="cnt"></span></button><button data-t="nl">Newsletter <span id="nln" class="cnt"></span></button><button data-t="orig">Origines</button><button data-t="pages">Pages</button><button data-t="pub">Public</button><button data-t="vid">Vidéos</button><button data-t="jeu">Jeu</button><button data-t="rech">Recherches</button><button data-t="cont">Contenu</button><button data-t="avis">Avis <span id="avn"></span></button><button data-t="profs">Profs <span id="prn" class="cnt"></span></button><button data-t="evts">Événements <span id="evn" class="cnt"></span></button><button data-t="liens">Liens</button></nav></header>
+<nav id="tabs"><button class="on" data-t="vue">Vue d'ensemble</button><button data-t="couts">Coûts</button><button data-t="fb">Facebook <span id="fbn" class="cnt"></span></button><button data-t="cal">Calendrier <span id="caln" class="cnt"></span></button><button data-t="nl">Newsletter <span id="nln" class="cnt"></span></button><button data-t="orig">Origines</button><button data-t="pages">Pages</button><button data-t="pub">Public</button><button data-t="vid">Vidéos</button><button data-t="jeu">Jeu</button><button data-t="mat">Matériel</button><button data-t="rech">Recherches</button><button data-t="cont">Contenu</button><button data-t="avis">Avis <span id="avn"></span></button><button data-t="profs">Profs <span id="prn" class="cnt"></span></button><button data-t="evts">Événements <span id="evn" class="cnt"></span></button><button data-t="liens">Liens</button></nav></header>
 <main>
 <div class="gate" id="gate" hidden><h2>Accès à la console</h2><p class="muted">Entrez le code d'accès. Il reste enregistré sur cet appareil.</p><form id="gf"><label for="gc" class="muted">Code d'accès</label><input id="gc" type="password" autocomplete="current-password"><button class="btn" type="submit">Ouvrir</button></form><p class="muted" id="gerr"></p></div>
 <div id="app">
@@ -181,6 +181,21 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <div class="two"><div class="card"><h3>Durée des parties</h3><div id="jdur" class="muted">Pas encore de données</div></div><div class="card"><h3>Simple, double ou mixte</h3><ul class="rank" id="jfmt"></ul></div><div class="card"><h3>Où jouent-ils</h3><ul class="rank" id="jvil"></ul></div></div>
 <div class="two"><div class="card"><h3>Adversaires choisis</h3><ul class="rank" id="jopp"></ul></div><div class="card"><h3>Vitesse, affichage, mode</h3><ul class="rank" id="jopt"></ul></div><div class="card"><h3>Téléphone ou ordinateur</h3><ul class="rank" id="japp"></ul></div></div>
 <div class="two"><div class="card"><h3>Scores les plus fréquents</h3><ul class="rank" id="jsc"></ul></div><div class="card"><h3>Défis du jour réussis</h3><ul class="rank" id="jdf"></ul></div><div class="card"><h3>Boutique du jeu : « ça m'intéresse »</h3><p class="muted" style="margin-top:-4px" id="jbq"></p><ul class="rank" id="jint"></ul></div></div>
+</section>
+<section id="mat"><h2>Matériel et Pickle Master</h2><p class="muted">Parcours matériel (<a href="/materiel/" target="_blank" rel="noopener">/materiel/</a>) et clics vers Pickle Master, sur la période choisie. Un clic n'est pas une vente : les ventes et les commissions ne sont connues que par Pickle Master. Tant qu'il ne les transmet pas, elles s'affichent « non disponible », jamais « 0 ». Limite actuelle : le service de statistiques ne renvoie que les 60 événements et les 60 pages les plus fréquents de la période ; les petits chiffres peuvent donc manquer.</p>
+<div class="kpis">
+<div class="kpi"><b id="mv">–</b><span>visiteurs des pages Matériel</span></div>
+<div class="kpi"><b id="mfv">–</b><span>vues de fiches raquettes</span></div>
+<div class="kpi"><b id="msd">–</b><span>sélecteurs démarrés</span></div>
+<div class="kpi"><b id="msf">–</b><span>sélecteurs terminés</span><small id="mst"></small></div>
+<div class="kpi"><b id="mcp">–</b><span>comparaisons</span></div>
+<div class="kpi"><b id="mcl">–</b><span>clics vers Pickle Master</span><small id="mcl1k"></small></div>
+<div class="kpi"><b style="font-size:20px;line-height:1.2">non disponible</b><span>ventes confirmées</span><small>à demander à Pickle Master</small></div>
+<div class="kpi"><b style="font-size:20px;line-height:1.2">non communiqué</b><span>commissions</span><small>conditions de l'accord à préciser</small></div>
+</div>
+<div class="two"><div class="card"><h3>Clics par raquette</h3><ol class="rank" id="mclr"></ol></div><div class="card"><h3>Clics par emplacement</h3><ol class="rank" id="mclw"></ol></div></div>
+<div class="two"><div class="card"><h3>Raquettes recommandées par le sélecteur</h3><ol class="rank" id="mreco"></ol></div><div class="card"><h3>Profils en fin de sélecteur</h3><ol class="rank" id="mprof"></ol><h3 style="margin-top:14px">Abandons, par question</h3><ol class="rank" id="mab"></ol></div></div>
+<div class="card"><h3>Catalogue publié</h3><p class="muted" style="margin-top:-4px">Données de <code>content/materiel.py</code>. Pour mettre à jour : <code>python3 tools/raquettes_csv.py export catalogue.csv</code>, modifier le fichier, puis <code>import</code>. Une ligne en orange n'a pas été vérifiée depuis plus de 30 jours.</p><div class="scroll"><table><thead><tr><th>Produit</th><th class="r">Prix</th><th>Disponibilité</th><th>Homologation</th><th>Vérifié le</th></tr></thead><tbody id="mcat"></tbody></table></div><p class="muted" id="mpart"></p></div>
 </section>
 <section id="rech"><h2>Recherches et actions</h2><p class="muted">Villes cherchées dans « Trouver un tournoi », clics « Autour de moi », clics vers la newsletter et vers les fiches d'inscription des tournois.</p><div class="card"><ul class="rank" id="rev"></ul></div></section>
 <section id="cont"><h2>Contenu et automatisations</h2>
@@ -534,6 +549,27 @@ $('prl').innerHTML=L.length?L.map(a=>`<div class="av"><p><b>${esc(a.nom)}</b> <s
 $('prl').addEventListener('click',async e=>{const m=e.target.closest('button[data-mail]');if(m){sendPro(PR.find(x=>x.id==m.dataset.mail));return}
 const b=e.target.closest('button[data-pid]');if(!b)return;b.disabled=true;const id=+b.dataset.pid,act=b.dataset.a,fi=PR.find(x=>x.id===id);try{const r=await fetch(`${API}/profs/admin?k=${encodeURIComponent(code)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,action:act})});await profs();if(r.ok&&act==='publie'&&fi&&fi.email)sendPro(fi)}catch(x){b.disabled=false}});
 $('prf2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prs=b.dataset.s;document.querySelectorAll('#prf2 button').forEach(x=>x.classList.toggle('on',x===b));drawProfs()});
+
+
+// ===== Matériel et Pickle Master
+const MATLAB={'pm-':''};
+function matDraw(d){const E=(d.events||[]).map(r=>{const a=String(r.k).split(' · ');return{e:a[0],v:a[1]||'',n:r.n}});const sum=(f)=>E.filter(f).reduce((a,r)=>a+r.n,0);
+const pg=(d.pages||[]).filter(r=>String(r.k).startsWith('/materiel/'));$('mv').textContent=pg.reduce((a,r)=>a+(r.u||0),0);$('mfv').textContent=pg.filter(r=>r.k.startsWith('/materiel/raquettes/')).reduce((a,r)=>a+(r.n||0),0);
+const sd=sum(r=>r.e==='selecteur'&&r.v==='debut'),sf=sum(r=>r.e==='selecteur'&&r.v.startsWith('fin_'));$('msd').textContent=sd;$('msf').textContent=sf;$('mst').textContent=sd?Math.round(sf/sd*100)+' % de complétion':'';
+$('mcp').textContent=sum(r=>r.e==='comparateur');const cl=E.filter(r=>r.e==='clic_partenaire'&&r.v.startsWith('pm-'));const nc=cl.reduce((a,r)=>a+r.n,0);$('mcl').textContent=nc;
+const vis=d.visitors||0;$('mcl1k').textContent=vis?(nc/vis*1000).toFixed(1).replace('.',',')+' clics pour 1 000 visiteurs du site':'';
+const by=(arr,f)=>{const o={};arr.forEach(r=>{const k=f(r);o[k]=(o[k]||0)+r.n});return Object.entries(o).map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n)};
+const W={fiche:'Fiche, haut','fiche-bas':'Fiche, bas',selecteur:'Résultats du sélecteur',comparateur:'Comparateur',carte:'Page Matériel'};
+rank('mclr',by(cl,r=>r.v.replace(/^pm-/,'').replace(/-(fiche|fiche-bas|selecteur|comparateur|carte|materiel)$/,'')),k=>(MATCAT[k]||{}).modele||k);
+rank('mclw',by(cl,r=>(r.v.match(/-(fiche-bas|fiche|selecteur|comparateur|carte|materiel)$/)||[,'autre'])[1]),k=>W[k]||k);
+rank('mreco',by(E.filter(r=>r.e==='selecteur'&&r.v.startsWith('reco_')),r=>r.v.slice(5)),k=>(MATCAT[k]||{}).modele||k);
+const PL={decouverte:'Découverte',loisir:'Loisir',regulier:'Joueur régulier',competition:'Compétition'};
+rank('mprof',by(E.filter(r=>r.e==='selecteur'&&r.v.startsWith('fin_')),r=>r.v.slice(4)),k=>PL[k]||k);
+rank('mab',by(E.filter(r=>r.e==='selecteur'&&r.v.startsWith('abandon_q')),r=>r.v.slice(9)),k=>'Question '+k)}
+let MATCAT={};fetch('/admin/materiel.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{j.produits.forEach(p=>MATCAT[p.id]=p);const td=Date.now();
+$('mcat').innerHTML=j.produits.map(p=>{const old=(td-Date.parse(p.verif))/864e5>30;return `<tr${old?' style="background:#fff3e0"':''}><td><a href="/materiel/raquettes/${esc(p.id)}/" target="_blank" rel="noopener">${esc(p.modele)}</a></td><td class="r">${esc(p.prix)}</td><td>${esc(p.dispo)}</td><td>${esc(p.homologation)}</td><td>${esc(p.verif.split('-').reverse().join('/'))}</td></tr>`}).join('');
+$('mpart').innerHTML=`Partenaire : <b>${esc(j.partenaire.nom)}</b> · code ${esc(j.partenaire.code)} (${esc(j.partenaire.avantage)}) · rémunération : ${esc(j.partenaire.remuneration||'non communiquée')} · exclusivité : ${j.partenaire.exclusivite?'oui':'non'} · photos : ${esc(j.partenaire.visuels||'non confirmées')}`;if(D)matDraw(D)}).catch(()=>{});
+{const _d0=draw;draw=function(d){_d0(d);try{matDraw(d)}catch(e){console.error(e)}}}
 
 // ===== Tournois et événements déclarés par les clubs
 let evs='attente',EV=[],EVI=0;const ET={tournoi:'Tournoi homologué',club:'Tournoi de club',initiation:'Initiation / portes ouvertes',stage:'Stage',autre:'Autre'};
