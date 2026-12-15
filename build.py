@@ -1107,6 +1107,8 @@ def pillar(lang, p, other_slug):
 <div class="answer"><strong>{t["short"]}</strong>{esc(p["answer"])}</div>
 {share_bar(lang, path, p["h1"], True)}
 {fill(p["body"], lang)}
+{app_bloc(lang) if p["slug"] in ("pickleball-dans-le-monde", "pickleball-around-the-world", "pickleball-en-el-mundo") else ""}
+{app_lien(lang) if p["slug"] in ("tournois-pickleball", "pickleball-tournaments", "torneos-pickleball") else ""}
 {cta}
 {ou_jouer_bloc() if lang == "fr" else ""}
 {share_bar(lang, path, p["h1"])}
@@ -1120,6 +1122,49 @@ def pillar(lang, p, other_slug):
 <h2>{t["guides"]}</h2><div class="grid">{rel}</div></div>'''
     write(path, layout(lang, path, p["title"], p["desc"], body, alt, lds, "article", f"/img/photos/{PHOTOS[p['slug']]}-1400.jpg" if p["slug"] in PHOTOS else OG_IMG[lang]))
     return path
+
+
+def app_bloc(lang):
+    """Calendrier du circuit pro APP (content/app_tour.py), sur les pages « dans le monde »."""
+    from content.app_tour import EVENTS, VERIFIE, SOURCE
+    MOIS = {"fr": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+            "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+            "es": ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sept.", "oct.", "nov.", "dic."]}[lang]
+    PAYS = {"us": tr(lang, "🇺🇸 États-Unis", "🇺🇸 USA", "🇺🇸 EE. UU."), "au": tr(lang, "🇦🇺 Australie", "🇦🇺 Australia", "🇦🇺 Australia")}
+    TYP = {"tour": "APP Tour", "moneyball": "Moneyball Series", "college": tr(lang, "Universitaire", "Collegiate", "Universitario"), "intl": tr(lang, "International", "International", "Internacional")}
+    def per(d1, d2):
+        a, z = d1.split("-"), d2.split("-")
+        if a[:2] == z[:2]:
+            return f"{int(a[2])}–{int(z[2])} {MOIS[int(a[1]) - 1]} {a[0]}" if lang != "en" else f"{MOIS[int(a[1]) - 1]} {int(a[2])}–{int(z[2])}, {a[0]}"
+        return f"{int(a[2])} {MOIS[int(a[1]) - 1]} – {int(z[2])} {MOIS[int(z[1]) - 1]} {z[0]}" if lang != "en" else f"{MOIS[int(a[1]) - 1]} {int(a[2])} – {MOIS[int(z[1]) - 1]} {int(z[2])}, {z[0]}"
+    TRAD = {"Géorgie": "Georgia", "Californie": "California", "Floride": "Florida", "Détroit": "Detroit", "Australie": "Australia"}
+    def lieu(x):
+        if lang == "fr":
+            return x
+        for k, w in TRAD.items():
+            x = x.replace(k, w)
+        return x
+    av = [e for e in EVENTS if e[1] >= TODAY.isoformat()]
+    rows = "".join(f'<tr><td>{per(e[0], e[1])}</td><td><a href="https://www.theapp.global/tour-schedule/{e[7]}" target="_blank" rel="noopener" onclick="window.pbj&&pbj(\'clic_app\',\'{e[7]}\')">{esc(e[2])}</a><br><small>{TYP[e[6]]}</small></td><td>{esc(lieu(e[4]))}{"<br><small>" + esc(e[3]) + "</small>" if e[3] else ""}<br><small>{PAYS[e[5]]}</small></td></tr>' for e in av)
+    v = VERIFIE.split("-")
+    intro = tr(lang,
+        "<p><strong>L'APP (Association of Pickleball Players)</strong> organise l'un des grands circuits professionnels, l'APP Tour, avec ses étapes « Open » aux États-Unis, des tournois en Australie et un circuit universitaire. Elle s'ouvre à l'Europe : elle s'est associée à la Fédération européenne de pickleball pour l'European Pickleball Open, et a lancé en 2026 le TOP Pickleball Tour pour l'Europe, l'Asie et l'Amérique latine. Aucune étape n'est annoncée en France pour l'instant.</p>",
+        "<p><strong>The APP (Association of Pickleball Players)</strong> runs one of the major professional circuits, the APP Tour, with its US Open stops, events in Australia and a collegiate series. It is moving into Europe: it partnered with the European Pickleball Federation for the European Pickleball Open and launched the TOP Pickleball Tour for Europe, Asia and Latin America in 2026. No stop in France has been announced yet.</p>",
+        "<p><strong>La APP (Association of Pickleball Players)</strong> organiza uno de los grandes circuitos profesionales, el APP Tour, con sus etapas Open en Estados Unidos, torneos en Australia y un circuito universitario. Se abre a Europa: se asoció con la Federación Europea de Pickleball para el European Pickleball Open y lanzó en 2026 el TOP Pickleball Tour para Europa, Asia y Latinoamérica. Por ahora no hay ninguna etapa anunciada en Francia.</p>")
+    note = tr(lang, f'Calendrier mis à jour le {int(v[2])} {MOIS[int(v[1]) - 1]} {v[0]} d\'après <a href="{SOURCE}" target="_blank" rel="noopener">le calendrier officiel de l\'APP</a>, qui fait foi (dates et lieux peuvent changer). Les tournois passés disparaissent automatiquement.',
+              f'Calendar updated {MOIS[int(v[1]) - 1]} {int(v[2])}, {v[0]} from <a href="{SOURCE}" target="_blank" rel="noopener">the official APP calendar</a>, which takes precedence (dates and venues may change).',
+              f'Calendario actualizado el {int(v[2])} {MOIS[int(v[1]) - 1]} {v[0]} según <a href="{SOURCE}" target="_blank" rel="noopener">el calendario oficial de la APP</a>, que es la referencia (fechas y sedes pueden cambiar).')
+    h = tr(lang, "Le calendrier du circuit pro APP", "The APP pro tour calendar", "El calendario del circuito profesional APP")
+    th = tr(lang, "<th>Dates</th><th>Tournoi</th><th>Lieu</th>", "<th>Dates</th><th>Event</th><th>Venue</th>", "<th>Fechas</th><th>Torneo</th><th>Lugar</th>")
+    tab = f'<div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>' if rows else tr(lang, "<p>Pas de tournoi APP annoncé pour le moment.</p>", "<p>No APP event announced right now.</p>", "<p>Ningún torneo APP anunciado por ahora.</p>")
+    return f'<section id="app"><h2>{h}</h2>{intro}{tab}<p class="note">{note}</p></section>'
+
+
+def app_lien(lang):
+    """Encart sur les pages tournois : renvoie vers le calendrier des pros."""
+    href = {"fr": "/pickleball-dans-le-monde/#app", "en": "/en/pickleball-around-the-world/#app", "es": "/es/pickleball-en-el-mundo/#app"}[lang]
+    return (f'<a class="quizlink" href="{href}" onclick="window.pbj&&pbj(\'clic_app\',\'encart\')"><b>{tr(lang, "Et chez les pros ?", "What about the pros?", "¿Y los profesionales?")}</b> '
+            f'{tr(lang, "Le calendrier du circuit international APP, mis à jour sur Pickleball du Jour →", "The APP international tour calendar, kept up to date on Pickleball du Jour →", "El calendario del circuito internacional APP, actualizado en Pickleball du Jour →")}</a>')
 
 
 def share_bar(lang, path, title, top=False):
