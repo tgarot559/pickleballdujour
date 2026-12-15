@@ -32,7 +32,7 @@ AUTHOR = {"@type": "Person", "@id": "https://thierrygarot.fr/#person", "name": "
 
 T = {
  "fr": {"name": "Pickleball du Jour", "lang": "fr", "home": "/", "tips": "conseils", "tips_t": "Conseils", "tip_of_day": "Le conseil du jour",
-        "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Matériel", "/materiel/"), ("Carnet", "/mon-carnet/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Boutiques", "/boutique-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Carte", "/carte/"), ("Actus", "/actus/"), ("Jeu", "/jeu/"), ("Avis", "/avis/")],
+        "nav": [("Progresser", "/progresser/"), ("Séances", "/seances/"), ("Débuter", "/debuter-au-pickleball/"), ("Règles", "/regles-du-pickleball/"), ("Matériel", "/materiel/"), ("Tournois", "/tournois-pickleball/"), ("Trouver un prof", "/prof-de-pickleball/"), ("Boutiques", "/boutique-pickleball/"), ("Monde", "/pickleball-dans-le-monde/"), ("Conseils", "/conseils/"), ("Carte", "/carte/"), ("Actus", "/actus/"), ("Jeu", "/jeu/"), ("Avis", "/avis/")],
         "news": "/newsletter/", "news_t": "Newsletter", "other": "EN", "faq": "Questions fréquentes", "short": "En bref", "try": "À essayer",
         "read": "Lire le conseil", "all_tips": "Tous les conseils", "guides": "Les guides de fond", "updated": "Mis à jour le",
         "by": "Par <a href=\"/a-propos/\" rel=\"author\">Thierry Garot</a>, joueur de pickleball", "tip_n": "Conseil n°", "home_crumb": "Accueil",
@@ -150,6 +150,12 @@ def plus_page(lang):
     return path
 
 
+# Bouton « Mon carnet » de l'en-tête (ordinateur uniquement ; sur mobile, le carnet est dans la barre du bas)
+HCARNET = ('<a class="hcarnet" href="/mon-carnet/" onclick="window.pbj&&pbj(\'clic_header\',\'carnet\')">'
+           '<span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h5M10 12h5"/></svg><i class="hc-ball"></i></span>'
+           '<span class="hc-txt"><b>Mon carnet</b><small>Notez votre partie</small></span><span class="hc-new">gratuit</span></a>')
+
+
 def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", og_img=None):
     t = T[lang]
     og_img = og_img or OG_IMG[lang]
@@ -184,7 +190,7 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="{t['home']}">{ICON}<span>Pickleball <b>du Jour</b></span></a>
-<!--LANGTOP-->
+{HCARNET if lang == "fr" else ""}<!--LANGTOP-->
 <button class="menubtn" id="mb" aria-expanded="false" aria-controls="nv"><span></span><span></span><span></span><b>Menu</b></button>
 <nav class="nav" id="nv" aria-label="Menu">{nav}{'<a href="/entreprises/" class="nav-entreprises">Entreprises</a>' if lang == "fr" else ""}<a href="{t['news']}"><strong>{t['news_t']}</strong></a><!--LANGNAV--></nav>
 </div></header>
