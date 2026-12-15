@@ -92,11 +92,40 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px Inter,sans-serif;min-height:40px;cursor:pointer}
 .cal-it{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:#fff}.cal-it h4{margin:4px 0 6px;font-size:17px}.cal-it .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}.cal-it details{margin-top:8px}.cal-it .prev p{margin:6px 0}.cal-it label{display:block;font-size:12px;color:var(--soft);margin:10px 0 3px}.cal-it input,.cal-it textarea{width:100%;box-sizing:border-box;font:15px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.cal-it textarea{min-height:90px}.cal-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cal-act button{border-radius:999px;border:1px solid var(--line);background:#fff;padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer}.cal-act button.v{background:#1f8a4c;color:#fff;border-color:#1f8a4c}.lt{border-left:5px solid var(--ball)}.st-v{background:#e5f4e4;color:#1f6b3a;border-color:#bfe3c3}.st-a{background:#fff4e0;color:#8a5a00;border-color:#f3d9a8}.st-c{background:#e7f1fb;color:#1d4f8a;border-color:#bcd6f2}
 #nlmapc .nlhd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}#nlmapc .nlbt{display:flex;gap:8px}#nlmapc .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}#nlmapc .seg button,#nlmapc .seg1{border:0;background:#fff;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}#nlmapc .seg1{border:1px solid var(--line);border-radius:10px}#nlmapc .seg button.on{background:#1E3A5F;color:#fff}#nlmapc.full{position:fixed;inset:0;z-index:2000;margin:0;border-radius:0;overflow:auto}#nlmapc.full #nlmap{height:calc(100vh - 170px)!important}
+
+/* ===== Menu de la console, version conviviale (15/12/2026) ===== */
+#tabs{position:sticky;top:0;z-index:20;background:var(--court);margin:12px calc(-1*max(4vw,16px)) -12px;padding:8px max(4vw,16px) 10px;gap:6px;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+#tabs .tg,.nv-hi{display:none}
+#tabs button{display:inline-flex;align-items:center;gap:7px;transition:background .15s,transform .15s}
+#tabs .ti{font-style:normal;font-size:17px;line-height:1;transition:transform .2s}
+#tabs button:hover .ti{transform:scale(1.2) rotate(-8deg)}
+#tabs button:hover{background:rgba(255,255,255,.12)}
+#tabs button.on{background:var(--ball);color:#0f1c2e;box-shadow:0 3px 0 #0e3a78}
+#tabs .cnt:not(:empty){background:#e5484d;color:#fff;border-radius:999px;font-size:11.5px;padding:1px 7px;min-width:18px;text-align:center}
+@media(min-width:1000px){
+body{padding-left:256px}
+header{padding-left:32px}
+#tabs{position:fixed;left:0;top:0;bottom:0;width:256px;box-sizing:border-box;margin:0;padding:18px 14px 24px;flex-direction:column;align-items:stretch;gap:2px;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);box-shadow:4px 0 24px -16px rgba(15,28,46,.25)}
+.nv-hi{display:block;padding:6px 10px 14px;margin-bottom:6px;border-bottom:1px dashed var(--line)}
+.nv-hi b{display:block;font:800 19px Archivo,Inter,sans-serif;color:var(--ink)}
+.nv-hi small{color:var(--soft);font-size:13px}
+.nv-hi .lg{display:flex;align-items:center;gap:8px;font:800 15px Archivo,Inter,sans-serif;color:var(--court);margin-bottom:10px}
+.nv-hi .lg i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--ball)}
+#tabs .tg{display:block;font:800 11.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding:14px 12px 4px}
+#tabs button{color:var(--ink);justify-content:flex-start;min-height:40px;padding:8px 12px;border-radius:12px;font-weight:600;font-size:15px}
+#tabs button .tl{flex:1;text-align:left}
+#tabs .ti{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:light-dark(#eef3fb,#17294a);font-size:16px}
+#tabs button:hover{background:light-dark(#f1f5fc,#14243d)}
+#tabs button.on{background:var(--ball);color:#0f1c2e;box-shadow:none;font-weight:800}
+#tabs button.on .ti{background:#0f1c2e}
+}
+@media(prefers-reduced-motion:reduce){#tabs .ti,#tabs button{transition:none}#tabs button:hover .ti{transform:none}}
 </style>
 </head>
 <body>
 <header><h1>Pickleball <span>du Jour</span> · console</h1><p id="hsub">Visites, origines, contenus et automatisations</p>
-<nav id="tabs"><button class="on" data-t="vue">Vue d'ensemble</button><button data-t="couts">Coûts</button><button data-t="fb">Facebook <span id="fbn" class="cnt"></span></button><button data-t="cal">Calendrier <span id="caln" class="cnt"></span></button><button data-t="nl">Newsletter <span id="nln" class="cnt"></span></button><button data-t="orig">Origines</button><button data-t="pages">Pages</button><button data-t="pub">Public</button><button data-t="vid">Vidéos</button><button data-t="jeu">Jeu</button><button data-t="mat">Matériel</button><button data-t="carnet">Carnet</button><button data-t="pilot">Pilotage</button><button data-t="rech">Recherches</button><button data-t="cont">Contenu</button><button data-t="avis">Avis <span id="avn"></span></button><button data-t="profs">Profs <span id="prn" class="cnt"></span></button><button data-t="evts">Événements <span id="evn" class="cnt"></span></button><button data-t="liens">Liens</button></nav></header>
+<nav id="tabs" aria-label="Rubriques de la console"><div class="nv-hi" id="nvhi"></div><div class="tg">Audience</div><button class="on" data-t="vue"><i class="ti" aria-hidden="true">🏠</i><span class="tl">Vue d'ensemble</span></button><button data-t="orig"><i class="ti" aria-hidden="true">🧭</i><span class="tl">Origines</span></button><button data-t="pages"><i class="ti" aria-hidden="true">📄</i><span class="tl">Pages</span></button><button data-t="pub"><i class="ti" aria-hidden="true">🌍</i><span class="tl">Public</span></button><button data-t="rech"><i class="ti" aria-hidden="true">🔎</i><span class="tl">Recherches</span></button><div class="tg">Communauté</div><button data-t="nl"><i class="ti" aria-hidden="true">✉️</i><span class="tl">Newsletter</span> <span id="nln" class="cnt"></span></button><button data-t="fb"><i class="ti" aria-hidden="true">👍</i><span class="tl">Facebook</span> <span id="fbn" class="cnt"></span></button><button data-t="avis"><i class="ti" aria-hidden="true">⭐</i><span class="tl">Avis</span> <span id="avn"></span></button><button data-t="liens"><i class="ti" aria-hidden="true">🔗</i><span class="tl">Liens</span></button><div class="tg">Produits</div><button data-t="carnet"><i class="ti" aria-hidden="true">📒</i><span class="tl">Carnet</span></button><button data-t="mat"><i class="ti" aria-hidden="true">🏓</i><span class="tl">Matériel</span></button><button data-t="jeu"><i class="ti" aria-hidden="true">🎮</i><span class="tl">Jeu</span></button><button data-t="vid"><i class="ti" aria-hidden="true">🎬</i><span class="tl">Vidéos</span></button><button data-t="cont"><i class="ti" aria-hidden="true">✍️</i><span class="tl">Contenu</span></button><div class="tg">Terrain</div><button data-t="cal"><i class="ti" aria-hidden="true">🗓️</i><span class="tl">Calendrier</span> <span id="caln" class="cnt"></span></button><button data-t="evts"><i class="ti" aria-hidden="true">🏆</i><span class="tl">Événements</span> <span id="evn" class="cnt"></span></button><button data-t="profs"><i class="ti" aria-hidden="true">🎓</i><span class="tl">Profs</span> <span id="prn" class="cnt"></span></button><div class="tg">Business</div><button data-t="pilot"><i class="ti" aria-hidden="true">🚀</i><span class="tl">Pilotage</span></button><button data-t="couts"><i class="ti" aria-hidden="true">💶</i><span class="tl">Coûts</span></button></nav></header>
 <main>
 <div class="gate" id="gate" hidden><h2>Accès à la console</h2><p class="muted">Entrez le code d'accès. Il reste enregistré sur cet appareil.</p><form id="gf"><label for="gc" class="muted">Code d'accès</label><input id="gc" type="password" autocomplete="current-password"><button class="btn" type="submit">Ouvrir</button></form><p class="muted" id="gerr"></p></div>
 <div id="app">
@@ -793,5 +822,6 @@ setTimeout(()=>{try{pilDraw()}catch(e){}},500);
 {const _n1=nlDraw;nlDraw=function(){_n1();try{pilDraw()}catch(e){}}}
 }
 </script>
-</body>
+<script>(function(){var e=document.getElementById('nvhi');if(!e)return;var d=new Date(),hh=d.getHours(),s=hh<5?'Bonne nuit':hh<12?'Bonjour':hh<18?'Bon après-midi':'Bonsoir';
+e.innerHTML='<div class="lg"><i aria-hidden="true">🏓</i>Pickleball du Jour</div><b>'+s+' Thierry 👋</b><small>'+d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+'</small>';})();</script></body>
 </html>
