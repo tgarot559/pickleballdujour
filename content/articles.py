@@ -4,6 +4,76 @@ Ajouter un article EN TÊTE de la liste, puis python3 build.py."""
 
 ARTICLES = [
  {
+  "slug": "combien-coute-le-pickleball",
+  "date": "2026-12-15",
+  "kicker": "Débuter",
+  "title": "Combien coûte le pickleball ? Le budget poste par poste",
+  "h1": "Combien coûte le pickleball ?",
+  "desc": "Adhésion en club, licence FFT, raquette, chaussures, tournois : les prix du pickleball relevés en France en décembre 2026, avec trois budgets types.",
+  "answer": "Pour une première année de pickleball en club, comptez environ 125 à 300 € : une adhésion entre 60 et 170 €, la licence FFT à 33 € si elle n'est pas comprise, une raquette de 40 à 85 € et des balles. Pour un simple essai, prévoyez de 0 à 10 €, souvent avec une raquette prêtée.",
+  "body": """
+<h2>Essayer : de 0 à 10 € la séance</h2>
+<p>N'achetez rien avant d'avoir joué une fois. Plusieurs clubs et centres laissent essayer pour presque rien :</p>
+<ul>
+<li><strong>Pickleball Paris Ouest</strong> propose un premier essai gratuit, puis un ticket visiteur à 10 € la séance. Les raquettes sont fournies si besoin.</li>
+<li><strong>Pickleball Time, à Nîmes</strong>, annonce un test gratuit de 45 minutes avec matériel prêté.</li>
+<li><strong>Le Tennis Club Prissé</strong> accueille les non-adhérents pour 8 € par personne et par créneau de 1 h 30.</li>
+</ul>
+<p>Il existe aussi une licence Découverte de la FFT à 4 €. Elle est valable trois mois au plus, une seule fois par saison, et ne permet pas de jouer en tournoi homologué. Demandez au club s'il la propose aux nouveaux. Pour trouver où essayer près de chez vous, ouvrez la <a href="/carte/">carte du pickleball</a>.</p>
+
+<h2>L'adhésion au club : le poste qui varie le plus</h2>
+<p>Voici des tarifs adultes publiés par des clubs français pour la saison 2026-2027. Ils ne couvrent pas tous la même chose, la dernière colonne est donc aussi importante que le prix.</p>
+<div class="tbl"><table><thead><tr><th>Club</th><th>Prix à l'année</th><th>Ce qui est annoncé</th></tr></thead><tbody>
+<tr><td>TC Lèves (près de Chartres)</td><td class="n">60 €</td><td>Pickleball seul ; 90 € avec le tennis</td></tr>
+<tr><td>Tennis Club Prissé</td><td class="n">85 €</td><td>Pickleball et badminton, licence comprise</td></tr>
+<tr><td>TC Guilers</td><td class="n">90 €</td><td>Tennis et pickleball</td></tr>
+<tr><td>ASS de Pick (Six-Fours-les-Plages)</td><td class="n">100 €</td><td>Licence comprise, accès à tous les créneaux ; 80 € pour un enfant</td></tr>
+<tr><td>UAS Tennis (Saint-Cloud)</td><td class="n">150 €</td><td>Habitants de la ville, licence comprise ; 250 € plus la licence pour les autres</td></tr>
+<tr><td>TC Saint-Julien (Marseille)</td><td class="n">170 €</td><td>Accès illimité à deux courts, sauf le samedi matin</td></tr>
+</tbody></table></div>
+<p>Trois questions à poser avant de signer : la licence est-elle comprise ? Y a-t-il un tarif pour les habitants de la commune ? L'adhésion donne-t-elle accès à un seul créneau par semaine ou à tous ? À Saint-Cloud, par exemple, elle couvre un créneau du mercredi soir. À Six-Fours, elle ouvre toutes les séances.</p>
+
+<h2>La licence FFT : 33 € pour un adulte</h2>
+<p>Depuis le 1er septembre 2026, la licence réservée au pickleball n'existe plus. Une licence unique, appelée « Club FFT », couvre le tennis, le padel, le beach tennis et le pickleball. Elle coûte 33 € pour un adulte et 23 € de 7 à 18 ans. Le comité du Nord indique 13 € pour les 6 ans et moins.</p>
+<p>Si vous jouez déjà au tennis ou au padel en club, vous n'avez donc pas de deuxième licence à payer : demandez seulement le prix de l'accès aux créneaux de pickleball. La licence est obligatoire pour les tournois homologués, et beaucoup de clubs la demandent aussi pour l'adhésion.</p>
+
+<h2>Le matériel : de 40 à 180 € selon vos chaussures</h2>
+<ul>
+<li><strong>La raquette</strong> : de 40 à 85 € pour un bon premier modèle. Les modèles à 140 € et plus sont pensés pour des joueurs confirmés, inutile de commencer par là. Les critères sont dans le guide <a href="/choisir-raquette-pickleball/">bien choisir sa raquette de pickleball</a>.</li>
+<li><strong>Les balles</strong> : autour de 13 € les trois. En club, elles sont souvent fournies, renseignez-vous avant d'en acheter.</li>
+<li><strong>Les chaussures</strong> : de 30 à 80 € pour une première paire de court. Si vous avez déjà des chaussures de tennis, de padel ou de badminton, ce poste tombe à zéro. Le détail est dans l'article sur les <a href="/chaussures-pickleball/">chaussures de pickleball</a>.</li>
+</ul>
+<p>À deux, un pack avec deux raquettes et des balles revient moins cher, à partir de 69 €. Vérifiez que les raquettes sont homologuées si vous visez les tournois : le guide <a href="/materiel/guides/debuter-quel-materiel-quel-budget/">quel matériel et quel budget pour débuter</a> compare les options.</p>
+
+<h2>Les cours, les terrains et les tournois</h2>
+<p>Ces dépenses sont facultatives, mais ce sont elles qui font grimper la note.</p>
+<ul>
+<li><strong>Cours collectifs</strong> : au Magny en Vexin Tennis &amp; Padel Club, 25 séances de 1 h 30 coûtent 190 € pour un adulte, licence en plus. À Pickleball Time, la séance collective est à 18 €, ou 45 € par mois pour un cours par semaine.</li>
+<li><strong>Cours particuliers</strong> : toujours à Nîmes, 50 € seul, ou 20 € par personne à quatre.</li>
+<li><strong>Location d'un terrain dans un centre privé</strong> : 10 € par personne en heures creuses à Pickleball Time. Pour une partie par semaine, une adhésion en club associatif devient vite plus avantageuse.</li>
+<li><strong>Tournois</strong> : sur trois K100 de 2026, l'inscription allait de 15 à 20 € par joueur en simple ou en double. À Nîmes, une deuxième épreuve le même week-end ajoutait 15 €. Les dates à venir sont dans la <a href="/tournois-pickleball/#recherche">recherche de tournois par ville</a>.</li>
+</ul>
+<p>Pour repérer un encadrant, consultez la page <a href="/prof-de-pickleball/">trouver un prof de pickleball</a>.</p>
+
+<h2>Trois budgets types pour la première année</h2>
+<p>Ces totaux sont des exemples calculés avec les prix ci-dessus. Remplacez l'adhésion par celle de votre club.</p>
+<div class="tbl"><table><thead><tr><th>Profil</th><th>Ce qui est compté</th><th>Total</th></tr></thead><tbody>
+<tr><td>Petit budget</td><td>Adhésion licence comprise (85 €), raquette (40 €), chaussures que vous avez déjà, balles du club</td><td class="n">125 €</td></tr>
+<tr><td>Loisir régulier</td><td>Adhésion licence comprise (100 €), raquette (60 €), balles (13 €), chaussures (50 €)</td><td class="n">223 €</td></tr>
+<tr><td>Avec quatre tournois</td><td>Le budget précédent, plus quatre inscriptions à 20 €, hors déplacements</td><td class="n">303 €</td></tr>
+</tbody></table></div>
+<p>La deuxième année coûte moins cher, puisque la raquette et les chaussures sont déjà là. Pour vos premiers pas sur le terrain, suivez le guide <a href="/debuter-au-pickleball/">débuter au pickleball</a>.</p>
+
+<p class="note">Sources, consultées le 15 décembre 2026 : licence : <a href="https://www.fft.fr/actualites/tout-savoir-sur-licence-club-fft" rel="nofollow">FFT, la licence Club FFT</a> et <a href="https://www.comitenordtennis.fr/licences/" rel="nofollow">comité Nord de tennis</a> (6 ans et moins, licence Découverte) ; adhésions : <a href="https://tennis-leves.com/inscriptions-et-tarifs/" rel="nofollow">TC Lèves</a>, <a href="https://tennis-club-prisse.com/wp-content/uploads/2026/08/INFORMATION-INSCRIPTION-2027.pdf" rel="nofollow">TC Prissé</a>, <a href="https://tennisclubguilers.wixsite.com/tennisclubguilers/inscriptions-et-tarifs" rel="nofollow">TC Guilers</a>, <a href="https://assdepick.org/les-licences/" rel="nofollow">ASS de Pick</a>, <a href="https://tennis-idf.fr/uas-tennis-saint-cloud/adhesion-pickleball/" rel="nofollow">UAS Tennis Saint-Cloud</a>, <a href="https://www.tc-saint-julien13012.fr/le-pickleball-au-tc-saint-julien-une-activite-deja-en-place/" rel="nofollow">TC Saint-Julien</a> ; essais, cours et terrains : <a href="https://www.helloasso.com/associations/pickleball-paris-ouest" rel="nofollow">Pickleball Paris Ouest</a>, <a href="https://www.pickleballtime.co/tarifs" rel="nofollow">Pickleball Time</a>, <a href="https://tennis-magnyenvexin.fr/pickleball/tarifs" rel="nofollow">Magny en Vexin Tennis &amp; Padel Club</a> ; tournois K100 : <a href="https://pickledeck.com/tournaments/k100-pickleball-time-2026-12-7ltf" rel="nofollow">Nîmes</a>, <a href="https://tcsury.odoo.com/event/k100-pickleball-by-pickblitz-98/register" rel="nofollow">Sury-le-Comtal</a>, <a href="https://pickledeck.com/tournaments/k100-lorient-pickleball-club-2026-10-n97o" rel="nofollow">Lorient</a> ; matériel : prix relevés dans nos guides, dont ceux de Pickle Master, partenaire commercial du site. Les tarifs peuvent changer : vérifiez auprès du club. Une info à corriger ? Écrivez-moi sur <a href="https://www.linkedin.com/in/thierry-garot">LinkedIn</a>, je mets à jour.</p>
+""",
+  "faq": [
+   ("Combien coûte une licence de pickleball ?", "33 € pour un adulte et 23 € de 7 à 18 ans en 2026-2027. C'est la licence unique Club FFT, valable aussi pour le tennis, le padel et le beach tennis."),
+   ("Peut-on jouer au pickleball gratuitement ?", "Pour essayer, oui : certains clubs offrent la première séance et prêtent la raquette. Pour jouer toute l'année en club, il faut en général payer une adhésion."),
+   ("Combien coûte un cours de pickleball ?", "Cela dépend du lieu. À Nîmes, Pickleball Time affiche 18 € la séance collective et 50 € le cours particulier seul, ou 20 € par personne à quatre."),
+   ("Combien coûte l'inscription à un tournoi de pickleball ?", "Sur trois tournois K100 de 2026, entre 15 et 20 € par joueur en simple ou en double. Il faut aussi une licence FFT en cours de validité."),
+  ],
+ },
+ {
   "slug": "chaussures-pickleball",
   "date": "2026-12-11",
   "kicker": "Matériel",
