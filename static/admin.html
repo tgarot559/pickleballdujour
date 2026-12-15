@@ -96,7 +96,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header><h1>Pickleball <span>du Jour</span> · console</h1><p id="hsub">Visites, origines, contenus et automatisations</p>
-<nav id="tabs"><button class="on" data-t="vue">Vue d'ensemble</button><button data-t="couts">Coûts</button><button data-t="fb">Facebook <span id="fbn" class="cnt"></span></button><button data-t="cal">Calendrier <span id="caln" class="cnt"></span></button><button data-t="nl">Newsletter <span id="nln" class="cnt"></span></button><button data-t="orig">Origines</button><button data-t="pages">Pages</button><button data-t="pub">Public</button><button data-t="vid">Vidéos</button><button data-t="jeu">Jeu</button><button data-t="mat">Matériel</button><button data-t="pilot">Pilotage</button><button data-t="rech">Recherches</button><button data-t="cont">Contenu</button><button data-t="avis">Avis <span id="avn"></span></button><button data-t="profs">Profs <span id="prn" class="cnt"></span></button><button data-t="evts">Événements <span id="evn" class="cnt"></span></button><button data-t="liens">Liens</button></nav></header>
+<nav id="tabs"><button class="on" data-t="vue">Vue d'ensemble</button><button data-t="couts">Coûts</button><button data-t="fb">Facebook <span id="fbn" class="cnt"></span></button><button data-t="cal">Calendrier <span id="caln" class="cnt"></span></button><button data-t="nl">Newsletter <span id="nln" class="cnt"></span></button><button data-t="orig">Origines</button><button data-t="pages">Pages</button><button data-t="pub">Public</button><button data-t="vid">Vidéos</button><button data-t="jeu">Jeu</button><button data-t="mat">Matériel</button><button data-t="carnet">Carnet</button><button data-t="pilot">Pilotage</button><button data-t="rech">Recherches</button><button data-t="cont">Contenu</button><button data-t="avis">Avis <span id="avn"></span></button><button data-t="profs">Profs <span id="prn" class="cnt"></span></button><button data-t="evts">Événements <span id="evn" class="cnt"></span></button><button data-t="liens">Liens</button></nav></header>
 <main>
 <div class="gate" id="gate" hidden><h2>Accès à la console</h2><p class="muted">Entrez le code d'accès. Il reste enregistré sur cet appareil.</p><form id="gf"><label for="gc" class="muted">Code d'accès</label><input id="gc" type="password" autocomplete="current-password"><button class="btn" type="submit">Ouvrir</button></form><p class="muted" id="gerr"></p></div>
 <div id="app">
@@ -181,6 +181,20 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <div class="two"><div class="card"><h3>Durée des parties</h3><div id="jdur" class="muted">Pas encore de données</div></div><div class="card"><h3>Simple, double ou mixte</h3><ul class="rank" id="jfmt"></ul></div><div class="card"><h3>Où jouent-ils</h3><ul class="rank" id="jvil"></ul></div></div>
 <div class="two"><div class="card"><h3>Adversaires choisis</h3><ul class="rank" id="jopp"></ul></div><div class="card"><h3>Vitesse, affichage, mode</h3><ul class="rank" id="jopt"></ul></div><div class="card"><h3>Téléphone ou ordinateur</h3><ul class="rank" id="japp"></ul></div></div>
 <div class="two"><div class="card"><h3>Scores les plus fréquents</h3><ul class="rank" id="jsc"></ul></div><div class="card"><h3>Défis du jour réussis</h3><ul class="rank" id="jdf"></ul></div><div class="card"><h3>Boutique du jeu : « ça m'intéresse »</h3><p class="muted" style="margin-top:-4px" id="jbq"></p><ul class="rank" id="jint"></ul></div></div>
+</section>
+<section id="carnet"><h2>Mon Carnet Pickleball</h2><p class="muted">Usage du carnet (<a href="/mon-carnet/" target="_blank" rel="noopener">/mon-carnet/</a>) sur la période choisie. Les parties restent sur le téléphone des joueurs : on ne compte que des actions, jamais leur contenu. Une même personne peut noter plusieurs parties. Limite actuelle : le service de statistiques ne renvoie que les 60 événements les plus fréquents, les petits chiffres peuvent manquer.</p>
+<div class="kpis">
+<div class="kpi"><b id="ckv">–</b><span>visiteurs du carnet</span><small id="ckvs"></small></div>
+<div class="kpi"><b id="ckp">–</b><span>parties notées</span><small id="ckps"></small></div>
+<div class="kpi"><b id="ckh">–</b><span>clics sur « Mon carnet » (en-tête)</span></div>
+<div class="kpi"><b id="ckim">–</b><span>images partagées</span><small id="ckims"></small></div>
+<div class="kpi"><b id="ckl">–</b><span>parties envoyées à des partenaires</span><small id="ckls"></small></div>
+<div class="kpi"><b id="cks">–</b><span>sauvegardes</span></div>
+<div class="kpi"><b id="ckd">–</b><span>exemples ouverts (démo)</span></div>
+<div class="kpi"><b id="ckf">–</b><span>favoris ajoutés depuis le site</span></div>
+</div>
+<h3>Rubriques consultées</h3><ul class="rank" id="ckvu"></ul>
+<h3>Toutes les actions du carnet</h3><ul class="rank" id="ckall"></ul>
 </section>
 <section id="mat"><h2>Matériel et Pickle Master</h2><p class="muted">Parcours matériel (<a href="/materiel/" target="_blank" rel="noopener">/materiel/</a>) et clics vers Pickle Master, sur la période choisie. Un clic n'est pas une vente : les ventes et les commissions ne sont connues que par Pickle Master. Tant qu'il ne les transmet pas, elles s'affichent « non disponible », jamais « 0 ». Limite actuelle : le service de statistiques ne renvoie que les 60 événements et les 60 pages les plus fréquents de la période ; les petits chiffres peuvent donc manquer.</p>
 <div class="kpis">
@@ -571,6 +585,20 @@ let MATCAT={};fetch('/admin/materiel.json',{cache:'no-store'}).then(r=>r.json())
 $('mcat').innerHTML=j.produits.map(p=>{const old=(td-Date.parse(p.verif))/864e5>30;return `<tr${old?' style="background:#fff3e0"':''}><td><a href="/materiel/raquettes/${esc(p.id)}/" target="_blank" rel="noopener">${esc(p.modele)}</a></td><td class="r">${esc(p.prix)}</td><td>${esc(p.dispo)}</td><td>${esc(p.homologation)}</td><td>${esc(p.verif.split('-').reverse().join('/'))}</td></tr>`}).join('');
 $('mpart').innerHTML=`Partenaire : <b>${esc(j.partenaire.nom)}</b> · code ${esc(j.partenaire.code)} (${esc(j.partenaire.avantage)}) · rémunération : ${esc(j.partenaire.remuneration||'non communiquée')} · exclusivité : ${j.partenaire.exclusivite?'oui':'non'} · photos : ${esc(j.partenaire.visuels||'non confirmées')}`;if(D)matDraw(D)}).catch(()=>{});
 {const _d0=draw;draw=function(d){_d0(d);try{matDraw(d)}catch(e){console.error(e)}}}
+function ckDraw(d){if(!$('ckv'))return;const E=(d.events||[]).map(r=>{const a=String(r.k).split(' · ');return{e:a[0],v:a[1]||'',n:r.n}});const C=E.filter(r=>r.e==='carnet');const s=f=>C.filter(f).reduce((a,r)=>a+r.n,0);
+const pg=(d.pages||[]).filter(r=>String(r.k).startsWith('/mon-carnet'));$('ckv').textContent=pg.reduce((a,r)=>a+(r.u||0),0);const vues=pg.reduce((a,r)=>a+(r.n||0),0);$('ckvs').textContent=vues?vues+' pages vues':'';
+const pn=s(r=>r.v==='partie'),px=s(r=>r.v==='partie_express'),pi=s(r=>r.v==='lien_importe'),pm=s(r=>r.v==='partie_modif');$('ckp').textContent=pn+px+pi;$('ckps').textContent=`${px} en un geste (express) · ${pi} reçues par lien · ${pm} complétées ensuite`;
+$('ckh').textContent=E.filter(r=>r.e==='clic_header'&&r.v==='carnet').reduce((a,r)=>a+r.n,0);
+const ia=s(r=>r.v.startsWith('apercu_image')),ip=s(r=>r.v.startsWith('partage_image')),ie=s(r=>r.v.startsWith('image_enregistree'));$('ckim').textContent=ip+ie;$('ckims').textContent=`${ip} partagées · ${ie} enregistrées · ${ia} aperçus ouverts`;
+const le=s(r=>r.v==='lien_envoye'||r.v==='lien_copie'),lr=s(r=>r.v==='lien_recu');$('ckl').textContent=le;$('ckls').textContent=`${lr} liens ouverts · ${pi} parties ajoutées par les destinataires`;
+$('cks').textContent=s(r=>r.v==='sauvegarde'||r.v==='export');$('ckd').textContent=s(r=>r.v==='demo');$('ckf').textContent=s(r=>r.v.startsWith('fav_')||r.v==='comparaison');
+const LB={accueil:'Accueil',partie:'+ Partie',joueurs:'Joueurs',analyses:'Stats · Analyses',rapport:'Stats · Rapport du mois',progression:'Profil · Progrès',equipement:'Profil · Matériel',donnees:'Profil · Sauvegarde'};
+const li=(id,rows)=>{const m=Math.max(1,...rows.map(r=>r.n));$(id).innerHTML=rows.length?rows.map(r=>`<li><span class="bg" style="width:${(r.n/m*100).toFixed(1)}%"></span><span class="k">${esc(r.k)}</span><span class="n">${r.n}</span></li>`).join(''):'<li class="muted">Pas encore de données</li>'};
+li('ckvu',C.filter(r=>r.v.startsWith('vue_')).map(r=>({k:LB[r.v.slice(4)]||r.v.slice(4),n:r.n})).sort((a,b)=>b.n-a.n));
+const AL={partie:'Partie notée (formulaire)',partie_express:'Partie notée en un geste',partie_modif:'Partie complétée',swipe:'Changement de rubrique en glissant',demo:'Exemple ouvert',sauvegarde:'Sauvegarde',export:'Sauvegarde (ancienne version)',import:'Sauvegarde importée',lien_envoye:'Partie envoyée (partage)',lien_copie:'Partie envoyée (lien copié)',lien_recu:'Lien de partie ouvert',lien_importe:'Partie reçue ajoutée',lien_illisible:'Lien de partie illisible',axe:'Axe évalué',equipement:'Équipement enregistré',partage:'Partage (ancienne version)',comparaison:'Comparaison enregistrée'};
+li('ckall',C.filter(r=>!r.v.startsWith('vue_')).map(r=>({k:AL[r.v]||r.v.replace(/^apercu_image_/,'Aperçu image : ').replace(/^partage_image_/,'Image partagée : ').replace(/^image_enregistree_/,'Image enregistrée : ').replace(/^fav_/,'Favori : ').replace(/^focus_/,'Focus : '),n:r.n})).sort((a,b)=>b.n-a.n));}
+{const _d1=draw;draw=function(d){_d1(d);try{ckDraw(d)}catch(e){console.error(e)}}}
+
 
 // ===== Tournois et événements déclarés par les clubs
 let evs='attente',EV=[],EVI=0;const ET={tournoi:'Tournoi homologué',club:'Tournoi de club',initiation:'Initiation / portes ouvertes',stage:'Stage',autre:'Autre'};
