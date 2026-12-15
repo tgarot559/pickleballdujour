@@ -970,7 +970,7 @@ def fiche_pages():
                 f'<p class="fitl"><span id="fitm">Itinéraire depuis votre position.</span> <a href="https://www.google.com/maps/dir/?api=1&amp;destination={p["la"]},{p["lo"]}" target="_blank" rel="noopener">Ouvrir dans l&#39;appli GPS</a></p></section>'
                 f'<div id="fmap" class="fmap" role="img" aria-label="Plan : {esc(p["n"])}"></div>{nearh}{tourh}{fix}</article>'
                 f'<div class="fside">{signup("fr", "fiche")}</div></div></div>'
-                f'<script src="{LEAFLET}leaflet.js"></script>{js}<script src="/carnet.js?v=1" defer></script>')
+                f'<script src="{LEAFLET}leaflet.js"></script>{js}{CARNET_JS}')
         html_ = layout("fr", path, title, desc, body, None, [crld, ld])
         if mince:
             html_ = html_.replace('<meta name="description"', '<meta name="robots" content="noindex,follow"><meta name="description"', 1)
@@ -1423,21 +1423,13 @@ def departement_pages():
     return out
 
 
-CARNET_CSS = """<style>
-.ck{max-width:760px}.ck-tabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0 16px;padding-bottom:4px}
-.ck-tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
-.ck-tabs button[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
-.ck-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}.ck-card h3{margin:0 0 10px}
-.ck-card label{display:block;font-weight:600;margin:10px 0 4px}.ck-card input:not([type=radio]):not([type=checkbox]),.ck-card select,.ck-card textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:16px inherit;background:var(--bg);color:var(--ink)}
-.ck-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ck-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
-.ck-kpis div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}.ck-kpis b{display:block;font:800 26px Archivo,Inter,sans-serif;color:var(--court)}.ck-kpis span{font-size:14px;color:var(--soft)}
-.ck-seg{border:0;padding:0;margin:12px 0;display:flex;flex-wrap:wrap;gap:6px}.ck-seg legend{font-weight:600;margin-bottom:6px}.ck-card .ck-seg label{display:inline-flex;align-items:center;margin:0;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px;box-sizing:border-box}
-.ck-seg input{position:absolute;opacity:0;pointer-events:none}.ck-seg label:has(input:checked){background:var(--court);color:#fff;border-color:var(--court)}.ck-seg label:has(input:focus-visible){outline:2px solid var(--court);outline-offset:2px}
-.ck-bar{display:grid;grid-template-columns:110px 1fr 120px;gap:10px;align-items:center;margin:6px 0;font-size:15px}.ck-bar i{height:10px;background:var(--tint);border-radius:999px;overflow:hidden}.ck-bar em{display:block;height:100%;background:var(--kitchen,#2F7D57)}.ck-bar small{color:var(--soft)}
-.ck-list{margin:0;padding-left:18px}.ck-list li{margin:6px 0}.ck-obj{margin:14px 0}.ck-obj .ck-seg{margin:6px 0}.ck-obj small{color:var(--soft)}
-.ck .qlink{background:none;border:0;padding:4px 0;color:var(--court);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer}.ck-card details{margin-top:12px}.ck-card summary{cursor:pointer;font-weight:600;color:var(--court)}.ck-check{display:flex!important;gap:8px;align-items:center}
-@media(max-width:560px){.ck-row{grid-template-columns:1fr}.ck-bar{grid-template-columns:90px 1fr}.ck-bar small{grid-column:2}}
-</style>"""
+def _carnet_v(name):
+    import hashlib
+    return hashlib.md5(open(os.path.join(ROOT, "static", name), "rb").read()).hexdigest()[:8]
+
+
+CARNET_JS = '<script src="/carnet.js?v=' + _carnet_v("carnet.js") + '" defer></script>'
+
 
 
 def barometre_page():
@@ -1526,13 +1518,13 @@ def carnet_page():
     rq = json.dumps([{"id": r["id"], "n": f'{r["marque"]} {r["modele"]}'} for r in RAQUETTES], ensure_ascii=False)
     path = "/mon-carnet/"
     cr, crld = crumbs("fr", [("Mon carnet", None)])
-    body = f"""{CARNET_CSS}<div class="wrap page"><div class="ck">{cr}
+    body = f"""<link rel="stylesheet" href="/carnet.css?v={_carnet_v('carnet.css')}"><div class="wrap page"><div class="ck">{cr}
 <p class="kicker">Mon espace · gratuit, sans inscription</p>
 <h1>Mon Carnet Pickleball</h1>
-<p class="lead">Notez vos parties en quelques secondes, suivez vos objectifs, gardez votre équipement et vos favoris au même endroit. Tout reste sur votre téléphone.</p>
-<div id="carnet" aria-live="polite"><p class="note">Chargement du carnet…</p></div>
+<p class="lead">Notez une partie en 30 secondes. Le carnet suit vos résultats, vos partenaires et vos adversaires, repère ce qui revient dans vos défaites et vous oriente vers le bon conseil. Tout reste sur votre téléphone, sans compte.</p>
+<div id="carnet"><p class="note">Chargement du carnet…</p></div>
 <noscript><p>Le carnet a besoin de JavaScript.</p></noscript>
-</div></div><script>window.PBJ_RQ={rq};</script><script src="/carnet.js?v=1" defer></script>"""
+</div></div><script>window.PBJ_RQ={rq};</script>{CARNET_JS}<script src="/carnet-app.js?v={_carnet_v('carnet-app.js')}" defer></script>"""
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Mon Carnet Pickleball", "applicationCategory": "SportsApplication", "operatingSystem": "Web",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": SITE + path}
     write(path, layout("fr", path, "Mon Carnet Pickleball : parties, objectifs, équipement | PDJ", "Carnet de pickleball gratuit et sans inscription : notez vos parties en 30 secondes, suivez votre progression, votre équipement et vos favoris.", body, None, [crld, ld]))
@@ -1791,7 +1783,7 @@ def materiel_pages():
 <p style="display:flex;gap:10px;flex-wrap:wrap">{mat_btn(r, "fiche-bas")}<a class="btn ghost" href="/materiel/trouver-ma-raquette/">Est-ce la bonne pour moi ?</a></p>
 {f"<h2>Raquettes similaires</h2>{simh}" if simh else ""}
 {mat_disclosure()}
-</div></div><script src="/carnet.js?v=1" defer></script>'''
+</div></div>{CARNET_JS}'''
         avail = {"epuise": "https://schema.org/OutOfStock", "stock": "https://schema.org/InStock", "commande": "https://schema.org/InStock"}.get(r["dispo"], "https://schema.org/LimitedAvailability")
         ld = {"@context": "https://schema.org", "@type": "Product", "name": f"{r['marque']} {r['modele']}", "brand": {"@type": "Brand", "name": r["marque"]},
               "description": r["description"], "category": "Raquette de pickleball" if r["type"] == "raquette" else "Kit de pickleball",
@@ -1912,7 +1904,7 @@ el.innerHTML=h;window.scrollTo({{top:el.offsetTop-80}});document.getElementById(
 <div class="mcmp" id="cmp"></div>
 <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="sh" hidden>Copier le lien de cette comparaison</button><button class="btn ghost" type="button" id="cmp-save">♡ Enregistrer dans mon carnet</button></p>
 {mat_disclosure()}
-</div></div><script src="/carnet.js?v=1" defer></script>
+</div></div>{CARNET_JS}
 <script>(()=>{{const D={mat_json()};const pk=document.getElementById('pk'),cmp=document.getElementById('cmp'),sh=document.getElementById('sh'),lim=document.getElementById('lim');
 const T=s=>String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));const v=(x,u='')=>x==null?'non communiqué':(Array.isArray(x)?x[0]+' à '+x[1]+u:String(x).replace('.',',')+u);
 const eur=x=>x==null?'non communiqué':String(Math.round(x*100)/100).replace('.',',')+' €';
@@ -2496,7 +2488,8 @@ def main():
         os.makedirs(os.path.join(OUT, short), exist_ok=True)
         with open(os.path.join(OUT, short, "index.html"), "w") as f:
             f.write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={_u}"><title>Pickleball du Jour</title></head><body><script>location.replace("{_u}")</script><p><a href="{_u}">→</a></p></body></html>')
-    shutil.copy(os.path.join(ROOT, "static", "carnet.js"), os.path.join(OUT, "carnet.js"))
+    for _cf in ("carnet.js", "carnet-app.js", "carnet.css"):
+        shutil.copy(os.path.join(ROOT, "static", _cf), os.path.join(OUT, _cf))
     shutil.copytree(os.path.join(ROOT, "static", "img"), os.path.join(OUT, "img"))
     shutil.copytree(os.path.join(ROOT, "static", "fonts"), os.path.join(OUT, "fonts"), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(ROOT, "static", "seances")):
