@@ -11,29 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-15',
-     'fr': ('tour-de-poteau',
-            'Avancé',
-            'Le tour de poteau : quand la balle contourne le filet',
-            "Une balle n'est pas obligée de passer au-dessus du filet. Sur un dink très croisé qui vous sort du terrain, vous pouvez la renvoyer à côté du poteau.",
-            "<p>Le règlement l'autorise : quand la balle a rebondi dans votre terrain puis en est sortie par le côté, vous pouvez la renvoyer en la faisant passer à côté du poteau du filet, même plus "
-            "bas que le haut du filet. Elle doit simplement retomber dans le terrain adverse. Les joueurs appellent ce coup l'ATP, pour « around the post ». Il apparaît quand l'adversaire joue un dink "
-            "très croisé qui vous emmène loin à l'extérieur de la ligne de côté.</p><p>Laissez la balle rebondir et s'éloigner, suivez-la en restant derrière elle, puis frappez-la à plat, presque "
-            "parallèle au filet, en coup droit ou en revers. Visez bas, dans le terrain adverse. Ne touchez ni le poteau ni le filet pendant l'échange. Si la balle ne vous a pas assez sorti du terrain, "
-            'ne forcez pas : un dink de retour en diagonale reste le choix le plus sûr.</p>',
-            'Avec un partenaire placé à la cuisine en face, en diagonale : il vous envoie 20 dinks très croisés et courts, qui sortent par la ligne de côté après le rebond. Allez les chercher à '
-            "l'extérieur du terrain et renvoyez-les à côté du poteau, sans le toucher. Comptez les balles qui retombent dans le terrain adverse. Objectif : 6 sur 20."),
-     'en': ('around-the-post',
-            'Advanced',
-            'Around the post: when the ball goes around the net',
-            'A ball does not have to go over the net. On a sharp cross-court dink that pulls you off the court, you can send it back around the post.',
-            '<p>The rules allow it: when the ball has bounced in your court and then left it over the sideline, you can return it by sending it past the net post, even lower than the top of the net. It '
-            'just has to land in your opponents\' court. Players call this shot an ATP, for "around the post". It comes up when your opponent plays a very sharp cross-court dink that takes you well '
-            'outside the sideline.</p><p>Let the ball bounce and move away, follow it while staying behind it, then hit it flat, almost parallel to the net, with a forehand or a backhand. Aim low, into '
-            "the opponents' court. Don't touch the post or the net during the rally. If the ball has not pulled you far enough off the court, don't force it: a cross-court dink back is still the safer "
-            'choice.</p>',
-            'With a partner at the kitchen line diagonally across from you: they feed you 20 short, very sharp cross-court dinks that leave over the sideline after the bounce. Chase them outside the '
-            "court and send them back around the post, without touching it. Count the balls that land in the opponents' court. Goal: 6 out of 20.")},
     {'date': '2026-12-16',
      'fr': ('simple-centre-profond',
             'Simple',
