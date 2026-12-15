@@ -2528,7 +2528,7 @@ def main():
             shutil.copy(os.path.join(rootdir, fn), os.path.join(OUT, fn))
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     with open(os.path.join(ROOT, "static", "sw.js"), encoding="utf-8") as f:
-        swsrc = f.read().replace("__VERSION__", CSSV)
+        swsrc = f.read().replace("__VERSION__", CSSV + "-" + __import__("hashlib").md5("".join(_carnet_v(x) for x in ("carnet.css", "carnet.js", "carnet-app.js")).encode()).hexdigest()[:6]).replace("__CARNET__", json.dumps(["/mon-carnet/", "/carnet.css?v=" + _carnet_v("carnet.css"), "/carnet.js?v=" + _carnet_v("carnet.js"), "/carnet-app.js?v=" + _carnet_v("carnet-app.js")]))
     with open(os.path.join(OUT, "sw.js"), "w", encoding="utf-8") as f:
         f.write(swsrc)
     write("/hors-ligne/", layout("fr", "/hors-ligne/", "Hors connexion · Pickleball du Jour", "Vous êtes hors connexion.", '''<div class="wrap page"><h1>Vous êtes hors connexion</h1><p class="lead">Pas de réseau pour l'instant. Les pages que vous avez déjà ouvertes restent disponibles : revenez en arrière ou ouvrez le conseil du jour.</p><p><a class="btn" href="/">Le conseil du jour</a></p></div>''', "/en/").replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"', 1))
