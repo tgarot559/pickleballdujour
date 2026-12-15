@@ -352,7 +352,7 @@
   var V = {};
   V.accueil = function () {
     var J = joues(), b = bilan(J), mins = D.parties.reduce(function (a, p) { return a + (+p.dureeMin || 0); }, 0), s = series(), rp = rapportPret();
-    var h = (MSG || '') + recuCarte() + protection() + '<div class="ck-kpis"><div><b>' + D.parties.length + '</b><span>parties</span></div><div><b>' + (mins >= 60 ? Math.round(mins / 60) + ' h' : mins + ' min') + '</b><span>de jeu</span></div><div><b>' + pct(b) + '</b><span>de victoires</span></div></div>';
+    var h = (MSG || '') + recuCarte() + protection() + (!D.parties.length ? '' : '<div class="ck-kpis"><div><b>' + D.parties.length + '</b><span>parties</span></div><div><b>' + (mins >= 60 ? Math.round(mins / 60) + ' h' : mins + ' min') + '</b><span>de jeu</span></div><div><b>' + pct(b) + '</b><span>de victoires</span></div></div>');
     if (rp) h += '<div class="ck-card ck-hl"><h3>Votre rapport de ' + moisLab(rp) + ' est prêt</h3><p>Meilleure victoire, match le plus serré, axe à travailler et joueurs à rejouer.</p><button type="button" class="btn" data-vue="rapport" data-mois="' + rp + '">Voir mon rapport</button></div>';
     if (D.focus && D.focus.axe) h += '<div class="ck-card"><h3>Votre focus : ' + AX[D.focus.axe].toLowerCase() + '</h3><p>Le conseil à relire : ' + conseilLien(D.focus.axe) + '.</p><p><button type="button" class="ck-link" data-finfocus="1">Terminer ce focus</button></p></div>';
     if (s.cur) h += '<p class="ck-serie">' + (s.typ === 'v' ? 'Série en cours : <b>' + s.cur + ' victoire' + (s.cur > 1 ? 's' : '') + '</b> d’affilée.' : 'Série en cours : ' + s.cur + ' défaite' + (s.cur > 1 ? 's' : '') + '. Une partie suffit pour l’arrêter.') + (s.best > 1 ? ' Meilleure série : ' + s.best + ' victoires.' : '') + '</p>';

@@ -119,3 +119,13 @@
 .ck-newb{display:flex;flex-direction:column;gap:6px}.ck-newb span{background:var(--ball,#D6F03F);color:#142A4C;border-radius:12px;padding:8px 12px;font-weight:600}
 @media(max-width:400px){.ck-tabs{gap:4px}.ck-tabs button{padding:8px 1px;font-size:13px;letter-spacing:-.1px}}
 .ck-toast span{white-space:nowrap}.ck-badges+details{margin-top:10px}.ck-card details .ck-badges{margin-top:10px}
+/* Intro mobile : courte et dynamique */
+.ck-pitch{display:none}
+@media(max-width:820px){
+.ck>.lead,.ck>.kicker{display:none}
+.ck>h1{margin-bottom:10px}
+.ck-pitch{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 6px;padding:0}
+.ck-pitch li{display:inline-flex;align-items:center;gap:5px;background:var(--ball,#D6F03F);color:#142A4C;border-radius:999px;padding:6px 11px;font:700 13.5px Inter,sans-serif}
+.ck-has>.ck-pitch{display:none}
+}
+.ck .ck-pitch{padding-left:0!important;margin-left:0!important}.ck .ck-pitch li{margin:0!important}
