@@ -1496,7 +1496,7 @@ def mat_disclosure():
     return (f'<p class="mdisc">Transparence : {esc(P["nom"])} est partenaire commercial de Pickleball du Jour. Les liens vers sa boutique sont des liens partenaires, '
             f'signalés comme tels, et le code {esc(P["code"])} y est appliqué automatiquement ({esc(P["code_avantage"])}).{esc(rem)} '
             f'Si Pickleball du Jour est rémunéré sur certaines ventes, cela ne change rien à nos recommandations : elles sont calculées à partir de vos réponses et des caractéristiques publiées par les fabricants. '
-            f'Pickle Master n\'est pas la seule boutique : <a href="/boutique-pickleball/">voir toutes les boutiques</a>.</p>')
+            f'Pickle Master n\'est pas la seule boutique : <a href="/boutique-pickleball/">voir toutes les boutiques</a>. <a href="/materiel/methode/">Notre méthode</a>.</p>')
 
 
 def mat_btn(r, where):
@@ -1722,6 +1722,33 @@ def materiel_pages():
             ld["weight"] = {"@type": "QuantitativeValue", "minValue": r["poids_g"][0], "maxValue": r["poids_g"][1], "unitCode": "GRM"}
         write(p, layout("fr", p, f"{r['marque']} {r['modele']} : avis, caractéristiques, prix"[:58] + " | PDJ", f"{r['marque']} {r['modele']} : {r['description']} Caractéristiques du fabricant, points forts, limites et prix relevé le {r['verif'][8:10]}/{r['verif'][5:7]}.", body, None, [crld, ld], "product", (im[0][0] + "&width=1200") if im else None))
         out.append(p)
+    # ---- Méthode et indépendance
+    path = "/materiel/methode/"
+    cr, crld = crumbs("fr", [("Matériel", "/materiel/"), ("Notre méthode", None)])
+    body = f"""{MAT_CSS}<div class="wrap page mat">{cr}<div class="read">
+<p class="kicker">Confiance et transparence</p>
+<h1>Comment nous recommandons le matériel</h1>
+<p class="lead">Nos recommandations partent de votre jeu, pas de ce qui rapporte le plus. Voici exactement comment nous travaillons.</p>
+<h2>D'où viennent les données</h2>
+<p>Les caractéristiques des raquettes (poids, épaisseur, dimensions, surface, noyau) sont celles publiées par les fabricants et par la boutique, avec la source et la date de vérification sur chaque fiche. Quand une donnée n'est pas publiée, nous écrivons « non communiqué » : nous n'inventons rien. L'homologation est vérifiée sur la liste de USA Pickleball.</p>
+<h2>Ce que nous ajoutons</h2>
+<p>Les points forts, les limites et les conseils sont notre lecture de ces caractéristiques. Ce ne sont pas des tests sur le terrain, et nous ne donnons ni notes ni étoiles. Nous ne publions aucun avis client inventé.</p>
+<h2>Comment le sélecteur choisit</h2>
+<ul><li>Chaque raquette reçoit un indice sur 100, détaillé à l'écran : niveau (40), priorité de jeu (30), préférence de poids ou de stabilité (15), expérience sportive (15).</li>
+<li>Le budget est un filtre strict, et le prix ne fait jamais monter une raquette dans le classement : à indice égal, la moins chère passe devant.</li>
+<li>Les raquettes disponibles passent avant les raquettes épuisées. Une raquette non homologuée n'est jamais proposée pour la compétition.</li>
+<li>Si rien ne convient, nous le disons, avec les critères à chercher ailleurs.</li></ul>
+<h2>Notre partenaire</h2>
+<p>{esc(P["nom"])} est le partenaire commercial de Pickleball du Jour pour le matériel. Ce partenariat n'est pas exclusif : nous listons aussi <a href="/boutique-pickleball/">les autres boutiques françaises</a>. Les liens vers {esc(P["nom"])} sont signalés comme liens partenaires et appliquent le code {esc(P["code"])} ({esc(P["code_avantage"])}). Si Pickleball du Jour est rémunéré sur certaines ventes, cette rémunération ne change ni l'indice du sélecteur ni nos conseils.</p>
+<h2>Prix et disponibilité</h2>
+<p>Les prix et la disponibilité sont relevés à la date indiquée sur chaque fiche. Ils peuvent changer : au-delà de 30 jours, la fiche vous invite à les vérifier sur la boutique avant d'acheter.</p>
+<h2>Une erreur ?</h2>
+<p>Un prix, une caractéristique ou une homologation incorrecte ? Écrivez-nous depuis la page <a href="/a-propos/">À propos</a> : nous corrigeons et nous mettons à jour la date de vérification.</p>
+<p class="note">Mise à jour : 15/12/2026.</p>
+<p><a class="btn" href="/materiel/trouver-ma-raquette/">Trouver la raquette faite pour moi</a></p>
+</div></div>"""
+    write(path, layout("fr", path, "Notre méthode de recommandation du matériel | PDJ", "Comment Pickleball du Jour recommande les raquettes : sources, indice du sélecteur, partenariat Pickle Master, prix et corrections.", body, None, [crld]))
+    out.append(path)
     # ---- Catalogue pour la console (pas de secret, données publiques)
     os.makedirs(os.path.join(OUT, "admin"), exist_ok=True)
     with open(os.path.join(OUT, "admin", "materiel.json"), "w", encoding="utf-8") as _f:
