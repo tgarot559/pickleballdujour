@@ -124,6 +124,8 @@ def plus_page(lang):
     near = {"/tournois-pickleball/", "/prof-de-pickleball/", "/boutique-pickleball/", "/en/pickleball-tournaments/", "/en/find-a-pickleball-coach/", "/en/pickleball-shops-france/", "/es/torneos-pickleball/", "/es/profesor-de-pickleball/", "/es/tiendas-pickleball-francia/"}
     skip = {"/carte/", "/en/map/", "/es/mapa/", "/en/game/", "/es/juego/", "/progresser/", "/avis/", "/mon-carnet/"} | (set() if lang == "fr" else {"/jeu/"})
     learn = [(n, h) for n, h in t["nav"] if h not in near and h not in skip]
+    if lang == "fr":
+        learn.append(("Programme 8 semaines", PROG_URL + "menu"))
     nearl = [(n, h) for n, h in t["nav"] if h in near]
     comm = [(t["news_t"] if lang != "fr" else "La lettre du dimanche", t["news"])]
     if lang == "fr":
@@ -151,7 +153,7 @@ def plus_page(lang):
 
 
 # En-tête ordinateur « startup » : menus déroulants groupés (FR, écrans larges uniquement ; le menu classique reste en dessous de 1080 px et sur mobile)
-SNAV_GROUPS = [["Apprendre", [["Débuter", "/debuter-au-pickleball/", "🚀", "Les bases en 10 minutes"], ["Règles", "/regles-du-pickleball/", "📘", "Le règlement, simplement"], ["Progresser", "/progresser/", "📈", "Votre parcours par niveau"], ["Séances", "/seances/", "🏋️", "Entraînements prêts à jouer"], ["Conseils", "/conseils/", "💡", "Un conseil chaque jour"]]], ["Jouer", [["Carte", "/carte/", "📍", "Clubs et terrains près de chez vous"], ["Tournois", "/tournois-pickleball/", "🏆", "Le calendrier en France"], ["Trouver un prof", "/prof-de-pickleball/", "🎓", "Cours et coachs"], ["Jeu", "/jeu/", "🎮", "Le défi du jour"]]], ["Équipement", [["Matériel", "/materiel/", "🏓", "Raquettes comparées, sélecteur"], ["Boutiques", "/boutique-pickleball/", "🛍️", "Où acheter en France"]]], ["Communauté", [["Actus", "/actus/", "📰", "L'actualité du pickleball"], ["Pickleball dans le monde", "/pickleball-dans-le-monde/", "🌍", "Le sport partout ailleurs"], ["Baromètre", "/barometre-pickleball-france/", "📊", "Les chiffres en France"], ["Avis des joueurs", "/avis/", "⭐", "Ce qu'ils en pensent"], ["Newsletter", "/newsletter/", "✉️", "Le dimanche dans votre boîte"]]]]
+SNAV_GROUPS = [["Apprendre", [["Débuter", "/debuter-au-pickleball/", "🚀", "Les bases en 10 minutes"], ["Règles", "/regles-du-pickleball/", "📘", "Le règlement, simplement"], ["Progresser", "/progresser/", "📈", "Votre parcours par niveau"], ["Séances", "/seances/", "🏋️", "Entraînements prêts à jouer"], ["Conseils", "/conseils/", "💡", "Un conseil chaque jour"], ["Programme 8 semaines", "https://thierry-garot-qfr5x.tinypages.co/pickleball-8-semaines-pour-progresser?utm_source=site&amp;utm_medium=menu", "🎯", "12 leçons pour progresser, 19 €"]]], ["Jouer", [["Carte", "/carte/", "📍", "Clubs et terrains près de chez vous"], ["Tournois", "/tournois-pickleball/", "🏆", "Le calendrier en France"], ["Trouver un prof", "/prof-de-pickleball/", "🎓", "Cours et coachs"], ["Jeu", "/jeu/", "🎮", "Le défi du jour"]]], ["Équipement", [["Matériel", "/materiel/", "🏓", "Raquettes comparées, sélecteur"], ["Boutiques", "/boutique-pickleball/", "🛍️", "Où acheter en France"]]], ["Communauté", [["Actus", "/actus/", "📰", "L'actualité du pickleball"], ["Pickleball dans le monde", "/pickleball-dans-le-monde/", "🌍", "Le sport partout ailleurs"], ["Baromètre", "/barometre-pickleball-france/", "📊", "Les chiffres en France"], ["Avis des joueurs", "/avis/", "⭐", "Ce qu'ils en pensent"], ["Newsletter", "/newsletter/", "✉️", "Le dimanche dans votre boîte"]]]]
 def _snav():
     out = []
     for k, (titre, items) in enumerate(SNAV_GROUPS):
@@ -338,6 +340,15 @@ def signup(lang, where):
         h, txt, btn = "Get the tips every Sunday", "The week's tips with their diagrams, upcoming tournaments, and the drill booklet free when you sign up. Free.", "Sign up for free"
     txt = txt.replace(" Gratuit.", "").replace(" Gratis.", "").replace(" Free.", "")
     return f'<aside class="signup nlside"><div><b>{h}</b><p>{txt}</p>{nl_form(lang, where)}</div></aside>'
+
+
+PROG_URL = "https://thierry-garot-qfr5x.tinypages.co/pickleball-8-semaines-pour-progresser?utm_source=site&amp;utm_medium="
+
+
+def programme(where):
+    """Appel au programme payant « 8 semaines pour progresser » (page de vente TinyPages), en français uniquement."""
+    return (f'<a class="quizlink" href="{PROG_URL}{where}" onclick="window.pbj&&pbj(\'clic_programme\',\'{where}\')">'
+            '<b>Le programme : 8 semaines pour progresser</b> 12 leçons, 12 quiz et 6 défis sur le terrain. 19 € TTC, paiement unique →</a>')
 
 
 def quizlink(lang):
@@ -644,6 +655,7 @@ def seances_page():
 <p class="lead">{len(SESSIONS)} séances courtes, du joueur de tournoi au débutant. Le principe animé sur le terrain, un exercice avec son objectif, une voix qui vous guide et les sous-titres.</p>
 <a class="quizlink" href="/progresser/"><b>Quelle séance pour vous ?</b> Faites votre bilan en 2 minutes : il vous indique la séance à suivre en premier →</a>
 {"".join(secs)}
+{programme("seances")}
 <p class="note">Ces séances donnent des conseils de joueur ; elles ne remplacent pas un entraîneur diplômé.</p></div>''' + avis_block("seances")
     write(path, layout("fr", path, "Séances vidéo de pickleball : 30 secondes pour progresser", f"{len(SESSIONS)} séances vidéo de pickleball de 30 secondes, du débutant au joueur de tournoi : service, score, dink, drop, reset, lob, stacking, erne, interception. Avec exercice et objectif chiffré.", body, "/en/", [crld] + lds))
     return path
@@ -1114,6 +1126,7 @@ def pillar(lang, p, other_slug):
 {share_bar(lang, path, p["h1"])}
 {parcours_nav(lang, lst, gi, pre)}
 {suite}
+{programme("debuter") if p["slug"] == "debuter-au-pickleball" else ""}
 {signup(lang, "guide")}
 {fq}
 <p class="meta byline">{esc(p["kicker"])} · {t["updated"]} <time datetime="{TODAY.isoformat()}">{t["date_fmt"](TODAY)}</time> · {t["by"]}</p>
@@ -1268,6 +1281,7 @@ def tip_pages(lang, tips, other):
 {quizlink(lang)}
 {suite}
 {share_bar(lang, path, title)}
+{programme("conseil") if lang == "fr" else ""}
 {signup(lang, "conseil")}
 <p style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">{prev_l}{next_l}</p>
 </div></div>'''
@@ -2256,7 +2270,7 @@ def home(lang, pages, tips, otips):
 {avis_c}
 {'<a class="rowlink" href="/progresser/" onclick="window.pbj&&pbj(\'clic_quiz\',\'accueil\')"><span class="rlic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"/></svg></span><span class="rltx"><b>Faire mon bilan</b><span>Votre niveau et les conseils à travailler</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' if lang == "fr" else ""}
 </div></div></div></section>
-{AVIS_SCORE_JS if lang == "fr" else ""}{CONCOURS_BAND if lang == "fr" and datetime.date.today() <= datetime.date(2026, 12, 20) else ""}{chiffres_cles() if lang == "fr" else ""}{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid hs">{guides}</div></div></section>
+{AVIS_SCORE_JS if lang == "fr" else ""}{CONCOURS_BAND if lang == "fr" and datetime.date.today() <= datetime.date(2026, 12, 20) else ""}{'<section class="band"><div class="wrap">' + programme("accueil") + '</div></section>' if lang == "fr" else ""}{chiffres_cles() if lang == "fr" else ""}{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid hs">{guides}</div></div></section>
 <section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid hs">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
 {"" if lang == "es" else f'<section class="band"><div class="wrap"><h2 style="margin-top:0">{"Les actus du pickleball" if lang == "fr" else "Pickleball news"}</h2><div class="grid actus">{news_cards(lang, sorted(NEWS, key=lambda n: n["date"], reverse=True)[:3])}</div><p><a href="{NEWS_PATH[lang]}">{"Toutes les actus" if lang == "fr" else "All the news"} →</a></p></div></section>'}
 {'<section class="band tint"><div class="wrap"><a class="quizlink jeulink" href="/jeu/" onclick="window.pbj&&pbj(\'clic_jeu\',\'accueil\')"><b>Nouveau : le jeu de pickleball, avec un défi chaque jour</b> Un vrai match contre l\'ordinateur sur votre téléphone, avec les règles officielles. Gratuit, sans inscription →</a></div></section>' if lang == "fr" else ""}
