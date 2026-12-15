@@ -1529,6 +1529,7 @@ def carnet_page():
 <p class="kicker">Mon espace · gratuit, sans inscription</p>
 <h1>Mon Carnet Pickleball</h1>
 <p class="lead">Notez une partie en 30 secondes. Le carnet suit vos résultats, vos partenaires et vos adversaires, repère ce qui revient dans vos défaites et vous oriente vers le bon conseil. Tout reste sur votre téléphone, sans compte.</p>
+<ul class="ck-pitch" aria-label="En bref"><li><span aria-hidden="true">⏱️</span>30 s par partie</li><li><span aria-hidden="true">📈</span>Vos stats</li><li><span aria-hidden="true">🏅</span>Badges</li><li><span aria-hidden="true">🔒</span>Sans compte</li></ul>
 <div id="carnet"><p class="note">Chargement du carnet…</p></div>
 <noscript><p>Le carnet a besoin de JavaScript.</p></noscript>
 </div></div><script>window.PBJ_RQ={rq};</script>{CARNET_JS}<script src="/carnet-app.js?v={_carnet_v('carnet-app.js')}" defer></script>"""
