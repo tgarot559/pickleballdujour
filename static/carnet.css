@@ -98,3 +98,24 @@
 .ck-card .ck-jcards{gap:0}.ck-card .ck-jc{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 2px}
 .ck-demo span{flex:1 1 180px}.ck-demo .ck-link{white-space:nowrap}
 .ck-card label.ck-btn2{position:relative;overflow:hidden}.ck-sr{left:0;top:0}
+
+/* Score au pouce */
+.ck-set{gap:6px;flex-wrap:nowrap}.ck-setn{min-width:40px;color:var(--soft);font-size:13.5px}
+.ck-step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.ck-card .ck-step input{width:46px!important;border:0!important;border-radius:0!important;padding:8px 0!important;font:800 20px Archivo,Inter,sans-serif!important;background:transparent!important;-moz-appearance:textfield}
+.ck-step input::-webkit-outer-spin-button,.ck-step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ck-pm{width:40px;min-height:48px;border:0;background:var(--tint);color:var(--deep);font:700 22px Inter,sans-serif;cursor:pointer;touch-action:manipulation}
+.ck-pm:active{background:var(--court);color:#fff}
+@media(max-width:370px){.ck-pm{width:34px}.ck-card .ck-step input{width:40px!important}.ck-setn{min-width:34px;font-size:12.5px}}
+/* Bandeau Annuler */
+.ck-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:120;display:flex;gap:16px;align-items:center;background:#142A4C;color:#fff;border-radius:14px;padding:10px 12px 10px 16px;font:600 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(10,20,36,.3);max-width:calc(100vw - 32px)}
+.ck-toast button{background:none;border:0;color:var(--ball,#D6F03F);font:800 15px Inter,sans-serif;padding:8px 6px;min-height:40px;cursor:pointer;text-transform:uppercase}
+@media(min-width:821px){.ck-toast{bottom:24px}}
+/* Badges */
+.ck-badges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.ck-badges li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 6px;border-radius:14px;border:1px dashed var(--line);color:var(--soft);filter:grayscale(1);opacity:.6}
+.ck-badges li.ok{border:1px solid var(--court);background:var(--tint);color:var(--ink);filter:none;opacity:1}
+.ck-badges span{font-size:26px;line-height:1.1}.ck-badges b{font-size:13.5px}.ck-badges small{font-size:11.5px;line-height:1.25}
+.ck-newb{display:flex;flex-direction:column;gap:6px}.ck-newb span{background:var(--ball,#D6F03F);color:#142A4C;border-radius:12px;padding:8px 12px;font-weight:600}
+@media(max-width:400px){.ck-tabs{gap:4px}.ck-tabs button{padding:8px 1px;font-size:13px;letter-spacing:-.1px}}
+.ck-toast span{white-space:nowrap}.ck-badges+details{margin-top:10px}.ck-card details .ck-badges{margin-top:10px}

@@ -88,7 +88,9 @@
     if (p.resultat === 'v') msg = s.typ === 'v' && s.cur > 1 ? 'Victoire : ' + s.cur + ' d’affilée.' + (s.cur >= s.best ? ' C’est votre meilleure série.' : '') : 'Victoire enregistrée.';
     else if (p.resultat === 'd') msg = ecart(p) != null && ecart(p) <= 4 ? 'Défaite à ' + ecart(p) + ' point' + (ecart(p) > 1 ? 's' : '') + ' près : c’était serré.' : 'Défaite enregistrée. On en tire quelque chose ?';
     else msg = 'Entraînement enregistré.';
+    var nb = nouveauxBadges();
     return '<div class="ck-card ck-hl ck-apres" tabindex="-1" id="ck-apres"><h3>' + msg + '</h3>' +
+      (nb.length ? '<p class="ck-newb">' + nb.map(function (b) { return '<span>' + b[1] + ' Nouveau badge : <b>' + T(b[2]) + '</b></span>'; }).join('') + '</p>' : '') +
       (a ? '<p>' + (p.resultat === 'd' && axeNote(p.note) === a ? 'Votre note parle de <b>' + AX[a].toLowerCase() + '</b>. ' : 'Pour votre prochaine séance, travaillez <b>' + AX[a].toLowerCase() + '</b>. ') + 'Le conseil à lire : ' + conseilLien(a) + '.</p>' : '<p>Évaluez vos axes dans « Progression » pour recevoir le bon conseil après chaque partie.</p>') +
       '<p class="ck-row-b"><button type="button" class="btn" data-imgp="' + p.id + '">Partager en image</button>' + (p.partenaires.length || p.adversaires.length ? '<button type="button" class="ck-btn2" data-lienp="' + p.id + '">L’envoyer à mes partenaires</button>' : '') + '</p>' +
       '<p class="ck-row-b">' + (!p.sets.length ? '<button type="button" class="ck-link" data-editp="' + p.id + '">Compléter (score, adversaires…)</button>' : '') + '<button type="button" class="ck-link" data-vue="partie">Noter une autre partie</button></p></div>';
@@ -152,6 +154,65 @@
     return list.map(function (j) { return '<label class="ck-chip"><input type="checkbox" name="' + name + '" value="' + j.id + '"' + (sel && sel.indexOf(j.id) >= 0 ? ' checked' : '') + '><span>' + T(j.prenom) + '</span></label>'; }).join('');
   }
 
+  // ---------- Bandeau « Annuler » (5 s), à la place des fenêtres de confirmation
+  var TOAST = null;
+  function bandeau(msg, annuler) {
+    var old = document.getElementById('ck-toast'); if (old) old.remove(); clearTimeout(TOAST);
+    var t = document.createElement('div'); t.id = 'ck-toast'; t.className = 'ck-toast'; t.setAttribute('role', 'status');
+    t.innerHTML = '<span>' + msg + '</span>' + (annuler ? '<button type="button">Annuler</button>' : '');
+    document.body.appendChild(t);
+    if (annuler) t.querySelector('button').addEventListener('click', function () { clearTimeout(TOAST); t.remove(); annuler(); C.ev('annuler'); });
+    TOAST = setTimeout(function () { t.remove(); }, 5000);
+  }
+
+  // ---------- Badges (calculés à partir du carnet, rien de stocké sauf ceux déjà vus)
+  var BADGES = [
+    ['premiere', '🎾', 'Première partie', 'Noter une première partie'],
+    ['dix', '🔟', '10 parties', 'Noter 10 parties'],
+    ['cinquante', '🏟️', '50 parties', 'Noter 50 parties'],
+    ['serie3', '🔥', 'Série de 3', 'Gagner 3 parties d’affilée'],
+    ['serie5', '⚡', 'Série de 5', 'Gagner 5 parties d’affilée'],
+    ['remontada', '🔄', 'Remontada', 'Gagner après avoir perdu le premier set'],
+    ['sangfroid', '🧊', 'Sang-froid', 'Gagner un set à 2 points d’écart ou moins'],
+    ['regulier', '📅', 'Régulier', 'Jouer 4 semaines d’affilée'],
+    ['reseau', '🤝', 'Bon réseau', 'Jouer avec ou contre 8 joueurs différents'],
+    ['partage', '📣', 'Ambassadeur', 'Partager une partie ou une image']
+  ];
+  function semaine(dt) { var d = new Date(dt + 'T12:00:00'), j = (d.getDay() + 6) % 7; d.setDate(d.getDate() - j); return d.toISOString().slice(0, 10); }
+  function badgesGagnes() {
+    var P = D.parties, s = series(), g = {};
+    if (P.length >= 1) g.premiere = 1; if (P.length >= 10) g.dix = 1; if (P.length >= 50) g.cinquante = 1;
+    if (s.best >= 3) g.serie3 = 1; if (s.best >= 5) g.serie5 = 1;
+    P.forEach(function (p) {
+      if (p.resultat !== 'v' || !p.sets || !p.sets.length) return;
+      if (p.sets.length > 1 && p.sets[0][0] < p.sets[0][1]) g.remontada = 1;
+      if (p.sets.some(function (x) { return x[0] > x[1] && x[0] - x[1] <= 2; })) g.sangfroid = 1;
+    });
+    var W = {}; P.forEach(function (p) { W[semaine(p.date)] = 1; });
+    var ws = Object.keys(W).sort(), run = 0, best = 0;
+    ws.forEach(function (w, i) { run = i && (Date.parse(w) - Date.parse(ws[i - 1])) / 864e5 === 7 ? run + 1 : 1; best = Math.max(best, run); });
+    if (best >= 4) g.regulier = 1;
+    var J = {}; P.forEach(function (p) { (p.partenaires || []).concat(p.adversaires || []).forEach(function (id) { J[id] = 1; }); });
+    if (Object.keys(J).length >= 8) g.reseau = 1;
+    if (UI.partage) g.partage = 1;
+    return g;
+  }
+  function nouveauxBadges() {
+    if (REEL) return [];
+    var g = badgesGagnes(), vus = UI.badges || [], n = BADGES.filter(function (b) { return g[b[0]] && vus.indexOf(b[0]) < 0; });
+    if (n.length) { UI.badges = vus.concat(n.map(function (b) { return b[0]; })); uiSave(); n.forEach(function (b) { C.ev('badge_' + b[0]); }); }
+    return n;
+  }
+  function badgesCarte() {
+    if (!D.parties.length) return '';
+    var g = badgesGagnes(), nb = BADGES.filter(function (b) { return g[b[0]]; }).length;
+    var li = function (b) { return '<li class="' + (g[b[0]] ? 'ok' : '') + '"><span aria-hidden="true">' + b[1] + '</span><b>' + T(b[2]) + '</b><small>' + (g[b[0]] ? 'Obtenu' : T(b[3])) + '</small></li>'; };
+    var A = BADGES.filter(function (b) { return g[b[0]]; }), R = BADGES.filter(function (b) { return !g[b[0]]; });
+    return '<div class="ck-card"><h3>Mes badges <small class="ck-muted">' + nb + ' sur ' + BADGES.length + '</small></h3><ul class="ck-badges">' + A.map(li).join('') + R.slice(0, A.length ? 1 : 3).map(li).join('') + '</ul>' +
+      (R.length > (A.length ? 1 : 3) ? '<details><summary>Les ' + (R.length - (A.length ? 1 : 3)) + ' autres badges à gagner</summary><ul class="ck-badges">' + R.slice(A.length ? 1 : 3).map(li).join('') + '</ul></details>' : '') + '</div>';
+  }
+  function marquerPartage() { if (!UI.partage) { UI.partage = 1; uiSave(); } }
+
   // ---------- Protection des données
   function protection() {
     if (REEL || RECU) return '';
@@ -201,7 +262,7 @@
     var s = series(), dern = chrono().filter(function (q) { return q.resultat !== 'e'; }).pop(), serie = dern && dern.id === p.id && s.typ === 'v' && s.cur > 1 ? s.cur + 'e victoire d’affilée' : '';
     return carte({ pill: 'MON CARNET PICKLEBALL', big: RES[p.resultat], titre: score(p) ? score(p).replace(/, /g, ' · ') : 'en ' + FMT[p.format].toLowerCase(),
       lignes: [(score(p) ? 'En ' + FMT[p.format].toLowerCase() : '') + (p.partenaires.length ? (score(p) ? ' avec ' : 'Avec ') + noms(p.partenaires) : ''), dateLong(p.date), serie],
-      bas: (function () { var b = bilan(joues()); return b.n >= 3 ? 'Mon bilan : ' + b.n + ' parties, ' + b.pct + ' % de victoires' : ''; })() });
+      bas: (function () { var b = bilan(joues()), g = badgesGagnes(), nb = BADGES.filter(function (x) { return g[x[0]]; }).length; return b.n >= 3 ? 'Mon bilan : ' + b.n + ' parties, ' + b.pct + ' % de victoires' + (nb ? ' · ' + nb + ' badge' + (nb > 1 ? 's' : '') : '') : ''; })() });
   }
   function imageMois(m) {
     var r = rapport(m), s = series();
@@ -217,8 +278,8 @@
     document.body.appendChild(o); document.documentElement.classList.add('ck-noscroll');
     var go2 = document.getElementById('ck-ov-go');
     if (!(navigator.canShare && navigator.canShare({ files: [F.file] }))) go2.remove();
-    else go2.addEventListener('click', function () { navigator.share({ files: [F.file], text: 'Noté dans Mon Carnet Pickleball, gratuit : https://pickleballdujour.fr/mon-carnet/?utm_source=partage&utm_medium=image' }).then(function () { C.ev('partage_image_' + type); fermerApercu(); }, function () {}); });
-    document.getElementById('ck-ov-dl').addEventListener('click', function () { var a = document.createElement('a'); a.href = F.url; a.download = 'mon-carnet-pickleball.png'; document.body.appendChild(a); a.click(); a.remove(); C.ev('image_enregistree_' + type); });
+    else go2.addEventListener('click', function () { navigator.share({ files: [F.file], text: 'Noté dans Mon Carnet Pickleball, gratuit : https://pickleballdujour.fr/mon-carnet/?utm_source=partage&utm_medium=image' }).then(function () { C.ev('partage_image_' + type); marquerPartage(); fermerApercu(); }, function () {}); });
+    document.getElementById('ck-ov-dl').addEventListener('click', function () { var a = document.createElement('a'); a.href = F.url; a.download = 'mon-carnet-pickleball.png'; document.body.appendChild(a); a.click(); a.remove(); C.ev('image_enregistree_' + type); marquerPartage(); });
     document.getElementById('ck-ov-x').addEventListener('click', fermerApercu);
     o.addEventListener('click', function (e) { if (e.target === o) fermerApercu(); });
     o.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerApercu(); });
@@ -250,8 +311,8 @@
     var o2 = { v: 1, i: p.id.slice(-8), d: p.date, f: p.format, r: p.resultat, s: p.sets, de: D.profil.prenom, pa: p.partenaires.map(jn), ad: p.adversaires.map(jn) };
     var url = 'https://pickleballdujour.fr/mon-carnet/#recevoir=' + encoder(o2);
     var txt = 'Notre partie ' + (p.date === C.today() ? 'd’aujourd’hui' : 'du ' + fd(p.date)) + (score(p) ? ' (' + score(p) + ')' : '') + ' : ajoute-la à ton carnet de pickleball en un geste, c’est gratuit et sans inscription.';
-    if (navigator.share) navigator.share({ title: 'Notre partie de pickleball', text: txt, url: url }).then(function () { C.ev('lien_envoye'); }, function () {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(txt + ' ' + url).then(function () { var b = root.querySelector('[data-lienp="' + id + '"]'); if (b) b.textContent = '✓ Lien copié : collez-le dans WhatsApp ou par SMS'; C.ev('lien_copie'); });
+    if (navigator.share) navigator.share({ title: 'Notre partie de pickleball', text: txt, url: url }).then(function () { C.ev('lien_envoye'); marquerPartage(); }, function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(txt + ' ' + url).then(function () { var b = root.querySelector('[data-lienp="' + id + '"]'); if (b) b.textContent = '✓ Lien copié : collez-le dans WhatsApp ou par SMS'; C.ev('lien_copie'); marquerPartage(); });
     else prompt('Copiez ce lien et envoyez-le à vos partenaires :', url);
   }
   function equipe(L) { return L.length ? L.join(' et ') : ''; }
@@ -296,7 +357,7 @@
     if (D.focus && D.focus.axe) h += '<div class="ck-card"><h3>Votre focus : ' + AX[D.focus.axe].toLowerCase() + '</h3><p>Le conseil à relire : ' + conseilLien(D.focus.axe) + '.</p><p><button type="button" class="ck-link" data-finfocus="1">Terminer ce focus</button></p></div>';
     if (s.cur) h += '<p class="ck-serie">' + (s.typ === 'v' ? 'Série en cours : <b>' + s.cur + ' victoire' + (s.cur > 1 ? 's' : '') + '</b> d’affilée.' : 'Série en cours : ' + s.cur + ' défaite' + (s.cur > 1 ? 's' : '') + '. Une partie suffit pour l’arrêter.') + (s.best > 1 ? ' Meilleure série : ' + s.best + ' victoires.' : '') + '</p>';
     if (D.profil.objectifSaison) h += '<p class="note">Objectif de saison : ' + T(D.profil.objectifSaison) + '</p>';
-    if (D.parties.length) h += '<div class="ck-card"><h3>Dernières parties</h3><ul class="ck-list">' + chrono().reverse().slice(0, 5).map(function (p) { return ligneP(p); }).join('') + '</ul></div>';
+    if (D.parties.length) h += '<div class="ck-card"><h3>Dernières parties</h3><ul class="ck-list">' + chrono().reverse().slice(0, 5).map(function (p) { return ligneP(p); }).join('') + '</ul></div>' + badgesCarte();
     else h += '<div class="ck-card"><h3>Votre carnet est vide</h3><p>Notez votre première partie : il faut moins de 30 secondes.</p><p class="ck-row-b"><button type="button" class="btn" data-vue="partie">Noter une partie</button>' + (REEL ? '' : '<button type="button" class="btn ghost" data-demo="1">Voir un exemple</button>') + '</p></div>';
     return h;
   };
@@ -435,7 +496,8 @@
     var box = document.getElementById('ck-sets'); if (!box) return;
     var n = box.children.length + 1; if (n > 5) return;
     var d = document.createElement('div'); d.className = 'ck-set';
-    d.innerHTML = '<span>Set ' + n + '</span><label class="ck-sr" for="ck-s' + n + 'a">Set ' + n + ', vos points</label><input id="ck-s' + n + 'a" type="number" inputmode="numeric" min="0" max="30" data-s="a"><span aria-hidden="true">–</span><label class="ck-sr" for="ck-s' + n + 'b">Set ' + n + ', points adverses</label><input id="ck-s' + n + 'b" type="number" inputmode="numeric" min="0" max="30" data-s="b">';
+    var cote = function (k, lab) { return '<span class="ck-step"><button type="button" class="ck-pm" data-pm="-1" aria-label="Set ' + n + ', ' + lab + ' : moins un">−</button><label class="ck-sr" for="ck-s' + n + k + '">Set ' + n + ', ' + lab + '</label><input id="ck-s' + n + k + '" type="number" inputmode="numeric" min="0" max="30" data-s="' + k + '" placeholder="–"><button type="button" class="ck-pm" data-pm="1" aria-label="Set ' + n + ', ' + lab + ' : plus un">+</button></span>'; };
+    d.innerHTML = '<span class="ck-setn">Set ' + n + '</span>' + cote('a', 'vos points') + '<span aria-hidden="true">–</span>' + cote('b', 'points adverses');
     box.appendChild(d);
   }
   function lireSets() {
@@ -464,6 +526,14 @@
     if (ds.demo) { demo(true); return; }
     if (ds.quitdemo) { demo(false); return; }
     if (b.id === 'ck-addset') { addSet(); return; }
+    if (ds.pm) {
+      // Case vide : + propose 11 (le score gagnant le plus courant), − propose 9 ; sinon ± 1
+      var ip = b.parentNode.querySelector('input'), v0 = ip.value === '' ? null : +ip.value;
+      ip.value = v0 == null ? (ds.pm === '1' ? 11 : 9) : Math.max(0, Math.min(30, v0 + (+ds.pm)));
+      ip.dispatchEvent(new Event('input', { bubbles: true }));
+      try { if (navigator.vibrate) navigator.vibrate(5); } catch (er) {}
+      return;
+    }
     if (b.id === 'ck-meme') {
       var dn = chrono().reverse()[0]; if (!dn) return;
       var fr = root.querySelector('input[name=format][value=' + dn.format + ']'); if (fr) fr.checked = true;
@@ -487,12 +557,16 @@
       });
       inp.value = ''; return;
     }
-    if (ds.delp) { if (confirm('Supprimer cette partie ?')) { D.parties = D.parties.filter(function (p) { return p.id !== ds.delp; }); sauver(); draw(); } return; }
+    if (ds.delp) {
+      var avant = D.parties.slice(); D.parties = D.parties.filter(function (p) { return p.id !== ds.delp; }); sauver(); draw();
+      bandeau('Partie supprimée.', function () { D.parties = avant; sauver(); draw(); }); return;
+    }
     if (ds.delj) {
-      if (confirm('Supprimer ce joueur ? Il sera retiré de vos parties, qui restent enregistrées.')) {
+      { var sauvJ = JSON.stringify({ j: D.joueurs, p: D.parties });
         D.joueurs = D.joueurs.filter(function (x) { return x.id !== ds.delj; });
         D.parties.forEach(function (p) { p.partenaires = (p.partenaires || []).filter(function (i) { return i !== ds.delj; }); p.adversaires = (p.adversaires || []).filter(function (i) { return i !== ds.delj; }); });
         sauver(); JSEL = null; draw();
+        bandeau('Joueur supprimé (ses parties restent).', function () { var o = JSON.parse(sauvJ); D.joueurs = o.j; D.parties = o.p; sauver(); draw(); });
       } return;
     }
     if (ds.focus) { D.focus = { axe: ds.focus, depuis: C.today(), source: 'notes' }; sauver(); C.ev('focus_' + ds.focus); VUE = 'accueil'; draw(true); return; }
@@ -522,7 +596,7 @@
   });
   root.addEventListener('input', function (e) {
     if (!e.target.matches('.ck-set input')) return;
-    if (e.target.value.length >= 2) { var all = [].slice.call(root.querySelectorAll('.ck-set input')), k = all.indexOf(e.target); if (all[k + 1] && all[k + 1].value === '') all[k + 1].focus(); }
+    if (e.isTrusted && e.target.value.length >= 2) { var all = [].slice.call(root.querySelectorAll('.ck-set input')), k = all.indexOf(e.target); if (all[k + 1] && all[k + 1].value === '') all[k + 1].focus(); }
     var g = C.gagnantSets(lireSets()); if (!g) return;
     var r = root.querySelector('input[name=resultat][value=' + g + ']'); if (r) r.checked = true;
   });
@@ -552,7 +626,7 @@
         lieu: String(fd2.get('lieu') || '').trim(), dureeMin: +fd2.get('dureeMin') || null, ressenti: fd2.get('ressenti') || null, note: String(fd2.get('note') || '').trim() };
       p.partenaires = p.partenaires.filter(function (x, i, a) { return a.indexOf(x) === i; }); p.adversaires = p.adversaires.filter(function (x, i, a) { return a.indexOf(x) === i && p.partenaires.indexOf(x) < 0; });
       if (P0) { if (P0.src) p.src = P0.src; D.parties[D.parties.indexOf(P0)] = p; EDIT = null; C.ev('partie_modif'); }
-      else { D.parties.push(p); C.ev(EXPRESS ? 'partie_express' : 'partie'); }
+      else { D.parties.push(p); C.ev(EXPRESS ? 'partie_express' : 'partie'); setTimeout(function () { bandeau('Partie enregistrée.', function () { D.parties = D.parties.filter(function (x) { return x.id !== p.id; }); sauver(); APRES = null; draw(); }); }, 0); }
       EXPRESS = false; sauver();
       try { if (navigator.vibrate) navigator.vibrate(15); } catch (er) {}
       APRES = apresPartie(p); draw(); var ap = document.getElementById('ck-apres'); if (ap) { ap.focus({ preventScroll: true }); ap.scrollIntoView({ block: 'start' }); }
