@@ -34,7 +34,18 @@ ES = {'Down the line': 'Paralelo', '1 m inside the line': '1 m dentro de la lín
       "Slides over": "Se desliza", "Volley down": "Volea hacia abajo", "Pool play: every point counts": "Grupos: cada punto cuenta", "Lost 11 – 9": "Perdido 11 – 9", "Lost 11 – 2": "Perdido 11 – 2",
       "differential": "diferencia", "Sharp cross-court dink": "Dejada muy cruzada", "Around the post": "Por fuera del poste",
       "Below the net top: allowed": "Bajo el borde de la red: válido", "Fewer angles": "Menos ángulos", "Deep, to the middle": "Profunda, al centro", "Tied? Often the differential": "¿Empate? A menudo, la diferencia",
-      "Backhand dink": "Dejada al revés", "Deep ball": "Pelota profunda", "One weakness per player": "Un punto débil por jugador", "Short ball": "Pelota corta", "Deep approach": "Aproximación profunda", "Hit on the move, then go up": "Golpea avanzando y sube", "3: drive": "3: drive", "Slower block": "Bloqueo más lento", "5: drop": "5: dejada", "The drive sets up, the drop moves you in": "El drive prepara, la dejada te hace subir", "Paddle low: dink": "Pala baja: dejada", "Paddle back: fast": "Pala atrás: rápida", "The paddle, then the ball": "La pala, luego la pelota", "Wide": "Abierto", "Same depth, new direction": "Misma profundidad, otra dirección"}
+      "Backhand dink": "Dejada al revés", "Deep ball": "Pelota profunda", "One weakness per player": "Un punto débil por jugador", "Short ball": "Pelota corta", "Deep approach": "Aproximación profunda", "Hit on the move, then go up": "Golpea avanzando y sube", "3: drive": "3: drive", "Slower block": "Bloqueo más lento", "5: drop": "5: dejada", "The drive sets up, the drop moves you in": "El drive prepara, la dejada te hace subir", "Paddle low: dink": "Pala baja: dejada", "Paddle back: fast": "Pala atrás: rápida", "The paddle, then the ball": "La pala, luego la pelota", "Wide": "Abierto", "Same depth, new direction": "Misma profundidad, otra dirección",
+      "3 points lost in a row?": "¿3 puntos perdidos seguidos?", "Call a time-out": "Pide tiempo muerto", "Don't replay the points": "No repases los puntos", "Change just one thing": "Cambia una sola cosa", "Back to your routine": "Vuelve a tu rutina",
+      "Good": "Buena", "Fault": "Falta", "On the serve: kitchen = fault": "Al sacar: cocina = falta",
+      "The starter kit": "El kit para empezar", "2 mid-weight paddles": "2 palas de peso medio", "3 or 4 suitable balls": "3 o 4 pelotas adecuadas", "A bag or a cover": "Una bolsa o una funda", "And a try-out session at a club": "Y una sesión de prueba en un club",
+      "1st bounce": "1.er bote", "2nd bounce": "2.º bote", "From the 4th shot: volley OK": "Desde el 4.º golpe: volea sí",
+      "Straight": "Recta", "Cross-court": "Cruzada", "Lower net, more room": "Red más baja, más espacio",
+      "Cold weather": "Cuando hace frío", "10-minute warm-up": "Calienta 10 minutos", "Slow dinks first": "Primero, dejadas lentas", "Keep a layer on at first": "Al principio, abrigado", "A spare ball in the bag": "Una pelota de repuesto",
+      "“Leave it!”": "«¡Déjala!»", "Shoulder high": "Altura del hombro", "Out": "Fuera", "Don't touch it": "No la toques",
+      "Forehand in the middle": "Derecha al centro",
+      "Drink before you are thirsty": "Bebe antes de tener sed", "Match 1": "Partido 1", "Match 2": "Partido 2", "Match 3": "Partido 3", "a few sips": "unos sorbos", "Bottle at the side of the court": "Botella al borde de la pista",
+      "One goal, with a number": "Un objetivo, con una cifra", "“Play better”": "«Jugar mejor»", "7 third shots out of 10": "7 terceros golpes de 10", "Measure it at your next session": "Mídelo en tu próxima sesión",
+      "My play journal": "Mi cuaderno de juego", "What worked": "Lo que funcionó", "What cost me points": "Lo que me costó puntos", "One thing to work on": "Una cosa por trabajar", "3 lines after each session": "3 líneas tras cada sesión"}
 
 
 def tr(v, lang):
@@ -464,6 +475,57 @@ def scene(i, lang):
         o += arrow(4.6, CL + 0.2, 2.4, 1.0, "ball", 0.06)
         o += bounce(2.4, 1.0)
         o += bubble(CW / 2, CL - 0.9, ("Même profondeur, autre direction", "Same depth, new direction"), lang, LIME)
+    elif i == 47:  # règles : balle sur la ligne, exception de la cuisine au service
+        o += player(2.6, -0.6, OPP, "them", lang)
+        o += player(4.6, CL + 0.6, YOU, "us", lang)
+        o += arrow(4.4, CL + 0.2, 0.9, 0.0, "ball", -0.06)
+        o += bounce(0.9, 0.0)
+        o += label(0.9, 0.75, ("Bonne", "Good"), lang, 12, LIME)
+        o += arrow(4.6, CL + 0.2, 2.2, KT, "bad", 0.05)
+        o += bounce(2.2, KT, "#FF6B5A")
+        o += label(3.6, KT + 0.6, ("Faute", "Fault"), lang, 12, "#ffb3a8")
+        o += bubble(CW / 2, CL - 1.6, ("Au service : cuisine = faute", "On the serve: kitchen = fault"), lang, LIME)
+    elif i == 49:  # règles : deux rebonds
+        o += player(2.4, -0.6, OPP, "them", lang)
+        o += player(4.6, CL + 0.6, YOU, "us", lang)
+        o += arrow(4.6, CL + 0.2, 1.1, 1.5, "ball", 0.0)
+        o += bounce(1.1, 1.5)
+        o += label(1.1, 0.7, ("1er rebond", "1st bounce"), lang, 12, LIME)
+        o += arrow(2.7, -0.2, 2.1, CL - 2.4, "ball", -0.06, "#ffffff")
+        o += bounce(2.1, CL - 2.4)
+        o += label(1.7, CL - 1.6, ("2e rebond", "2nd bounce"), lang, 12, LIME)
+        o += bubble(CW / 2, NET + 0.1, ("Dès le 4e coup : volée permise", "From the 4th shot: volley OK"), lang, LIME)
+    elif i == 50:  # dink croisé plutôt que droit
+        o += kitchen4(lang)
+        o += arrow(1.35, KB - 0.1, 1.2, KT + 1.45, "ball", -0.12, "#ffffff")
+        o += bounce(1.2, KT + 1.45, "#ffffff")
+        o += label(1.2, KT + 0.6, ("Droit", "Straight"), lang, 11, "#ffffff")
+        o += arrow(1.7, KB - 0.1, 4.8, KT + 1.45, "ball", 0.08)
+        o += bounce(4.8, KT + 1.45)
+        o += label(4.8, KT + 0.6, ("Croisé", "Cross-court"), lang, 11, LIME)
+        o += label(3.05, NET - 0.6, "86 cm", lang, 11.5, "#ffffff")
+        o += label(6.2, NET + 0.7, "91 cm", lang, 11.5, "#ffffff")
+        o += bubble(CW / 2, KB + 2.6, ("Filet plus bas, plus de place", "Lower net, more room"), lang, LIME)
+    elif i == 52:  # laisser sortir une balle haute et longue
+        o += player(1.5, KT - 0.4, OPP, "them", lang)
+        o += player(1.5, CL - 2.2, PART, "us", lang)
+        o += player(4.9, CL - 2.2, YOU, "us", lang)
+        o += arrow(1.7, KT - 0.1, 4.0, CL + 0.9, "fast", 0.0, "#ff8a3d")
+        o += bounce(4.0, CL + 0.9)
+        o += label(2.6, CL + 0.9, ("Dehors", "Out"), lang, 12, LIME)
+        o += label(4.75, NET + 1.0, ("À hauteur d'épaule", "Shoulder high"), lang, 11, "#ffd9b8")
+        o += bubble(1.5, CL - 3.4, ("« Laisse ! »", "“Leave it!”"), lang, "#fff")
+        o += bubble(CW / 2, NET - 4.9, ("N'y touchez pas", "Don't touch it"), lang, LIME)
+    elif i == 53:  # double : la balle du milieu au coup droit
+        o += player(1.5, KT - 0.4, "", "them", lang)
+        o += player(4.6, KT - 0.4, OPP, "them", lang)
+        o += player(1.3, KB + 0.5, YOU, "us", lang)
+        o += player(4.8, KB + 0.5, PART, "us", lang)
+        o += arrow(4.4, KT - 0.1, 3.0, KB - 0.6, "ball", 0.1)
+        o += bounce(3.0, KB - 0.6)
+        o += arrow(1.85, KB + 0.4, 2.65, KB + 0.1, "move")
+        o += bubble(1.3, KB + 2.4, ("« Moi ! »", "“Mine!”"), lang, LIME)
+        o += bubble(CW / 2, KB + 3.5, ("Coup droit au milieu", "Forehand in the middle"), lang, "#fff")
     else:
         return None
     return o
@@ -578,7 +640,111 @@ def poules(lang):
     return o, 320
 
 
-SPECIAL = {13: balls, 14: grip, 21: weight, 34: dupr, 35: routine, 36: poules}
+def _card(h, title):
+    return [f'<rect x="0" y="0" width="{W}" height="{h}" rx="18" fill="{BLUE}"/>',
+            f'<text x="{W/2}" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">{esc(title)}</text>']
+
+
+def _steps(lang, title, steps):
+    """Fiche en 4 étapes numérotées, même présentation que routine."""
+    o = _card(330, tr(title, lang))
+    for k, st in enumerate(steps):
+        y = 62 + k * 64
+        o.append(f'<rect x="26" y="{y}" width="{W-52}" height="50" rx="14" fill="#ffffff" stroke="#0f1c2e" stroke-width="2.5"/>')
+        o.append(f'<circle cx="56" cy="{y+25}" r="16" fill="{LIME}" stroke="#0f1c2e" stroke-width="2.5"/>')
+        o.append(f'<text x="56" y="{y+31}" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1c2e">{k+1}</text>')
+        o.append(f'<text x="82" y="{y+30}" font-size="13" font-weight="800" fill="#0f1c2e">{esc(tr(st, lang))}</text>')
+    return o, 330
+
+
+def temps_mort(lang):
+    return _steps(lang, ("3 points perdus de suite ?", "3 points lost in a row?"),
+                  (("Demandez un temps mort", "Call a time-out"), ("Ne refaites pas les points", "Don't replay the points"),
+                   ("Changez une seule chose", "Change just one thing"), ("Reprenez votre routine", "Back to your routine")))
+
+
+def froid(lang):
+    return _steps(lang, ("Par temps froid", "Cold weather"),
+                  (("10 min d'échauffement", "10-minute warm-up"), ("D'abord des dinks lents", "Slow dinks first"),
+                   ("Une couche au début", "Keep a layer on at first"), ("Une balle de rechange", "A spare ball in the bag")))
+
+
+def cadeau(lang):
+    t = [tr(x, lang) for x in (("Le kit pour débuter", "The starter kit"), ("2 raquettes, poids moyen", "2 mid-weight paddles"), ("3 ou 4 balles adaptées", "3 or 4 suitable balls"),
+                                ("Un sac ou une housse", "A bag or a cover"), ("Et une séance découverte en club", "And a try-out session at a club"))]
+    o = _card(330, t[0])
+    for k in (1, 2, 3):
+        y = 56 + (k - 1) * 78
+        o.append(f'<rect x="20" y="{y}" width="{W-40}" height="66" rx="14" fill="#ffffff" stroke="#0f1c2e" stroke-width="2.5"/>')
+        o.append(f'<text x="98" y="{y+38}" font-size="12" font-weight="800" fill="#0f1c2e">{esc(t[k])}</text>')
+    for cx, col in ((45, LIME), (72, "#F97316")):
+        o.append(f'<rect x="{cx-4}" y="90" width="8" height="24" rx="3.5" fill="#0f1c2e"/>')
+        o.append(f'<rect x="{cx-11}" y="63" width="22" height="31" rx="9" fill="{col}" stroke="#0f1c2e" stroke-width="2.5"/>')
+    for cx, cy in ((45, 157), (71, 157), (58, 178)):
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="10.5" fill="{LIME}" stroke="#0f1c2e" stroke-width="2.5"/>')
+        for dx, dy in ((-4, -3), (4, -3), (0, 4)):
+            o.append(f'<circle cx="{cx+dx}" cy="{cy+dy}" r="1.7" fill="#0f1c2e"/>')
+    o.append(f'<path d="M48 236 v-6 q0-9 10-9 q10 0 10 9 v6" fill="none" stroke="#0f1c2e" stroke-width="3"/>')
+    o.append(f'<rect x="36" y="234" width="44" height="32" rx="7" fill="#F97316" stroke="#0f1c2e" stroke-width="2.5"/>')
+    o.append(f'<text x="{W/2}" y="310" text-anchor="middle" font-size="12.5" font-weight="800" fill="{LIME}">{esc(t[4])}</text>')
+    return o, 330
+
+
+def gourde(lang):
+    t = [tr(x, lang) for x in (("Buvez avant d'avoir soif", "Drink before you are thirsty"), ("Match 1", "Match 1"), ("Match 2", "Match 2"), ("Match 3", "Match 3"),
+                                ("quelques gorgées", "a few sips"), ("La gourde au bord du terrain", "Bottle at the side of the court"))]
+    o = _card(330, t[0])
+    o.append('<rect x="54" y="66" width="28" height="22" rx="5" fill="#0f1c2e"/>')
+    o.append('<rect x="36" y="86" width="64" height="190" rx="18" fill="#ffffff" stroke="#0f1c2e" stroke-width="3"/>')
+    o.append('<path d="M40 150 q14-9 28 0 t28 0 v108 q0 14-14 14 h-28 q-14 0-14-14z" fill="#8fd0ff"/>')
+    for k in range(3):
+        y = 66 + k * 74
+        o.append(f'<rect x="126" y="{y}" width="148" height="34" rx="10" fill="#ffffff" stroke="#0f1c2e" stroke-width="2.5"/>')
+        o.append(f'<text x="200" y="{y+22}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f1c2e">{esc(t[k+1])}</text>')
+        o.append(f'<path d="M142 {y+40} q-9 12 0 18 q9-6 0-18z" fill="#8fd0ff" stroke="#0f1c2e" stroke-width="1.5"/>')
+        o.append(f'<text x="158" y="{y+56}" font-size="12" font-weight="700" fill="#fff">{esc(t[4])}</text>')
+    o.append(f'<text x="{W/2}" y="310" text-anchor="middle" font-size="13" font-weight="800" fill="{LIME}">{esc(t[5])}</text>')
+    return o, 330
+
+
+def objectif(lang):
+    t = [tr(x, lang) for x in (("Un objectif, avec un chiffre", "One goal, with a number"), ("« Mieux jouer »", "“Play better”"),
+                                ("7 troisièmes coups sur 10", "7 third shots out of 10"), ("Mesurez-le à la prochaine séance", "Measure it at your next session"))]
+    o = _card(320, t[0])
+    o.append(f'<rect x="62" y="58" width="{W-124}" height="42" rx="14" fill="#dbe6ff" stroke="#0f1c2e" stroke-width="2.5"/>')
+    o.append(f'<text x="{W/2}" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#0f1c2e">{esc(t[1])}</text>')
+    o.append(f'<circle cx="{W-62}" cy="60" r="15" fill="#ffffff" stroke="#0f1c2e" stroke-width="2.5"/>')
+    o.append(f'<path d="M{W-68} 54 l12 12 m0 -12 l-12 12" stroke="#e0402f" stroke-width="4" stroke-linecap="round"/>')
+    o.append(f'<rect x="26" y="124" width="{W-52}" height="140" rx="14" fill="#ffffff" stroke="#0f1c2e" stroke-width="2.5"/>')
+    o.append(f'<text x="{W/2}" y="152" text-anchor="middle" font-size="14" font-weight="800" fill="#0f1c2e">{esc(t[2])}</text>')
+    for k in range(10):
+        cx, cy = W / 2 + (k % 5 - 2) * 42, 184 + (k // 5) * 42
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="15" fill="{LIME if k < 7 else "#e3e8ef"}" stroke="#0f1c2e" stroke-width="2.5"/>')
+        if k < 7:
+            o.append(f'<path d="M{cx-6} {cy} l4.5 5 l8 -10" fill="none" stroke="#0f1c2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+    o.append(f'<text x="{W/2}" y="298" text-anchor="middle" font-size="12.5" font-weight="800" fill="{LIME}">{esc(t[3])}</text>')
+    return o, 320
+
+
+def carnet(lang):
+    t = [tr(x, lang) for x in (("Mon carnet de jeu", "My play journal"), ("Ce qui a marché", "What worked"), ("Ce qui m'a coûté des points", "What cost me points"),
+                                ("Une chose à travailler", "One thing to work on"), ("3 lignes après chaque séance", "3 lines after each session"))]
+    o = _card(330, t[0])
+    o.append(f'<rect x="30" y="58" width="{W-56}" height="222" rx="12" fill="#ffffff" stroke="#0f1c2e" stroke-width="3"/>')
+    for k in range(6):
+        o.append(f'<circle cx="30" cy="{84+k*34}" r="6" fill="{BLUE}" stroke="#0f1c2e" stroke-width="2.5"/>')
+    for k, (sign, col) in enumerate((("+", LIME), ("−", "#ff9c8f"), ("→", "#8fd0ff"))):
+        y = 96 + k * 68
+        o.append(f'<circle cx="64" cy="{y}" r="15" fill="{col}" stroke="#0f1c2e" stroke-width="2.5"/>')
+        d = {"+": f"M57 {y}h14M64 {y-7}v14", "−": f"M57 {y}h14", "→": f"M56 {y}h14M65 {y-6}l6 6l-6 6"}[sign]
+        o.append(f'<path d="{d}" fill="none" stroke="#0f1c2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+        o.append(f'<text x="86" y="{y+4}" font-size="12" font-weight="800" fill="#0f1c2e">{esc(t[k+1])}</text>')
+        o.append(f'<line x1="86" y1="{y+24}" x2="{W-42}" y2="{y+24}" stroke="#9fb3d1" stroke-width="2" stroke-dasharray="3 4"/>')
+    o.append(f'<text x="{W/2}" y="310" text-anchor="middle" font-size="13" font-weight="800" fill="{LIME}">{esc(t[4])}</text>')
+    return o, 330
+
+
+SPECIAL = {13: balls, 14: grip, 21: weight, 34: dupr, 35: routine, 36: poules, 46: temps_mort, 48: cadeau, 51: froid, 54: gourde, 55: objectif, 56: carnet}
 
 ORDER = ["service-profond", "retour-et-monter", "troisieme-coup-drop", "raquette-haute", "patience-dink", "communiquer-double",
          "pieds-cuisine", "viser-pieds", "echauffement", "score-annonce", "revers-dink", "lob-prudence", "reset",
@@ -589,7 +755,9 @@ ORDER = ["service-profond", "retour-et-monter", "troisieme-coup-drop", "raquette
          "tournoi-poules-tableau", "contre-attaque-filet", "poach-double",
          "tour-de-poteau", "simple-centre-profond", "echauffement-observer-adversaire",
          "simple-balle-courte-monter", "drive-puis-drop", "lire-raquette-adverse",
-         "simple-service-direction"]
+         "simple-service-direction", "tournoi-temps-mort", "balle-sur-la-ligne", "offrir-le-pickleball",
+         "regle-deux-rebonds", "dink-croise", "froid-exterieur", "laisser-sortir", "balle-du-milieu",
+         "hydratation", "objectif-2027", "carnet-de-jeu"]
 INDEX = {k: n for n, k in enumerate(ORDER)}
 
 FALLBACK = {  # used for new tips without a dedicated drawing, by category
