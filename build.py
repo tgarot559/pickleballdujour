@@ -150,6 +150,22 @@ def plus_page(lang):
     return path
 
 
+# En-tête ordinateur « startup » : menus déroulants groupés (FR, écrans larges uniquement ; le menu classique reste en dessous de 1080 px et sur mobile)
+SNAV_GROUPS = [["Apprendre", [["Débuter", "/debuter-au-pickleball/", "🚀", "Les bases en 10 minutes"], ["Règles", "/regles-du-pickleball/", "📘", "Le règlement, simplement"], ["Progresser", "/progresser/", "📈", "Votre parcours par niveau"], ["Séances", "/seances/", "🏋️", "Entraînements prêts à jouer"], ["Conseils", "/conseils/", "💡", "Un conseil chaque jour"]]], ["Jouer", [["Carte", "/carte/", "📍", "Clubs et terrains près de chez vous"], ["Tournois", "/tournois-pickleball/", "🏆", "Le calendrier en France"], ["Trouver un prof", "/prof-de-pickleball/", "🎓", "Cours et coachs"], ["Jeu", "/jeu/", "🎮", "Le défi du jour"]]], ["Équipement", [["Matériel", "/materiel/", "🏓", "Raquettes comparées, sélecteur"], ["Boutiques", "/boutique-pickleball/", "🛍️", "Où acheter en France"]]], ["Communauté", [["Actus", "/actus/", "📰", "L'actualité du pickleball"], ["Pickleball dans le monde", "/pickleball-dans-le-monde/", "🌍", "Le sport partout ailleurs"], ["Baromètre", "/barometre-pickleball-france/", "📊", "Les chiffres en France"], ["Avis des joueurs", "/avis/", "⭐", "Ce qu'ils en pensent"], ["Newsletter", "/newsletter/", "✉️", "Le dimanche dans votre boîte"]]]]
+def _snav():
+    out = []
+    for k, (titre, items) in enumerate(SNAV_GROUPS):
+        lis = "".join(f'<a href="{h}" class="sg-i"><span class="sg-ic" aria-hidden="true">{ic}</span><span><b>{html.escape(n)}</b><small>{html.escape(d)}</small></span></a>' for n, h, ic, d in items)
+        out.append(f'<div class="sg"><button type="button" class="sg-b" aria-expanded="false" aria-controls="sg{k}">{titre}<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="sg-p" id="sg{k}">{lis}</div></div>')
+    return ('<nav class="snav" aria-label="Menu principal">' + "".join(out) + '<a class="sg-l" href="/entreprises/">Entreprises</a></nav>'
+            '<script>(function(){var G=document.querySelectorAll(".sg");function fermer(x){G.forEach(function(g){if(g!==x){g.classList.remove("open");g.querySelector(".sg-b").setAttribute("aria-expanded","false")}})}'
+            'G.forEach(function(g){var b=g.querySelector(".sg-b");b.addEventListener("click",function(e){e.stopPropagation();var o=!g.classList.contains("open");fermer(g);g.classList.toggle("open",o);b.setAttribute("aria-expanded",o)});'
+            'g.addEventListener("mouseenter",function(){if(matchMedia("(hover:hover)").matches){fermer(g)}})});'
+            'document.addEventListener("click",function(){fermer()});document.addEventListener("keydown",function(e){if(e.key==="Escape")fermer()})})();</script>')
+SNAV = _snav() + ('<a class="sg-nl" href="/newsletter/" onclick="window.pbj&&pbj(\'clic_header\',\'newsletter\')">'
+                  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Newsletter</a>')
+
+
 # Bouton « Mon carnet » de l'en-tête (ordinateur uniquement ; sur mobile, le carnet est dans la barre du bas)
 HCARNET = ('<a class="hcarnet" href="/mon-carnet/" onclick="window.pbj&&pbj(\'clic_header\',\'carnet\')">'
            '<span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h5M10 12h5"/></svg><i class="hc-ball"></i></span>'
@@ -190,7 +206,7 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="{t['home']}">{ICON}<span>Pickleball <b>du Jour</b></span></a>
-{HCARNET if lang == "fr" else ""}<!--LANGTOP-->
+{SNAV if lang == "fr" else ""}{HCARNET if lang == "fr" else ""}<!--LANGTOP-->
 <button class="menubtn" id="mb" aria-expanded="false" aria-controls="nv"><span></span><span></span><span></span><b>Menu</b></button>
 <nav class="nav" id="nv" aria-label="Menu">{nav}{'<a href="/entreprises/" class="nav-entreprises">Entreprises</a>' if lang == "fr" else ""}<a href="{t['news']}"><strong>{t['news_t']}</strong></a><!--LANGNAV--></nav>
 </div></header>
