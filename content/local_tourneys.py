@@ -1,7 +1,7 @@
 # Tournois locaux (K25, K100, K250, clubs) en France.
 # Champs : debut, fin, nom, ville, departement, region, niveau, lat, lon, source
 # Mis à jour chaque lundi par la tâche programmée. Ne garder que les tournois à venir, vérifiés.
-CHECKED = "2026-12-08"
+CHECKED = "2026-12-16"
 SRC_PD = "https://pickledeck.com/tournois"
 SRC_TP = "https://tournoipickleball.fr/tournois"
 SRC_BJ = "https://www.bonjourpickleball.fr/tournois-pickleball/"
@@ -84,4 +84,22 @@ LOCAL = [
  ("2027-03-05", "2027-03-05", "K100 Laneuveville-devant-Nancy", "Laneuveville-devant-Nancy", "54", "Grand Est", "K100", 48.650, 6.247, SRC_PD),
  ("2026-12-12", "2026-12-13", "3ème Championnat National de pickleball du Luxembourg, TC Howald", "Hesperange (Howald)", "LU", "Luxembourg", "National", 49.575, 6.148, "https://pickleball.flt.lu/competitions-pickleball/2026-championnat-national"),
  ("2026-12-27", "2026-12-27", "Grenchen XMAS Fun Tournament", "Granges (Grenchen)", "CH-SO", "Soleure", "Loisir", 47.192, 7.395, "https://pickleballverband.ch/en/grenchen-christmas-fun-tournament-barely-founded-and-the-games-are-already-underway/"),
+ ("2026-12-18", "2026-12-18", "K25 Double mixte Jeunes", "Saint-Hilaire-Saint-Mesmin", "45", "Centre-Val de Loire", "K25", 47.866, 1.836, SRC_BJ),
+ ("2026-12-19", "2026-12-20", "Circuit K25 Occitanie Réalmont", "Réalmont", "81", "Occitanie", "K25", 43.779, 2.191, SRC_BJ),
+ ("2026-12-19", "2026-12-19", "K25 d'hiver du TCVT", "Tourly", "60", "Hauts-de-France", "K25", 49.220, 1.944, SRC_BJ),
+ ("2026-12-20", "2026-12-20", "K25 Neufchâtel-en-Bray", "Neufchâtel-en-Bray", "76", "Normandie", "K25", 49.742, 1.449, SRC_PD),
+ ("2027-01-02", "2027-01-02", "TMC K25 Pickleball", "Damelevières", "54", "Grand Est", "K25", 48.565, 6.397, SRC_PD),
+ ("2027-01-09", "2027-01-09", "K100 du Nouvel An, Chennevières Tennis Club", "Chennevières-sur-Marne", "94", "Île-de-France", "K100", 48.795, 2.544, SRC_TP),
+ ("2027-01-10", "2027-01-10", "Tournoi Pickleball d'hiver Gimont", "Gimont", "32", "Occitanie", "K25", 43.618, 0.882, SRC_BJ),
+ ("2027-01-16", "2027-01-17", "K25 de janvier, Dink'it Pickleball", "La Chapelle-des-Fougeretz", "35", "Bretagne", "K25", 48.177, -1.733, SRC_PD),
+ ("2027-01-17", "2027-01-17", "K25 Auxi", "Auxi-le-Château", "62", "Hauts-de-France", "K25", 50.237, 2.117, SRC_BJ),
+ ("2027-01-29", "2027-01-31", "K100 de janvier, Dink'it Pickleball", "La Chapelle-des-Fougeretz", "35", "Bretagne", "K100", 48.177, -1.733, SRC_PD),
+ ("2027-01-30", "2027-01-31", "K100 du Tennis Club de La Mure", "La Mure", "38", "Auvergne-Rhône-Alpes", "K100", 44.903, 5.786, SRC_TP),
+ ("2027-02-05", "2027-02-07", "Open d'Angoulême K100 DUPR 2/3", "Angoulême", "16", "Nouvelle-Aquitaine", "K100", 45.646, 0.145, SRC_PD),
+ ("2027-02-06", "2027-02-07", "Tournoi de Pickleball K100 CTC", "Chantonnay", "85", "Pays de la Loire", "K100", 46.670, -1.045, SRC_PD),
+ ("2027-02-12", "2027-02-14", "K100 + 50 ans de février, Dink'it Pickleball", "La Chapelle-des-Fougeretz", "35", "Bretagne", "K100", 48.177, -1.733, SRC_PD),
+ ("2027-02-13", "2027-02-13", "Circuit K25 Route d'Argent", "Luc-la-Primaube", "12", "Occitanie", "K25", 44.305, 2.538, SRC_PD),
+ ("2027-02-14", "2027-02-14", "Tournoi K100 mixte de la Saint-Valentin", "Pornichet", "44", "Pays de la Loire", "K100", 47.260, -2.323, SRC_PD),
+ ("2027-02-20", "2027-02-20", "K25 Trégunc Pickleball février", "Trégunc", "29", "Bretagne", "K25", 47.855, -3.852, SRC_PD),
+ ("2027-02-26", "2027-02-28", "K100 de février, Dink'it Pickleball", "La Chapelle-des-Fougeretz", "35", "Bretagne", "K100", 48.177, -1.733, SRC_PD),
 ]
