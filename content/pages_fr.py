@@ -358,7 +358,7 @@ PAGES = [
 <p>Pour une <b>première raquette</b>, un modèle simple en fibre de verre suffit largement, et on le trouve partout. Dès que vous jouez régulièrement, <b>essayer avant d'acheter</b> change tout : le poids et l'épaisseur se sentent dès les premiers échanges. Certains magasins prêtent des raquettes de démonstration ; sinon, demandez aux joueurs de votre club de vous prêter la leur pendant une séance.</p>
 <h2>Les trois points à vérifier avant d'acheter</h2>
 <ul><li><b>L'homologation</b> : si vous visez les tournois, vérifiez que la raquette figure sur la liste officielle USA Pickleball, demandée dans la plupart des compétitions.</li><li><b>Le poids</b> : la plupart des raquettes pèsent entre 210 et 240 g ; plus légère, elle est plus maniable au filet, plus lourde, elle donne plus de puissance.</li><li><b>La balle</b> : une balle d'extérieur (plus dure, petits trous) ne s'utilise pas en salle, et inversement.</li></ul>
-<p>Notre guide <a href="/conseils/">des conseils du jour</a> et le <a href="/progresser/">bilan « Progresser »</a> vous aident à savoir de quoi vous avez besoin.</p>
+<p>Notre guide <a href="/conseils/">des conseils du jour</a> et le <a href="/progresser/">test de niveau</a> vous aident à savoir de quoi vous avez besoin.</p>
 """,
 "faq": [
 ("Où acheter une raquette de pickleball en magasin ?", "Dans les magasins spécialisés en sports de raquette, qui ajoutent de plus en plus le pickleball, et dans les grands magasins de sport. La carte de cette page recense ceux qui annoncent du matériel de pickleball."),
@@ -383,7 +383,7 @@ PAGES = [
 <h2>Qui a le droit d'enseigner ?</h2>
 <p>En France, enseigner un sport <b>contre rémunération</b> demande un diplôme reconnu (par exemple un diplôme d'État de tennis) et une carte professionnelle d'éducateur sportif. Depuis que la Fédération française de tennis gère le pickleball, les enseignants de tennis peuvent suivre des modules pickleball dans les ligues régionales. Les bénévoles peuvent animer des séances dans leur club sans être payés.</p>
 <p>Nos guides par ville détaillent aussi où prendre des cours, par exemple <a href="/ou-jouer-au-pickleball-la-rochelle/">les cours de pickleball autour de La Rochelle</a>.</p>
-<p>Entre deux cours, nos <a href="/seances/">séances vidéo</a> et le <a href="/progresser/">bilan « Progresser »</a> vous disent quoi travailler.</p>
+<p>Entre deux cours, nos <a href="/seances/">séances vidéo</a> et le <a href="/progresser/">test de niveau</a> vous disent quoi travailler.</p>
 """,
 "faq": [
 ("Combien coûte un cours de pickleball ?", "Les tarifs varient selon la ville, le club et la formule (collectif, particulier, stage). Les clubs associatifs proposent souvent une adhésion annuelle qui inclut des séances encadrées."),
