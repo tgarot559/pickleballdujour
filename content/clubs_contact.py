@@ -441,4 +441,7 @@ CONTACTS = [
     ('BE-Limbourg', 'Picklebal Club Hasselt (Sporthal Runkst)', '2026-12-14', 'envoyé'),
     ('BE-Limbourg', 'Pickleball Limburg (Hasselt, Sporthal Rapertingen)', '2026-12-14', 'envoyé'),
     ('BE-Brabant flamand', 'Pickleball Diest (Sporthal De Prins)', '2026-12-14', 'envoyé'),
+    ('CH-GE', 'GVA Pickleball', '2026-12-16', 'envoyé'),
+    ('CH-VD', 'Centre sportif de Valeyres-sous-Montagny', '2026-12-16', 'envoyé'),
+    ('CH-ZH', 'Pickleball Club Zurich-Unterland', '2026-12-16', 'envoyé'),
 ]
