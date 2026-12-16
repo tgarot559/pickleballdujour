@@ -25,37 +25,32 @@
 <nav class="nav" id="nv" aria-label="Menu"><a href="/progresser/">Progresser</a><a href="/seances/">Séances</a><a href="/debuter-au-pickleball/">Débuter</a><a href="/regles-du-pickleball/">Règles</a><a href="/materiel/">Matériel</a><a href="/tournois-pickleball/">Tournois</a><a href="/prof-de-pickleball/">Trouver un prof</a><a href="/boutique-pickleball/">Boutiques</a><a href="/pickleball-dans-le-monde/">Monde</a><a href="/conseils/">Conseils</a><a href="/carte/">Carte</a><a href="/actus/">Actus</a><a href="/jeu/">Jeu</a><a href="/avis/">Avis</a><a href="/entreprises/" class="nav-entreprises">Entreprises</a><a href="/newsletter/"><strong>Newsletter</strong></a><a class="lang" href="/en/" hreflang="en" lang="en">English</a><a class="lang" href="/es/" hreflang="es" lang="es">Español</a></nav>
 </div></header>
 <main><style>
-.qz{max-width:640px}
-.qz h1{font-size:clamp(28px,7vw,40px);margin:8px 0 12px}
-.qz h2{font-size:clamp(22px,5.5vw,28px);margin:6px 0 16px;line-height:1.15}
-.qkick{font-weight:700;font-size:15px;color:var(--court)}
-.qlead{color:var(--soft);font-size:18px}
-.qz .btn{min-height:52px;font-size:17px;padding:14px 24px}
-.qz .btn.qblue{background:var(--ball);color:#142A4C!important}
-.qz .btn[hidden]{display:none}
-.qlink{background:none;border:0;color:var(--soft);font:700 16px Inter,sans-serif;padding:10px 0;min-height:44px;cursor:pointer}
-.qbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 18px}
-.qbar i{display:block;height:100%;background:var(--court);border-radius:99px;transition:width .25s}
-.qstep{font-size:14px;color:var(--soft);font-weight:600}
-.qopts{display:flex;flex-direction:column;gap:10px;margin:0 0 18px;padding:0;list-style:none}
-.qopt{width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:14px 16px;min-height:56px;font:600 17px Inter,sans-serif;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center}
-.qopt:hover{border-color:var(--court)}
-.qopt[aria-pressed=true]{border-color:var(--court);background:var(--tint)}
-.qck{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-size:15px;color:#fff}
-.qopt[aria-pressed=true] .qck{background:var(--court);border-color:var(--court)}
-.qhint{font-size:14px;color:var(--soft);margin:-8px 0 14px}
-.qnav{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.qcard{border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
-.qcard h3{margin:0 0 10px;font:800 19px Archivo,Inter,sans-serif}
-.qcard ul{margin:0;padding-left:20px}.qcard li{margin:6px 0}
-.qprofile{background:var(--court);color:#fff;border-radius:22px;padding:22px}
-.qprofile h2{color:#fff;margin:4px 0 8px}.qprofile p{margin:0;color:#dbe6ff}.qprofile .qkick{color:var(--ball)}
-.qtip{display:block;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;text-decoration:none;color:var(--ink)}
-.qtip:hover{border-color:var(--court)}
-.qtip small{display:block;color:var(--court);font-weight:700;font-size:13px;letter-spacing:0}
-.qtip b{display:block;font-size:18px;margin:2px 0}.qtip span{color:var(--soft);font-size:15px}
+.qz{max-width:720px}
+.qhero{background:#1F5FBF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 420' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='4'%3E%3Cpath d='M18 18H682V402H18ZM250 18V402M450 18V402M18 210H250M450 210H682'/%3E%3C/g%3E%3C/svg%3E") center/100% 100%;border:6px solid #142A4C;border-radius:28px;padding:30px 24px 26px;text-align:center;color:#fff;margin:6px 0 28px}
+.qhero h1{font-size:clamp(28px,7vw,42px);line-height:1.1;margin:12px 0;color:#fff;text-wrap:balance}
+.qhero p{margin:0 auto 18px;max-width:30em;font-size:18px;line-height:1.5;color:#fff}
+.qhero .qkick{display:inline-block;background:#D6F03F;color:#142A4C;font-weight:700;font-size:15px;border-radius:99px;padding:5px 14px;margin-bottom:14px}
+.qhero svg{display:block;margin:0 auto;animation:qb 1.6s infinite}
+@keyframes qb{50%{transform:translateY(-9px)}}@media(prefers-reduced-motion:reduce){.qhero svg{animation:none}}
+.qhero .qgo{display:inline-block;background:#D6F03F;color:#142A4C!important;font:800 19px Archivo,Inter,sans-serif;border-radius:99px;padding:17px 34px;text-decoration:none;min-height:56px}
+.qhero .qgo:hover{background:#e3f86a}.qhero .qgo:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.qhero .qsm{font-size:15px;margin:16px auto 0}
+.qz h2{font-size:clamp(22px,5.5vw,28px);margin:0 0 6px;line-height:1.15}
+.qz .qlv{padding:0;border:2px solid var(--line);border-radius:18px;margin:12px 0;background:var(--card)}
+.qz .qlv[open]{border-color:var(--court)}
+.qlv summary{display:flex;gap:14px;align-items:center;padding:16px;cursor:pointer;list-style:none;min-height:56px}
+.qlv summary::-webkit-details-marker{display:none}
+.qlv summary:after{content:"+";margin-left:auto;font:700 26px Archivo,sans-serif;color:var(--court)}.qlv[open] summary:after{content:"−"}
+.qlv summary:focus-visible{outline:3px solid var(--court);outline-offset:2px;border-radius:18px}
+.qnum{flex:none;width:92px;background:#D6F03F;color:#142A4C;font:800 15px/1.2 Archivo,Inter,sans-serif;border-radius:12px;padding:10px 6px;text-align:center}
+.qlv b{display:block;font-size:18px}.qlv small{display:block;font-weight:400;font-size:15px;line-height:1.4;color:var(--soft)}
+.qin{padding:0 16px 16px}
+.qtip,.qses{display:block;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0;text-decoration:none;color:var(--ink)}
+.qses{display:flex;gap:14px;align-items:center;padding:10px}.qses img{border-radius:9px;width:120px;height:68px;object-fit:cover}
+.qtip:hover,.qses:hover{border-color:var(--court)}
 .qcta{background:var(--tint);border-radius:18px;padding:18px;margin:18px 0}.qcta p{margin:0 0 12px}
-.qnote{font-size:13px;color:var(--soft);margin-top:22px}
+.qz .btn.qblue{background:var(--ball);color:#142A4C!important}
+.qnote{font-size:14px;color:var(--soft);margin-top:22px}
 </style><style>
 .mat .qz{max-width:680px}.mat .qopt{font-size:16px}
 .mgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:16px 0}
