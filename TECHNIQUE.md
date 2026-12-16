@@ -93,7 +93,7 @@ Toutes les pages sont générées par `build.py` à partir de `layout()` (en-tê
 - Guides, articles, actus, règles.
 - Carte (`/carte/`) et fiches (`/fiche/<id>.html`), pages ville, département et région.
 - Tournois (`/tournois-pickleball/`) avec le moteur de recherche.
-- Profs, boutiques, séances vidéo, jeu (`/jeu/`), bilan de niveau (`/progresser/`, fichier `static/quiz.html` : ne pas modifier sans l'accord de Thierry).
+- Profs, boutiques, séances vidéo, jeu (`/jeu/`), page Progresser (`/progresser/`, fichier `static/quiz.html` : ne pas modifier sans l'accord de Thierry). Depuis le 16/12/2026, elle mène au test de niveau TinyPages (adresses FR, EN, ES dans `TEST_URL`, `build.py`) et garde les conseils par niveau ; l'ancien bilan de 8 questions est dans l'historique Git.
 - Newsletter, merci, merci-plan, concours, avis, kit club, entreprises.
 - Console (`/admin/`), messagerie (`/admin/messagerie/`), bible (`/admin/bible/`).
 

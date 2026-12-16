@@ -351,10 +351,26 @@ def programme(where):
             '<b>Le programme : 8 semaines pour progresser</b> 12 leçons, 12 quiz et 6 défis sur le terrain. 19 € TTC, paiement unique →</a>')
 
 
+# Test de niveau (pages TinyPages, une par langue) : il remplace le bilan de 8 questions depuis le 16/12/2026.
+TEST_URL = {"fr": "https://thierry-garot-qfr5x.tinypages.co/mon-profil-pickleball", "en": "https://thierry-garot-qfr5x.tinypages.co/pickleball-level-test", "es": "https://thierry-garot-qfr5x.tinypages.co/test-nivel-pickleball"}
+
+
+def test_url(lang, where):
+    return f"{TEST_URL[lang]}?utm_source=site&amp;utm_medium={where}"
+
+
 def quizlink(lang):
     if lang != "fr":
         return ""
-    return '<a class="quizlink" href="/progresser/" onclick="window.pbj&&pbj(\'clic_quiz\',\'conseil\')"><b>Quel conseil pour vous ?</b> Faites votre bilan en 2 minutes : niveau, axes de progrès et les conseils à travailler en premier →</a>'
+    return testlink("fr", "conseil")
+
+
+def testlink(lang, where):
+    b = tr(lang, "Quel est votre niveau ?", "What's your level?", "¿Qué nivel tienes?")
+    s = tr(lang, "Le test en 14 cartes : votre niveau, vos priorités et avec qui jouer. Gratuit, 3 minutes →",
+           "The 14-card test: your level, your priorities and who to play with. Free, 3 minutes →",
+           "El test de 14 cartas: tu nivel, tus prioridades y con quién jugar. Gratis, 3 minutos →")
+    return f'<a class="quizlink" href="{test_url(lang, where)}" onclick="window.pbj&&pbj(\'clic_test_niveau\',\'{where}-{lang}\')"><b>{b}</b> {s}</a>'
 
 
 DEFIS = [
@@ -589,8 +605,8 @@ def quiz_page():
     path = "/progresser/"
     cr, crld = crumbs("fr", [("Progresser", None)])
     frag = open(os.path.join(ROOT, "static", "quiz.html"), encoding="utf-8").read()
-    body = frag.replace('<div class="wrap page qz">', '<div class="wrap page qz">' + cr, 1)
-    write(path, layout("fr", path, "Progresser au pickleball : votre bilan en 2 minutes", "8 questions, 2 minutes, sans inscription : votre niveau estimé, vos points forts, vos axes de progrès et les conseils à travailler en premier.", body, "/en/", [crld]))
+    body = frag.replace('<div class="wrap page qz">', '<div class="wrap page qz">' + cr, 1).replace("__TEST__", test_url("fr", "progresser"))
+    write(path, layout("fr", path, "Quel est votre niveau au pickleball ? Le test en 3 minutes", "14 cartes, 3 minutes : votre niveau estimé de 2,0 à 4,0 ou plus, vos priorités et avec qui jouer. Puis les conseils et la séance vidéo de votre niveau.", body, "/en/", [crld]))
     return path
 
 
@@ -627,7 +643,7 @@ def seance_pages():
 <h2>L'exercice</h2><p>{esc(ucf(x["exo"].replace("Exercice : ", "", 1)))}</p><p class="spgoal"><b>{esc(x["goal"])}</b></p>
 <h2>À retenir</h2><p>{esc(ucf(x["outro"].replace("Retenez : ", "", 1)))}</p>
 <details class="sptr"><summary>Transcription de la vidéo</summary><p>{esc(transcript)}</p></details>
-<a class="quizlink" href="/progresser/"><b>Pas sûr de votre niveau ?</b> Le bilan en 2 minutes vous indique la séance à suivre en premier →</a>
+<a class="quizlink" href="/progresser/"><b>Pas sûr de votre niveau ?</b> Faites le test en 3 minutes, puis suivez la séance de votre niveau →</a>
 <h2>Autres séances niveau {lab}</h2><div class="grid">{others}</div>
 <p class="spnav">{nav}</p>
 <p><a href="/seances/">Toutes les séances vidéo →</a></p>
@@ -653,7 +669,7 @@ def seances_page():
     lds.append({"@context": "https://schema.org", "@type": "ItemList", "name": "Séances vidéo de pickleball", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + "/seances/" + x["slug"] + "/", "name": x["title"]} for i, x in enumerate(SESSIONS)]})
     body = f'''<div class="wrap page">{cr}<h1>Séances vidéo&nbsp;: 30 secondes pour progresser</h1>
 <p class="lead">{len(SESSIONS)} séances courtes, du joueur de tournoi au débutant. Le principe animé sur le terrain, un exercice avec son objectif, une voix qui vous guide et les sous-titres.</p>
-<a class="quizlink" href="/progresser/"><b>Quelle séance pour vous ?</b> Faites votre bilan en 2 minutes : il vous indique la séance à suivre en premier →</a>
+<a class="quizlink" href="/progresser/"><b>Quelle séance pour vous ?</b> Faites le test de niveau en 3 minutes, puis suivez la séance qui vous correspond →</a>
 {"".join(secs)}
 {programme("seances")}
 <p class="note">Ces séances donnent des conseils de joueur ; elles ne remplacent pas un entraîneur diplômé.</p></div>''' + avis_block("seances")
@@ -773,7 +789,7 @@ def merci_plan_page():
 <ol class="mplan"><li><b>Chaque semaine pendant 4 semaines</b> : un conseil choisi pour votre niveau, son schéma et l'exercice à faire à la séance suivante.</li><li><b>Le livret d'exercices</b> arrive aussi, dans un e-mail à part.</li><li><b>Le dimanche matin</b> : la lettre avec les conseils de la semaine.</li></ol>
 {MERCI_NOEL if datetime.date.today() <= datetime.date(2026, 12, 20) else ""}
 <p>Vous ne voyez rien ? Pensez à regarder dans les promotions ou les spams.</p>
-<p><a class="btn" href="/progresser/">Revoir mon bilan →</a></p></div></div>
+<p><a class="btn" href="/progresser/">Voir les conseils de mon niveau →</a></p></div></div>
 <script>addEventListener('load',()=>{{let u='';try{{u=localStorage.getItem('pbj_utm')||''}}catch(e){{}}if(window.pbj)pbj('inscription_plan',u||'bilan')}})</script>
 <style>.merci .mbox{{text-align:center;max-width:560px;margin:32px auto}}.merci h1{{margin:18px 0 8px}}.mplan{{text-align:left;margin:16px auto;max-width:480px;line-height:1.5}}.mplan li{{margin:8px 0}}.mlogo{{border-radius:28px;box-shadow:0 10px 30px rgba(31,95,191,.25)}}</style>'''
     write(path, layout("fr", path, "Votre plan de progression arrive · Pickleball du Jour", "Votre plan de progression pickleball sur 4 semaines arrive par e-mail.", body, None).replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"', 1))
@@ -1295,7 +1311,7 @@ def tip_pages(lang, tips, other):
     h1 = tr(lang, "Tous les conseils de pickleball", "All pickleball tips", "Todos los consejos de pickleball")
     intro = tr(lang, "Un nouveau conseil chaque jour, à essayer dès votre prochaine partie. Filtrez par thème.", "A new tip every day, ready for your next game. Filter by topic.", "Un consejo nuevo cada día, listo para tu próximo partido. Filtra por tema.")
     cr, crld = crumbs(lang, [(t["tips_t"], None)])
-    b = f'''<div class="wrap page">{cr}<h1>{h1}</h1><p>{intro}</p><div class="chips" id="chips">{chips}</div><div class="grid" id="tips">{cards}</div></div>
+    b = f'''<div class="wrap page">{cr}<h1>{h1}</h1><p>{intro}</p>{testlink(lang, "conseils") if lang != "fr" else ""}<div class="chips" id="chips">{chips}</div><div class="grid" id="tips">{cards}</div></div>
 <script>{{const ch=document.getElementById('chips');ch.addEventListener('click',e=>{{const a=e.target.closest('a');if(!a)return;e.preventDefault();ch.querySelectorAll('a').forEach(x=>x.classList.toggle('on',x===a));const c=a.dataset.c;document.querySelectorAll('#tips .card').forEach(k=>k.style.display=!c||k.dataset.c===c?'':'none')}})}}</script>'''
     write(base, layout(lang, base, h1 + " · Pickleball du Jour", intro, b, alt_base, [crld]))
     paths.append(base)
@@ -2268,7 +2284,7 @@ def home(lang, pages, tips, otips):
 </article>
 <div class="todside">
 {avis_c}
-{'<a class="rowlink" href="/progresser/" onclick="window.pbj&&pbj(\'clic_quiz\',\'accueil\')"><span class="rlic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"/></svg></span><span class="rltx"><b>Faire mon bilan</b><span>Votre niveau et les conseils à travailler</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' if lang == "fr" else ""}
+{'<a class="rowlink" href="' + test_url("fr", "accueil") + '" onclick="window.pbj&&pbj(\'clic_test_niveau\',\'accueil-fr\')"><span class="rlic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"/></svg></span><span class="rltx"><b>Tester mon niveau</b><span>14 cartes, 3 minutes, gratuit</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' if lang == "fr" else ""}
 </div></div></div></section>
 {AVIS_SCORE_JS if lang == "fr" else ""}{CONCOURS_BAND if lang == "fr" and datetime.date.today() <= datetime.date(2026, 12, 20) else ""}{'<section class="band"><div class="wrap">' + programme("accueil") + '</div></section>' if lang == "fr" else ""}{chiffres_cles() if lang == "fr" else ""}{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid hs">{guides}</div></div></section>
 <section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid hs">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
@@ -2630,7 +2646,7 @@ def main():
     llms += ["", "## Guías (ES)"] + [f"- [{p['h1']}]({SITE}/es/{p['slug']}/): {p['answer']}" for p in PES]
     llms += ["", "## Conseils du jour", f"- [Tous les conseils]({SITE}/conseils/): un conseil pratique publié chaque matin, avec un schéma de terrain et un exercice mesurable", f"- [All tips]({SITE}/en/tips/)", f"- [Todos los consejos]({SITE}/es/consejos/)"]
     llms += ["", "## Articles"] + [f"- [{x['h1']}]({SITE}/{x['slug']}/): {x['answer']}" for x in ARTICLES]
-    llms += ["", "## Progresser", f"- [Bilan de niveau en 2 minutes]({SITE}/progresser/): 8 questions sans inscription ; niveau estimé (Découverte, Initié, Confirmé, Avancé), points forts, axes de progrès, conseils et séance vidéo recommandés"]
+    llms += ["", "## Progresser", f"- [Test de niveau en 3 minutes]({SITE}/progresser/): 14 cartes, niveau estimé de 2,0 à 4,0 ou plus, priorités et partenaires conseillés (e-mail demandé pour le résultat) ; puis les conseils et la séance vidéo de chaque niveau", f"- [Pickleball level test, 3 minutes]({TEST_URL['en']})", f"- [Test de nivel de pickleball, 3 minutos]({TEST_URL['es']})"]
     llms += ["", "## Jeu", f"- [Jeu de pickleball gratuit, défi du jour]({SITE}/jeu/): match contre l'ordinateur sur mobile avec les règles officielles (cuisine, deux rebonds, score au service), trois niveaux, un défi différent chaque jour", f"- [Free pickleball game, daily challenge]({SITE}/en/game/): the same game in English"]
     llms += ["", "## Séances vidéo (30 secondes, par niveau)"] + [f"- [{x['title']}]({SITE}/seances/{x['slug']}/): niveau {dict(avance='Avancé', confirme='Confirmé', initie='Initié', decouverte='Découverte')[x['level']]}, {x['dur']} s. {x['desc']}" for x in SESSIONS]
     llms += ["", "## Tournois", f"- [Trouver un tournoi près de chez soi]({SITE}/tournois-pickleball/#recherche): tournois homologués FFT (K25 à K1000) et tournois de clubs, recherche par ville ou position, mis à jour chaque semaine"]
