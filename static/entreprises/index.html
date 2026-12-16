@@ -44,7 +44,9 @@
   .nav .btn .short{display:none}
   /* Héros : terrain vert + panneau bleu nuit */
   .hero{padding:34px 0 10px}
-  .hero-grid{display:grid;grid-template-columns:1fr 1.15fr;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 40px rgba(20,42,76,.12)}
+  .hero .panneau h1{font-size:clamp(28px,4vw,42px)!important;line-height:1.12}
+  .hero .panneau .lead{max-width:760px}
+  .hero-grid{display:grid;grid-template-columns:1fr;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 40px rgba(20,42,76,.12)}
   .terrain{background:var(--kitchen);display:flex;align-items:center;justify-content:center;padding:34px;min-height:380px}
   .court{position:relative;width:min(100%,230px);aspect-ratio:6.1/13.41;background:var(--court);border:3px solid #fff;border-radius:4px}
   .court::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed rgba(255,255,255,.9)}
@@ -192,19 +194,7 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-grid">
-      <div class="terrain" aria-hidden="true">
-        <div class="court">
-          <span class="c1"></span><span class="c2"></span>
-          <span class="k1"></span><span class="k2"></span>
-          <span class="joueur" style="left:22%;top:8%"></span>
-          <span class="joueur" style="left:66%;top:20%"></span>
-          <span class="joueur" style="left:24%;bottom:20%"></span>
-          <span class="joueur" style="left:68%;bottom:8%"></span>
-          <span class="balle" style="left:47%;top:41%"></span>
-        </div>
-      </div>
       <div class="panneau">
-        <span class="pill">Entreprises</span>
         <p class="sur">Pickleball Experience · Séminaires · Comités de direction</p>
         <h1>Pickleball Experience : la cohésion d'équipe entre en jeu</h1>
         <p class="lead">Pickleball du Jour agit comme votre <strong>pickleball planner</strong>. Comme un wedding planner, mais pour votre séminaire : vous nous confiez votre projet, nous l'organisons de A à Z avec les meilleurs acteurs du marché (clubs, coachs diplômés, joueurs de haut niveau, lieux et hôtels équipés), en France et en Europe. Vous n'avez qu'un interlocuteur et rien d'autre à gérer que votre équipe.</p>
