@@ -11,28 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-16',
-     'fr': ('simple-centre-profond',
-            'Simple',
-            'En simple, jouez profond au centre pour fermer les angles',
-            "En simple, une balle profonde au milieu du terrain prive l'adversaire d'angles. Il a moins de choix, et vous avez moins de terrain à couvrir.",
-            "<p>Quand vous jouez près d'une ligne de côté, vous offrez un angle à l'adversaire : il peut renvoyer la balle de l'autre côté, loin de vous. Une balle profonde au centre fait l'inverse. "
-            "Depuis le milieu de sa ligne de fond, l'adversaire n'a pas d'angle marqué, et ses retours possibles partent dans un éventail plus étroit. Quelques pas suffisent alors pour couvrir les deux "
-            "côtés.</p><p>C'est le coup à jouer quand vous êtes en difficulté, ou quand vous montez au filet sans être encore bien placé. Visez entre un et deux mètres devant la ligne de fond, au "
-            "milieu. La profondeur compte plus que la vitesse : une balle courte au centre laisse à l'adversaire le temps d'avancer et de choisir son côté. Gardez les lignes pour la balle que vous "
-            'pouvez vraiment attaquer.</p>',
-            'Avec quatre plots, délimitez un carré de 2 m sur 2 m au milieu du terrain adverse, collé à la ligne de fond. Échangez en simple avec un partenaire, en jouant chaque balle vers ce carré. '
-            'Faites 3 séries de 20 coups et comptez les balles qui y tombent. Objectif : 8 sur 20, puis 10 sur 20 la semaine suivante.'),
-     'en': ('singles-deep-middle',
-            'Singles',
-            'In singles, play deep to the middle to take away angles',
-            'In singles, a deep ball to the middle of the court takes angles away from your opponent. They have fewer options, and you have less court to cover.',
-            '<p>When you play near a sideline, you give your opponent an angle: they can send the ball to the other side, far from you. A deep ball to the middle does the opposite. From the middle of '
-            'their baseline, your opponent has no sharp angle, and their possible returns go out in a narrower fan. A few steps are then enough to cover both sides.</p><p>This is the shot to play when '
-            'you are in trouble, or when you move up to the net before you are well placed. Aim between one and two meters inside the baseline, in the middle. Depth matters more than pace: a short ball '
-            'to the middle gives your opponent time to move in and pick a side. Keep the lines for the ball you can really attack.</p>',
-            "With four cones, mark a 2 m by 2 m square in the middle of your opponent's court, against the baseline. Rally singles with a partner, playing every ball toward that square. Do 3 sets of 20 "
-            'shots and count the balls that land in it. Goal: 8 out of 20, then 10 out of 20 the following week.')},
     {'date': '2026-12-17',
      'fr': ('echauffement-observer-adversaire',
             'Compétition',
