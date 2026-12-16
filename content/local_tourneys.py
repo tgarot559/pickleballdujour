@@ -102,4 +102,12 @@ LOCAL = [
  ("2027-02-14", "2027-02-14", "Tournoi K100 mixte de la Saint-Valentin", "Pornichet", "44", "Pays de la Loire", "K100", 47.260, -2.323, SRC_PD),
  ("2027-02-20", "2027-02-20", "K25 Trégunc Pickleball février", "Trégunc", "29", "Bretagne", "K25", 47.855, -3.852, SRC_PD),
  ("2027-02-26", "2027-02-28", "K100 de février, Dink'it Pickleball", "La Chapelle-des-Fougeretz", "35", "Bretagne", "K100", 48.177, -1.733, SRC_PD),
+ ('2027-01-09', '2027-01-10', 'Antwerp Pickleball Open (Pickleball Tour Vlaanderen)', 'Anvers', 'BE-Anvers', 'Belgique', 'Club', 51.22, 4.4, 'https://www.tennisenpadelvlaanderen.be/pickleball/competitie-pickleball-tour'),
+ ('2027-01-16', '2027-01-16', 'Sportaculair (Pickleball Tour Vlaanderen)', 'Wielsbeke', 'BE-Flandre occidentale', 'Belgique', 'Club', 50.903, 3.364, 'https://www.tennisenpadelvlaanderen.be/pickleball/competitie-pickleball-tour'),
+ ('2027-01-23', '2027-01-23', 'Harelbeke Pickleball Rats (Pickleball Tour Vlaanderen)', 'Harelbeke', 'BE-Flandre occidentale', 'Belgique', 'Club', 50.857, 3.309, 'https://www.tennisenpadelvlaanderen.be/pickleball/competitie-pickleball-tour'),
+ ('2027-02-20', '2027-02-21', 'Swiss Pickleball Tour 2027, étape 1 (VITIS Schlieren)', 'Schlieren', 'CH-ZH', 'Zurich', 'Club', 47.397, 8.448, 'https://play.pickleballverband.ch/tournament/11698'),
+ ('2027-04-24', '2027-04-25', 'Swiss Pickleball Tour 2027, étape 2 (Grüze, Winterthour)', 'Winterthour', 'CH-ZH', 'Zurich', 'Club', 47.5, 8.724, 'https://play.pickleballverband.ch/tournament/11720'),
+ ('2027-05-22', '2027-05-23', 'Swiss Pickleball Tour 2027, étape 3 (Racket City)', 'Derendingen', 'CH-SO', 'Soleure', 'Club', 47.194, 7.587, 'https://play.pickleballverband.ch/tournament/11722'),
+ ('2027-06-14', '2027-06-27', 'Swiss Open, International Pickleball Championships (Lausanne)', 'Lausanne', 'CH-VD', 'Vaud', 'International', 46.522, 6.622, 'https://swissopenpickleball.com/lausanne'),
+ ('2027-07-03', '2027-07-04', 'Championnats de Suisse de pickleball 2027', 'Winterthour', 'CH-ZH', 'Zurich', 'National', 47.5, 8.724, 'https://play.pickleballverband.ch/tournament/11723'),
 ]
