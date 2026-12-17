@@ -11,27 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-17',
-     'fr': ('echauffement-observer-adversaire',
-            'Compétition',
-            "En tournoi, profitez de l'échauffement pour observer l'adversaire",
-            "Les quelques minutes d'échauffement avant un match de tournoi servent aussi à repérer les points faibles de vos adversaires.",
-            "<p>Avant un match de tournoi, on dispose en général de quelques minutes pour échanger avec l'équipe d'en face. Beaucoup de joueurs les passent à frapper fort pour se rassurer. Utilisez-les "
-            'aussi pour regarder : qui a le revers le moins sûr, qui recule sur une balle haute, qui rate ses dinks quand on les lui joue bas.</p><p>Envoyez à chaque adversaire quelques balles '
-            'différentes : un dink sur le revers, une balle profonde, une balle haute, une volée rapide. Retenez une seule faiblesse par joueur, pas plus. Dites-la à votre partenaire avant le premier '
-            'point, en une phrase. Au premier changement de côté, vérifiez ensemble si elle se confirme.</p>',
-            "Lors de votre prochain match d'entraînement, observez les adversaires pendant l'échauffement et notez une faiblesse par joueur. Après le match, comptez les points gagnés en jouant sur ces "
-            'faiblesses. Objectif : au moins 5 points gagnés de cette façon.'),
-     'en': ('warmup-scout-opponent',
-            'Competition',
-            'In tournaments, use the warm-up to scout your opponents',
-            "The few minutes of warm-up before a tournament match are also a chance to spot your opponents' weak points.",
-            '<p>Before a tournament match, you usually get a few minutes to hit with the team on the other side. Many players spend them hitting hard to feel good. Use them to watch as well: who has the '
-            'shakiest backhand, who backs away from a high ball, who misses dinks when you keep them low.</p><p>Send each opponent a few different balls: a dink to the backhand, a deep ball, a high '
-            'ball, a fast volley. Keep just one weakness per player, no more. Tell your partner before the first point, in one sentence. At the first change of ends, check together whether it holds '
-            'up.</p>',
-            'In your next practice match, watch your opponents during the warm-up and note one weakness per player. After the match, count the points you won by playing on those weaknesses. Goal: at '
-            'least 5 points won that way.')},
     {'date': '2026-12-18',
      'fr': ('simple-balle-courte-monter',
             'Simple',
