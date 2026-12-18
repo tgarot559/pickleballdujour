@@ -11,27 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-18',
-     'fr': ('simple-balle-courte-monter',
-            'Simple',
-            'En simple, sur une balle courte, attaquez et montez',
-            "En simple, une balle adverse courte est l'occasion de prendre le filet. Frappez profond en avançant, puis continuez jusqu'à la cuisine.",
-            "<p>En simple, l'adversaire cherche à vous garder au fond. Quand il vous laisse une balle qui rebondit au milieu de votre terrain ou plus près du filet, ne l'attendez pas : avancez vers elle "
-            "et frappez-la en mouvement. C'est votre chance de passer du fond au filet en un seul coup.</p><p>Jouez cette approche profonde, de préférence le long de la ligne : vous arrivez au filet "
-            "bien placé face au passing le plus probable. Continuez à avancer sans vous arrêter au milieu, puis marquez un temps d'arrêt, pieds écartés, au moment où l'adversaire frappe. Une approche "
-            'courte ou molle lui offre un passing facile : dans le doute, visez plus profond plutôt que plus fort.</p>',
-            "Un partenaire, depuis sa ligne de fond, vous envoie des balles qui rebondissent entre la cuisine et le milieu de votre terrain. Avancez, jouez l'approche le long de la ligne, puis montez "
-            "jusqu'à la cuisine. Faites 3 séries de 10. Comptez les approches qui tombent dans les 2 derniers mètres du terrain adverse. Objectif : 5 sur 10."),
-     'en': ('singles-short-ball-approach',
-            'Singles',
-            'In singles, attack the short ball and move in',
-            'In singles, a short ball from your opponent is your chance to take the net. Hit deep as you move forward, then keep going to the kitchen.',
-            "<p>In singles, your opponent tries to keep you at the back. When they leave you a ball that bounces in the middle of your court or closer to the net, don't wait for it: move toward it and "
-            'hit it on the move. It is your chance to get from the baseline to the net in one shot.</p><p>Play this approach deep, ideally down the line: you arrive at the net well placed against the '
-            'most likely passing shot. Keep moving without stopping halfway, then pause, feet apart, as your opponent hits. A short or soft approach gives them an easy pass: when in doubt, aim deeper '
-            'rather than harder.</p>',
-            'A partner on their baseline feeds you balls that bounce between the kitchen and the middle of your court. Move in, play the approach down the line, then go up to the kitchen. Do 3 sets of '
-            "10. Count the approaches that land in the last 2 meters of the opponent's court. Goal: 5 out of 10.")},
     {'date': '2026-12-19',
      'fr': ('drive-puis-drop',
             'Avancé',
