@@ -4,6 +4,63 @@ Ajouter un article EN TÊTE de la liste, puis python3 build.py."""
 
 ARTICLES = [
  {
+  "slug": "pickleball-et-mal-de-dos",
+  "date": "2026-12-18",
+  "kicker": "Débuter",
+  "title": "Pickleball et mal de dos : peut-on jouer sans se faire mal ?",
+  "h1": "Pickleball et mal de dos : peut-on jouer sans se faire mal ?",
+  "desc": "Pickleball et mal de dos : ce que disent les études, les gestes qui chargent le dos, comment s'échauffer et quand consulter avant de reprendre.",
+  "answer": "Oui, on peut jouer au pickleball avec un dos fragile, à condition de reprendre doucement, de bien s'échauffer et de plier les jambes plutôt que le dos. Le dos reste une zone souvent touchée : dans une grande enquête américaine, environ un joueur sur cinq a signalé un problème de dos sur un an. Si la douleur dure ou s'accompagne d'autres signes, consultez avant de rejouer.",
+  "body": """
+<h2>Le pickleball est-il mauvais pour le dos ?</h2>
+<p>Non, mais il n'est pas sans effort pour lui. Le terrain est petit et la balle lente, ce qui fait du pickleball un sport plus doux que le tennis ou le badminton. Une équipe de l'université Saint Louis le décrit d'ailleurs comme « moins exigeant physiquement » que ces deux sports. Mais les mêmes chercheurs rappellent que le jeu demande des courses courtes, des changements de direction brusques et des rotations, qui sollicitent le corps en compression et en torsion.</p>
+<p>Une équipe de l'université Vanderbilt va dans le même sens : le pickleball est « généralement considéré comme un sport à faible impact », mais il implique de tourner, de fendre, de pivoter et de se déplacer, ce qui expose à des blessures. Ces deux équipes insistent aussi sur les bienfaits du jeu, physiques, mentaux et sociaux. Leur message n'est pas d'arrêter, mais de jouer avec un peu de méthode.</p>
+
+<h2>Ce que disent les chiffres</h2>
+<p>Deux études publiées en 2025 donnent une idée de la place du dos parmi les blessures de pickleball :</p>
+<ul>
+<li><strong>L'enquête nationale de Saint Louis</strong> (1 758 joueurs américains, âge moyen 63 ans) : 19,9 % ont signalé une gêne ou une blessure au dos sur les douze derniers mois. Le dos arrive en quatrième position, après le genou (29,1 %), la jambe et le pied (26,9 %) et l'épaule (22,2 %).</li>
+<li><strong>L'étude de Vanderbilt</strong>, qui a analysé 618 blessures soignées à l'hôpital entre 2017 et 2022 : 48 concernaient le dos (douleur, contracture ou sciatique), soit 7,8 %. Là encore, le dos se place quatrième, derrière l'épaule et les douleurs d'arthrose.</li>
+</ul>
+<p>Un point à garder en tête : ces joueurs sont en majorité des seniors, car aux États-Unis le pickleball est très pratiqué après 60 ans. Ces chiffres ne veulent donc pas dire que le pickleball abîme le dos, mais que le dos est une zone à surveiller, surtout si vous reprenez le sport après une longue pause.</p>
+
+<h2>Les gestes qui sollicitent le plus le dos</h2>
+<p>Les études ne détaillent pas les gestes en cause, mais sur le terrain, trois situations demandent au dos de travailler fort :</p>
+<ul>
+<li><strong>Ramasser les balles.</strong> Vous le faites des dizaines de fois par séance. Penché en avant, jambes tendues, c'est le dos qui porte tout le poids du buste.</li>
+<li><strong>Les balles basses au filet.</strong> Les amortis et les volées basses se jouent souvent penché. Plier les genoux pour descendre, plutôt que se casser en deux, soulage le bas du dos.</li>
+<li><strong>Les rotations rapides.</strong> Un coup droit frappé en tournant le buste d'un coup, sans que les pieds suivent, crée une torsion. Mieux vaut placer les pieds et laisser les hanches tourner avec les épaules.</li>
+</ul>
+<p>Si vous débutez, ces bons réflexes s'apprennent vite avec un encadrant. La page <a href="/prof-de-pickleball/">trouver un prof de pickleball</a> liste ceux qui donnent des cours en France.</p>
+
+<h2>Bien s'échauffer et renforcer le tronc</h2>
+<p>Le manque d'échauffement revient dans toutes les sources. L'équipe de Saint Louis note que les joueurs sous-estiment souvent le risque de blessure et négligent l'échauffement. Elle recommande un échauffement neuromusculaire structuré et un travail sur les muscles du tronc. Le centre médical Cedars-Sinai, à Los Angeles, conseille de s'étirer à l'échauffement et au retour au calme, et cite parmi les causes de blessure une mauvaise technique, l'excès de jeu et un matériel inadapté.</p>
+<p>En pratique, avant de jouer : quelques minutes de marche rapide ou de petits pas chassés, des rotations douces du buste, puis des échanges lents au filet avant d'accélérer. Hors du terrain, un travail régulier des abdominaux et des muscles du dos aide à mieux encaisser. Le chiropracteur Alan Bragman rappelle sur le blog de la marque Selkirk que le pickleball, à lui seul, ne renforce pas beaucoup les abdominaux.</p>
+<p>Côté matériel, des chaussures qui tiennent bien le pied limitent les appuis hasardeux : voyez notre article sur les <a href="/chaussures-pickleball/">chaussures de pickleball</a>. Une raquette trop lourde fatigue aussi le bras et l'épaule ; le guide <a href="/choisir-raquette-pickleball/">bien choisir sa raquette</a> donne les repères de poids.</p>
+
+<h2>Quand faut-il consulter ?</h2>
+<p>Une petite raideur le lendemain d'une séance est courante quand on reprend. En revanche, voyez un médecin :</p>
+<ul>
+<li>si la douleur ne passe pas après une à deux semaines ;</li>
+<li>si elle descend dans la jambe, s'accompagne de fourmillements ou d'une perte de force ;</li>
+<li>si elle survient après une chute ou un choc ;</li>
+<li>si elle vous réveille la nuit ou s'accompagne de fièvre ou d'une perte de poids.</li>
+</ul>
+<p>Le même article de Selkirk rappelle que, pour un mal de dos ordinaire, rester actif aide mieux à récupérer que le repos strict au lit. Si vous avez déjà un problème de dos connu, une hernie ou une opération, demandez l'avis de votre médecin ou de votre kinésithérapeute avant de commencer : lui seul connaît votre situation.</p>
+
+<h2>Reprendre en douceur</h2>
+<p>Commencez par des séances courtes, d'une heure au plus, plutôt en double : vous couvrez moins de terrain qu'en simple. Faites des pauses entre les matchs et arrêtez dès qu'une douleur apparaît en jouant. Les bases pour vos premières parties sont dans le guide <a href="/debuter-au-pickleball/">débuter au pickleball</a>, et pour trouver un club qui accueille les débutants, ouvrez la <a href="/carte/">carte du pickleball</a>.</p>
+
+<p class="note">Sources : <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12373573" rel="nofollow">Owoeye et al., « Understanding Injury Patterns and Predictors in Pickleball Players », Sports Medicine - Open, 2025</a> (enquête sur 1 758 joueurs) ; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11826841" rel="nofollow">Herzberg, Bowman et Hill, « Evaluation of Pickleball-Related Injuries at a Single Institution From 2017 to 2022 », Orthopaedic Journal of Sports Medicine, 2025</a> (618 blessures) ; <a href="https://www.cedars-sinai.org/blog/pickleball-injuries-causes-and-prevention.html" rel="nofollow">Cedars-Sinai, « Pickleball Injuries: Causes and Prevention »</a> ; <a href="https://www.selkirk.com/blogs/pickleball-education/pickleball-and-lower-back-pain" rel="nofollow">Selkirk, « Pickleball and lower back pain »</a>. Cet article ne remplace pas l'avis d'un médecin. Une info à corriger ? Écrivez-moi sur <a href="https://www.linkedin.com/in/thierry-garot">LinkedIn</a>, je mets à jour.</p>
+""",
+  "faq": [
+   ("Peut-on jouer au pickleball avec une hernie discale ?", "Demandez d'abord l'avis de votre médecin ou de votre kinésithérapeute, qui connaît votre dossier. S'il donne son accord, reprenez par des séances courtes en double, en pliant les jambes pour les balles basses."),
+   ("Le pickleball est-il moins dur pour le dos que le tennis ?", "Il est en général moins exigeant : terrain plus petit, balle plus lente, moins de course. Mais il comporte des rotations et des balles basses, donc le dos travaille quand même."),
+   ("Comment ramasser les balles sans se faire mal au dos ?", "Pliez les genoux au lieu de vous pencher jambes tendues. Vous pouvez aussi faire rouler la balle contre votre pied avec la raquette pour la soulever, ce qui évite de descendre à chaque fois."),
+   ("Faut-il arrêter le pickleball si on a mal au dos ?", "Pas forcément. Une raideur passagère n'impose pas d'arrêter. Mais si la douleur dure plus d'une à deux semaines, descend dans la jambe ou suit une chute, consultez avant de rejouer."),
+  ],
+ },
+ {
   "slug": "combien-coute-le-pickleball",
   "date": "2026-12-15",
   "kicker": "Débuter",
