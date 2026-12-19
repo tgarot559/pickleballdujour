@@ -1,7 +1,7 @@
 // Service worker de Pickleball du Jour : pages lues disponibles hors connexion, notifications du conseil du jour.
-const V = "86b0469a-cef1a7";
+const V = "86b0469a-7e8eca";
 const PAGES = "pbj-pages-v1", STATIC = "pbj-static-" + V;
-const PRECACHE = ["/", "/conseils/", "/seances/", "/progresser/", "/hors-ligne/", "/style.css?v=" + V.split("-")[0], "/favicon.svg", "/img/icon-192.png"].concat(["/mon-carnet/", "/carnet.css?v=170d0b4d", "/carnet.js?v=8a6cee89", "/carnet-app.js?v=b32c0e6f"]);
+const PRECACHE = ["/", "/conseils/", "/seances/", "/progresser/", "/hors-ligne/", "/style.css?v=" + V.split("-")[0], "/favicon.svg", "/img/icon-192.png"].concat(["/mon-carnet/", "/carnet.css?v=19bfaef2", "/carnet.js?v=8a6cee89", "/carnet-app.js?v=becb716c"]);
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(STATIC).then((c) => c.addAll(PRECACHE).catch(() => {})).then(() => self.skipWaiting()));
