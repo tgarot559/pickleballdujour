@@ -258,6 +258,23 @@ QUEUE = [
         "points, une seule chose à travailler la prochaine fois.</p><p>Relisez-le une fois par mois. Vous verrez revenir les mêmes fautes, et c'est précisément là qu'il faut mettre votre "
         "entraînement. Vous verrez aussi ce qui a disparu, et c'est motivant.</p>",
         'Ce soir ou après votre prochaine séance, écrivez vos trois premières lignes. Fixez-vous de remplir le carnet après chaque séance de janvier, puis relisez-le le 31.')},
+    {'date': '2027-01-02',
+ 'en': ('topspin-dink',
+        'Advanced',
+        'The topspin dink: brush the ball low to high',
+        'A topspin dink clears the net with more margin, then dips toward the opponent\'s feet. It is harder to attack than a flat dink.',
+        "<p>The usual dink is pushed, with almost no spin. It works well, but if it rises a little too much, your opponent hits it down at you. The topspin dink solves that: you brush the ball from low to high, it crosses the net higher than usual, then drops quickly into the opponent's kitchen, often close to their feet.</p>"
+        "<p>The motion is short. Paddle face under the ball, firm wrist, and you lift up while brushing the back of the ball, as if rolling it upward. The movement comes from the shoulder and the legs, not a flick of the wrist. Stay low and finish with the paddle in front of you, pointing up.</p>"
+        "<p>Save this dink for balls that reach you at knee height or higher. On a very low ball, just above the ground, topspin is risky: go back to the pushed dink.</p>",
+        'With a partner, cross-court in the kitchen, play 3 sets of 20 topspin dinks. Count the ones that land in the opposing kitchen. Aim for 15 out of 20, then alternate one topspin dink and one pushed dink.'),
+ 'fr': ('dink-lifte',
+        'Avancé',
+        'Le dink lifté : brossez la balle de bas en haut',
+        "Un dink lifté passe le filet avec plus de marge puis plonge vers les pieds adverses. Il est plus difficile à attaquer qu'un dink plat.",
+        "<p>Le dink habituel est poussé, presque sans effet. Il marche bien, mais s'il monte un peu trop, l'adversaire le frappe vers le bas sur vous. Le dink lifté règle ce problème : vous brossez la balle de bas en haut, elle passe le filet plus haut que d'habitude puis retombe vite dans la cuisine adverse, souvent près des pieds.</p>"
+        "<p>Le geste est court. Face de la raquette sous la balle, poignet ferme, vous remontez en frottant l'arrière de la balle, comme pour la faire rouler vers le haut. Le mouvement vient de l'épaule et des jambes, pas d'un coup de poignet. Restez bas et finissez la raquette devant vous, vers le haut.</p>"
+        "<p>Gardez ce dink pour les balles qui vous arrivent à hauteur de genou ou plus haut. Sur une balle très basse, juste au-dessus du sol, le lift est risqué : revenez au dink poussé.</p>",
+        "Avec un partenaire, en croisé dans la cuisine, faites 3 séries de 20 dinks liftés. Comptez ceux qui retombent dans la cuisine adverse. Visez 15 sur 20, puis alternez un dink lifté et un dink poussé.")},
 ]
 
 LETTRES = [

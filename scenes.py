@@ -45,7 +45,8 @@ ES = {'Down the line': 'Paralelo', '1 m inside the line': '1 m dentro de la lín
       "Forehand in the middle": "Derecha al centro",
       "Drink before you are thirsty": "Bebe antes de tener sed", "Match 1": "Partido 1", "Match 2": "Partido 2", "Match 3": "Partido 3", "a few sips": "unos sorbos", "Bottle at the side of the court": "Botella al borde de la pista",
       "One goal, with a number": "Un objetivo, con una cifra", "“Play better”": "«Jugar mejor»", "7 third shots out of 10": "7 terceros golpes de 10", "Measure it at your next session": "Mídelo en tu próxima sesión",
-      "My play journal": "Mi cuaderno de juego", "What worked": "Lo que funcionó", "What cost me points": "Lo que me costó puntos", "One thing to work on": "Una cosa por trabajar", "3 lines after each session": "3 líneas tras cada sesión"}
+      "My play journal": "Mi cuaderno de juego", "What worked": "Lo que funcionó", "What cost me points": "Lo que me costó puntos", "One thing to work on": "Una cosa por trabajar", "3 lines after each session": "3 líneas tras cada sesión",
+      "Clears the net": "Pasa alta sobre la red", "Dips": "Cae rápido", "Brush low to high": "Cepilla de abajo arriba"}
 
 
 def tr(v, lang):
@@ -526,6 +527,13 @@ def scene(i, lang):
         o += arrow(1.85, KB + 0.4, 2.65, KB + 0.1, "move")
         o += bubble(1.3, KB + 2.4, ("« Moi ! »", "“Mine!”"), lang, LIME)
         o += bubble(CW / 2, KB + 3.5, ("Coup droit au milieu", "Forehand in the middle"), lang, "#fff")
+    elif i == 57:  # avancé : le dink lifté
+        o += kitchen4(lang)
+        o += arrow(1.7, KB - 0.1, 4.2, KT + 0.7, "ball", -0.3)
+        o += bounce(4.2, KT + 0.7)
+        o += label(4.6, NET + 1.3, ("Passe plus haut", "Clears the net"), lang, 11, LIME)
+        o += label(5.3, KT + 0.75, ("Plonge", "Dips"), lang, 11, LIME)
+        o += bubble(CW / 2, KB + 2.6, ("Brossez de bas en haut", "Brush low to high"), lang, LIME)
     else:
         return None
     return o
@@ -757,7 +765,7 @@ ORDER = ["service-profond", "retour-et-monter", "troisieme-coup-drop", "raquette
          "simple-balle-courte-monter", "drive-puis-drop", "lire-raquette-adverse",
          "simple-service-direction", "tournoi-temps-mort", "balle-sur-la-ligne", "offrir-le-pickleball",
          "regle-deux-rebonds", "dink-croise", "froid-exterieur", "laisser-sortir", "balle-du-milieu",
-         "hydratation", "objectif-2027", "carnet-de-jeu"]
+         "hydratation", "objectif-2027", "carnet-de-jeu", "dink-lifte"]
 INDEX = {k: n for n, k in enumerate(ORDER)}
 
 FALLBACK = {  # used for new tips without a dedicated drawing, by category
