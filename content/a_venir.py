@@ -11,27 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-19',
-     'fr': ('drive-puis-drop',
-            'Avancé',
-            'Après un drive au troisième coup, gardez le drop pour le suivant',
-            'Un drive au troisième coup ne vous fait pas monter au filet. Il sert à provoquer une balle plus lente, que vous jouez ensuite en drop pour avancer.',
-            "<p>Au troisième coup, le drop n'est pas la seule solution. Quand le retour arrive court ou un peu haut, un drive bas et appuyé vers les pieds des adversaires peut les gêner. Mais le drive "
-            "revient vite : vous n'avez pas le temps de monter. Après l'avoir frappé, restez au fond, pieds écartés, prêt pour la balle suivante.</p><p>Si l'adversaire bloque votre drive en volée, la "
-            "balle revient souvent plus lente et plus basse. C'est celle-là, au cinquième coup, que vous jouez en drop dans la cuisine, avant d'avancer. Le drive prépare, le drop vous fait monter. Si la "
-            'volée adverse remonte haute, en revanche, ne la droppez pas : attaquez-la.</p>',
-            "Jouez à quatre : l'équipe au service reste au fond, l'autre au filet. Au troisième coup, jouez un drive vers les pieds, puis la balle suivante en drop. Faites 20 séquences et comptez les "
-            'drops qui retombent dans la cuisine adverse. Objectif : 10 sur 20.'),
-     'en': ('drive-then-drop',
-            'Advanced',
-            'After a third-shot drive, save the drop for the next ball',
-            'A third-shot drive does not get you to the net. Its job is to draw a slower ball, which you then drop so you can move in.',
-            "<p>On the third shot, the drop is not your only option. When the return comes back short or a little high, a low, firm drive at your opponents' feet can trouble them. But a drive comes back "
-            'fast: you do not have time to move in. After hitting it, stay back, feet apart, ready for the next ball.</p><p>If your opponent blocks your drive out of the air, the ball often comes back '
-            'slower and lower. That is the one, on the fifth shot, that you drop into the kitchen before moving forward. The drive sets it up, the drop gets you to the net. If their volley pops up high, '
-            'though, do not drop it: attack it.</p>',
-            'Play with four: the serving team stays back, the other team at the net. On the third shot, drive at the feet, then play the next ball as a drop. Do 20 sequences and count the drops that '
-            "land in the opponents' kitchen. Goal: 10 out of 20.")},
     {'date': '2026-12-20',
      'fr': ('lire-raquette-adverse',
             'Avancé',
