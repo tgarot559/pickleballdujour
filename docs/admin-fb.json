@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-18T18:42:30+01:00",
+  "maj": "2026-12-19T10:42:23+01:00",
   "debut": "2026-12-13",
   "fin": "2027-01-11",
   "note": "Plan de présence dans les groupes Facebook pickleball, 30 jours. Mis à jour par la tâche automatique Facebook (matin et soir). Aucune donnée personnelle.",
@@ -2892,6 +2892,15 @@
       "commentaires_utiles": 0,
       "demandes_avis": 0,
       "note": "Chrome injoignable, rien fait : la tâche tourne dans le cloud sans accès à l'ordinateur de Thierry (option « Exiger cet ordinateur » à activer). 25 publications (du 14/12 au 18/12) restent prévues ; pas de réponses ni de relevé ce soir."
+    },
+    {
+      "date": "2026-12-19",
+      "passage": "matin",
+      "publications": 0,
+      "reponses": 0,
+      "commentaires_utiles": 0,
+      "demandes_avis": 0,
+      "note": "Chrome injoignable, rien fait : la tâche tourne dans le cloud sans accès à l'ordinateur de Thierry (option « Exiger cet ordinateur » à activer). 30 publications (du 14/12 au 19/12) restent prévues et seront rattrapées au rythme de 2 en retard par passage."
     }
   ],
   "alertes": []
