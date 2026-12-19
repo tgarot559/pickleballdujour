@@ -1,3 +1,41 @@
+/* ============================================================================
+   LOT 3 — HARMONISATION DU CARNET (20/12/2026)
+   ----------------------------------------------------------------------------
+   Ce fichier est le carnet.css du dépôt (static/carnet.css), conservé
+   INTÉGRALEMENT ci-dessous, avec :
+   - cet en-tête ;
+   - une section « LOT 3 » AJOUTÉE EN FIN DE FICHIER : à spécificité égale,
+     ses règles l'emportent sur les anciennes. Aucune règle d'origine n'est
+     modifiée, renommée ni supprimée, et le modèle de données du carnet
+     (carnet.js / carnet-app.js) n'est pas touché par ce fichier.
+   Demande de Thierry : « Il faut tout harmoniser y compris le carnet,
+   encore plus facile d'usage. » L'alignement visuel est ici ; les deux
+   retouches d'usage qui dépassent le CSS (hiérarchie du bouton démo sur
+   l'état vide, aide à la première saisie) sont des patches JS documentés
+   dans PATCHES.md du lot 3, à appliquer au même passage.
+   LISTE DES RETOUCHES (détail dans la section LOT 3, en fin de fichier) :
+     1. Chiffres sans zéro barré : police « PBJ Chiffres » (même @font-face
+        que le lot 2, redéclarée pour que ce fichier reste autonome),
+        appliquée aux champs et textes du carnet encore en Inter.
+     2. Bandeau « Exemple fictif » (.ck-demo) : le jaune pâle codé en dur
+        (#fff4d6 / #4a3500 / #e5c56b, étranger à la charte et aveugle au
+        mode sombre) devient l'encadré d'information du site
+        (--tint / --line / liseré --court, rayon 16 px).
+     3. Vert des victoires (.ck-r-v, .ck-xp-v) : #1b6e3f, absent de la
+        charte, devient --kitchen (#2F7D57). Le rouge des défaites
+        (#b42318) est CONSERVÉ : couleur fonctionnelle, la charte n'a
+        pas de rouge (même traitement que l'orange « padel » au lot 2).
+     4. Rayons harmonisés sur la famille des cartes (16 px) :
+        .ck-serie (12 -> 16), .ck-express (14 -> 16), .ck-badges li (14 -> 16).
+     5. Bouton flottant « + Partie » (.ck-fab) : texte sur fond lime en
+        #0f1c2e (ancien bleu nuit figé) -> #142A4C, la valeur --deep/--ink
+        utilisée partout ailleurs sur fond --ball.
+     6. Toast (.ck-toast) : fond #142A4C -> var(--deep) (même valeur,
+        en variable, comme au lot 2).
+   Couleurs de la charte, logo, navigation du site et navigation du
+   carnet : inchangés. Détail, preuves et checklist : PATCHES.md (lot 3).
+   ============================================================================ */
+
 /* Mon Carnet Pickleball : reprend les variables et composants du site (voir DESIGN-SYSTEM.md). Aucune animation, aucun zoom. */
 .ck{max-width:760px}
 .ck-tabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0 16px;padding:2px 2px 6px;scrollbar-width:thin}
@@ -129,3 +167,68 @@
 .ck-has>.ck-pitch{display:none}
 }
 .ck .ck-pitch{padding-left:0!important;margin-left:0!important}.ck .ck-pitch li{margin:0!important}
+
+/* ============================================================================
+   LOT 3 — RÈGLES D'HARMONISATION (ajoutées le 20/12/2026, voir l'en-tête)
+   ============================================================================ */
+
+/* --- 1. Chiffres sans zéro barré -------------------------------------------
+   Même traitement qu'au lot 2 pour le reste du site : la police Atkinson
+   dessine un zéro barré, illisible dans les scores, dates et bilans.
+   L'@font-face « PBJ Chiffres » du lot 2 vit dans style.css ; elle est
+   redéclarée ici à l'identique pour que carnet.css reste autonome (la
+   page du carnet le charge après style.css, et une double déclaration
+   de la même police est sans effet). Elle ne sert QUE les chiffres
+   (unicode-range U+0030-0039), depuis Archivo, déjà hébergée par le site.
+   Les composants du carnet encore en Inter qui affichent des chiffres
+   (champs de score et de date, pourcentages du graphique, toast) la
+   prennent en tête de pile ; le texte reste en Inter, police
+   d'interface de la charte. Les autres chiffres du carnet passent déjà
+   par Archivo (.ck-kpis b, .ck-step input) ou héritent de body
+   (aligné au lot 2). */
+@font-face{
+  font-family:"PBJ Chiffres";
+  src:url("/fonts/archivo-latin-wdth-normal.woff2") format("woff2");
+  font-weight:100 900;
+  unicode-range:U+0030-0039;
+}
+.ck-card input:not([type=radio]):not([type=checkbox]),.ck-card select,.ck-ov-in input,.ck-toast,.ck-tx{font-family:"PBJ Chiffres",Inter,sans-serif}
+
+/* --- 2. Bandeau « Exemple fictif » (.ck-demo) -------------------------------
+   C'était le dernier fond codé en dur du carnet : un jaune pâle
+   (#fff4d6, texte #4a3500, bordure #e5c56b) absent de la charte, qui
+   restait clair en mode sombre. Il prend le traitement des encadrés
+   d'information du site (même recette que .ptourn et .clav au lot 2) :
+   fond --tint, bordure --line, liseré --court, texte --ink, rayon des
+   cartes (16 px). Le bandeau reste repérable, dans les deux thèmes. */
+.ck-demo{background:var(--tint);color:var(--ink);border-color:var(--line);border-left:5px solid var(--court);border-radius:16px}
+
+/* --- 3. Vert des victoires -> --kitchen --------------------------------------
+   Les victoires étaient en #1b6e3f, un vert absent de la charte ; la
+   charte réserve les états positifs à --kitchen (#2F7D57). Le rouge des
+   défaites et des actions de suppression (#b42318) est conservé tel
+   quel : la charte n'a pas de rouge, c'est une couleur fonctionnelle
+   (comme l'orange « padel » conservé au lot 2). */
+.ck-r-v{color:var(--kitchen)}
+.ck-xp-v{color:var(--kitchen);border-color:var(--kitchen)!important}
+
+/* --- 4. Rayons : la famille des cartes à 16 px -------------------------------
+   Même harmonisation qu'au lot 2 (.tlist li 14 -> 16 px) : les panneaux
+   et tuiles du carnet encore à 12-14 px rejoignent le rayon des cartes
+   (16 px). Les lignes de joueurs dans une carte (.ck-card .ck-jc,
+   rayon 0, effet liste) et les contrôles (pilules 999 px, steppers)
+   sont inchangés : voir PATCHES.md §4. */
+.ck-serie{border-radius:16px}
+.ck-express{border-radius:16px}
+.ck-badges li{border-radius:16px}
+
+/* --- 5. Bouton flottant « + Partie » : texte sur fond lime -------------------
+   Le texte du FAB était en #0f1c2e, l'ancien bleu nuit figé relevé au
+   lot 2 ; sur fond --ball, la valeur de la charte est #142A4C (celle de
+   --deep et du texte des .btn), lisible dans les deux thèmes. */
+.ck-fab{color:#142A4C}
+
+/* --- 6. Toast : fond en variable ----------------------------------------------
+   #142A4C devient var(--deep) : aucune différence visible, la valeur
+   suit la charte au lieu d'être recopiée (même geste qu'au lot 2). */
+.ck-toast{background:var(--deep)}
