@@ -106,6 +106,37 @@ def redir_page(path, titre="Pickleball du Jour"):
             f'<title>{esc(titre)}</title></head><body><a href="{path}">{esc(titre)}</a></body></html>')
 
 
+_REDIRS = []  # redirections barre finale en attente d'écriture (voir flush_redirs)
+
+
+def redir_write(path, titre="Pickleball du Jour"):
+    """Enregistre une redirection barre finale au lieu de l'écrire tout de suite : elle n'est matérialisée
+    qu'à la fin du build par flush_redirs(), quand toutes les vraies pages existent déjà."""
+    _REDIRS.append((path, titre))
+
+
+def flush_redirs():
+    """Écrit les redirections barre finale enregistrées pendant la génération (correctif 19/12/2026).
+    Une redirection n'écrase JAMAIS une vraie page : si le fichier de destination existe déjà et n'est pas
+    lui-même une page de redirection (meta-refresh), on le laisse intact. Dédoublonné par destination."""
+    seen = set()
+    for path, titre in _REDIRS:
+        dest = os.path.join(OUT, (path + "/").lstrip("/"), "index.html")
+        if dest in seen:
+            continue
+        seen.add(dest)
+        if os.path.exists(dest):
+            try:
+                with open(dest, encoding="utf-8") as f:
+                    head = f.read(600)
+            except OSError:
+                continue
+            if 'http-equiv="refresh"' not in head or "canonical" not in head:
+                continue  # une vraie page occupe déjà cette adresse : on ne touche à rien
+        write(path + "/", redir_page(path, titre))
+    _REDIRS.clear()
+
+
 def tabbar(lang, path):
     pre = PRE[lang]
     prog = ("/progresser/", "Progresser") if lang == "fr" else (pre + "/" + T[lang]["tips"] + "/", tr(lang, "", "Learn", "Aprender"))
@@ -1140,7 +1171,7 @@ def fiche_pages():
         if mince or sans_coord:
             html_ = html_.replace('<meta name="description"', '<meta name="robots" content="noindex,follow"><meta name="description"', 1)
         write(path + ".html", html_)
-        write(path + "/", redir_page(path, title))
+        redir_write(path, title)
         if not (mince or sans_coord):
             out.append(path)
     return out
@@ -1548,7 +1579,7 @@ def ville_pages():
         ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq]}
         write(path + ".html", layout("fr", path, f"Pickleball {a_v} : {n} clubs, cours et tournois | Pickleball du Jour",
                            f"Où jouer au pickleball {a_v} : {n} clubs et salles sur la carte, {len(cours)} avec des cours, les prochains tournois et un bouton « Autour de moi ».", body, None, [ld]))
-        write(path + "/", redir_page(path, f"Où jouer au pickleball {a_v}"))
+        redir_write(path, f"Où jouer au pickleball {a_v}")
         out.append(path)
     return out
 
@@ -1634,7 +1665,7 @@ def departement_pages():
         ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq]}
         write(path + ".html", layout("fr", path, f"Pickleball {prep} ({code}) : {n} clubs, cours et tournois | Pickleball du Jour",
                            f"Où jouer au pickleball {prep} : {n} clubs et salles dans {villes_n} communes, {len(cours)} avec des cours, les prochains tournois et la carte.", body, None, [crld, ld]))
-        write(path + "/", redir_page(path, f"Pickleball {prep} ({code})"))
+        redir_write(path, f"Pickleball {prep} ({code})")
         out.append(path)
     return out
 
@@ -2556,6 +2587,22 @@ def langgroup(path):
 ES_OF = {}
 
 
+def _page_file(path):
+    """Fichier HTML réel d'un chemin du registre, ou None s'il n'existe pas (correctif 19/12/2026).
+    Trois formes coexistent : page répertoire (« /x/ » -> x/index.html) ; page « fichier .html » dont
+    l'adresse canonique est sans barre (fiches, pages villes, départements) : la vraie page est le fichier
+    « <chemin>.html » et le répertoire « <chemin>/ » ne contient que la redirection barre finale — ouvrir
+    le répertoire lui-même plantait le build (IsADirectoryError) ; fichier direct (« /404.html »)."""
+    full = os.path.join(OUT, path.lstrip("/"))
+    if full.endswith("/"):
+        full += "index.html"
+    elif os.path.isdir(full):
+        if os.path.isfile(full + ".html"):
+            return full + ".html"
+        full = os.path.join(full, "index.html")
+    return full if os.path.isfile(full) else None
+
+
 def langlinks(urls):
     """Après génération : balises hreflang à 3 langues et sélecteur de langue sur chaque page."""
     ES_OF.clear()
@@ -2563,10 +2610,8 @@ def langlinks(urls):
         if l == "es" and a:
             ES_OF[a] = p
     for path, (lang, alt) in REG.items():
-        full = os.path.join(OUT, path.lstrip("/"))
-        if full.endswith("/"):
-            full += "index.html"
-        if not os.path.exists(full):
+        full = _page_file(path)
+        if not full:
             continue
         g = langgroup(path)
         hl = ""
@@ -2791,6 +2836,7 @@ def main():
     write("/hors-ligne/", layout("fr", "/hors-ligne/", "Hors connexion · Pickleball du Jour", "Vous êtes hors connexion.", '''<div class="wrap page"><h1>Vous êtes hors connexion</h1><p class="lead">Pas de réseau pour l'instant. Les pages que vous avez déjà ouvertes restent disponibles : revenez en arrière ou ouvrez le conseil du jour.</p><p><a class="btn" href="/">Le conseil du jour</a></p></div>''', "/en/").replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"', 1))
     with open(os.path.join(OUT, "_headers"), "w") as f:
         f.write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: max-age=31536000\n\n/img/*\n  Cache-Control: public, max-age=2592000\n\n/style.css\n  Cache-Control: public, max-age=86400\n")
+    flush_redirs()  # redirections barre finale : écrites en dernier, sans jamais écraser une vraie page
     langlinks(urls)
 
     def vsm(u):
