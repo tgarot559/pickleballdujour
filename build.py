@@ -192,7 +192,7 @@ def contact_page(lang):
 <p style="margin:18px 0"><a class="btn" href="mailto:{CONTACT_MAIL}">{CONTACT_MAIL}</a></p>
 <h2>The fastest route for your request</h2>
 <ul>
-<li><b>Your club is not on the map, or its listing needs fixing:</b> the <a href="/en/submit-a-club/">“Submit a club” form</a>, two minutes, free.</li>
+<li><b>Your club is not on the map, or its listing needs fixing:</b> the <a href="/en/list-your-club/">“Submit a club” form</a>, two minutes, free.</li>
 <li><b>You run a tournament or an intro session:</b> the <a href="/en/submit-an-event/">“Submit an event” form</a>, free as well.</li>
 <li><b>A partnership, press, or a question about the Sunday letter:</b> e-mail us at <a href="mailto:{CONTACT_MAIL}">{CONTACT_MAIL}</a>.</li>
 <li><b>Your opinion on the site:</b> the <a href="/en/reviews/">Player reviews</a> page.</li>
