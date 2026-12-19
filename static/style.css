@@ -1,3 +1,50 @@
+/* ============================================================================
+   LOT 2 — ALIGNEMENT DE LA DIRECTION ARTISTIQUE SUR TOUTES LES PAGES
+   (19/12/2026, demandé par Thierry Garot : « aligne la direction artistique
+   sur toutes les pages »)
+   ----------------------------------------------------------------------------
+   PRINCIPE : le corps de ce fichier est INCHANGÉ. Aucun sélecteur supprimé,
+   aucune classe renommée, aucune valeur de couleur de la charte modifiée
+   (--court #1F5FBF, --deep #142A4C, --ball #D6F03F, --kitchen #2F7D57,
+   --bg #F3F5F8 restent les références). Toutes les retouches sont des règles
+   AJOUTÉES dans la section « LOT 2 » en FIN DE FICHIER : à spécificité égale,
+   elles l'emportent sur les anciennes définitions qu'elles alignent.
+   Chaque retouche a été vérifiée contre la cascade réelle du fichier
+   (dernière définition en vigueur) et contre le HTML généré en ligne.
+
+   LISTE DES RETOUCHES (détail et justification dans la section LOT 2) :
+    1. Chiffres sans zéro barré : police « PBJ Chiffres » (Archivo, limitée
+       aux chiffres par unicode-range) appliquée au texte (body) et aux
+       boutons (.btn). [reprendre le snippet préparé au lot 1, adapté à la
+       vraie pile du site : la police de texte s'appelle « Atkinson » ici]
+    2. Couleurs figées de l'ancienne couche remplacées par les variables
+       actuelles sur : .tipcard, les toasts (.avtoast, .insttoast, .antoast),
+       .pn, .sv video, .sp .spv, .clav-h, .share, .frise b, .kpiup,
+       et les boutons de la lettre (.nlgo .nlbtn, .nlf button, .nlf .row).
+    3. Encadrés éditoriaux en orange étranger à la charte (#f97316, #fff7ed,
+       #c2410c) ramenés à la palette : .ptourn (« Prochains tournois »),
+       .clav (encadré des conseils/séances), .parcours .pk (surtitre),
+       .tlist .promo (badge promo des tournois), liseré de .antoast.
+       NON touché : l'orange #E8590C de la carte et des fiches — c'est la
+       couleur fonctionnelle « padel » de la légende (mapview.py, FILL),
+       pas un choix décoratif.
+    4. Rayons et bordures des cartes harmonisés : .price (18px/2px -> 22px/
+       1,5px, comme .card et .nlcard), .tlist li (14px -> 16px, comme .avis),
+       .rowlink (20px -> 22px, comme .card).
+    5. Bouton « S'inscrire » des tournois (.tlist .tins) : simple lien gras
+       jusqu'ici, il prend le style du bouton principal (pilule --ball,
+       comme .btn et comme l'écran Tournois validé). « Voir la fiche »
+       (.tfi) reste un lien texte secondaire.
+    6. Popup de la carte (.leaflet-popup-content) : police alignée sur le
+       texte du site (Atkinson + chiffres PBJ) au lieu d'Inter.
+   Points vérifiés et volontairement LAISSÉS TELS QUELS (voir PATCHES.md) :
+   barre du bas .tabbar (sa dernière définition, translucide, est déjà
+   alignée — la toucher casserait le rendu mobile), .todcard (carte vedette
+   à 28px), textes sur fond lime en hexadécimal foncé (#0f1c2e sur .btn,
+   .tipcard .k, .tlist .lv : constantes nécessaires, le texte sur lime doit
+   rester bleu nuit en mode sombre aussi).
+   ============================================================================ */
+
 @font-face{font-family:Archivo;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/archivo-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:Archivo;font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/archivo-latin-800-normal.woff2) format('woff2')}
 @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
@@ -799,3 +846,89 @@ table{font-variant-numeric:tabular-nums}
 }
 @media(min-width:1080px) and (max-width:1279px){.snav{margin-left:8px}.sg-b,.sg-l{padding:8px 7px;font-size:14px}.top:has(.snav) .sg-nl{padding:7px 10px}}
 @media(min-width:1080px){.top:has(.snav) .sg-nl svg{display:none}.snav{margin-left:14px}.sg-b,.sg-l{padding:9px 9px}.top:has(.snav) .sg-nl{margin-left:6px;padding:8px 13px}.top:has(.snav) .hcarnet{margin-left:8px}}
+
+/* ============================================================================
+   LOT 2 — RÈGLES D'ALIGNEMENT (ajoutées le 19/12/2026, voir l'en-tête)
+   ============================================================================ */
+
+/* --- 1. Chiffres sans zéro barré -------------------------------------------
+   La police de texte Atkinson dessine un zéro barré, illisible dans les
+   dates, prix et distances. Cette @font-face ne sert QUE les chiffres
+   (unicode-range U+0030-0039) depuis Archivo, déjà hébergée par le site
+   (/fonts/archivo-latin-wdth-normal.woff2, présente dans static/fonts).
+   Le texte, lui, ne change pas de police. */
+@font-face{
+  font-family:"PBJ Chiffres";
+  src:url("/fonts/archivo-latin-wdth-normal.woff2") format("woff2");
+  font-weight:100 900;
+  unicode-range:U+0030-0039;
+}
+body{font-family:"PBJ Chiffres",Atkinson,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.btn{font-family:"PBJ Chiffres",Atkinson,system-ui,sans-serif}
+
+/* --- 2. Couleurs figées de l'ancienne couche -> variables actuelles --------
+   #0f1c2e et #0e3a78 étaient le texte et le bleu nuit de la première couche
+   du fichier ; les valeurs actuelles sont --ink et --deep (#142A4C).
+   #55657c était l'ancien texte secondaire ; l'actuel est --soft.
+   Les fonds figés en #fff ne suivaient pas le mode sombre ; --card le fait. */
+.tipcard{background:var(--card);color:var(--ink)}
+.tipcard .tdate{color:var(--soft)}
+.pn{background:linear-gradient(135deg,var(--deep),var(--court))}
+.sv video{background:var(--deep)}
+.sp .spv{background:var(--deep)}
+.clav-h{color:var(--deep)}
+.share b{color:var(--deep)}
+.share .sh{background:var(--deep)}
+.frise b{color:var(--deep)}
+.kpiup{color:#142A4C} /* texte sur pastille lime : reste bleu nuit, comme --deep */
+/* Boutons de la lettre : le bleu figé #0e3a78 devient --deep ; en mode sombre
+   le fond reste lime (--ball) et le texte bleu nuit (--deep, identique dans
+   les deux modes). */
+.nlgo .nlbtn{background:light-dark(var(--deep),var(--ball));color:light-dark(#fff,var(--deep))}
+.nlf button{background:light-dark(var(--deep),var(--ball));color:light-dark(#fff,var(--deep))}
+.nlf .row{border-color:light-dark(var(--deep),var(--ball))}
+/* Toasts (avis, installation, annonce) : surfaces alignées sur les cartes,
+   y compris en mode sombre. */
+.avtoast,.insttoast{background:var(--card);color:var(--ink);border-color:var(--line)}
+.avtoast span,.insttoast span,.avtoast .avx,.insttoast .avx{color:var(--soft)}
+.antoast{background:var(--card);border-color:var(--line);border-left-color:var(--court)}
+.antoast,.antoast span,.antoast a{color:var(--ink)}
+.antoast b{color:var(--court)}
+.notifmsg{color:var(--soft)}
+
+/* --- 3. Encadrés éditoriaux : l'orange étranger revient à la charte --------
+   .ptourn et .clav utilisaient un orange « Tailwind » (#f97316, fond
+   #fff7ed, texte #c2410c) absent de la direction artistique. Ils prennent
+   le traitement des autres encadrés du site : fond --tint, bordure --line,
+   liseré et accents --court, texte --ink (la règle partagée qui forçait
+   #142A4C est reprise ici en variable pour le mode sombre). */
+.ptourn{background:var(--tint);border-color:var(--line);border-left:5px solid var(--court);border-radius:16px}
+.ptourn li{border-bottom-color:var(--line)}
+.ptourn .pt-d{color:var(--court)}
+.clav{background:var(--tint);border-left:5px solid var(--court)}
+.ptourn,.ptourn h2,.ptourn b,.clav,.clav p,.clav label,.clav legend{color:var(--ink)}
+.parcours .pk{color:var(--court)}
+.tlist .promo{background:var(--tint);border-color:var(--court);color:var(--deep)}
+
+/* --- 4. Cartes : rayons et bordures harmonisés ------------------------------
+   Les grands blocs du site (.card, .nlcard) sont à var(--r) (22px) et 1,5px ;
+   les cartes de liste (.avis, .avisform) à 16px et 1px. */
+.price{border-width:1.5px;border-radius:var(--r)}
+.tlist li{border-radius:16px}
+.rowlink{border-radius:var(--r)}
+
+/* --- 5. Bouton « S'inscrire » des tournois ----------------------------------
+   C'était un simple lien en gras ; il prend le style du bouton principal
+   (pilule lime, comme .btn et .carte .cfgo), un seul style de bouton
+   principal sur tout le site. */
+.tlist .tins{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;background:var(--ball);color:var(--ink);text-decoration:none}
+
+/* --- 6. Popup de la carte ----------------------------------------------------
+   Le texte des popups Leaflet passe d'Inter à la police du site. */
+.leaflet-popup-content{font-family:"PBJ Chiffres",Atkinson,system-ui,sans-serif}
+
+/* --- Règle d'appoint du lot 1 (snippet-style-css.txt), À NE DÉCOMMENTER
+   que si le contrôle visuel post-publication du lot 1 l'avait demandée :
+   bouton « Recevoir le livret » de la carte lettre de l'accueil. Laissée
+   en commentaire : le lot 1 a été vérifié en ligne sans elle. */
+/* .lettrehero .nlbtn{display:block;text-align:center;} */
