@@ -40,7 +40,7 @@ T = {
         "hero_p": "Simple, concret, à essayer dès votre prochaine partie. Et des guides complets sur les règles, le matériel et les tournois en France et dans le monde.",
         "cta": "Recevoir les conseils", "about": "/a-propos/", "about_t": "À propos", "legal": "/mentions-legales/", "legal_t": "Mentions légales",
         "foot_p": "Le média indépendant du pickleball en français. Un conseil chaque jour, des guides complets, le calendrier des tournois.",
-        "cats": "Thèmes", "newsband_h": "La lettre de Pickleball du Jour", "newsband_p": "Les conseils de la semaine et les tournois près de chez vous, gratuitement, une fois par semaine.",
+        "cats": "Thèmes", "newsband_h": "La lettre du dimanche", "newsband_p": "Les conseils de la semaine et les tournois près de chez vous, gratuitement, une fois par semaine.",
         "date_fmt": lambda d: f"{d.day} {['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][d.month-1]} {d.year}",
         "events": "Les prochains grands rendez-vous", "see_cal": "Voir tout le calendrier", "world": "Dans le monde"},
  "en": {"name": "Pickleball du Jour", "lang": "en", "home": "/en/", "tips": "tips", "tips_t": "Tips", "tip_of_day": "Tip of the day",
@@ -97,6 +97,15 @@ def write(path, content):
         f.write(content)
 
 
+def redir_page(path, titre="Pickleball du Jour"):
+    """Page de redirection pour la variante d'adresse AVEC barre finale (audit 19/12/2026).
+    GitHub Pages est statique : les fiches, pages villes et pages départements vivent à l'adresse sans barre
+    (fichier .html) ; la variante avec barre reçoit cette page, meta-refresh + lien canonique vers la forme canonique."""
+    return ('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            f'<link rel="canonical" href="{SITE}{path}"><meta http-equiv="refresh" content="0;url={path}">'
+            f'<title>{esc(titre)}</title></head><body><a href="{path}">{esc(titre)}</a></body></html>')
+
+
 def tabbar(lang, path):
     pre = PRE[lang]
     prog = ("/progresser/", "Progresser") if lang == "fr" else (pre + "/" + T[lang]["tips"] + "/", tr(lang, "", "Learn", "Aprender"))
@@ -114,6 +123,69 @@ def tabbar(lang, path):
 
 
 PLUS_PATH = {"fr": "/plus/", "en": "/en/more/", "es": "/es/mas/"}
+CONTACT_PATH = {"fr": "/contact/", "en": "/en/contact/", "es": "/es/contacto/"}
+CONTACT_MAIL = "contact@pickleballdujour.fr"
+# Formulation unique de désinscription (audit 19/12/2026) : la même partout sur le site.
+DESINSCRIPTION = {"fr": "Pour vous désinscrire de la lettre du dimanche : le lien de désinscription en bas de chaque lettre, ou répondez « stop » à n'importe lequel de nos e-mails. Votre adresse n'est jamais vendue.",
+                  "en": "To unsubscribe from the Sunday letter: use the unsubscribe link at the bottom of each letter, or reply “stop” to any of our e-mails. Your address is never sold.",
+                  "es": "Para darte de baja de la carta del domingo: el enlace de baja al final de cada carta, o responde «stop» a cualquiera de nuestros e-mails. Tu dirección nunca se vende."}
+
+
+def contact_page(lang):
+    """Page Contact (audit 19/12/2026) : une adresse e-mail publique, les bons formulaires selon la demande,
+    et la formulation unique de désinscription. Liée depuis le pied de page de toutes les pages."""
+    t = T[lang]
+    path = CONTACT_PATH[lang]
+    alt = "/en/contact/" if lang != "en" else "/contact/"
+    if lang == "fr":
+        title, desc = "Contact · Pickleball du Jour", "Écrire à Pickleball du Jour : contact@pickleballdujour.fr. Clubs, tournois, corrections de fiches, partenariats et désinscription de la lettre du dimanche."
+        body = f'''<div class="wrap page"><div class="read">
+<h1>Nous contacter</h1>
+<p class="lead">Une question, une erreur sur une fiche, un club ou un tournoi à annoncer : écrivez-nous, on lit tout et on répond.</p>
+<p style="margin:18px 0"><a class="btn" href="mailto:{CONTACT_MAIL}">{CONTACT_MAIL}</a></p>
+<h2>Le plus rapide selon votre demande</h2>
+<ul>
+<li><b>Votre club n'est pas sur la carte, ou sa fiche est à corriger :</b> le <a href="/declarer-un-club/">formulaire « Déclarer un club »</a>, deux minutes, gratuit.</li>
+<li><b>Vous organisez un tournoi ou une initiation :</b> le <a href="/declarer-un-tournoi/">formulaire « Déclarer un tournoi »</a>, gratuit aussi.</li>
+<li><b>Un partenariat, la presse, une question sur la lettre du dimanche :</b> directement par e-mail à <a href="mailto:{CONTACT_MAIL}">{CONTACT_MAIL}</a>.</li>
+<li><b>Votre avis sur le site :</b> la page <a href="/avis/">Avis des joueurs</a>.</li>
+</ul>
+<h2>Ne plus recevoir nos e-mails</h2>
+<p>{DESINSCRIPTION["fr"]}</p>
+</div></div>'''
+    elif lang == "en":
+        title, desc = "Contact · Pickleball du Jour", "Write to Pickleball du Jour: contact@pickleballdujour.fr. Clubs, tournaments, listing corrections, partnerships and unsubscribing from the Sunday letter."
+        body = f'''<div class="wrap page"><div class="read">
+<h1>Contact us</h1>
+<p class="lead">A question, a mistake on a listing, a club or a tournament to announce: write to us, we read everything and we reply.</p>
+<p style="margin:18px 0"><a class="btn" href="mailto:{CONTACT_MAIL}">{CONTACT_MAIL}</a></p>
+<h2>The fastest route for your request</h2>
+<ul>
+<li><b>Your club is not on the map, or its listing needs fixing:</b> the <a href="/en/submit-a-club/">“Submit a club” form</a>, two minutes, free.</li>
+<li><b>You run a tournament or an intro session:</b> the <a href="/en/submit-an-event/">“Submit an event” form</a>, free as well.</li>
+<li><b>A partnership, press, or a question about the Sunday letter:</b> e-mail us at <a href="mailto:{CONTACT_MAIL}">{CONTACT_MAIL}</a>.</li>
+<li><b>Your opinion on the site:</b> the <a href="/en/reviews/">Player reviews</a> page.</li>
+</ul>
+<h2>Stop receiving our e-mails</h2>
+<p>{DESINSCRIPTION["en"]}</p>
+</div></div>'''
+    else:
+        title, desc = "Contacto · Pickleball du Jour", "Escribe a Pickleball du Jour: contact@pickleballdujour.fr. Clubes, torneos, correcciones de fichas, colaboraciones y baja de la carta del domingo."
+        body = f'''<div class="wrap page"><div class="read">
+<h1>Contacto</h1>
+<p class="lead">Una pregunta, un error en una ficha, un club o un torneo que anunciar: escríbenos, lo leemos todo y respondemos.</p>
+<p style="margin:18px 0"><a class="btn" href="mailto:{CONTACT_MAIL}">{CONTACT_MAIL}</a></p>
+<h2>La vía más rápida según tu petición</h2>
+<ul>
+<li><b>Tu club no está en el mapa, o su ficha hay que corregirla:</b> el <a href="/es/declarar-un-club/">formulario «Declarar un club»</a>, dos minutos, gratis.</li>
+<li><b>Organizas un torneo o una iniciación:</b> el <a href="/es/declarar-un-torneo/">formulario «Declarar un torneo»</a>, gratis también.</li>
+<li><b>Una colaboración, prensa o una pregunta sobre la carta del domingo:</b> por e-mail a <a href="mailto:{CONTACT_MAIL}">{CONTACT_MAIL}</a>.</li>
+</ul>
+<h2>Dejar de recibir nuestros e-mails</h2>
+<p>{DESINSCRIPTION["es"]}</p>
+</div></div>'''
+    write(path, layout(lang, path, title, desc, body, alt))
+    return path
 
 
 def plus_page(lang):
@@ -148,7 +220,7 @@ def plus_page(lang):
     path = PLUS_PATH[lang]
     alt = "/en/more/" if lang != "en" else "/plus/"
     write(path, layout(lang, path, tr(lang, "Plus : toutes les rubriques · Pickleball du Jour", "More: every section · Pickleball du Jour", "Más: todas las secciones · Pickleball du Jour"),
-                       tr(lang, "Toutes les rubriques de Pickleball du Jour : guides, tournois, profs, boutiques, lettre du dimanche et avis des joueurs.", "Every section of Pickleball du Jour: guides, tournaments, coaches, shops and the weekly letter.", "Todas las secciones de Pickleball du Jour: guías, torneos, profesores, tiendas y la carta semanal."), body, alt))
+                       tr(lang, "Toutes les rubriques de Pickleball du Jour : guides, tournois, profs, boutiques, lettre du dimanche et avis des joueurs.", "Every section of Pickleball du Jour: guides, tournaments, coaches, shops and the weekly letter.", "Todas las secciones de Pickleball du Jour: guías, torneos, profesores, tiendas y la carta semanal."), body, alt).replace('<meta name="description"', '<meta name="robots" content="noindex,follow"><meta name="description"', 1))
     return path
 
 
@@ -216,12 +288,13 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <footer class="foot"><div class="wrap cols">
 <div><h4>Pickleball du Jour</h4>{'<p class="baseline-f">Le seul rendez-vous quotidien du pickleball en français.</p>' if lang == "fr" else ''}<p>{t['foot_p']}</p></div>
 <div><h4>{t['guides']}</h4><ul>{''.join(f'<li><a href="{h}">{esc(n)}</a></li>' for n,h in [x for x in t['nav'] if x[1] not in ('/progresser/', '/seances/')][:5])}</ul></div>
-<div><h4>{t['name']}</h4><ul><li><a href="{t['news']}">{t['news_t']}</a></li><li><a href="{t['about']}">{t['about_t']}</a></li><li><a href="https://thierrygarot.fr/{'' if lang == 'fr' else 'en/'}">{tr(lang, 'Le site de Thierry Garot', 'Thierry Garot’s website', 'La web de Thierry Garot')}</a></li>{'<li><a href="/avis/">Avis des joueurs</a></li>' if lang == "fr" else ('<li><a href="/en/reviews/">Player reviews</a></li>' if lang == "en" else "")}<li><a href="{PRE[lang]}/{tr(lang, 'installer-pickleball-du-jour-telephone', 'install-pickleball-du-jour-phone', 'instalar-pickleball-du-jour-movil')}/">{tr(lang, 'Installer l’appli sur son téléphone', 'Install the app on your phone', 'Instalar la app en el móvil')}</a></li><li><a href="{PRE[lang]}/widget/">{tr(lang, 'Widget pour les clubs', 'Widget for clubs', 'Widget para clubes')}</a></li>{'<li><a href="/entreprises/">Pickleball en entreprise</a></li>' if lang == "fr" else ""}<li><a href="{t['legal']}">{t['legal_t']}</a></li><li><a href="{CREDIT_PATH[lang]}">{tr(lang, 'Crédits photos', 'Photo credits', 'Créditos fotográficos')}</a></li><!--LANGFOOT--></ul></div>
+<div><h4>{t['name']}</h4><ul><li><a href="{t['news']}">{t['news_t']}</a></li><li><a href="{t['about']}">{t['about_t']}</a></li><li><a href="https://thierrygarot.fr/{'' if lang == 'fr' else 'en/'}">{tr(lang, 'Le site de Thierry Garot', 'Thierry Garot’s website', 'La web de Thierry Garot')}</a></li>{'<li><a href="/avis/">Avis des joueurs</a></li>' if lang == "fr" else ('<li><a href="/en/reviews/">Player reviews</a></li>' if lang == "en" else "")}<li><a href="{PRE[lang]}/{tr(lang, 'installer-pickleball-du-jour-telephone', 'install-pickleball-du-jour-phone', 'instalar-pickleball-du-jour-movil')}/">{tr(lang, 'Installer l’appli sur son téléphone', 'Install the app on your phone', 'Instalar la app en el móvil')}</a></li><li><a href="{PRE[lang]}/widget/">{tr(lang, 'Widget pour les clubs', 'Widget for clubs', 'Widget para clubes')}</a></li>{'<li><a href="/entreprises/">Pickleball en entreprise</a></li>' if lang == "fr" else ""}<li><a href="{t['legal']}">{t['legal_t']}</a></li><li><a href="{CONTACT_PATH[lang]}">Contact</a></li><li><a href="{CREDIT_PATH[lang]}">{tr(lang, 'Crédits photos', 'Photo credits', 'Créditos fotográficos')}</a></li><!--LANGFOOT--></ul></div>
 <div><h4>{tr(lang, 'Partenaires', 'Partners', 'Socios')}</h4><ul><li><a href="https://picklemaster.fr/discount/PDJ10" rel="sponsored noopener" target="_blank" onclick="window.pbj&&pbj('clic_partenaire','pickle-master-footer')">Pickle Master</a> · {tr(lang, '-10 % pour les abonnés de la lettre', '10% off for newsletter subscribers', '-10 % para los suscriptores')}</li><li><a href="{PART_PATH[lang]}">{tr(lang, 'Nos partenaires · devenir partenaire', 'Our partners · become a partner', 'Nuestros socios · hazte socio')}</a></li></ul></div>
 </div><div class="wrap"><p class="note" style="color:#a9bcd8;margin-top:24px">© {TODAY.year} Pickleball du Jour</p></div></footer>
 {tabbar(lang, path)}
 <script>{{const b=document.getElementById('mb'),n=document.getElementById('nv');b.addEventListener('click',()=>{{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}}</script>
 <script>{{const A='https://pickleballdujour-stats.thierry-garot-17.workers.dev/hit';try{{if(/[?&]moi=1/.test(location.search))localStorage.setItem('pbj_optout','1')}}catch(x){{}}try{{const u0=new URLSearchParams(location.search).get('utm_source');if(u0&&!/^(app|notification)$/.test(u0))localStorage.setItem('pbj_utm',u0)}}catch(x){{}}window.pbj=function(e,v){{try{{if(localStorage.getItem('pbj_optout'))return;const q=new URLSearchParams(location.search);const d=JSON.stringify({{p:location.pathname,r:e?'':document.referrer,l:navigator.language,w:innerWidth,u:q.get('utm_source')||'',e:e||'',v:v||''}});if(navigator.sendBeacon)navigator.sendBeacon(A,d);else fetch(A,{{method:'POST',body:d,keepalive:true}})}}catch(x){{}}}};pbj();{{const t0=Date.now();let mx=0,sent=0;const sc=()=>{{const h=document.documentElement;mx=Math.max(mx,Math.min(100,Math.round((scrollY+innerHeight)/Math.max(1,h.scrollHeight)*100)))}};sc();addEventListener('scroll',sc,{{passive:true}});const fin=()=>{{if(sent)return;sent=1;pbj('_fin',Math.round((Date.now()-t0)/1000)+'|'+mx)}};addEventListener('pagehide',fin);document.addEventListener('visibilitychange',()=>{{if(document.visibilityState==='hidden')fin()}})}}document.querySelectorAll('video[src*="/seances/"]').forEach(v=>{{const n=(v.getAttribute('src')||'').split('/').pop().replace('.mp4','');let h=0,e=0;v.addEventListener('timeupdate',()=>{{if(!h&&v.duration&&v.currentTime/v.duration>=.5){{h=1;pbj('mi_seance',n)}}}});v.addEventListener('ended',()=>{{if(!e){{e=1;pbj('fin_seance',n)}}}})}});document.addEventListener('click',ev=>{{const a=ev.target.closest('a');if(!a)return;if(a.pathname&&/newsletter/.test(a.pathname)&&a.host===location.host)pbj('clic_newsletter',location.pathname)}})}}</script>
+<script>window.PBJ_POP=(function(){{var cur=null,q={{}};return{{take:function(n,f){{if(!cur){{cur=n;return true}}if(cur!==n&&f)q[n]=f;return false}},free:function(n){{if(cur!==n)return;cur=null;var k=Object.keys(q);if(k.length){{var f=q[k[0]];delete q[k[0]];setTimeout(f,2500)}}}}}}}})();</script>
 <script>{{(function(){{const FR=document.documentElement.lang==='fr',ES=document.documentElement.lang==='es',VK='BAvVVsT0goxYtefwBLiCWDmNAXtPdmNKLj8IEi0DQSyJ2_miJbCINtOwXgXoSr_-kzuo5Q_jHNI0x1qW3XhHEBA',API='https://pickleballdujour-stats.thierry-garot-17.workers.dev';
 if(!('serviceWorker' in navigator))return;navigator.serviceWorker.register('/sw.js').catch(()=>{{}});
 const LS=(k,v)=>{{try{{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}}catch(e){{}}}};
@@ -243,11 +316,11 @@ if(standalone||!matchMedia('(max-width:820px)').matches)return;
 const last=+(LS('pbj_inst')||0);if(Date.now()-last<60*864e5||vis<2)return;
 let deferred=null;window.addEventListener('beforeinstallprompt',e=>{{e.preventDefault();deferred=e;setTimeout(show,4000)}});
 if(ios)setTimeout(show,8000);
-function show(){{if(document.querySelector('.avtoast,.insttoast'))return;LS('pbj_inst',Date.now());
+function show(){{if(document.querySelector('.avtoast,.insttoast'))return;if(!window.PBJ_POP.take('inst',show))return;LS('pbj_inst',Date.now());
 const d=document.createElement('div');d.className='insttoast';d.setAttribute('role','dialog');d.setAttribute('aria-label',FR?'Installer l’appli':ES?'Instalar la app':'Install the app');
 d.innerHTML='<button class="avx" aria-label="'+(FR?'Fermer':ES?'Cerrar':'Close')+'">×</button><img src="/img/icon-192.png" alt="" width="44" height="44"><div><b>'+(FR?'Pickleball du Jour en appli':ES?'Pickleball du Jour como app':'Pickleball du Jour as an app')+'</b><span>'+(ios?(FR?'Touchez Partager, puis « Sur l’écran d’accueil ».':ES?'Toca Compartir y luego «Añadir a pantalla de inicio».':'Tap Share, then “Add to Home Screen”.'):(FR?'Le conseil du jour en un geste, même hors connexion.':ES?'El consejo del día en un toque, incluso sin conexión.':'Today’s tip in one tap, even offline.'))+'</span></div>'+(ios?'':'<button class="btn instgo">'+(FR?'Installer':ES?'Instalar':'Install')+'</button>');
 document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('in'));window.pbj&&pbj('appli_invite','vu');
-d.querySelector('.avx').onclick=()=>d.remove();const g=d.querySelector('.instgo');if(g)g.onclick=async()=>{{if(!deferred)return;deferred.prompt();const c=await deferred.userChoice;window.pbj&&pbj('appli_invite',c.outcome);d.remove()}}}}
+d.querySelector('.avx').onclick=()=>{{d.remove();window.PBJ_POP.free('inst')}};const g=d.querySelector('.instgo');if(g)g.onclick=async()=>{{if(!deferred)return;deferred.prompt();const c=await deferred.userChoice;window.pbj&&pbj('appli_invite',c.outcome);d.remove();window.PBJ_POP.free('inst')}}}}
 }})()}}</script>
 <script>{{const o=document.getElementById('optout');if(o){{const done=()=>{{o.outerHTML='<b>'+({{fr:'C’est noté : vos visites ne sont plus comptées sur cet appareil.',es:'Hecho: tus visitas ya no se cuentan en este dispositivo.'}}[document.documentElement.lang]||'Done: your visits are no longer counted on this device.')+'</b>'}};try{{if(localStorage.getItem('pbj_optout'))done()}}catch(e){{}}o.addEventListener('click',ev=>{{ev.preventDefault();try{{localStorage.setItem('pbj_optout','1')}}catch(e){{}}done()}})}}}}</script>
 <script>{{(function(){{if(document.documentElement.lang!=='fr')return;const K='pbj_avis',P=location.pathname;let st={{}};try{{st=JSON.parse(localStorage.getItem(K)||'{{}}')}}catch(e){{}}
@@ -257,11 +330,11 @@ let pv=0;try{{pv=+(sessionStorage.getItem('pbj_pv')||0)+1;sessionStorage.setItem
 let ok=pv>=2;const o=window.pbj;window.pbj=function(e,v){{if(e==='avis_envoye'){{st.done=1;save()}}if(e&&/^(lecture_seance|quiz_resultat)$/.test(e))ok=true;return o&&o(e,v)}};
 const blocked=()=>st.done||(st.t&&Date.now()-st.t<30*864e5)||P.startsWith('/avis')||P.startsWith('/admin');
 if(blocked())return;let shown=false;
-function show(){{if(shown||!ok||blocked())return;shown=true;st.t=Date.now();save();pbj('avis_toast','vu');
+function show(){{if(shown||!ok||blocked())return;if(!window.PBJ_POP.take('avis',show))return;shown=true;st.t=Date.now();save();pbj('avis_toast','vu');
 const d=document.createElement('div');d.className='avtoast';d.setAttribute('role','dialog');d.setAttribute('aria-label','Donner votre avis');
 d.innerHTML='<button class="avx" aria-label="Fermer">×</button><b>Le site vous est utile ?</b><span>Dites-le en 30 secondes, ça aide les autres joueurs.</span><div class="avst">'+[1,2,3,4,5].map(i=>'<a href="/avis/?note='+i+'#avis" aria-label="'+i+' sur 5"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.6l2.85 6.05 6.65.82-4.9 4.58 1.28 6.6L12 17.4l-5.88 3.25 1.28-6.6-4.9-4.58 6.65-.82z"/></svg></a>').join('')+'</div>';
 document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('in'));
-d.querySelector('.avx').onclick=()=>{{d.remove();pbj('avis_toast','ferme')}};d.querySelectorAll('.avst a').forEach(a=>a.onclick=()=>pbj('avis_toast','clic'))}}
+d.querySelector('.avx').onclick=()=>{{d.remove();pbj('avis_toast','ferme');window.PBJ_POP.free('avis')}};d.querySelectorAll('.avst a').forEach(a=>a.onclick=()=>pbj('avis_toast','clic'))}}
 const mobile=matchMedia('(hover:none)').matches;
 if(!mobile)document.addEventListener('mouseout',e=>{{if(!e.relatedTarget&&e.clientY<=0)show()}});
 setTimeout(function tick(){{if(ok)show();else setTimeout(tick,5000)}},mobile?25000:60000);
@@ -283,6 +356,25 @@ def crumbs(lang, items):
     return f'<p class="crumbs">{" › ".join(parts)}</p>', ld
 
 
+def _villes_generees():
+    """Slugs des pages villes réellement générées par ville_pages() : même règle (date de publication atteinte
+    ET au moins MIN_LIEUX lieux autour). Audit 19/12/2026 : la page pilier et les guides liaient des villes dont
+    la page n'est pas générée (Agen, Aix-en-Provence, Dijon, Lorient, Montauban, Rennes, Tours -> 404)."""
+    import math as _m, datetime as _dt
+    from content.villes import VILLES, MIN_LIEUX
+    from mapview import points as _pts
+    today = _dt.date.today().isoformat()
+    pts = [p for p in _pts("fr") if p["k"] in ("c", "p") and "confirmer" not in (p.get("x") or "").lower()]
+    ok = set()
+    for slug, _nom, _av, la, lo, rayon, _z, pub in VILLES:
+        if pub > today:
+            continue
+        n = sum(1 for p in pts if 6371 * 2 * _m.asin(_m.sqrt(_m.sin(_m.radians(p["la"] - la) / 2) ** 2 + _m.cos(_m.radians(la)) * _m.cos(_m.radians(p["la"])) * _m.sin(_m.radians(p["lo"] - lo) / 2) ** 2)) <= rayon)
+        if n >= MIN_LIEUX:
+            ok.add(slug)
+    return ok
+
+
 def villes_html():
     """Liens vers tous les guides « Où jouer au pickleball à <ville> » (content/articles.py)."""
     from content.articles import ARTICLES
@@ -292,7 +384,8 @@ def villes_html():
     v = [a for a in ARTICLES if str(a.get("slug", "")).startswith("ou-jouer-au-pickleball-")]
     liens = [(a["h1"].replace("Où jouer au pickleball à ", "").rstrip(" ?"), f'/{a["slug"]}/', "pickleball à " + a["h1"].replace("Où jouer au pickleball à ", "").rstrip(" ?")) for a in v]
     today = _dt.date.today().isoformat()
-    liens += [(nom, f"/ou-jouer-au-pickleball-{s}", "pickleball " + av) for s, nom, av, *_r, pub in VILLES if pub <= today]
+    generees = _villes_generees()
+    liens += [(nom, f"/ou-jouer-au-pickleball-{s}", "pickleball " + av) for s, nom, av, *_r, pub in VILLES if pub <= today and s in generees]
     liens.sort(key=lambda x: x[0])
     villes = ", ".join(f'<a href="{u}">{esc(t)}</a>' for _n, u, t in liens) or "bientôt en ligne"
     deps = " · ".join(f'<a href="{dep_slug(c)}">{esc(n)} ({c})</a>' for c, (n, _p) in sorted(DEPS.items(), key=lambda x: x[1][0]) if dep_slug(c))
@@ -316,16 +409,16 @@ def nl_url(lang):
 
 
 NLF_T = {
-    "fr": ("Votre e-mail", "Je m'inscris", "Merci, vous êtes inscrit !", "Votre livret d'exercices arrive par e-mail dans l'heure (envois entre 7 h et 23 h). Pensez à regarder dans les indésirables.", "Adresse e-mail incomplète.", "Désinscription en un clic. Votre adresse n'est jamais vendue."),
-    "en": ("Your e-mail", "Sign up", "Thanks, you're in!", "Your drill booklet arrives by e-mail within the hour (sent between 7am and 11pm, Paris time). Check your spam folder just in case.", "That e-mail address looks incomplete.", "Unsubscribe in one click. Your address is never sold."),
-    "es": ("Tu e-mail", "Me apunto", "¡Gracias, ya estás dentro!", "Tu cuaderno de ejercicios llega por e-mail en menos de una hora (envíos de 7 h a 23 h, hora de París). Mira también en la carpeta de spam.", "La dirección parece incompleta.", "Baja en un clic. Tu dirección nunca se vende."),
+    "fr": ("Votre e-mail", "Je m'inscris", "Merci, vous êtes inscrit !", "Votre livret d'exercices arrive par e-mail dans l'heure (envois entre 7 h et 23 h). Pensez à regarder dans les indésirables.", "Adresse e-mail incomplète.", DESINSCRIPTION["fr"]),
+    "en": ("Your e-mail", "Sign up", "Thanks, you're in!", "Your drill booklet arrives by e-mail within the hour (sent between 7am and 11pm, Paris time). Check your spam folder just in case.", "That e-mail address looks incomplete.", DESINSCRIPTION["en"]),
+    "es": ("Tu e-mail", "Me apunto", "¡Gracias, ya estás dentro!", "Tu cuaderno de ejercicios llega por e-mail en menos de una hora (envíos de 7 h a 23 h, hora de París). Mira también en la carpeta de spam.", "La dirección parece incompleta.", DESINSCRIPTION["es"]),
 }
 
 
 def nl_form(lang, where, note=None, dark=False):
     """Bouton d'inscription vers la page TinyPages (retour au lien direct le 08/12/2026 : inscription comptée et livret envoyé tout de suite)."""
     # Libellés alignés sur la pub Facebook (« La lettre du dimanche » + livret offert), validés le 08/12/2026
-    btn = tr(lang, "Mes conseils + livret offert", "Get the Sunday letter", "Recibir la carta del domingo")
+    btn = tr(lang, "La lettre du dimanche + livret offert", "Get the Sunday letter", "Recibir la carta del domingo")
     sub = tr(lang, "Gratuit, avec le livret d'exercices offert", "Free, with the drill booklet as a gift", "Gratis, con el cuaderno de ejercicios de regalo")
     return (f'<div class="nlf nlgo{" dk" if dark else ""}"><a class="nlbtn" href="{nl_url(lang)}" onclick="window.pbj&&pbj(\'clic_inscription\',\'{where}\')">{esc(btn)}</a>'
             f'<small>{esc(sub)}</small></div>')
@@ -346,9 +439,13 @@ PROG_URL = "https://thierry-garot-qfr5x.tinypages.co/pickleball-8-semaines-pour-
 
 
 def programme(where):
-    """Appel au programme payant « 8 semaines pour progresser » (page de vente TinyPages), en français uniquement."""
-    return (f'<a class="quizlink" href="{PROG_URL}{where}" onclick="window.pbj&&pbj(\'clic_programme\',\'{where}\')">'
-            '<b>Le programme : 8 semaines pour progresser</b> 12 leçons, 12 quiz et 6 défis sur le terrain. 19 € TTC, paiement unique →</a>')
+    """Vraie carte d'offre du programme payant « 8 semaines pour progresser » (audit 19/12/2026) :
+    prix, contenu et bouton, au lieu d'une simple ligne de texte. Page de vente TinyPages, en français uniquement.
+    Contenu strictement repris de l'offre existante : 12 leçons, 12 quiz, 6 défis, 19 € TTC, paiement unique."""
+    return (f'<aside class="price best progcard"><h3 style="margin-top:0">Le programme : 8 semaines pour progresser</h3>'
+            f'<p class="progprix"><b>19 € TTC</b> · paiement unique</p>'
+            f'<ul><li>12 leçons pour progresser, semaine après semaine</li><li>12 quiz pour vérifier ce que vous retenez</li><li>6 défis à relever sur le terrain</li></ul>'
+            f'<a class="btn" href="{PROG_URL}{where}" onclick="window.pbj&&pbj(\'clic_programme\',\'{where}\')">Voir le programme</a></aside>')
 
 
 # Test de niveau (pages TinyPages, une par langue) : il remplace le bilan de 8 questions depuis le 16/12/2026.
@@ -999,6 +1096,20 @@ def fiche_pages():
             ld = {"@context": "https://schema.org", "@type": "SportsActivityLocation", "name": p["n"], "url": SITE + path, "sport": "Pickleball",
                   "address": {"@type": "PostalAddress", "addressLocality": p["c"], "addressCountry": p["y"]},
                   "geo": {"@type": "GeoCoordinates", "latitude": p["la"], "longitude": p["lo"]}, **({"sameAs": u} if u else {})}
+        if k == "t":
+            # Données structurées SportsEvent enrichies (audit 19/12/2026), uniquement avec les données
+            # réellement présentes sur la fiche : texte, photo, club organisateur retrouvé, lien d'inscription.
+            if x:
+                ld["description"] = x
+            if p.get("ph"):
+                ld["image"] = SITE + "/img/fiches/" + p["ph"]
+            if orga_id:
+                _org = next((q for q in pts if q["i"] == orga_id), None)
+                if _org:
+                    ld["organizer"] = {"@type": "Organization", "name": _org["n"], "url": SITE + "/fiche/" + _org["i"]}
+            _insc = ct.get("resa") or (u if "tenup" in u else "")
+            if _insc:
+                ld["offers"] = {"@type": "Offer", "url": _insc}
         if ld_tel and k != "t":
             ld["telephone"] = ld_tel
         if CONTACTS.get(p["i"], {}).get("adr") and k != "t":
@@ -1022,11 +1133,15 @@ def fiche_pages():
                 f'<div id="fmap" class="fmap" role="img" aria-label="Plan : {esc(p["n"])}"></div>{nearh}{tourh}{fix}</article>'
                 f'<div class="fside">{signup("fr", "fiche")}</div></div></div>'
                 f'<script src="{LEAFLET}leaflet.js"></script>{js}{CARNET_JS}')
+        # Audit 19/12/2026 : une fiche club (ou cours) sans coordonnées publiques (ni téléphone ni e-mail dans CONTACTS)
+        # est trop mince pour être indexée : noindex et hors sitemap, comme les fiches « à confirmer ». Elle reste sur la carte.
+        sans_coord = k != "t" and not (ct.get("tel") or ct.get("mail"))
         html_ = layout("fr", path, title, desc, body, None, [crld, ld])
-        if mince:
+        if mince or sans_coord:
             html_ = html_.replace('<meta name="description"', '<meta name="robots" content="noindex,follow"><meta name="description"', 1)
         write(path + ".html", html_)
-        if not mince:
+        write(path + "/", redir_page(path, title))
+        if not (mince or sans_coord):
             out.append(path)
     return out
 
@@ -1090,7 +1205,8 @@ def ou_jouer_bloc():
     import datetime as _dt
     from content.villes import VILLES
     today = _dt.date.today().isoformat()
-    pub = {v[0]: v[1] for v in VILLES if v[7] <= today}
+    generees = _villes_generees()
+    pub = {v[0]: v[1] for v in VILLES if v[7] <= today and v[0] in generees}
     ordre = ["paris", "lyon", "marseille", "toulouse", "bordeaux", "nantes", "lille", "montpellier", "grenoble", "annecy", "rouen", "toulon"]
     lst = [(s, pub[s]) for s in ordre if s in pub][:12]
     if not lst:
@@ -1432,6 +1548,7 @@ def ville_pages():
         ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq]}
         write(path + ".html", layout("fr", path, f"Pickleball {a_v} : {n} clubs, cours et tournois | Pickleball du Jour",
                            f"Où jouer au pickleball {a_v} : {n} clubs et salles sur la carte, {len(cours)} avec des cours, les prochains tournois et un bouton « Autour de moi ».", body, None, [ld]))
+        write(path + "/", redir_page(path, f"Où jouer au pickleball {a_v}"))
         out.append(path)
     return out
 
@@ -1517,6 +1634,7 @@ def departement_pages():
         ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq]}
         write(path + ".html", layout("fr", path, f"Pickleball {prep} ({code}) : {n} clubs, cours et tournois | Pickleball du Jour",
                            f"Où jouer au pickleball {prep} : {n} clubs et salles dans {villes_n} communes, {len(cours)} avec des cours, les prochains tournois et la carte.", body, None, [crld, ld]))
+        write(path + "/", redir_page(path, f"Pickleball {prep} ({code})"))
         out.append(path)
     return out
 
@@ -2096,7 +2214,12 @@ def region_pages():
 {rel_cards("fr", [("/debuter-au-pickleball/", "coup-droit", "Débuter", "Débuter au pickleball", "Les bases pour votre première partie, sans se blesser ni se ruiner."), ("/regles-du-pickleball/", "regles", "Règles", "Les règles du pickleball", "Service, rebond, cuisine, score : tout expliqué simplement."), ("/conseils/", "strategie", "Chaque jour", "Le conseil du jour", "Un conseil concret avec son schéma, à tester à la prochaine partie.")])}
 {signup("fr", "region")}
 </div></div>'''
-        write(path, layout("fr", path, f"Pickleball en {nom} : clubs, cours et tournois · Pickleball du Jour", f"Où jouer au pickleball en {nom} : {len(items)} clubs et lieux sur la carte, les tournois à venir et un conseil de jeu par jour. Gratuit.", body, None, []))
+        # Audit 19/12/2026 : pages d'atterrissage Facebook redondantes avec la carte -> noindex, hors sitemap,
+        # canonique vers la vue carte de la région (il n'existe pas de page ville/région équivalente à fusionner).
+        _h = layout("fr", path, f"Pickleball en {nom} : clubs, cours et tournois · Pickleball du Jour", f"Où jouer au pickleball en {nom} : {len(items)} clubs et lieux sur la carte, les tournois à venir et un conseil de jeu par jour. Gratuit.", body, None, [])
+        _h = _h.replace(f'<link rel="canonical" href="{SITE}{path}">', f'<link rel="canonical" href="{SITE}/carte/?r={la},{lo},{z}">', 1)
+        _h = _h.replace('<meta name="description"', '<meta name="robots" content="noindex,follow"><meta name="description"', 1)
+        write(path, _h)
         out.append(path)
     return out
 
@@ -2178,7 +2301,13 @@ def t_nl(lang):
     return {"fr": "/newsletter/", "en": "/en/newsletter/", "es": "/es/newsletter/"}[lang]
 
 # 40e Téléthon (4 et 5/12/2026, dons au 3637 jusqu'au 11/12) : encart sur l'accueil, masqué automatiquement après le 11/12
-CONCOURS_BAND = '''<section class="wrap cnband-w"><a class="cnband" href="/concours-noel/" onclick="window.pbj&&pbj('clic_concours','accueil')"><span class="cnico" aria-hidden="true">🎁</span><span class="cntx"><b>Jeu-concours de Noël</b><span>Un pack de 2 raquettes carbone, 4 balles et le sac à gagner avec Pickle Master. Gratuit, jusqu'au 20 décembre.</span></span><span class="cngo">Je participe</span></a></section>'''
+CONCOURS_BAND = '''<section class="wrap cnband-w" id="cnband"><a class="cnband" href="/concours-noel/" onclick="window.pbj&&pbj('clic_concours','accueil')"><span class="cnico" aria-hidden="true">🎁</span><span class="cntx"><b>Jeu-concours de Noël</b><span>Un pack de 2 raquettes carbone, 4 balles et le sac à gagner avec Pickle Master. Gratuit, jusqu'au 20 décembre.</span></span><span class="cngo">Je participe</span></a></section>
+<script>(function(){var s=document.getElementById('cnband');if(!s)return;var n=new Date(),fin=new Date(2026,11,20,23,59),tir=new Date(2026,11,21,10,0),retrait=new Date(2026,11,24,0,0);
+if(n>=retrait){s.remove();return}
+if(n>fin){var a=s.querySelector('a.cnband'),b=s.querySelector('.cntx b'),t=s.querySelector('.cntx>span'),g=s.querySelector('.cngo');
+a.href='https://www.facebook.com/profile.php?id=100079488213913';
+if(n<tir){b.textContent='Jeu-concours de Noël : le tirage';t.textContent='Les inscriptions sont closes. Le tirage a lieu aujourd\\'hui à 10 h, sur la page Facebook de Pickleball du Jour.';g.textContent='Voir le tirage'}
+else{b.textContent='Jeu-concours de Noël : tirage fait';t.textContent='Le tirage a eu lieu le 21 décembre à 10 h sur Facebook. Merci à toutes et à tous d\\'avoir participé !';g.textContent='Le résultat sur Facebook'}}})()</script>'''
 TELETHON = '''<section class="wrap" id="tlt" style="margin:22px auto;text-align:center"><a href="https://www.telethon.fr/" target="_blank" rel="noopener" onclick="window.pbj&&pbj('clic_telethon','accueil')"><img src="/img/telethon-2026.png" width="600" height="240" alt="40e Téléthon : Pickleball du Jour soutient la recherche sur les maladies rares. Je donne sur telethon.fr" style="max-width:100%;height:auto;border-radius:14px"></a></section>
 <script>if(new Date()>new Date("2026-12-12T00:00:00+01:00")){var _t=document.getElementById("tlt");if(_t)_t.remove()}</script>
 '''
@@ -2220,24 +2349,50 @@ def chiffres_cles():
         "play": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
         "bulb": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
     }
-    items = [(len(CLUBS), "clubs vérifiés", "/carte/", "pin"), (nt, "tournois à venir", "/tournois-pickleball/", "cup"),
-             (30000, "joueurs en France*", "/le-pickleball-cest-quoi/", "people")]
-    li = "".join(f'<a class="kpi" href="{u}" onclick="window.pbj&&pbj(\'clic_kpi\',\'{k}\')"><svg viewBox="0 0 24 24" aria-hidden="true">{ic[k]}</svg><b data-n="{v}">{f'{v:,}'.replace(',', ' ')}</b><span>{esc(l)}</span>{f'<em class="kpiup">{esc(prog[k])}</em>' if prog.get(k) else ""}</a>' for v, l, u, k in items)
+    # Audit 19/12/2026 : chiffres affichés directement, sans animation de défilement ; le compteur de clubs compte
+    # TOUTES les fiches -> « clubs référencés » (« vérifié » réservé aux fiches complétées) ; pratiquants en texte.
+    items = [(f"{len(CLUBS):,}".replace(",", " "), "clubs référencés", "/carte/", "pin"), (str(nt), "tournois à venir", "/tournois-pickleball/", "cup"),
+             ("près de 30 000", "pratiquants en France*", "/le-pickleball-cest-quoi/", "people")]
+    li = "".join(f'<a class="kpi" href="{u}" onclick="window.pbj&&pbj(\'clic_kpi\',\'{k}\')"><svg viewBox="0 0 24 24" aria-hidden="true">{ic[k]}</svg><b>{v}</b><span>{esc(l)}</span>{f'<em class="kpiup">{esc(prog[k])}</em>' if prog.get(k) else ""}</a>' for v, l, u, k in items)
     from content.pays import NOMS as _NP
     _cp = {}
     for c in CLUBS:
         d = str(c[3]); k = "FR" if d[:2].isdigit() or d[:2] in ("2A", "2B") else d.split("-")[0].upper()
         _cp[k] = _cp.get(k, 0) + 1
     _fl = {"FR": "🇫🇷", "BE": "🇧🇪", "CH": "🇨🇭", "LU": "🇱🇺", "ES": "🇪🇸", "DE": "🇩🇪", "IT": "🇮🇹", "NL": "🇳🇱", "PT": "🇵🇹"}
-    pays_ligne = ('<p class="kpipays" style="margin:14px 0 0;font-size:15px;line-height:1.6;text-align:center">Clubs vérifiés par pays&nbsp;: '
+    pays_ligne = ('<p class="kpipays" style="margin:14px 0 0;font-size:15px;line-height:1.6;text-align:center">Clubs référencés par pays&nbsp;: '
                   + " · ".join(f'<a href="/carte/" style="white-space:nowrap;color:inherit">{_fl.get(k, "")} {esc(_NP.get(k, {}).get("fr", k))}&nbsp;<b>{n}</b></a>' for k, n in sorted(_cp.items(), key=lambda x: -x[1]))
                   + '</p>')
-    js = ("<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;"
-          "const r=document.querySelector('.kpis');if(!r)return;const n=r.querySelectorAll('b[data-n]');"
-          "const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();const t0=performance.now();"
-          "const f=t=>{const p=Math.min(1,(t-t0)/1100),q=.5+.5*(1-Math.pow(1-p,3));n.forEach(e=>e.textContent=Math.round(e.dataset.n*q).toLocaleString('fr-FR'));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.4});o.observe(r)})()</script>")
     return (f'<section class="kpis" aria-label="Le pickleball en chiffres"><div class="wrap"><p class="kpik">Le pickleball en chiffres</p>'
-            f'<div class="kpirow">{li}</div>{pays_ligne}<p class="kpis-src">* Près de 30 000 pratiquants, dont 3 500 licenciés : estimation de la Fédération française de tennis, janvier 2026.</p></div></section>{js}')
+            f'<div class="kpirow">{li}</div>{pays_ligne}<p class="kpis-src">* Près de 30 000 pratiquants, dont 3 500 licenciés : estimation de la Fédération française de tennis, janvier 2026.</p></div></section>')
+
+def lettre_hero(lang):
+    """Carte « La lettre du dimanche » de l'accueil (nouveaux écrans validés par Thierry le 19/12/2026) :
+    l'UNE action principale du premier écran, dans sa propre carte juste sous le héros.
+    Un seul gros bouton « Recevoir le livret », qui mène à la page d'inscription TinyPages actuelle
+    (nl_url) : aucun champ e-mail sur le site, la chaîne d'inscription TinyPages est inchangée."""
+    h = tr(lang, "La lettre du dimanche", "The Sunday letter", "La carta del domingo")
+    p = tr(lang, "Les conseils de la semaine et les tournois près de chez vous, gratuitement, une fois par semaine. Le livret d'exercices est offert dès l'inscription.",
+           "The week's tips and the tournaments near you, free, once a week. The drill booklet is free when you sign up.",
+           "Los consejos de la semana y los torneos cerca de ti, gratis, una vez por semana. El cuaderno de ejercicios es gratis al apuntarte.")
+    b = tr(lang, "Recevoir le livret", "Get the booklet", "Recibir el cuaderno")
+    s = tr(lang, "Gratuit, sans mot de passe. Votre adresse n'est jamais vendue.", "Free, no password. Your address is never sold.", "Gratis, sin contraseña. Tu dirección nunca se vende.")
+    return (f'<section class="band"><div class="wrap"><div class="price best nlph lettrehero"><h2 style="margin-top:0">{h}</h2>'
+            f'<p>{p}</p><p><a class="nlbtn" href="{nl_url(lang)}" onclick="window.pbj&&pbj(\'clic_inscription\',\'accueil-lettre\')">{b}</a></p>'
+            f'<small>{s}</small></div></div></section>')
+
+
+def tuiles_accueil(lang):
+    """Tuiles d'accès rapide de l'accueil (nouveaux écrans validés le 19/12/2026) : la carte et les tournois,
+    les deux usages principaux après le conseil et la lettre. Mêmes cartes que les guides (classes existantes)."""
+    cal = tr(lang, "/tournois-pickleball/", "/en/pickleball-tournaments/", "/es/torneos-pickleball/")
+    c1 = (MAP_PATH[lang], tr(lang, "La carte", "The map", "El mapa"), tr(lang, "Où jouer près de chez moi", "Where to play near me", "Dónde jugar cerca de mí"),
+          tr(lang, "Clubs, cours et terrains autour de vous, sur la carte.", "Clubs, lessons and courts around you, on the map.", "Clubes, clases y pistas cerca de ti, en el mapa."), "tuile-carte")
+    c2 = (cal, tr(lang, "Tournois", "Tournaments", "Torneos"), tr(lang, "Les tournois qui arrivent", "Upcoming tournaments", "Los torneos que vienen"),
+          tr(lang, "Le calendrier des tournois en France, près de chez vous.", "The tournament calendar in France, near you.", "El calendario de torneos en Francia, cerca de ti."), "tuile-tournois")
+    cards = "".join(f'<a class="card" href="{h}" onclick="window.pbj&&pbj(\'clic_tuile\',\'{w}\')"><span class="k">{esc(k)}</span><h3>{esc(h3)}</h3><p>{esc(p)}</p></a>' for h, k, h3, p, w in (c1, c2))
+    return f'<section class="band tint"><div class="wrap"><div class="grid hs tuiles">{cards}</div></div></section>'
+
 
 def home(lang, pages, tips, otips):
     t = T[lang]
@@ -2268,39 +2423,48 @@ def home(lang, pages, tips, otips):
     avis_c = (f'<a class="rowlink" href="{avis_l[0]}" onclick="window.pbj&&pbj(\'clic_avis\',\'accueil-haut\')"><span class="rlic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="rltx"><b>{avis_l[1]}</b><span class="rlav"><span class="rlst" id="hav-st" hidden aria-hidden="true"></span><span id="hav-m">{avis_l[2]}</span></span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>') if avis_l else ""
     nl_h = tr(lang, "La lettre du dimanche", "The Sunday letter", "La carta del domingo")
     nl_p = tr(lang, "Gratuite, avec le livret d'exercices offert. Votre adresse n'est jamais vendue.", "Free. Your address is never sold.", "Gratis. Tu dirección nunca se vende.")
+    # Nouveaux écrans validés le 19/12/2026 : le titre H1 de l'accueil FR devient la promesse de la maquette.
+    # Le <title> et la meta description de l'accueil ne sont PAS touchés (gelés jusqu'au 29/12/2026, cf. TECHNIQUE.md).
+    # La carte conseil passe en secondaire : le bouton d'inscription (nl_form) sort de la carte conseil de l'ACCUEIL
+    # (inchangé sur toutes les autres pages) ; l'action principale unique de l'accueil est la carte lettre_hero()
+    # juste sous le héros. Ordre de l'accueil : héros+conseil, chiffres, lettre, tuiles, concours, programme, guides…
+    hero_h = "Un conseil par jour. Tous les clubs de France, sur une carte." if lang == "fr" else t["hero_h"]
     body = f'''<section class="today"><div class="wrap">
-<h1 class="todbrand">{t["hero_h"]}</h1>
+<h1 class="todbrand">{hero_h}</h1>
 <div class="mk" aria-hidden="true">{ICON.replace('width="36" height="36"', 'width="120" height="120" class="mklogo"').replace('pdj', 'pdm')}<div class="mkn">Pickleball <span>du Jour</span></div><p>{tr(lang, "Le seul rendez-vous quotidien du pickleball en français", "A pickleball tip every day", "Un consejo de pickleball cada día")}</p></div>
 <div class="todgrid">
 <article class="todcard" id="tod">
-<a class="todpic" id="tod-ia" href="{base}{tip[0]}/" tabindex="-1" aria-hidden="true"><img id="tod-img" src="/img/scenes/{fk(idx)}-{il}.png" width="300" height="{scenes.H}" alt=""></a>
+<a class="todpic" id="tod-ia" href="{base}{tip[0]}/" tabindex="-1" aria-hidden="true"><img id="tod-img" src="/img/scenes/{fk(idx)}-{il}.png" width="300" height="{scenes.H}" alt="" fetchpriority="high"></a>
 <div class="todtxt"><p class="todmeta"><span class="lvl" id="tod-c">{esc(tip[1])}</span><span id="tod-d"></span></p>
 <span class="mkl">{tr(lang, "Le conseil du jour", "Today's tip", "El consejo del día")}</span>
 <h2 class="todh"><span class="sr">{t["tip_of_day"]} : </span><span id="tod-t">{esc(tip[2])}</span></h2>
 <p id="tod-s">{esc(tip[3])}</p>
-<a class="btn big" id="tod-a" href="{base}{tip[0]}/">{t["read"]}</a>
-{nl_form(lang, "accueil-conseil", tr(lang, "La newsletter du dimanche matin + le livret d'exercices offert", "The Sunday morning newsletter + a free drill booklet", "La newsletter del domingo + el cuaderno de ejercicios de regalo"), dark=True)}
+<a class="btn ghost" id="tod-a" href="{base}{tip[0]}/">{t["read"]}</a>
 {'<button class="notifbtn" id="nfb" type="button" hidden>' if PUSH_READY else '<button class="notifbtn" id="nfb-off" type="button" hidden>'}{tr(lang, "Recevoir le conseil chaque matin", "Get the tip every morning", "Recibir el consejo cada mañana")}</button><p class="notifmsg" id="nfm" aria-live="polite"></p></div>
 </article>
 <div class="todside">
 {avis_c}
 {'<a class="rowlink" href="' + test_url("fr", "accueil") + '" onclick="window.pbj&&pbj(\'clic_test_niveau\',\'accueil-fr\')"><span class="rlic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"/></svg></span><span class="rltx"><b>Tester mon niveau</b><span>14 cartes, 3 minutes, gratuit</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' if lang == "fr" else ""}
 </div></div></div></section>
-{AVIS_SCORE_JS if lang == "fr" else ""}{CONCOURS_BAND if lang == "fr" and datetime.date.today() <= datetime.date(2026, 12, 20) else ""}{'<section class="band"><div class="wrap">' + programme("accueil") + '</div></section>' if lang == "fr" else ""}{chiffres_cles() if lang == "fr" else ""}{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid hs">{guides}</div></div></section>
+{AVIS_SCORE_JS if lang == "fr" else ""}{chiffres_cles() if lang == "fr" else ""}{lettre_hero(lang)}{tuiles_accueil(lang)}{CONCOURS_BAND if lang == "fr" else ""}{'<section class="band"><div class="wrap">' + programme("accueil") + '</div></section>' if lang == "fr" else ""}{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid hs">{guides}</div></div></section>
 <section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid hs">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
 {"" if lang == "es" else f'<section class="band"><div class="wrap"><h2 style="margin-top:0">{"Les actus du pickleball" if lang == "fr" else "Pickleball news"}</h2><div class="grid actus">{news_cards(lang, sorted(NEWS, key=lambda n: n["date"], reverse=True)[:3])}</div><p><a href="{NEWS_PATH[lang]}">{"Toutes les actus" if lang == "fr" else "All the news"} →</a></p></div></section>'}
 {'<section class="band tint"><div class="wrap"><a class="quizlink jeulink" href="/jeu/" onclick="window.pbj&&pbj(\'clic_jeu\',\'accueil\')"><b>Nouveau : le jeu de pickleball, avec un défi chaque jour</b> Un vrai match contre l\'ordinateur sur votre téléphone, avec les règles officielles. Gratuit, sans inscription →</a></div></section>' if lang == "fr" else ""}
 {'<section class="band tint"><div class="wrap"><a class="quizlink jeulink" href="/en/game/" onclick="window.pbj&&pbj(\'clic_jeu\',\'home-en\')"><b>New: the pickleball game, with a daily challenge</b> A real match against the computer on your phone, played by the official rules. Free, no sign-up →</a></div></section>' if lang == "en" else ""}
 {avis_block("accueil") if lang == "fr" else ""}
 <section class="band"><div class="wrap two"><div><h2 style="margin-top:0">{t["events"]}</h2><div class="tbl"><table><tbody>{ev}</tbody></table></div><p><a href="{cal}">{t["see_cal"]} →</a></p></div>
-<div class="price best nlph"><h2 style="margin-top:0">{t["newsband_h"]}</h2><p>{t["newsband_p"]}</p><a class="btn" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil-bas')">{t["cta"]}</a></div></div></section>
+<div class="price best nlph"><h2 style="margin-top:0">{t["newsband_h"]}</h2><p>{t["newsband_p"]}</p><a class="btn ghost" href="{nl_url(lang)}" onclick="window.pbj&&pbj('clic_inscription','accueil-bas')">{t["cta"]}</a></div></div></section>
 <script>{{const D={data};const L=new Date(2026,10,27);const T=new Date();const iso=T.getFullYear()+'-'+String(T.getMonth()+1).padStart(2,'0')+'-'+String(T.getDate()).padStart(2,'0');const n=Math.floor((new Date().setHours(0,0,0,0)-L.getTime())/864e5);const i=D[0][5]===iso?0:((n%D.length)+D.length)%D.length;const x=D[i];document.getElementById('tod-c').textContent=x[1];
 document.getElementById('tod-t').textContent=x[2];document.getElementById('tod-s').textContent=x[3];document.getElementById('tod-a').href=x[0];const im=document.getElementById('tod-img');im.src=x[4];im.alt=x[2];document.getElementById('tod-ia').href=x[0];const dd=new Date().toLocaleDateString('{dict(fr="fr-FR", en="en-GB", es="es-ES")[lang]}',{{weekday:'long',day:'numeric',month:'long',year:'numeric'}});document.getElementById('tod-d').textContent=dd.charAt(0).toUpperCase()+dd.slice(1);}}</script>'''
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Pickleball du Jour", "url": SITE + t["home"], "inLanguage": lang,
-           "description": t["hero_p"], "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "Pickleball du Jour", "url": SITE, "logo": SITE + "/img/icon-512.png", "founder": AUTHOR}}]
+           "description": t["hero_p"], "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "Pickleball du Jour", "url": SITE, "logo": SITE + "/img/icon-512.png", "founder": AUTHOR,
+           "sameAs": ["https://www.facebook.com/profile.php?id=100079488213913", "https://www.youtube.com/@thierrygarotfr", "https://www.linkedin.com/in/thierry-garot"]}}]
     title = tr(lang, "Pickleball en France : conseils et tournois | Pickleball du Jour", "Pickleball du Jour · One pickleball tip a day", "Pickleball du Jour · Un consejo de pickleball al día")
     hdesc = "Découvrez le pickleball : règles, raquettes, clubs, tournois, exercices et conseils personnalisés pour débuter et progresser à tous les niveaux." if lang == "fr" else t["hero_p"]
-    write(t["home"], layout(lang, t["home"], title, hdesc, body, "/" if lang == "en" else "/en/", ld))
+    _home_html = layout(lang, t["home"], title, hdesc, body, "/" if lang == "en" else "/en/", ld)
+    # Audit 19/12/2026 : l'image du conseil du jour est l'élément principal du premier écran -> preload + fetchpriority.
+    _home_html = _home_html.replace('<link rel="stylesheet"', f'<link rel="preload" as="image" href="/img/scenes/{fk(idx)}-{il}.png" fetchpriority="high"><link rel="stylesheet"', 1)
+    write(t["home"], _home_html)
     return t["home"]
 
 
@@ -2472,7 +2636,7 @@ def main():
         urls.append(partners_page(lang))
         urls.append(event_page(lang))
         if lang == "fr":
-            urls.extend(region_pages())
+            region_pages()  # pages /bienvenue/ : noindex + canonique carte, hors sitemap (audit 19/12/2026)
             urls.append(kit_club_page())
             urls.extend(ville_pages())
             urls.extend(departement_pages())
@@ -2485,9 +2649,10 @@ def main():
             urls.append(game_page_es())
         urls.append(club_page(lang))
         urls.append(map_page(lang))
+        urls.append(contact_page(lang))
         if lang == "fr":
             urls += fiche_pages()
-        urls.append(plus_page(lang))
+        plus_page(lang)  # page utilitaire : noindex et hors sitemap (audit 19/12/2026)
         if lang == "fr":
             urls.append(quiz_page())
             urls.append(jeu_page())
