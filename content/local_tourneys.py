@@ -1,5 +1,8 @@
 # Tournois locaux (K25, K100, K250, clubs) en France.
 # Champs : debut, fin, nom, ville, departement, region, niveau, lat, lon, source
+# Champs optionnels en fin de tuple (positions 10 à 12) : insc_ouverture,
+# insc_cloture, lien_inscription — toujours des chaînes, "" si inconnu,
+# JAMAIS None (build.py trie LOCAL sans clé : un None casserait le build).
 # Mis à jour chaque lundi par la tâche programmée. Ne garder que les tournois à venir, vérifiés.
 CHECKED = "2026-12-16"
 SRC_PD = "https://pickledeck.com/tournois"
