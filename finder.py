@@ -48,12 +48,13 @@ def finder_html(lang):
     t = TXT[lang]
     D = json.dumps(data(), ensure_ascii=False)
     loc = {"fr": "fr-FR", "es": "es-ES"}.get(lang, "en-GB")
+    CL = '<p class="evcta"><a class="btn ghost" href="/classements/">🏅 Voir les classements FFT</a></p>' if lang == "fr" else ""
     return f'''<section class="finder" id="recherche"><h2 style="margin-top:0">{t["h"]}</h2>
 <form id="ff" class="ffrow" role="search"><label class="sr" for="fq">{t["ph"]}</label><input id="fq" type="search" inputmode="search" autocomplete="address-level2" placeholder="{t["ph"]}"><button class="btn" type="submit">{t["go"]}</button></form>
 <div class="ffrow"><button class="btn ghost" id="fme" type="button">◎ {t["me"]}</button>
 <label class="sr" for="fr">{t["r"]}</label><select id="fr"><option value="50">50 {t["km"]}</option><option value="100" selected>100 {t["km"]}</option><option value="200">200 {t["km"]}</option><option value="0">{t["all"]}</option></select></div>
 <p class="meta" id="fs" aria-live="polite"></p><ul class="tlist" id="fl"></ul><p><button class="btn ghost" id="fm" type="button" hidden></button></p>
-<p class="note">{t["note"]} {t["checked"]} {datetime.date.fromisoformat(CHECKED).strftime("%d/%m/%Y")}.</p><p class="evcta"><a class="btn ghost" href="{DECL[lang]}">{t["decl"]}</a></p></section>
+<p class="note">{t["note"]} {t["checked"]} {datetime.date.fromisoformat(CHECKED).strftime("%d/%m/%Y")}.</p><p class="evcta"><a class="btn ghost" href="{DECL[lang]}">{t["decl"]}</a></p>{CL}</section>
 <script>{{const D={D};const T={json.dumps(t, ensure_ascii=False)};let P=null,N=12;const MAPP='{MAPP[lang]}';D.forEach(o=>o.st=1);
 const cid=(n,d)=>String(n).normalize('NFKD').replace(/[\\u0080-\\uffff]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')+'-'+String(d).toLowerCase();
 const q=document.getElementById('fq'),r=document.getElementById('fr'),L=document.getElementById('fl'),S=document.getElementById('fs');

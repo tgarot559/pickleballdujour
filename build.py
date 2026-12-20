@@ -242,6 +242,7 @@ def plus_page(lang):
     body = (f'<div class="wrap page plus"><h1>{tr(lang, "Plus", "More", "Más")}</h1>'
             + (group("Entreprises", [("Entreprises · séminaires", "/entreprises/")], "#2F7D57", "info") if lang == "fr" else "")
             + (group("Mon espace", [("Mon Carnet Pickleball", "/mon-carnet/")], "#142A4C", "book") if lang == "fr" else "")
+            + (group("Compétition", [("Classements FFT", "/classements/")], "#1F5FBF", "book") if lang == "fr" else "")
             + group(tr(lang, "Apprendre", "Learn", "Aprender"), learn, "#1F5FBF", "book")
             + group(tr(lang, "Près de chez moi", "Near me", "Cerca de mí"), nearl, "#2F7D57", "pin")
             + group(tr(lang, "La communauté", "Community", "Comunidad"), comm, "#142A4C", "mail")
@@ -256,7 +257,7 @@ def plus_page(lang):
 
 
 # En-tête ordinateur « startup » : menus déroulants groupés (FR, écrans larges uniquement ; le menu classique reste en dessous de 1080 px et sur mobile)
-SNAV_GROUPS = [["Apprendre", [["Débuter", "/debuter-au-pickleball/", "🚀", "Les bases en 10 minutes"], ["Règles", "/regles-du-pickleball/", "📘", "Le règlement, simplement"], ["Progresser", "/progresser/", "📈", "Votre parcours par niveau"], ["Séances", "/seances/", "🏋️", "Entraînements prêts à jouer"], ["Conseils", "/conseils/", "💡", "Un conseil chaque jour"], ["Programme 8 semaines", "https://thierry-garot-qfr5x.tinypages.co/pickleball-8-semaines-pour-progresser?utm_source=site&amp;utm_medium=menu", "🎯", "12 leçons pour progresser, 19 €"]]], ["Jouer", [["Carte", "/carte/", "📍", "Clubs et terrains près de chez vous"], ["Tournois", "/tournois-pickleball/", "🏆", "Le calendrier en France"], ["Trouver un prof", "/prof-de-pickleball/", "🎓", "Cours et coachs"], ["Jeu", "/jeu/", "🎮", "Le défi du jour"]]], ["Équipement", [["Matériel", "/materiel/", "🏓", "Raquettes comparées, sélecteur"], ["Boutiques", "/boutique-pickleball/", "🛍️", "Où acheter en France"]]], ["Communauté", [["Actus", "/actus/", "📰", "L'actualité du pickleball"], ["Pickleball dans le monde", "/pickleball-dans-le-monde/", "🌍", "Le sport partout ailleurs"], ["Baromètre", "/barometre-pickleball-france/", "📊", "Les chiffres en France"], ["Avis des joueurs", "/avis/", "⭐", "Ce qu'ils en pensent"], ["Newsletter", "/newsletter/", "✉️", "Le dimanche dans votre boîte"]]]]
+SNAV_GROUPS = [["Apprendre", [["Débuter", "/debuter-au-pickleball/", "🚀", "Les bases en 10 minutes"], ["Règles", "/regles-du-pickleball/", "📘", "Le règlement, simplement"], ["Progresser", "/progresser/", "📈", "Votre parcours par niveau"], ["Séances", "/seances/", "🏋️", "Entraînements prêts à jouer"], ["Conseils", "/conseils/", "💡", "Un conseil chaque jour"], ["Programme 8 semaines", "https://thierry-garot-qfr5x.tinypages.co/pickleball-8-semaines-pour-progresser?utm_source=site&amp;utm_medium=menu", "🎯", "12 leçons pour progresser, 19 €"]]], ["Jouer", [["Carte", "/carte/", "📍", "Clubs et terrains près de chez vous"], ["Tournois", "/tournois-pickleball/", "🏆", "Le calendrier en France"], ["Classements FFT", "/classements/", "🏅", "Les meilleurs joueurs de France"], ["Trouver un prof", "/prof-de-pickleball/", "🎓", "Cours et coachs"], ["Jeu", "/jeu/", "🎮", "Le défi du jour"]]], ["Équipement", [["Matériel", "/materiel/", "🏓", "Raquettes comparées, sélecteur"], ["Boutiques", "/boutique-pickleball/", "🛍️", "Où acheter en France"]]], ["Communauté", [["Actus", "/actus/", "📰", "L'actualité du pickleball"], ["Pickleball dans le monde", "/pickleball-dans-le-monde/", "🌍", "Le sport partout ailleurs"], ["Baromètre", "/barometre-pickleball-france/", "📊", "Les chiffres en France"], ["Avis des joueurs", "/avis/", "⭐", "Ce qu'ils en pensent"], ["Newsletter", "/newsletter/", "✉️", "Le dimanche dans votre boîte"]]]]
 def _snav():
     out = []
     for k, (titre, items) in enumerate(SNAV_GROUPS):
@@ -1760,6 +1761,81 @@ def barometre_page():
     return path
 
 
+# LOT-A — fonction à insérer dans build.py, juste après barometre_page()
+# (ancre : la ligne « def carnet_page(): » ; insérer avant, en gardant deux
+# lignes vides entre les fonctions, comme dans le reste du fichier).
+#
+# Modèle suivi : barometre_page() (page de données FR, CSS en ligne via les
+# variables du site) et carnet_page() (crumbs, write, layout).
+# Charte : variables CSS du site (--card, --line, --ink, --soft, --court,
+# --deep, --ball) — aucun code couleur en dur, aucun nouveau fichier CSS.
+# La barre du bas n'est pas touchée (gérée par layout()).
+
+
+def classements_page():
+    """Classements FFT pickleball : top 10 des 6 tableaux Seniors, édition en cours.
+
+    Données : content/classements.py, généré par tools/import_classements.py
+    depuis les PDF officiels FFT. Rang, nom, prénom, ligue, club, nombre de
+    tournois et points — jamais de numéro de licence (décision du 20/12/2026).
+    """
+    from content.classements import TABLEAUX, EDITION, PAGE_SOURCE, SOURCE_NOM
+    path = "/classements/"
+    cr, crld = crumbs("fr", [("Classements FFT", None)])
+
+    def fmt(n):
+        return f"{n:,}".replace(",", " ")
+
+    chips = "".join(
+        f'<a class="cl-chip" href="#{t["cle"]}">{esc(t["label"])}</a>'
+        for t in TABLEAUX)
+    cartes = ""
+    for t in TABLEAUX:
+        lignes = ""
+        for j in t["top"]:
+            lignes += (f'<tr><td class="cl-rang">{j["rang"]}</td>'
+                       f'<td><b>{esc(j["prenom"])} {esc(j["nom"])}</b>'
+                       f'<span class="cl-sub">{esc(j["club"])} · {esc(j["ligue"])} · '
+                       f'{j["tournois"]} tournoi{"s" if j["tournois"] > 1 else ""}</span></td>'
+                       f'<td class="r cl-pts">{fmt(j["points"])}</td></tr>')
+        cartes += f"""<section class="cl-card" id="{t['cle']}">
+<h2>{esc(t['label'])}</h2>
+<p class="note">{t['total']} joueurs classés dans ce tableau.</p>
+<div class="scroll"><table><thead><tr><th>Rang</th><th>Joueur</th><th class="r">Points</th></tr></thead>
+<tbody>{lignes}</tbody></table></div>
+<p><a href="{t['pdf']}" rel="noopener" target="_blank">Le classement complet (PDF officiel FFT) →</a></p>
+</section>"""
+    body = f"""<style>
+.cl-chips{{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}}
+.cl-chip{{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}}
+.cl-chip:hover{{border-color:var(--court)}}
+.cl-card{{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}}
+.cl-card h2{{margin-top:0}}
+.cl-rang{{font-weight:800;color:var(--court);width:38px}}
+.cl-sub{{display:block;color:var(--soft);font-size:13.5px}}
+.cl-pts{{font-weight:700}}
+</style>
+<div class="wrap page">{cr}
+<p class="kicker">Compétition · classement national FFT</p>
+<h1>Classements FFT pickleball</h1>
+<p class="lead">Les meilleurs joueurs de France, d'après le classement officiel de la Fédération Française de Tennis. Édition {esc(EDITION)} : les 10 meilleurs résultats de chaque joueur sur les 12 derniers mois.</p>
+<div class="cl-chips">{chips}</div>
+{cartes}
+<p class="note">Source : {esc(SOURCE_NOM)} — <a href="{PAGE_SOURCE}" rel="noopener" target="_blank">page officielle des classements</a>. Le classement est republié par la FFT chaque trimestre ; seul le classement officiel fait foi. Et vous, combien vaudrait votre prochain tournoi ? Estimez vos points dans <a href="/mon-carnet/#simulateur">le Carnet</a>.</p>
+</div>"""
+    ld = {"@context": "https://schema.org", "@type": "Dataset",
+          "name": "Classements FFT pickleball",
+          "description": "Top 10 des tableaux Seniors du classement national FFT de pickleball, édition " + EDITION + ".",
+          "url": SITE + path,
+          "creator": {"@type": "Organization", "name": "Fédération Française de Tennis"},
+          "isAccessibleForFree": True}
+    write(path, layout("fr", path,
+                       "Classements FFT pickleball : les meilleurs joueurs de France | PDJ",
+                       "Le classement national FFT de pickleball : top 10 des tableaux Seniors (simple, double, mixte), édition " + EDITION + ". Source officielle FFT.",
+                       body, None, [crld, ld]))
+    return path
+
+
 def carnet_page():
     from content.materiel import RAQUETTES
     rq = json.dumps([{"id": r["id"], "n": f'{r["marque"]} {r["modele"]}'} for r in RAQUETTES], ensure_ascii=False)
@@ -2688,6 +2764,7 @@ def main():
             urls.extend(materiel_pages())
             urls.append(carnet_page())
             urls.append(barometre_page())
+            urls.append(classements_page())
         if lang == "en":
             urls.append(game_page_en())
         if lang == "es":
