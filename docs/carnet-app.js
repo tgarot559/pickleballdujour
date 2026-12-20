@@ -380,9 +380,9 @@
       (D.joueurs.length > F.length ? (function () { var R = freq().filter(function (j) { return F.indexOf(j) < 0; }); return '<details><summary>Tous mes joueurs (' + D.joueurs.length + ')</summary><p class="note">Partenaires</p><div class="ck-chips">' + chips('partenaires', R, base.partenaires) + '</div><p class="note">Adversaires</p><div class="ck-chips">' + chips('adversaires', R, base.adversaires) + '</div></details>'; })() : '') +
       '<fieldset class="ck-seg ck-emo"><legend>Ressenti</legend>' + ['super', 'correct', 'complique'].map(function (r) { return '<label><input type="radio" name="ressenti" value="' + r + '"' + (base.ressenti === r ? ' checked' : '') + '><span><span aria-hidden="true">' + RS[r][0] + '</span> ' + RS[r][1] + '</span></label>'; }).join('') + '</fieldset>' +
       '<label for="ck-note">Note d’une ligne</label><input id="ck-note" name="note" maxlength="120" value="' + T(base.note || '') + '" placeholder="Ex. : trop de fautes en revers">' +
-      '<details' + (P0 ? ' open' : '') + '><summary>Date, lieu et durée</summary><div class="ck-row"><label>Date<input type="date" name="date" value="' + (base.date || C.today()) + '"></label><label>Durée<select name="dureeMin"><option value="">—</option>' + [[30, '30 min'], [60, '1 h'], [90, '1 h 30'], [120, '2 h'], [180, '3 h']].map(function (o) { return '<option value="' + o[0] + '"' + ((P0 ? P0.dureeMin : 60) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div><label>Lieu<input name="lieu" maxlength="60" list="ck-lieux" value="' + T((P0 ? P0.lieu : dern.lieu) || '') + '"></label><datalist id="ck-lieux">' + lieux.map(function (l) { return '<option value="' + T(l) + '">'; }).join('') + '</datalist></details>' +
+      '<details' + (P0 ? ' open' : '') + '><summary>Date, lieu et durée</summary><div class="ck-row"><label>Date<input type="date" name="date" value="' + (base.date || C.today()) + '"></label><label>Durée<select name="dureeMin"><option value="">—</option>' + [[30, '30 min'], [60, '1 h'], [90, '1 h 30'], [120, '2 h'], [180, '3 h']].map(function (o) { return '<option value="' + o[0] + '"' + ((P0 ? P0.dureeMin : null) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div><label>Lieu<input name="lieu" maxlength="60" list="ck-lieux" value="' + T((P0 ? P0.lieu : dern.lieu) || '') + '"></label><datalist id="ck-lieux">' + lieux.map(function (l) { return '<option value="' + T(l) + '">'; }).join('') + '</datalist></details>' +
       '<div class="ck-save"><button class="btn" type="submit">' + (P0 ? 'Enregistrer les modifications' : 'Enregistrer la partie') + '</button>' + (P0 ? '<button type="button" class="ck-link" data-annuledit="1">Annuler</button>' : '') + '</div><p id="ck-ok" class="note" role="status"></p></form>';
-    if (D.parties.length && !P0) h += '<div class="ck-card"><h3>Toutes mes parties</h3><ul class="ck-list">' + chrono().reverse().map(function (p) { return ligneP(p, true); }).join('') + '</ul></div>';
+    if (D.parties.length && !P0) h += '<div class="ck-card"><details><summary>Toutes mes parties (' + D.parties.length + ')</summary><ul class="ck-list">' + chrono().reverse().map(function (p) { return ligneP(p, true); }).join('') + '</ul></details></div>';
     return h;
   };
   V.joueurs = function () {
@@ -477,9 +477,9 @@
       '<div id="ck-view" role="tabpanel" aria-labelledby="ckt-' + H + '">' +
       (SOUS[H] ? '<div class="ck-sous" role="group" aria-label="Sous-rubriques">' + SOUS[H].map(function (t) { return '<button type="button" data-vue="' + t[0] + '" aria-pressed="' + (VUE === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' : '') +
       V[VUE]() + '</div>' +
-      (VUE !== 'partie' ? '<button type="button" class="ck-fab" data-vue="partie" aria-label="Noter une partie"><span aria-hidden="true">+</span> Partie</button>' : '');
+      (VUE !== 'partie' && (VUE !== 'accueil' || D.parties.length) ? '<button type="button" class="ck-fab" data-vue="partie" aria-label="Noter une partie"><span aria-hidden="true">+</span> Partie</button>' : '');
     if (VUE === 'partie') {
-      var P0 = EDIT ? D.parties.filter(function (x) { return x.id === EDIT; })[0] : null, n = Math.max(2, P0 ? P0.sets.length : 0);
+      var P0 = EDIT ? D.parties.filter(function (x) { return x.id === EDIT; })[0] : null, n = Math.max(1, P0 ? P0.sets.length : 0);
       for (var i = 0; i < n; i++) addSet();
       if (P0) P0.sets.forEach(function (st, k) { var a = document.getElementById('ck-s' + (k + 1) + 'a'), b = document.getElementById('ck-s' + (k + 1) + 'b'); if (a) a.value = st[0]; if (b) b.value = st[1]; });
     }
@@ -550,12 +550,15 @@
     }
     if (ds.nj) {
       var inp = document.getElementById('ck-nj'), nom = inp.value.trim(); if (!nom) { inp.focus(); return; }
-      var j = { id: C.uid('j'), prenom: nom, note: '', creeLe: C.today() }; D.joueurs.push(j); sauver();
+      var cle = nom.toLowerCase(), j = D.joueurs.filter(function (x) { return x.prenom.trim().toLowerCase() === cle; })[0], existait = !!j;
+      if (!j) { j = { id: C.uid('j'), prenom: nom, note: '', creeLe: C.today() }; D.joueurs.push(j); sauver(); }
       ['partenaires', 'adversaires'].forEach(function (role) {
-        var box = document.getElementById(role === 'partenaires' ? 'ck-cp' : 'ck-ca'), l = document.createElement('label'); l.className = 'ck-chip';
-        l.innerHTML = '<input type="checkbox" name="' + role + '" value="' + j.id + '"' + (role === ds.nj ? ' checked' : '') + '><span>' + T(nom) + '</span>'; box.appendChild(l);
+        var box = document.getElementById(role === 'partenaires' ? 'ck-cp' : 'ck-ca'); if (!box) return;
+        var ex = box.querySelector('input[value="' + j.id + '"]');
+        if (!ex) { var l = document.createElement('label'); l.className = 'ck-chip'; l.innerHTML = '<input type="checkbox" name="' + role + '" value="' + j.id + '"><span>' + T(j.prenom) + '</span>'; box.appendChild(l); ex = l.querySelector('input'); }
+        if (role === ds.nj) ex.checked = true;
       });
-      inp.value = ''; return;
+      inp.value = ''; if (existait) bandeau('« ' + j.prenom + ' » était déjà dans vos joueurs : il est coché.'); return;
     }
     if (ds.delp) {
       var avant = D.parties.slice(); D.parties = D.parties.filter(function (p) { return p.id !== ds.delp; }); sauver(); draw();
@@ -578,7 +581,7 @@
   var sx = null, sy = 0;
   root.addEventListener('touchstart', function (e) {
     var t = e.target; sx = null;
-    if (e.touches.length !== 1 || t.closest('input,select,textarea,.ck-tabs,.ck-scroll,.ck-chips,.ck-seg,.ck-svg')) return;
+    if (VUE === 'partie' || e.touches.length !== 1 || t.closest('input,select,textarea,.ck-tabs,.ck-scroll,.ck-chips,.ck-seg,.ck-svg')) return;
     sx = e.touches[0].clientX; sy = e.touches[0].clientY;
   }, { passive: true });
   root.addEventListener('touchend', function (e) {
@@ -622,6 +625,11 @@
       var fd2 = new FormData(f), sets = lireSets(), res = fd2.get('resultat') || 'e', g = C.gagnantSets(sets);
       if (g && res !== 'e') res = g;
       var P0 = EDIT ? D.parties.filter(function (x) { return x.id === EDIT; })[0] : null;
+      if (!P0 && res === 'e' && !sets.length && !fd2.getAll('partenaires').length && !fd2.getAll('adversaires').length && !fd2.get('ressenti') && !String(fd2.get('note') || '').trim()) {
+        var okm = document.getElementById('ck-ok');
+        if (okm) { okm.textContent = 'Rien à enregistrer pour l’instant : touchez « Victoire » ou « Défaite » en haut du formulaire, ou remplissez au moins un score, un joueur, un ressenti ou une note. Un entraînement se note de la même façon, dès qu’un élément est rempli.'; okm.scrollIntoView({ block: 'center' }); }
+        return;
+      }
       var p = { id: P0 ? P0.id : C.uid('p'), date: fd2.get('date') || C.today(), format: fd2.get('format') || 'double', resultat: res, sets: sets, partenaires: fd2.getAll('partenaires'), adversaires: fd2.getAll('adversaires'),
         lieu: String(fd2.get('lieu') || '').trim(), dureeMin: +fd2.get('dureeMin') || null, ressenti: fd2.get('ressenti') || null, note: String(fd2.get('note') || '').trim() };
       p.partenaires = p.partenaires.filter(function (x, i, a) { return a.indexOf(x) === i; }); p.adversaires = p.adversaires.filter(function (x, i, a) { return a.indexOf(x) === i && p.partenaires.indexOf(x) < 0; });
@@ -666,14 +674,14 @@
     return d;
   }
   function demo(on) {
-    if (on) { REEL = D; C.demo = true; D = donneesDemo(); VUE = 'analyses'; C.ev('demo'); }
+    if (on) { REEL = D; C.demo = true; D = donneesDemo(); VUE = 'accueil'; C.ev('demo'); }
     else { C.demo = false; D = REEL || C.load(); REEL = null; VUE = 'accueil'; if (/[?&]demo/.test(location.search)) history.replaceState(null, '', location.pathname); }
     draw(); root.scrollIntoView({ block: 'start' });
   }
 
   function lireHash() { var h = location.hash.slice(1); if (h.indexOf('recevoir=') === 0) { RECU = decoder(h.slice(9)); VUE = 'accueil'; C.ev(RECU ? 'lien_recu' : 'lien_illisible'); return true; } if (V[h] || SOUS[h]) { VUE = feuille(h); } return false; }
   lireHash();
-  if (/[?&]demo\b/.test(location.search)) demo(true); else draw();
+  if (/[?&]demo\b/.test(location.search)) demo(true); else { draw(); if (!RECU && location.hash.length > 1 && (V[location.hash.slice(1)] || SOUS[location.hash.slice(1)])) root.scrollIntoView({ block: 'start' }); }
   if (RECU) remonter();
   window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (h.indexOf('recevoir=') === 0) { lireHash(); draw(); remonter(); } else if ((V[h] || SOUS[h]) && h !== VUE) go(h, true); });
   // En-tête collant : la barre d'onglets se cale juste dessous
