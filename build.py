@@ -241,7 +241,7 @@ def plus_page(lang):
         return f'<section class="pgrp"><h2>{title}</h2><ul>{li}</ul></section>'
     body = (f'<div class="wrap page plus"><h1>{tr(lang, "Plus", "More", "Más")}</h1>'
             + (group("Entreprises", [("Entreprises · séminaires", "/entreprises/")], "#2F7D57", "info") if lang == "fr" else "")
-            + (group("Mon espace", [("Mon Carnet Pickleball", "/mon-carnet/")], "#142A4C", "book") if lang == "fr" else "")
+            + (group("Mon espace", [("Mon Carnet Pickleball", "/mon-carnet/"), ("Mes alertes tournois", "/tournois-pickleball/#recherche")], "#142A4C", "book") if lang == "fr" else "")
             + (group("Compétition", [("Classements FFT", "/classements/")], "#1F5FBF", "book") if lang == "fr" else "")
             + group(tr(lang, "Apprendre", "Learn", "Aprender"), learn, "#1F5FBF", "book")
             + group(tr(lang, "Près de chez moi", "Near me", "Cerca de mí"), nearl, "#2F7D57", "pin")
