@@ -1,16 +1,16 @@
 {
- "commit": "af59bbd",
- "build": "2026-12-19T23:21:17+00:00",
+ "commit": "e658a7aff",
+ "build": "2026-12-20T05:56:45+00:00",
  "depot": "https://github.com/tgarot559/pickleballdujour",
  "dependances": {
-  "playwright": null,
-  "cryptography": null,
-  "pillow": null,
-  "numpy": null,
-  "reportlab": null,
+  "playwright": "1.63.0",
+  "cryptography": "50.0.1",
+  "pillow": "13.0.0.post1",
+  "numpy": "2.5.3",
+  "reportlab": "5.0.1",
   "sherpa-onnx": null,
   "leaflet": "1.9.4",
   "python": "3.13.18"
  },
- "pages_html": 1146
+ "pages_html": 1142
 }

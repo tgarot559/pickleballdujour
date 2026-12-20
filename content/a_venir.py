@@ -11,27 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-20',
-     'fr': ('lire-raquette-adverse',
-            'Avancé',
-            'Au filet, lisez la raquette adverse',
-            "La position de la raquette adverse annonce souvent le coup qui arrive. La regarder pendant la préparation vous donne un temps d'avance au filet.",
-            "<p>Au filet, les échanges vont vite. Si vous attendez de voir partir la balle pour réagir, vous êtes souvent en retard. Pendant que l'adversaire prépare son coup, regardez sa raquette : "
-            'elle dit beaucoup de ce qui va suivre.</p><p>Une raquette basse, sous la balle, annonce le plus souvent un dink ou un lob. Une raquette qui recule derrière une balle prise au-dessus du '
-            "filet annonce plutôt une accélération : gardez alors la vôtre haute, devant vous. Ce n'est qu'un indice, pas une certitude, mais il vous fait gagner un peu de temps.</p><p>Ne lâchez pas la "
-            'balle des yeux pour autant. Regardez la raquette pendant la préparation, puis revenez sur la balle au moment de la frappe.</p>',
-            'À deux, chacun à sa ligne de cuisine, jouez des dinks. Votre partenaire choisit quand il accélère vers vous. Dès que vous voyez sa préparation, annoncez à voix haute « dink » ou « vite », '
-            "avant qu'il frappe. Faites 3 séries de 20 balles et comptez les annonces justes. Objectif : 14 sur 20."),
-     'en': ('read-opponent-paddle',
-            'Advanced',
-            "At the net, read your opponent's paddle",
-            "Where your opponent's paddle is often tells you which shot is coming. Watching it during their preparation gives you a head start at the net.",
-            '<p>At the net, rallies move fast. If you wait to see the ball leave before reacting, you are often late. While your opponent prepares their shot, look at their paddle: it says a lot about '
-            'what comes next.</p><p>A low paddle, under the ball, usually means a dink or a lob. A paddle that goes back behind a ball taken above the net more likely means a speed-up: keep yours high, '
-            "out in front. It is only a clue, not a certainty, but it buys you a little time.</p><p>Don't take your eyes off the ball, though. Watch the paddle during the preparation, then go back to "
-            'the ball at contact.</p>',
-            'In pairs, each at your kitchen line, play dinks. Your partner decides when to speed up at you. As soon as you see their preparation, call out “dink” or “fast” before they hit. Do 3 sets of '
-            '20 balls and count the correct calls. Goal: 14 out of 20.')},
     {'date': '2026-12-21',
      'fr': ('simple-service-direction',
             'Simple',
@@ -275,6 +254,33 @@ QUEUE = [
         "<p>Le geste est court. Face de la raquette sous la balle, poignet ferme, vous remontez en frottant l'arrière de la balle, comme pour la faire rouler vers le haut. Le mouvement vient de l'épaule et des jambes, pas d'un coup de poignet. Restez bas et finissez la raquette devant vous, vers le haut.</p>"
         "<p>Gardez ce dink pour les balles qui vous arrivent à hauteur de genou ou plus haut. Sur une balle très basse, juste au-dessus du sol, le lift est risqué : revenez au dink poussé.</p>",
         "Avec un partenaire, en croisé dans la cuisine, faites 3 séries de 20 dinks liftés. Comptez ceux qui retombent dans la cuisine adverse. Visez 15 sur 20, puis alternez un dink lifté et un dink poussé.")},
+    {'date': '2027-01-03',
+     'fr': ('smash-balle-haute',
+            'Technique',
+            'Sur une balle haute, smashez vers le bas sans forcer',
+            "Une balle qui monte haut près du filet, c'est l'occasion de finir le point. Visez le sol, entre les adversaires ou à leurs pieds, plutôt que la puissance.",
+            "<p>Quand l'adversaire vous renvoie une balle haute près du filet, l'envie est de frapper le plus fort possible. Résultat : la balle part dehors ou finit dans le filet. "
+            "La balle de pickleball perd vite sa vitesse, donc c'est l'angle vers le sol qui fait la différence. Placez-vous sous la balle en reculant de côté, pas à reculons, "
+            "l'épaule opposée tournée vers le filet et le bras libre pointé vers la balle.</p><p>Frappez devant vous, bras tendu, raquette tournée vers la cible. Visez le milieu entre les deux "
+            "adversaires ou les pieds du joueur le plus proche : une balle qui rebondit haut devant eux leur laisse une chance de défendre, une balle plantée près de leurs pieds beaucoup moins. "
+            "Attention à l'élan : après un smash de volée, ne posez pas le pied dans la cuisine. Et si le lob vous oblige à reculer jusqu'au fond, laissez rebondir et jouez une balle sûre "
+            "plutôt qu'un smash en déséquilibre.</p>",
+            "Au filet, un partenaire vous envoie des balles hautes qui retombent à environ un mètre derrière votre ligne de cuisine. Posez deux plots de l'autre côté, à un mètre derrière la "
+            "ligne de cuisine adverse : l'un au centre, l'autre près d'une ligne de côté. Smashez 20 balles en visant les plots. Comptez celles qui tombent dans le terrain à moins d'un mètre "
+            "d'un plot. Objectif : 12 sur 20."),
+     'en': ('overhead-smash',
+            'Technique',
+            'On a high ball, smash down without forcing it',
+            "A ball that pops up high near the net is your chance to end the point. Aim at the ground, between your opponents or at their feet, rather than going for power.",
+            "<p>When your opponent sends you a high ball near the net, the temptation is to hit it as hard as you can. The result: the ball sails out or ends up in the net. "
+            "A pickleball loses speed quickly, so the downward angle is what makes the difference. Get under the ball by stepping back sideways, not backpedaling, "
+            "with your other shoulder turned toward the net and your free arm pointing at the ball.</p><p>Hit out in front, arm extended, paddle face toward the target. Aim between the two "
+            "opponents or at the feet of the closest player: a ball that bounces high in front of them gives them a chance to defend, a ball driven down near their feet gives them much less. "
+            "Watch your momentum: after smashing out of the air, don't step into the kitchen. And if the lob forces you all the way back, let it bounce and play a safe ball "
+            "rather than an off-balance smash.</p>",
+            "At the net, a partner feeds you high balls that come down about one meter behind your kitchen line. Place two cones on the other side, one meter behind the opponents' "
+            "kitchen line: one in the middle, the other near a sideline. Smash 20 balls aiming at the cones. Count the ones that land in the court within one meter "
+            "of a cone. Goal: 12 out of 20.")},
 ]
 
 LETTRES = [
@@ -294,4 +300,5 @@ LETTRES = [
         "accroche": "Cette semaine, on joue profond au centre en simple, on monte sur la balle courte et on garde le drop pour après le drive. Côté tournoi, on observe l'adversaire dès l'échauffement, et au filet, on apprend à lire sa raquette.",
     },
     {'date': '2026-12-27', 'objet': 'La lettre du dimanche · La règle des deux rebonds', 'accroche': "Semaine de Noël, semaine de règles : la balle sur la ligne, la règle des deux rebonds, puis le dink croisé, plus sûr qu'il n'y paraît. Et comme il fait froid dehors, on prend dix minutes pour s'échauffer. Joyeuses fêtes à toutes et à tous !"},
+    {'date': '2027-01-03', 'objet': 'La lettre du dimanche · Pour 2027, un seul objectif, mais mesurable', 'accroche': "Pour bien commencer 2027 : un objectif mesurable et un carnet de jeu pour le suivre. Côté terrain, on boit pendant la séance, on brosse la balle au dink et on smashe vers le bas sur la balle haute. Bonne année !"},
 ]

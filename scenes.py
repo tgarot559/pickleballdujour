@@ -46,7 +46,8 @@ ES = {'Down the line': 'Paralelo', '1 m inside the line': '1 m dentro de la lín
       "Drink before you are thirsty": "Bebe antes de tener sed", "Match 1": "Partido 1", "Match 2": "Partido 2", "Match 3": "Partido 3", "a few sips": "unos sorbos", "Bottle at the side of the court": "Botella al borde de la pista",
       "One goal, with a number": "Un objetivo, con una cifra", "“Play better”": "«Jugar mejor»", "7 third shots out of 10": "7 terceros golpes de 10", "Measure it at your next session": "Mídelo en tu próxima sesión",
       "My play journal": "Mi cuaderno de juego", "What worked": "Lo que funcionó", "What cost me points": "Lo que me costó puntos", "One thing to work on": "Una cosa por trabajar", "3 lines after each session": "3 líneas tras cada sesión",
-      "Clears the net": "Pasa alta sobre la red", "Dips": "Cae rápido", "Brush low to high": "Cepilla de abajo arriba"}
+      "Clears the net": "Pasa alta sobre la red", "Dips": "Cae rápido", "Brush low to high": "Cepilla de abajo arriba",
+      "High ball": "Pelota alta", "Down, no need to force it": "Hacia abajo, sin forzar", "Between them": "Entre los dos"}
 
 
 def tr(v, lang):
@@ -534,6 +535,18 @@ def scene(i, lang):
         o += label(4.6, NET + 1.3, ("Passe plus haut", "Clears the net"), lang, 11, LIME)
         o += label(5.3, KT + 0.75, ("Plonge", "Dips"), lang, 11, LIME)
         o += bubble(CW / 2, KB + 2.6, ("Brossez de bas en haut", "Brush low to high"), lang, LIME)
+    elif i == 58:  # technique : smash vers le bas sur une balle haute
+        o += player(1.5, KT - 0.4, OPP, "them", lang)
+        o += player(4.6, KT - 0.4, "", "them", lang)
+        o += player(4.6, KB + 0.4, PART, "us", lang)
+        o += player(1.6, KB + 1.6, YOU, "us", lang)
+        o += arrow(1.4, KB + 0.4, 1.6, KB + 1.2, "move")
+        o += arrow(4.4, KT - 0.1, 1.8, KB + 1.3, "ball", -0.25, "#ffffff")
+        o += label(0.9, NET + 0.9, ("Balle haute", "High ball"), lang, 11, "#ffffff")
+        o += arrow(1.8, KB + 1.2, 3.05, KT - 0.5, "fast", 0.0)
+        o += bounce(3.05, KT - 0.5)
+        o += label(3.05, KT - 1.6, ("Entre les deux", "Between them"), lang, 11, LIME)
+        o += bubble(CW / 2, KB + 3.4, ("Vers le bas, sans forcer", "Down, no need to force it"), lang, LIME)
     else:
         return None
     return o
@@ -765,7 +778,8 @@ ORDER = ["service-profond", "retour-et-monter", "troisieme-coup-drop", "raquette
          "simple-balle-courte-monter", "drive-puis-drop", "lire-raquette-adverse",
          "simple-service-direction", "tournoi-temps-mort", "balle-sur-la-ligne", "offrir-le-pickleball",
          "regle-deux-rebonds", "dink-croise", "froid-exterieur", "laisser-sortir", "balle-du-milieu",
-         "hydratation", "objectif-2027", "carnet-de-jeu", "dink-lifte"]
+         "hydratation", "objectif-2027", "carnet-de-jeu", "dink-lifte",
+         "smash-balle-haute"]
 INDEX = {k: n for n, k in enumerate(ORDER)}
 
 FALLBACK = {  # used for new tips without a dedicated drawing, by category
