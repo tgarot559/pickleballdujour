@@ -1846,9 +1846,74 @@ def carnet_page():
 <h1>Mon Carnet Pickleball</h1>
 <p class="lead">Notez une partie en 30 secondes. Le carnet suit vos résultats, vos partenaires et vos adversaires, repère ce qui revient dans vos défaites et vous oriente vers le bon conseil. Tout reste sur votre téléphone, sans compte.</p>
 <ul class="ck-pitch" aria-label="En bref"><li><span aria-hidden="true">⏱️</span>30 s par partie</li><li><span aria-hidden="true">📈</span>Vos stats</li><li><span aria-hidden="true">🏅</span>Badges</li><li><span aria-hidden="true">🔒</span>Sans compte</li></ul>
+<style>
+.sim{{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}}
+.sim h2{{margin:0 0 6px}}
+.sim .champ{{margin:12px 0}}
+.sim .champ label{{display:block;font-weight:600;margin-bottom:6px}}
+.sim .champ select{{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:15px inherit;background:var(--card);color:var(--ink)}}
+#sim-resultat{{margin-top:16px;background:var(--deep);color:#fff;border-radius:14px;padding:18px}}
+#sim-resultat .sim-pts{{font-size:34px;font-weight:800;margin:0 0 8px;color:var(--ball)}}
+#sim-resultat .sim-cond{{font-size:13.5px;line-height:1.6;margin:0;color:#dbe4f0}}
+#sim-resultat .sim-ko{{font-size:16px;margin:0 0 8px}}
+</style>
+<section class="sim" id="simulateur">
+<h2>Combien vaut ton prochain tournoi&nbsp;?</h2>
+<p class="lead" style="margin:0">Choisissez la catégorie du tournoi, votre niveau de tableau et la place que vous visez : voici les points FFT que ce résultat vous rapporterait, d'après le barème officiel 2026-2027.</p>
+<div class="champ">
+  <label for="sim-age">Votre catégorie d'âge</label>
+  <select id="sim-age">
+    <option value="seniors" selected>Seniors (+19 ans)</option>
+    <option value="+50">+50 ans (bientôt)</option>
+    <option value="u18">U18 (bientôt)</option>
+    <option value="u14">U14 (bientôt)</option>
+  </select>
+</div>
+<div class="champ">
+  <label for="sim-niveau">Niveau de votre tableau</label>
+  <select id="sim-niveau">
+    <option value="3.0">3.0</option>
+    <option value="4.0" selected>4.0</option>
+    <option value="5.0">5.0</option>
+  </select>
+</div>
+<div class="champ">
+  <label for="sim-categorie">Catégorie du tournoi</label>
+  <select id="sim-categorie">
+    <option value="K25">K25</option>
+    <option value="K100" selected>K100</option>
+    <option value="K250">K250</option>
+    <option value="K500">K500</option>
+    <option value="K1000">K1000</option>
+  </select>
+</div>
+<div class="champ">
+  <label for="sim-taille">Taille du tableau (joueurs en simple, paires en double)</label>
+  <select id="sim-taille">
+    <option value="9-16" selected>9 à 16</option>
+    <option value="5-8">5 à 8 (bientôt)</option>
+    <option value="17+">17 et plus (bientôt)</option>
+  </select>
+</div>
+<div class="champ">
+  <label for="sim-place">Votre place finale visée</label>
+  <select id="sim-place">
+    <option value="1" selected>Vainqueur</option>
+    <option value="2">Finaliste (2e)</option>
+    <option value="3">3e</option>
+    <option value="4">4e</option>
+    <option value="5-8">5e à 8e</option>
+    <option value="9-12">9e à 12e</option>
+    <option value="13-16">13e à 16e</option>
+  </select>
+</div>
+<div id="sim-resultat" aria-live="polite"></div>
+<p class="note" style="margin:14px 0 0">Un tournoi en vue ? <a href="/tournois-pickleball/">Voir le calendrier des tournois en France</a> — et où vous situent les meilleurs ? <a href="/classements/">Les classements FFT</a>.</p>
+</section>
 <div id="carnet"><p class="note">Chargement du carnet…</p></div>
 <noscript><p>Le carnet a besoin de JavaScript.</p></noscript>
-</div></div><script>window.PBJ_RQ={rq};</script>{CARNET_JS}<script src="/carnet-app.js?v={_carnet_v('carnet-app.js')}" defer></script>"""
+</div></div><script>window.PBJ_RQ={rq};</script>{CARNET_JS}<script src="/carnet-app.js?v={_carnet_v('carnet-app.js')}" defer></script>
+<script src="/simulateur.js?v=1" defer></script>"""
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Mon Carnet Pickleball", "applicationCategory": "SportsApplication", "operatingSystem": "Web",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": SITE + path}
     write(path, layout("fr", path, "Mon Carnet Pickleball : parties, objectifs, équipement | PDJ", "Carnet de pickleball gratuit et sans inscription : notez vos parties en 30 secondes, suivez votre progression, votre équipement et vos favoris.", body, None, [crld, ld]))
@@ -2874,7 +2939,7 @@ def main():
         os.makedirs(os.path.join(OUT, short), exist_ok=True)
         with open(os.path.join(OUT, short, "index.html"), "w") as f:
             f.write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={_u}"><title>Pickleball du Jour</title></head><body><script>location.replace("{_u}")</script><p><a href="{_u}">→</a></p></body></html>')
-    for _cf in ("carnet.js", "carnet-app.js", "carnet.css"):
+    for _cf in ("carnet.js", "carnet-app.js", "carnet.css", "simulateur.js"):
         shutil.copy(os.path.join(ROOT, "static", _cf), os.path.join(OUT, _cf))
     shutil.copytree(os.path.join(ROOT, "static", "img"), os.path.join(OUT, "img"))
     shutil.copytree(os.path.join(ROOT, "static", "fonts"), os.path.join(OUT, "fonts"), dirs_exist_ok=True)
