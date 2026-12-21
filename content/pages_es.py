@@ -289,7 +289,7 @@ PAGES = [
 <tr><td class="n">25-30 may. 2027</td><td>Semana del pickleball, K100 el 29 y 30 de mayo</td><td>Niort, Francia</td></tr>
 <tr><td class="n">18-20 jun. 2027</td><td>French Open</td><td>Sede por confirmar</td></tr>
 </tbody></table></div>
-<p class="note">Fuentes: Federación Francesa de Tenis, comité FFT de Deux-Sèvres. Comprobado el 27 de noviembre de 2026 y actualizado cada semana.</p>
+<p class="note">Fuentes: Federación Francesa de Tenis, comité FFT de Deux-Sèvres. Comprobado el 21 de diciembre de 2026 y actualizado cada semana.</p>
 <h2>Las categorías de torneos en Francia</h2>
 <p>Desde el 1 de septiembre de 2026, la FFT clasifica los torneos en cinco categorías, de la más accesible a la más prestigiosa: <strong>K25, K100, K250, K500 y K1000</strong>. Cuanto más alto es el número, más puntos de clasificación. Para 2026-2027 la FFT ha concedido 12 torneos K250 y 4 K500; los K25 y K100 los organizan clubes, comités y regiones. Las categorías de edad son sub-14, sub-18, sénior y +50.</p>
 <h2>Niveles 3.0, 4.0, 5.0</h2>

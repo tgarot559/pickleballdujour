@@ -289,7 +289,7 @@ PAGES = [
 <tr><td class="n">May 25-30, 2027</td><td>Pickleball week, K100 on May 29-30</td><td>Niort, France</td></tr>
 <tr><td class="n">Jun 18-20, 2027</td><td>French Open</td><td>Venue to be confirmed</td></tr>
 </tbody></table></div>
-<p class="note">Sources: French Tennis Federation, Deux-Sèvres FFT committee. Checked on 27 November 2026 and updated weekly.</p>
+<p class="note">Sources: French Tennis Federation, Deux-Sèvres FFT committee. Checked on 21 December 2026 and updated weekly.</p>
 <h2>French tournament categories</h2>
 <p>Since 1 September 2026, the FFT ranks tournaments in five categories, from most accessible to most prestigious: <strong>K25, K100, K250, K500 and K1000</strong>. The higher the number, the more ranking points. For 2026-2027 the FFT awarded 12 K250 and 4 K500 events; K25 and K100 events are run by clubs, committees and regions. Age groups are U14, U18, Seniors and 50+.</p>
 <h2>Levels 3.0, 4.0, 5.0</h2>

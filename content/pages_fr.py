@@ -320,7 +320,7 @@ PAGES = [
 <tr><td class="n">25-30 mai 2027</td><td>Semaine du pickleball, tournoi K100 les 29-30 mai</td><td>Niort</td></tr>
 <tr><td class="n">18-20 juin 2027</td><td>Open de France</td><td>Lieu à confirmer</td></tr>
 </tbody></table></div>
-<p class="note">Sources : Fédération française de tennis, comité FFT des Deux-Sèvres. Calendrier vérifié le 27 novembre 2026 et mis à jour chaque semaine.</p>
+<p class="note">Sources : Fédération française de tennis, comité FFT des Deux-Sèvres. Calendrier vérifié le 21 décembre 2026 et mis à jour chaque semaine.</p>
 <h2>Comprendre les catégories de tournois</h2>
 <p>Depuis le 1er septembre 2026, la FFT classe les tournois en cinq catégories, de la plus accessible à la plus prestigieuse : <strong>K25, K100, K250, K500 et K1000</strong>. Plus le chiffre est élevé, plus le tournoi rapporte de points au classement. Pour la saison 2026-2027, la FFT a attribué 12 tournois K250 et 4 tournois K500. Les K25 et K100 sont organisés par les clubs, les comités et les ligues.</p>
 <p>Quelques règles à connaître : un joueur classé 5.0 ne peut plus jouer en K25, et les catégories d'âge sont désormais U14, U18, Seniors et +50.</p>
