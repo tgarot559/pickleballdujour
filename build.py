@@ -1444,6 +1444,7 @@ def tip_pages(lang, tips, other):
 <p class="meta byline">{t["tip_n"]}{i+1} · {esc(cat)} · {t["by"]}</p>
 {quizlink(lang)}
 {suite}
+<section class="suite">{continuer_band(lang)}</section>
 {share_bar(lang, path, title)}
 {programme("conseil") if lang == "fr" else ""}
 {signup(lang, "conseil")}
@@ -2566,6 +2567,39 @@ def tuiles_accueil(lang):
     return f'<section class="band tint"><div class="wrap"><div class="grid hs tuiles">{cards}</div></div></section>'
 
 
+def teaser(s):
+    """Accroche d'un résumé de conseil : sa première phrase s'il en contient au moins deux,
+    sinon le texte tronqué proprement à ~90 caractères (frontière de mot + « … »).
+    Sert au bloc « conseil du jour » de l'accueil : le résumé complet ne se lit que sur la page du conseil."""
+    s = re.sub(r"\s+", " ", s or "").strip()
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Þ\"«])", s)
+    if len(parts) >= 2:
+        first = parts[0]
+        return first if len(first) <= 160 else first[:140].rsplit(" ", 1)[0] + "…"
+    return s if len(s) <= 90 else s[:90].rsplit(" ", 1)[0] + "…"
+
+
+def continuer_band(lang):
+    """Bandeau « Continuer » : 3 portes internes (défi du jour, tournois, carte des clubs).
+    Mêmes classes que les cartes existantes (card / grid), aucun style nouveau.
+    Renvoie titre + grille ; chaque appelant l'enveloppe dans sa section habituelle."""
+    jeu = tr(lang, "/jeu/", "/en/game/", "/es/juego/")
+    cal = tr(lang, "/tournois-pickleball/", "/en/pickleball-tournaments/", "/es/torneos-pickleball/")
+    items = [
+        (jeu, tr(lang, "Le jeu", "The game", "El juego"),
+         tr(lang, "Le défi du jour", "The daily challenge", "El reto del día"),
+         tr(lang, "Un vrai match contre l'ordinateur, et un défi nouveau chaque jour. Gratuit, sans inscription.", "A real match against the computer, with a new challenge every day. Free, no sign-up.", "Un partido de verdad contra el ordenador, con un reto nuevo cada día. Gratis, sin registro.")),
+        (cal, tr(lang, "Tournois", "Tournaments", "Torneos"),
+         tr(lang, "Les tournois près de chez vous", "Tournaments near you", "Los torneos cerca de ti"),
+         tr(lang, "Le calendrier des tournois en France, près de chez vous.", "The tournament calendar in France, near you.", "El calendario de torneos en Francia, cerca de ti.")),
+        (MAP_PATH[lang], tr(lang, "La carte", "The map", "El mapa"),
+         tr(lang, "La carte des clubs", "The club map", "El mapa de clubes"),
+         tr(lang, "Clubs, cours et terrains autour de vous, sur la carte.", "Clubs, lessons and courts around you, on the map.", "Clubes, clases y pistas cerca de ti, en el mapa.")),
+    ]
+    cards = "".join(f'<a class="card" href="{h}"><span class="k">{esc(k)}</span><h3>{esc(ti)}</h3><p>{esc(de)}</p></a>' for h, k, ti, de in items)
+    return f'<h2 style="margin-top:0">{tr(lang, "Continuer", "Keep going", "Seguir")}</h2><div class="grid">{cards}</div>'
+
+
 def home(lang, pages, tips, otips):
     t = T[lang]
     pre = PRE[lang]
@@ -2582,7 +2616,7 @@ def home(lang, pages, tips, otips):
     tip = tips[idx]
     fk = lambda j: tips[j][0] if lang == "fr" else otips[j][0]
     il = "en" if lang == "es" and not os.path.exists(os.path.join(ROOT, "static", "img", "scenes", f"{fk(0)}-es.png")) else lang
-    data = json.dumps([[f"{base}{x[0]}/", x[1], x[2], x[3], f"/img/scenes/{fk(j)}-{il}.png", x[6] if len(x) > 6 else ""] for j, x in enumerate(tips)], ensure_ascii=False)
+    data = json.dumps([[f"{base}{x[0]}/", x[1], x[2], teaser(x[3]), f"/img/scenes/{fk(j)}-{il}.png", x[6] if len(x) > 6 else ""] for j, x in enumerate(tips)], ensure_ascii=False)
     def gcard(p):
         k = PHOTOS.get(p["slug"])
         img = f'<img class="cimg" style="object-position:{POS.get(k, "50% 30%")}" src="/img/photos/{k}-900.jpg" alt="{esc(photo_alt(k, lang))}" loading="lazy" width="900" height="600">' if k else ""
@@ -2610,7 +2644,7 @@ def home(lang, pages, tips, otips):
 <div class="todtxt"><p class="todmeta"><span class="lvl" id="tod-c">{esc(tip[1])}</span><span id="tod-d"></span></p>
 <span class="mkl">{tr(lang, "Le conseil du jour", "Today's tip", "El consejo del día")}</span>
 <h2 class="todh"><span class="sr">{t["tip_of_day"]} : </span><span id="tod-t">{esc(tip[2])}</span></h2>
-<p id="tod-s">{esc(tip[3])}</p>
+<p id="tod-s">{esc(teaser(tip[3]))}</p>
 <a class="btn ghost" id="tod-a" href="{base}{tip[0]}/">{t["read"]}</a>
 {'<button class="notifbtn" id="nfb" type="button" hidden>' if PUSH_READY else '<button class="notifbtn" id="nfb-off" type="button" hidden>'}{tr(lang, "Recevoir le conseil chaque matin", "Get the tip every morning", "Recibir el consejo cada mañana")}</button><p class="notifmsg" id="nfm" aria-live="polite"></p></div>
 </article>
@@ -2618,6 +2652,7 @@ def home(lang, pages, tips, otips):
 {avis_c}
 {'<a class="rowlink" href="' + test_url("fr", "accueil") + '" onclick="window.pbj&&pbj(\'clic_test_niveau\',\'accueil-fr\')"><span class="rlic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"/></svg></span><span class="rltx"><b>Tester mon niveau</b><span>14 cartes, 3 minutes, gratuit</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' if lang == "fr" else ""}
 </div></div></div></section>
+<section class="band"><div class="wrap">{continuer_band(lang)}</div></section>
 {AVIS_SCORE_JS if lang == "fr" else ""}{chiffres_cles() if lang == "fr" else ""}{lettre_hero(lang)}{tuiles_accueil(lang)}{CONCOURS_BAND if lang == "fr" else ""}{'<section class="band"><div class="wrap">' + programme("accueil") + '</div></section>' if lang == "fr" else ""}{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid hs">{guides}</div></div></section>
 <section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid hs">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
 {"" if lang == "es" else f'<section class="band"><div class="wrap"><h2 style="margin-top:0">{"Les actus du pickleball" if lang == "fr" else "Pickleball news"}</h2><div class="grid actus">{news_cards(lang, sorted(NEWS, key=lambda n: n["date"], reverse=True)[:3])}</div><p><a href="{NEWS_PATH[lang]}">{"Toutes les actus" if lang == "fr" else "All the news"} →</a></p></div></section>'}
