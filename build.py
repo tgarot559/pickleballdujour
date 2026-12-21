@@ -2607,10 +2607,10 @@ def home(lang, pages, tips, otips):
     if lang == "fr":
         x0 = tips[0]
         with open(os.path.join(OUT, "tip-du-jour.json"), "w", encoding="utf-8") as f:
-            json.dump({"date": x0[6] if len(x0) > 6 else "", "title": "Conseil du jour : " + x0[2], "summary": x0[3], "url": f"{base}{x0[0]}/?utm_source=notification"}, f, ensure_ascii=False)
+            json.dump({"date": x0[6] if len(x0) > 6 else "", "title": "Conseil du jour : " + x0[2], "summary": teaser(x0[3]), "url": f"{base}{x0[0]}/?utm_source=notification"}, f, ensure_ascii=False)
     os.makedirs(os.path.join(OUT, "widget"), exist_ok=True)
     with open(os.path.join(OUT, "widget", f"conseils-{lang}.json"), "w", encoding="utf-8") as f:
-        json.dump([[f"{base}{x[0]}/", x[1], x[2], x[3], x[6] if len(x) > 6 else ""] for x in tips], f, ensure_ascii=False)
+        json.dump([[f"{base}{x[0]}/", x[1], x[2], teaser(x[3]), x[6] if len(x) > 6 else ""] for x in tips], f, ensure_ascii=False)
     fresh = len(tips[0]) > 6 and tips[0][6] == TODAY.isoformat()
     idx = 0 if fresh else (TODAY - LAUNCH).days % len(tips)
     tip = tips[idx]
@@ -2622,7 +2622,7 @@ def home(lang, pages, tips, otips):
         img = f'<img class="cimg" style="object-position:{POS.get(k, "50% 30%")}" src="/img/photos/{k}-900.jpg" alt="{esc(photo_alt(k, lang))}" loading="lazy" width="900" height="600">' if k else ""
         return f'<a class="card{" ph" if k else ""}" href="{pre}/{p["slug"]}/">{img}<span class="k">{esc(p["kicker"])}</span><h3>{esc(p["h1"])}</h3><p>{esc(p["desc"])}</p></a>'
     guides = "".join(gcard(p) for p in pages)
-    latest = "".join(f'<a class="card ph" href="{base}{x[0]}/"><img class="cimg sc" src="/img/scenes/{fk(j)}-{il}.png" alt="" loading="lazy" width="300" height="{scenes.H}"><span class="k">{esc(x[1])}</span><h3>{esc(x[2])}</h3><p>{esc(x[3])}</p></a>' for j, x in enumerate(tips[:6]))
+    latest = "".join(f'<a class="card ph" href="{base}{x[0]}/"><img class="cimg sc" src="/img/scenes/{fk(j)}-{il}.png" alt="" loading="lazy" width="300" height="{scenes.H}"><span class="k">{esc(x[1])}</span><h3>{esc(x[2])}</h3><p>{esc(teaser(x[3]))}</p></a>' for j, x in enumerate(tips[:6]))
     ev = "".join(f'<tr><td class="n">{esc(e["label"].get(lang, e["label"]["en"]))}</td><td>{esc(e["name"].get(lang, e["name"]["en"]))}</td><td>{esc(e["place"])}</td></tr>' for e in TOURNEYS[:5])
     cal = tr(lang, "/tournois-pickleball/", "/en/pickleball-tournaments/", "/es/torneos-pickleball/")
     avis_l = {"fr": ("/avis/", "Les avis des joueurs", "Lire les avis, donner le vôtre"), "en": ("/en/reviews/", "Player reviews", "Read them, add yours")}.get(lang)
