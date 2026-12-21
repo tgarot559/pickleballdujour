@@ -47,7 +47,8 @@ ES = {'Down the line': 'Paralelo', '1 m inside the line': '1 m dentro de la lín
       "One goal, with a number": "Un objetivo, con una cifra", "“Play better”": "«Jugar mejor»", "7 third shots out of 10": "7 terceros golpes de 10", "Measure it at your next session": "Mídelo en tu próxima sesión",
       "My play journal": "Mi cuaderno de juego", "What worked": "Lo que funcionó", "What cost me points": "Lo que me costó puntos", "One thing to work on": "Una cosa por trabajar", "3 lines after each session": "3 líneas tras cada sesión",
       "Clears the net": "Pasa alta sobre la red", "Dips": "Cae rápido", "Brush low to high": "Cepilla de abajo arriba",
-      "High ball": "Pelota alta", "Down, no need to force it": "Hacia abajo, sin forzar", "Between them": "Entre los dos"}
+      "High ball": "Pelota alta", "Down, no need to force it": "Hacia abajo, sin forzar", "Between them": "Entre los dos",
+      "Last 2 meters": "Últimos 2 metros", "Contact out in front": "Contacto por delante", "Service court: good": "Zona de saque: buena", "Kitchen: fault": "Cocina: falta", "No let: play on!": "Sin let: ¡a jugar!", "“Switch!”": "«¡Cambio!»", "Net height": "A la altura de la red", "Brush up, short swing": "Cepilla hacia arriba, gesto corto", "Banger": "Pegador", "Soft ball": "Pelota suave", "Block, don't swing": "Bloquea, no pegues", "Net is lower here": "Red más baja al centro", "Time to move up": "Tiempo para subir", "Two hands, short swing": "Dos manos, gesto corto", "Shorter return": "Resto más corto", "Deep serve to the backhand": "Saque profundo al revés", "Cross-court dink": "Dejada cruzada", "Drive: fault": "Golpe fuerte: falta", "A dink, not a drive": "Una dejada, no un golpe fuerte", "Same setup for both": "La misma preparación", "Blinded": "Deslumbrado", "The sun behind you": "El sol a tu espalda", "Hit every ball": "Lo jugó todo", "Cold player": "Jugador frío", "Fewer touches: aim there": "Ha jugado menos: búscalo", "Smash": "Remate", "Reset": "Reset", "Step back once or twice": "Retrocede un paso o dos", "At the body": "Al cuerpo", "Dink too high": "Dejada muy alta", "Roll the forearm, short move": "Gira el antebrazo, gesto breve", "Safe target": "Zona segura", "Too risky": "Arriesgado", "No second serve": "No hay segundo saque", "Easing back in": "Vuelta con calma", "Long rallies and dinks": "Peloteos largos y dejadas", "20 min without scoring": "20 min sin contar", "Week 2: speed up": "Semana 2: acelera", "Any pain? Stop": "¿Dolor? Para", "Changing your overgrip": "Cambiar el overgrip", "Smooth, shiny? Worn out": "¿Liso y brillante? Gastado", "Wrap with an overlap": "Enrolla solapando", "Keep an even tension": "Mantén la tensión", "Secure it with the tape": "Fija con la cinta", "Net cord against you?": "¿La cinta te hizo perder?", "A word to your partner": "Una palabra al compañero", "Walk back slowly": "Vuelve despacio", "Your usual routine": "Tu rutina habitual", "Play the next point": "Juega el siguiente punto", "5 minutes, no forcing": "5 minutos, sin forzar", "Calves, against a wall": "Gemelos, contra la pared", "Forearms and wrists": "Antebrazos y muñecas", "Shoulders, 20 seconds": "Hombros, 20 segundos", "Back, gently": "Espalda, con suavidad", "Tournament week": "La semana del torneo", "One last normal session": "Última sesión normal", "Then half as long": "Luego, la mitad", "Day before: light or off": "Víspera: suave o nada", "Match day: you are fresh": "El día D: llegas fresco", "Arrive 45 minutes early": "Llega 45 minutos antes", "Footwork": "Desplazamientos", "Dinks": "Dejadas", "Volleys": "Voleas", "Serves": "Saques", "Forearms, twice a week": "Antebrazos, 2 veces por semana", "A 50 cl water bottle": "Una botella de 50 cl", "2 × 12 slow wrist curls": "2 × 12 flexiones lentas", "2 × 12 slow extensions": "2 × 12 extensiones lentas", "The drop serve": "El saque con bote", "Behind the baseline": "Detrás de la línea de fondo", "Drop it, don't throw it": "Suéltala, sin lanzarla", "The ball bounces": "La pelota bota", "Hit it cross-court": "Golpea en diagonal", "While they are hitting": "Cuando el rival golpea", "“Leave it!” to partner": "«¡Déjala!» al compañero", "Shouting to distract": "Gritar para molestar", "Waving your paddle": "Agitar la pala", "Distraction = rally lost": "Distracción = punto perdido", "The finger test": "La prueba del dedo", "One finger fits: good": "Cabe un dedo: bien", "Too thin: add an overgrip": "Muy fino: un overgrip", "Too thick: change paddle": "Muy grueso: otra pala", "Between fingertips and palm": "Entre los dedos y la palma", "Protect your eyes at the net": "Protege tus ojos en la red", "They stay in place": "Se sujetan bien", "Little fogging": "Se empañan poco", "Clear side vision": "Buena visión lateral", "Indoors, play lower": "En pabellón, juega bajo", "Ceiling": "Techo", "Lob: fault": "Globo: falta", "Low ball: good": "Pelota baja: bien", "The same drill, twice": "El mismo ejercicio, dos veces", "Start of month": "Inicio de mes", "End of month": "Fin de mes", "Same number of balls": "Mismo número de pelotas", "Compare the two numbers": "Compara las dos cifras"}
 
 
 def tr(v, lang):
@@ -547,6 +548,160 @@ def scene(i, lang):
         o += bounce(3.05, KT - 0.5)
         o += label(3.05, KT - 1.6, ("Entre les deux", "Between them"), lang, 11, LIME)
         o += bubble(CW / 2, KB + 3.4, ("Vers le bas, sans forcer", "Down, no need to force it"), lang, LIME)
+    elif i == 60:  # technique : drive de fond, contact devant soi
+        o += zone(0, 0, CW, 2.0, LIME, ("2 derniers mètres", "Last 2 meters"), lang, 0.3, at=(5.1, 1.0))
+        o += player(2.9, -0.6, OPP, "them", lang)
+        o += player(2.6, CL - 0.6, YOU, "us", lang)
+        o += arrow(2.9, -0.2, 3.4, CL - 3.0, "ball", 0.0, "#ffffff")
+        o += bounce(3.4, CL - 3.0)
+        o += arrow(3.0, CL - 1.5, 1.6, 1.0, "fast", 0.0)
+        o += bounce(1.6, 1.0)
+        o += arrow(1.7, CL - 0.6, 1.7, CL - 2.0, "move")
+        o += bubble(CW / 2, KB - 0.6, ("Contact devant vous", "Contact out in front"), lang, LIME)
+    elif i == 61:  # règles : service qui touche le filet
+        o += player(1.5, -0.6, OPP, "them", lang)
+        o += player(4.6, CL + 0.6, YOU, "us", lang)
+        o += arrow(4.4, CL + 0.2, 1.9, NET, "ball", 0.0)
+        o += arrow(1.9, NET, 1.0, 2.4, "ball", 0.0)
+        o += bounce(1.0, 2.4)
+        o += label(1.4, 1.5, ("Zone de service : bon", "Service court: good"), lang, 12, LIME)
+        o += arrow(4.7, CL + 0.2, 3.3, NET, "bad", 0.0)
+        o += arrow(3.3, NET, 2.7, NET - 1.1, "bad", 0.0)
+        o += bounce(2.7, NET - 1.1, "#FF6B5A")
+        o += label(4.6, NET - 1.1, ("Cuisine : faute", "Kitchen: fault"), lang, 12, "#ffb3a8")
+        o += bubble(2.3, KB + 2.4, ("Plus de let : jouez !", "No let: play on!"), lang, LIME)
+    elif i == 62:  # double : le switch sur un lob
+        o += player(1.5, KT - 0.4, OPP, "them", lang)
+        o += player(4.6, KT - 0.4, "", "them", lang)
+        o += arrow(1.7, KT - 0.1, 4.9, CL - 1.0, "ball", -0.12)
+        o += player(1.5, KB + 0.4, YOU, "us", lang)
+        o += player(4.6, KB + 0.4, PART, "us", lang)
+        o += bounce(4.9, CL - 1.0)
+        o += arrow(1.7, KB + 1.6, 4.3, CL - 1.2, "move", 0.1)
+        o += arrow(4.0, KB + 0.4, 2.3, KB + 0.4, "move")
+        o += bubble(1.6, CL - 0.7, ("« Switch ! »", "“Switch!”"), lang, LIME)
+    elif i == 63:  # avancé : la volée roulée
+        o += kitchen4(lang)
+        o += arrow(4.4, KT, 1.9, KB, "ball", 0.12, "#ffffff")
+        o += arrow(1.4, KB - 0.1, 1.5, KT + 0.15, "ball", -0.14)
+        o += bounce(1.5, KT + 0.15)
+        o += label(2.9, KT + 0.35, ("À ses pieds", "At the feet"), lang, 11, LIME)
+        o += label(4.7, NET + 0.9, ("À hauteur du filet", "Net height"), lang, 11, "#ffffff")
+        o += bubble(CW / 2, KB + 2.6, ("Brossez vers le haut, geste court", "Brush up, short swing"), lang, LIME)
+    elif i == 65:  # stratégie : contre les frappeurs
+        o += player(4.6, -0.6, ("Frappeur", "Banger"), "them", lang)
+        o += player(1.5, -0.6, "", "them", lang)
+        o += player(1.5, KB + 0.4, YOU, "us", lang)
+        o += player(4.6, KB + 0.4, PART, "us", lang)
+        o += arrow(4.4, -0.2, 1.8, KB, "fast", 0.0, "#ff8a3d")
+        o += arrow(1.4, KB - 0.1, 1.0, NET - 1.0, "ball", -0.15)
+        o += bounce(1.0, NET - 1.0)
+        o += label(1.4, KT - 0.5, ("Balle amortie", "Soft ball"), lang, 11.5, LIME)
+        o += bubble(CW / 2, KB + 2.6, ("Bloquez, ne frappez pas", "Block, don't swing"), lang, LIME)
+    elif i == 67:  # retour croisé en double
+        o += zone(0.1, 0.1, 2.95, 2.0, LIME, ("Profond", "Deep"), lang, 0.3, at=(2.2, 1.65))
+        o += player(1.5, -0.6, ("Serveur", "Server"), "them", lang)
+        o += player(4.6, -0.6, "", "them", lang)
+        o += player(1.5, KB + 0.4, PART, "us", lang)
+        o += player(4.6, CL + 0.6, YOU, "us", lang)
+        o += arrow(4.4, CL + 0.2, 1.0, 1.0, "ball", -0.04)
+        o += bounce(1.0, 1.0)
+        o += arrow(5.2, CL - 0.1, 5.2, KB + 0.6, "move")
+        o += label(4.6, NET - 1.5, ("Filet plus bas au centre", "Net is lower here"), lang, 11, "#ffffff")
+        o += bubble(1.95, CL - 1.4, ("Le temps de monter", "Time to move up"), lang, LIME)
+    elif i == 68:  # technique : revers à deux mains au filet
+        o += kitchen4(lang)
+        o += arrow(4.4, KT, 1.1, KB, "fast", 0.0, "#ff8a3d")
+        o += arrow(1.2, KB - 0.2, 1.7, NET - 1.0, "ball", -0.15)
+        o += bounce(1.7, NET - 1.0)
+        o += label(4.6, NET + 0.9, ("Balle rapide", "Fast ball"), lang, 11, "#ffd9b8")
+        o += label(0.8, KB + 2.0, ("Côté revers", "Backhand"), lang, 11, LIME)
+        o += bubble(CW / 2, KB + 3.2, ("Deux mains, geste court", "Two hands, short swing"), lang, LIME)
+    elif i == 71:  # service sur le revers du receveur (droitier)
+        o += zone(1.85, 0.3, 2.95, 1.7, LIME, ("Son revers", "Backhand"), lang, 0.3, at=(4.1, 1.0))
+        o += player(1.4, -0.6, OPP, "them", lang)
+        o += player(4.6, CL + 0.6, YOU, "us", lang)
+        o += arrow(4.6, CL + 0.2, 2.4, 0.9, "ball", 0.05)
+        o += bounce(2.4, 0.9)
+        o += arrow(1.9, -0.1, 1.4, KB + 1.0, "ball", -0.05, "#ffffff")
+        o += bounce(1.4, KB + 1.0, "#ffffff")
+        o += label(1.4, KB + 1.9, ("Retour plus court", "Shorter return"), lang, 11, "#ffffff")
+        o += bubble(CW / 2, CL - 1.2, ("Service profond sur le revers", "Deep serve to the backhand"), lang, LIME)
+    elif i == 72:  # répondre au drop par un dink
+        o += player(1.5, -0.6, "", "them", lang)
+        o += player(4.6, -0.6, OPP, "them", lang)
+        o += player(1.5, KB + 0.4, YOU, "us", lang)
+        o += player(4.6, KB + 0.4, PART, "us", lang)
+        o += arrow(4.5, -0.2, 2.2, NET + 1.1, "ball", 0.08, "#ffffff")
+        o += bounce(2.2, NET + 1.1, "#ffffff")
+        o += arrow(1.8, KB - 0.1, 4.8, NET - 1.1, "ball", 0.1)
+        o += bounce(4.8, NET - 1.1)
+        o += label(4.9, KT - 0.5, ("Dink croisé", "Cross-court dink"), lang, 11, LIME)
+        o += arrow(1.3, KB - 0.1, 0.8, NET + 0.25, "bad", 0.0)
+        o += cross(0.8, NET + 0.1)
+        o += label(0.75, NET - 0.9, ("Frappe : faute", "Drive: fault"), lang, 11, "#ffb3a8")
+        o += bubble(CW / 2, KB + 2.6, ("Un dink, pas une frappe", "A dink, not a drive"), lang, LIME)
+    elif i == 77:  # avancé : cacher la direction des volées
+        o += kitchen4(lang)
+        o += arrow(1.4, KB - 0.1, 1.1, KT + 0.2, "fast", 0.0)
+        o += arrow(1.7, KB - 0.1, 4.3, KT + 0.2, "fast", 0.0)
+        o += label(1.1, NET + 0.9, ("Droite", "Straight"), lang, 11, LIME)
+        o += label(4.2, NET + 0.9, ("Croisée", "Cross-court"), lang, 11, LIME)
+        o += bubble(CW / 2, KB + 2.6, ("Même préparation pour les deux", "Same setup for both"), lang, LIME)
+    elif i == 78:  # extérieur : soleil bas dans le dos
+        import math
+        sx, sy = X(5.3), Y(CL + 0.95)
+        for k in range(12):
+            a = math.pi * k / 6
+            o.append(f'<line x1="{sx+20*math.cos(a):.1f}" y1="{sy+20*math.sin(a):.1f}" x2="{sx+27*math.cos(a):.1f}" y2="{sy+27*math.sin(a):.1f}" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/>')
+        o.append(f'<circle cx="{sx}" cy="{sy}" r="16" fill="#ffc83d" stroke="{INK}" stroke-width="2.5"/>')
+        o += player(1.5, 1.6, OPP, "them", lang)
+        o += player(4.6, 1.6, "", "them", lang)
+        o += player(1.5, KB + 0.4, YOU, "us", lang)
+        o += player(4.6, KB + 0.4, PART, "us", lang)
+        o += arrow(1.6, KB, 3.1, 0.6, "ball", 0.16)
+        o += bounce(3.1, 0.6)
+        o += label(4.6, 2.9, ("Ébloui", "Blinded"), lang, 11.5, "#ffc83d")
+        o += bubble(CW / 2, CL - 1.4, ("Le soleil dans votre dos", "The sun behind you"), lang, LIME)
+    elif i == 80:  # double : jouer sur le joueur froid
+        o += player(1.5, KT - 0.4, ("A tout joué", "Hit every ball"), "them", lang)
+        o += player(4.6, KT - 0.4, ("Joueur froid", "Cold player"), "them", lang)
+        o += player(1.5, KB + 0.4, YOU, "us", lang)
+        o += player(4.6, KB + 0.4, PART, "us", lang)
+        o += arrow(1.25, KT, 1.25, KB - 0.7, "ball", 0.1, "#ffffff")
+        o += arrow(1.7, KB - 0.1, 4.4, KT + 0.5, "ball", 0.08)
+        o += bounce(4.4, KT + 0.5)
+        o += label(4.8, NET + 0.8, ("Dans les pieds", "At the feet"), lang, 11, LIME)
+        o += bubble(CW / 2, KB + 2.6, ("Il a moins joué : visez-le", "Fewer touches: aim there"), lang, LIME)
+    elif i == 81:  # défendre un smash
+        o += player(1.5, KT - 0.4, "", "them", lang)
+        o += player(4.6, KT - 0.4, OPP, "them", lang)
+        o += player(1.6, KB + 1.9, YOU, "us", lang)
+        o += player(4.6, KB + 1.9, PART, "us", lang)
+        o += arrow(4.4, KT, 2.0, KB + 1.4, "fast", 0.0, "#ff8a3d")
+        o += label(4.6, NET + 1.0, ("Smash", "Smash"), lang, 11, "#ffd9b8")
+        o += arrow(0.7, KB + 0.2, 0.7, KB + 1.8, "move")
+        o += arrow(1.6, KB + 1.3, 1.6, NET - 1.0, "ball", -0.1)
+        o += bounce(1.6, NET - 1.0)
+        o += label(2.6, NET - 1.4, ("Reset", "Reset"), lang, 11, LIME)
+        o += bubble(CW / 2, KB + 3.8, ("Reculez d'un pas ou deux", "Step back once or twice"), lang, LIME)
+    elif i == 84:  # avancé : flick de revers
+        o += kitchen4(lang)
+        o += arrow(4.4, KT, 1.0, KB - 0.5, "ball", 0.1, "#ffffff")
+        o += arrow(1.0, KB - 0.6, 1.3, KT, "fast", 0.0)
+        o += label(0.0, NET - 0.7, ("Vers le corps", "At the body"), lang, 11, LIME)
+        o += label(4.6, NET + 0.9, ("Dink trop haut", "Dink too high"), lang, 11, "#ffffff")
+        o += bubble(CW / 2, KB + 2.6, ("Roulez l'avant-bras, geste bref", "Roll the forearm, short move"), lang, LIME)
+    elif i == 86:  # point important : service sûr
+        o += zone(0.5, 0.5, 2.6, 2.6, LIME, ("Zone sûre", "Safe target"), lang, 0.3, at=(0.4, 2.95))
+        o += player(1.5, -0.6, OPP, "them", lang)
+        o += player(4.6, CL + 0.6, YOU, "us", lang)
+        o += arrow(4.5, CL + 0.2, 1.6, 1.4, "ball", -0.05)
+        o += bounce(1.6, 1.4)
+        o += arrow(4.8, CL + 0.2, 3.0, -0.3, "bad", 0.0)
+        o += cross(2.95, -0.45)
+        o += label(4.6, -0.45, ("Trop risqué", "Too risky"), lang, 11, "#ffb3a8")
+        o += bubble(CW / 2, KB + 1.5, ("Pas de deuxième service", "No second serve"), lang, LIME)
     else:
         return None
     return o
@@ -765,7 +920,137 @@ def carnet(lang):
     return o, 330
 
 
-SPECIAL = {13: balls, 14: grip, 21: weight, 34: dupr, 35: routine, 36: poules, 46: temps_mort, 48: cadeau, 51: froid, 54: gourde, 55: objectif, 56: carnet}
+def reprise(lang):
+    return _steps(lang, ("Reprise en douceur", "Easing back in"),
+                  (("Longs échanges et dinks", "Long rallies and dinks"), ("20 min sans compter", "20 min without scoring"),
+                   ("Semaine 2 : accélérez", "Week 2: speed up"), ("Une douleur ? On arrête", "Any pain? Stop")))
+
+
+def surgrip(lang):
+    return _steps(lang, ("Changer son surgrip", "Changing your overgrip"),
+                  (("Lisse et brillant ? Usé", "Smooth, shiny? Worn out"), ("Enroulez en chevauchant", "Wrap with an overlap"),
+                   ("Gardez la même tension", "Keep an even tension"), ("Fixez avec le ruban", "Secure it with the tape")))
+
+
+def coup_de_chance(lang):
+    return _steps(lang, ("La balle a roulé sur la bande ?", "Net cord against you?"),
+                  (("Un mot au partenaire", "A word to your partner"), ("On se replace lentement", "Walk back slowly"),
+                   ("Sa routine habituelle", "Your usual routine"), ("On joue le point suivant", "Play the next point")))
+
+
+def etirements(lang):
+    return _steps(lang, ("5 minutes, sans forcer", "5 minutes, no forcing"),
+                  (("Mollets, contre un mur", "Calves, against a wall"), ("Avant-bras et poignets", "Forearms and wrists"),
+                   ("Épaules, 20 secondes", "Shoulders, 20 seconds"), ("Le dos, en douceur", "Back, gently")))
+
+
+def semaine_tournoi(lang):
+    return _steps(lang, ("La semaine du tournoi", "Tournament week"),
+                  (("Dernière séance normale", "One last normal session"), ("Puis deux fois plus court", "Then half as long"),
+                   ("La veille : léger ou rien", "Day before: light or off"), ("Jour J : vous êtes frais", "Match day: you are fresh")))
+
+
+def matin_tournoi(lang):
+    return _steps(lang, ("Arrivez 45 minutes avant", "Arrive 45 minutes early"),
+                  (("Déplacements", "Footwork"), ("Dinks", "Dinks"), ("Volées", "Volleys"), ("Services", "Serves")))
+
+
+def avant_bras(lang):
+    return _steps(lang, ("Avant-bras, 2 fois par semaine", "Forearms, twice a week"),
+                  (("Une bouteille de 50 cl", "A 50 cl water bottle"), ("2 × 12 flexions lentes", "2 × 12 slow wrist curls"),
+                   ("2 × 12 extensions lentes", "2 × 12 slow extensions"), ("Une douleur ? On arrête", "Any pain? Stop")))
+
+
+def service_tombe(lang):
+    return _steps(lang, ("Le service tombé", "The drop serve"),
+                  (("Derrière la ligne de fond", "Behind the baseline"), ("Lâchez, sans lancer", "Drop it, don't throw it"),
+                   ("La balle rebondit", "The ball bounces"), ("Frappez en diagonale", "Hit it cross-court")))
+
+
+def _marks(lang, title, rows, foot):
+    """Fiche en 3 lignes cochées (True) ou barrées (False)."""
+    o = _card(310, tr(title, lang))
+    for k, (ok, st) in enumerate(rows):
+        y, cy = 60 + k * 70, 60 + k * 70 + 27
+        o.append(f'<rect x="26" y="{y}" width="{W-52}" height="54" rx="14" fill="#ffffff" stroke="#0f1c2e" stroke-width="2.5"/>')
+        o.append(f'<circle cx="56" cy="{cy}" r="16" fill="{LIME if ok else "#ff9c8f"}" stroke="#0f1c2e" stroke-width="2.5"/>')
+        d = f"M49 {cy} l5 6 l9 -11" if ok else f"M50 {cy-6} l12 12 m0 -12 l-12 12"
+        o.append(f'<path d="{d}" fill="none" stroke="#0f1c2e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>')
+        o.append(f'<text x="82" y="{cy+5}" font-size="13" font-weight="800" fill="#0f1c2e">{esc(tr(st, lang))}</text>')
+    o.append(f'<text x="{W/2}" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="{LIME}">{esc(tr(foot, lang))}</text>')
+    return o, 310
+
+
+def distraction(lang):
+    return _marks(lang, ("Quand l'adversaire frappe", "While they are hitting"),
+                  ((True, ("« Laisse ! » au partenaire", "“Leave it!” to partner")), (False, ("Crier pour le gêner", "Shouting to distract")),
+                   (False, ("Agiter sa raquette", "Waving your paddle"))), ("Distraction = point perdu", "Distraction = rally lost"))
+
+
+def manche(lang):
+    return _marks(lang, ("Le test du doigt", "The finger test"),
+                  ((True, ("Un doigt passe : bon", "One finger fits: good")), (False, ("Trop fin : un surgrip", "Too thin: add an overgrip")),
+                   (False, ("Trop gros : à changer", "Too thick: change paddle"))), ("Entre les doigts et la paume", "Between fingertips and palm"))
+
+
+def lunettes(lang):
+    t = [tr(x, lang) for x in (("Protégez vos yeux au filet", "Protect your eyes at the net"), ("Elles tiennent bien", "They stay in place"),
+                                ("Peu de buée", "Little fogging"), ("Vision libre sur les côtés", "Clear side vision"))]
+    o = _card(320, t[0])
+    c = W / 2
+    o.append(f'<path d="M{c-92} 92 L{c-118} 78 M{c+92} 92 L{c+118} 78" stroke="#0f1c2e" stroke-width="9" stroke-linecap="round"/>')
+    for x in (c - 92, c + 12):
+        o.append(f'<rect x="{x}" y="70" width="80" height="58" rx="22" fill="#cfe8ff" stroke="#0f1c2e" stroke-width="6"/>')
+        o.append(f'<path d="M{x+18} 106 l20 -22" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>')
+    o.append(f'<path d="M{c-12} 92 q12 -12 24 0" fill="none" stroke="#0f1c2e" stroke-width="7"/>')
+    for k in range(3):
+        y = 154 + k * 50
+        o.append(f'<rect x="26" y="{y}" width="{W-52}" height="40" rx="13" fill="#ffffff" stroke="#0f1c2e" stroke-width="2.5"/>')
+        o.append(f'<circle cx="52" cy="{y+20}" r="12" fill="{LIME}" stroke="#0f1c2e" stroke-width="2.5"/>')
+        o.append(f'<path d="M47 {y+20} l4 5 l7 -9" fill="none" stroke="#0f1c2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+        o.append(f'<text x="76" y="{y+25}" font-size="13" font-weight="800" fill="#0f1c2e">{esc(t[k+1])}</text>')
+    return o, 320
+
+
+def salle(lang):
+    """Gymnase vu de côté : le lob touche le plafond, le drop passe bas."""
+    t = [tr(x, lang) for x in (("En salle, jouez plus bas", "Indoors, play lower"), ("Plafond", "Ceiling"), ("Lob : faute", "Lob: fault"),
+                                ("Balle basse : bon", "Low ball: good"))]
+    o = _card(320, t[0])
+    o.append(f'<rect x="16" y="56" width="{W-32}" height="16" rx="4" fill="#9fb3d1" stroke="#0f1c2e" stroke-width="2.5"/>')
+    o.append(f'<text x="66" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">{esc(t[1])}</text>')
+    o.append(f'<rect x="16" y="262" width="{W-32}" height="8" rx="3" fill="#0f1c2e"/>')
+    o.append(f'<rect x="{W/2-2.5}" y="222" width="5" height="40" fill="#ffffff" stroke="#0f1c2e" stroke-width="1.5"/>')
+    for cx, col, d in ((46, LIME, 1), (W - 46, "#ffffff", -1)):
+        o.append(f'<path d="M{cx} 226 v18 M{cx} 244 l-8 18 M{cx} 244 l8 18 M{cx} 230 l{16*d} 2" stroke="#0f1c2e" stroke-width="5" stroke-linecap="round" fill="none"/>')
+        o.append(f'<circle cx="{cx}" cy="212" r="12" fill="{col}" stroke="#0f1c2e" stroke-width="2.5"/>')
+        o.append(f'<rect x="{cx+16*d-6}" y="212" width="12" height="20" rx="5" fill="#F97316" stroke="#0f1c2e" stroke-width="2"/>')
+    o.append('<path d="M70 210 Q104 104 146 76" fill="none" stroke="#FF6B5A" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"/>')
+    o.append('<path d="M139 69 l14 14 m0 -14 l-14 14" stroke="#FF6B5A" stroke-width="5" stroke-linecap="round"/>')
+    o.append(f'<path d="M72 222 Q{W/2} 186 {W-108} 258" fill="none" stroke="{LIME}" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>')
+    o.append(f'<circle cx="{W-108}" cy="255" r="7" fill="{LIME}" stroke="#0f1c2e" stroke-width="2"/>')
+    o.append(f'<text x="206" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="#ffb3a8">{esc(t[2])}</text>')
+    o.append(f'<text x="{W/2}" y="300" text-anchor="middle" font-size="13.5" font-weight="800" fill="{LIME}">{esc(t[3])}</text>')
+    return o, 320
+
+
+def progres(lang):
+    t = [tr(x, lang) for x in (("Le même exercice, deux fois", "The same drill, twice"), ("Début du mois", "Start of month"), ("Fin du mois", "End of month"),
+                                ("Même nombre de balles", "Same number of balls"), ("Comparez les deux chiffres", "Compare the two numbers"))]
+    o = _card(300, t[0])
+    for cx, name, col in ((W * 0.27, t[1], "#ffffff"), (W * 0.73, t[2], LIME)):
+        o.append(f'<rect x="{cx-58}" y="66" width="116" height="116" rx="14" fill="{col}" stroke="#0f1c2e" stroke-width="3"/>')
+        o.append(f'<text x="{cx}" y="92" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f1c2e">{esc(name)}</text>')
+        o.append(f'<text x="{cx}" y="146" text-anchor="middle" font-size="30" font-weight="800" fill="#0f1c2e">… / 20</text>')
+    o.append(f'<path d="M{W/2-7} 124 h12 m-6 -7 l7 7 l-7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+    o.append(f'<text x="{W/2}" y="218" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">{esc(t[3])}</text>')
+    o.append(f'<text x="{W/2}" y="262" text-anchor="middle" font-size="13.5" font-weight="800" fill="{LIME}">{esc(t[4])}</text>')
+    return o, 300
+
+
+SPECIAL = {13: balls, 14: grip, 21: weight, 34: dupr, 35: routine, 36: poules, 46: temps_mort, 48: cadeau, 51: froid, 54: gourde, 55: objectif, 56: carnet,
+           59: reprise, 64: surgrip, 66: coup_de_chance, 69: distraction, 70: etirements, 73: salle, 74: semaine_tournoi, 75: lunettes,
+           76: matin_tournoi, 79: manche, 82: avant_bras, 83: service_tombe, 85: progres}
 
 ORDER = ["service-profond", "retour-et-monter", "troisieme-coup-drop", "raquette-haute", "patience-dink", "communiquer-double",
          "pieds-cuisine", "viser-pieds", "echauffement", "score-annonce", "revers-dink", "lob-prudence", "reset",
@@ -779,7 +1064,14 @@ ORDER = ["service-profond", "retour-et-monter", "troisieme-coup-drop", "raquette
          "simple-service-direction", "tournoi-temps-mort", "balle-sur-la-ligne", "offrir-le-pickleball",
          "regle-deux-rebonds", "dink-croise", "froid-exterieur", "laisser-sortir", "balle-du-milieu",
          "hydratation", "objectif-2027", "carnet-de-jeu", "dink-lifte",
-         "smash-balle-haute"]
+         "smash-balle-haute",
+         "reprise-apres-les-fetes", "drive-fond-contact-devant", "service-touche-filet", "switch-double-lob",
+         "volee-roulee", "changer-surgrip", "contrer-les-frappeurs", "coups-de-chance-adverses",
+         "retour-croise-double", "revers-deux-mains-filet", "gene-distraction-faute", "etirements-apres-seance",
+         "service-revers-receveur", "repondre-au-drop", "salle-trajectoires-basses", "semaine-tournoi-alleger",
+         "proteger-ses-yeux", "matin-du-tournoi", "cacher-direction-volees", "soleil-bas-hiver",
+         "taille-du-manche", "jouer-sur-le-joueur-froid", "defendre-un-smash", "renforcer-avant-bras",
+         "service-tombe", "flick-de-revers", "mesurer-ses-progres", "point-important-service-sur"]
 INDEX = {k: n for n, k in enumerate(ORDER)}
 
 FALLBACK = {  # used for new tips without a dedicated drawing, by category
