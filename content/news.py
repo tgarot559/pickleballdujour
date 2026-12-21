@@ -5,9 +5,39 @@ titre et résumé rédigés par nous (fr / en, jamais copiés), uniquement des f
 Ajouter les nouvelles actus EN TÊTE. Mise à jour chaque semaine. Garder au maximum 40 actus.
 """
 
-UPDATED = "2026-12-10"
+UPDATED = "2026-12-21"
 
 NEWS = [
+ {"date": "2026-12-18", "region": "France", "source": "France Pickleball",
+  "url": "https://france-pickle.fr/news/championnats-france-pickleball-2027-qualification",
+  "title": {"fr": "Championnats de France 2027 : Chevigny-Saint-Sauveur puis Chambéry",
+            "en": "2027 French championships: Chevigny-Saint-Sauveur, then Chambéry"},
+  "summary": {"fr": "Les niveaux 3.0 et 4.0 joueront du 23 au 25 avril à Chevigny-Saint-Sauveur, le 5.0 du 7 au 9 mai à Pikkel Chambéry. On se qualifie par les championnats de ligue en 3.0 et 4.0, par le classement fédéral de février en 5.0.",
+              "en": "The 3.0 and 4.0 levels play April 23-25 in Chevigny-Saint-Sauveur, the 5.0 level May 7-9 at Pikkel Chambéry. Players qualify through league championships at 3.0 and 4.0, and through the February federal ranking at 5.0."}},
+ {"date": "2026-12-18", "region": "Monde", "source": "Selkirk",
+  "url": "https://www.selkirk.com/blogs/pickleball-education/2027-usa-pickleball-rulebook-changes-whats-next-in-the-new-year",
+  "title": {"fr": "Règles USA Pickleball 2027 : ce qui change au 1er janvier",
+            "en": "USA Pickleball 2027 rules: what changes on January 1"},
+  "summary": {"fr": "Souffler vers la balle depuis la cuisine pour la dévier devient une faute, et le coaching entre les échanges est autorisé en tournoi. En match arbitré, un premier service trop tardif vaut un avertissement verbal au lieu de la perte de l'échange.",
+              "en": "Blowing toward the ball from the kitchen to alter its flight becomes a fault, and coaching between rallies is allowed in tournaments. In refereed matches, a first late serve brings a verbal warning instead of the loss of the rally."}},
+ {"date": "2026-12-17", "region": "France", "source": "France Pickleball",
+  "url": "https://france-pickle.fr/news/spl-2026-equipe-violette-championne-saint-priest",
+  "title": {"fr": "Super Pickleball Ligue : l'équipe de Valentine Vernaz championne",
+            "en": "Super Pickleball League: Valentine Vernaz's team takes the title"},
+  "summary": {"fr": "L'équipe violette a gagné la finale le 29 novembre à Saint-Priest, près de Lyon. Autour de la capitaine Valentine Vernaz jouaient Maxence Schirrecker, Maxime Taupenas, Anthony Andreux, Axel Duhoux et Manon Isorce.",
+              "en": "The purple team won the final on November 29 in Saint-Priest, near Lyon. Captain Valentine Vernaz played alongside Maxence Schirrecker, Maxime Taupenas, Anthony Andreux, Axel Duhoux and Manon Isorce."}},
+ {"date": "2026-12-17", "region": "Monde", "source": "Pickleball.com",
+  "url": "https://pickleball.com/news/ppa-tour-major-league-pickleball-deliver-record-breaking-2026-season",
+  "title": {"fr": "PPA Tour et MLP : plus de 10 millions de dollars de billetterie en 2026",
+            "en": "PPA Tour and MLP top $10 million in ticket sales in 2026"},
+  "summary": {"fr": "Les recettes de billetterie progressent de 60 % et les 31 événements ont attiré près de 12 000 spectateurs en moyenne. Pickleball Inc. annonce aussi sa première Coupe du monde pour la fin de 2027, dans un pays encore à désigner.",
+              "en": "Ticket revenue rose 60%, and the 31 events drew nearly 12,000 fans on average. Pickleball Inc. also plans its first World Cup for late 2027, with the host nation still to be announced."}},
+ {"date": "2026-12-16", "region": "Monde", "source": "Forbes / Yahoo Sports",
+  "url": "https://sports.yahoo.com/general/articles/international-pro-pickleball-recap-december-013731948.html",
+  "title": {"fr": "Tokyo : Ben Johns et Yuta Funemizo dominent le double messieurs",
+            "en": "Tokyo: Ben Johns and Yuta Funemizo dominate the men's doubles"},
+  "summary": {"fr": "Au Tokyo Challenger du PPA Asia, la paire n'a laissé que quatre points à ses adversaires en quatre matchs. En simple, les titres vont à Eunggwon Kim et à Rika Fujiwara.",
+              "en": "At the PPA Asia Tokyo Challenger, the pair gave up only four points across four matches. The singles titles went to Eunggwon Kim and Rika Fujiwara."}},
  {"date": "2026-12-10", "region": "France", "source": "Facebook (Christophe Douplat)",
   "url": "https://www.facebook.com/story.php?story_fbid=29328081523480905&id=100001173372402",
   "title": {"fr": "Open d'hiver FFT (K1000) : plus de places et un deuxième site, JOCO Pickleball",
