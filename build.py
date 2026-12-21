@@ -306,6 +306,23 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <meta property="og:image" content="{og_img if og_img.startswith('http') else SITE + og_img}"><meta name="twitter:card" content="summary_large_image">
 {FONTS}
 <link rel="stylesheet" href="/style.css?v={CSSV}">
+<style>.instbtn{{display:none}}
+@media(max-width:820px){{.instbtn.on{{display:inline-flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font:700 13px Inter,system-ui,sans-serif;cursor:pointer;flex:none}}.instbtn svg{{width:16px;height:16px;flex:none}}}}
+@media(max-width:370px){{.instbtn.on span{{display:none}}}}
+@media(display-mode:standalone){{.instbtn{{display:none!important}}}}
+.instmodal{{position:fixed;inset:0;z-index:90;background:rgba(10,22,40,.55);display:flex;align-items:flex-end;justify-content:center}}
+.instmodal[hidden]{{display:none}}
+.instcard{{position:relative;background:var(--card);color:var(--ink);width:100%;max-width:440px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(14,58,120,.25)}}
+@media(min-width:560px){{.instmodal{{align-items:center;padding:20px}}.instcard{{border-radius:20px}}}}
+.instcard h3{{margin:0 44px 10px 0;font:800 19px Archivo,Inter,sans-serif}}
+.instcard p{{margin:0 0 10px;font-size:15px;line-height:1.55}}
+.instcard ol{{margin:0 0 6px;padding-left:20px;font-size:15px;line-height:1.55}}
+.instcard ol li{{margin:6px 0}}
+.instx{{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:26px;line-height:1;color:var(--soft);cursor:pointer}}
+.instgo2{{width:100%;margin-top:4px}}
+.instnotif{{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}}
+.instnotif p{{font-weight:700}}
+.instnf{{width:100%}}</style>
 <link rel="alternate" type="application/rss+xml" title="Pickleball du Jour" href="{t['home'].rstrip('/')}/{t['tips']}/feed.xml">
 {lds}
 </head>
@@ -313,6 +330,7 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <header class="top"><div class="wrap">
 <a class="logo" href="{t['home']}">{ICON}<span>Pickleball <b>du Jour</b></span></a>
 {SNAV if lang == "fr" else ""}{HCARNET if lang == "fr" else ""}<!--LANGTOP-->
+<button class="instbtn" id="instbtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>{tr(lang, "Installer", "Install", "Instalar")}</span></button>
 <button class="menubtn" id="mb" aria-expanded="false" aria-controls="nv"><span></span><span></span><span></span><b>Menu</b></button>
 <nav class="nav" id="nv" aria-label="Menu">{nav}{'<a href="/entreprises/" class="nav-entreprises">Entreprises</a>' if lang == "fr" else ""}<a href="{t['news']}"><strong>{t['news_t']}</strong></a><!--LANGNAV--></nav>
 </div></header>
@@ -323,6 +341,43 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <div><h4>{t['name']}</h4><ul><li><a href="{t['news']}">{t['news_t']}</a></li><li><a href="{t['about']}">{t['about_t']}</a></li><li><a href="https://thierrygarot.fr/{'' if lang == 'fr' else 'en/'}">{tr(lang, 'Le site de Thierry Garot', 'Thierry Garot’s website', 'La web de Thierry Garot')}</a></li>{'<li><a href="/avis/">Avis des joueurs</a></li>' if lang == "fr" else ('<li><a href="/en/reviews/">Player reviews</a></li>' if lang == "en" else "")}<li><a href="{PRE[lang]}/{tr(lang, 'installer-pickleball-du-jour-telephone', 'install-pickleball-du-jour-phone', 'instalar-pickleball-du-jour-movil')}/">{tr(lang, 'Installer l’appli sur son téléphone', 'Install the app on your phone', 'Instalar la app en el móvil')}</a></li><li><a href="{PRE[lang]}/widget/">{tr(lang, 'Widget pour les clubs', 'Widget for clubs', 'Widget para clubes')}</a></li>{'<li><a href="/entreprises/">Pickleball en entreprise</a></li>' if lang == "fr" else ""}<li><a href="{t['legal']}">{t['legal_t']}</a></li><li><a href="{CONTACT_PATH[lang]}">Contact</a></li><li><a href="{CREDIT_PATH[lang]}">{tr(lang, 'Crédits photos', 'Photo credits', 'Créditos fotográficos')}</a></li><!--LANGFOOT--></ul></div>
 <div><h4>{tr(lang, 'Partenaires', 'Partners', 'Socios')}</h4><ul><li><a href="https://picklemaster.fr/discount/PDJ10" rel="sponsored noopener" target="_blank" onclick="window.pbj&&pbj('clic_partenaire','pickle-master-footer')">Pickle Master</a> · {tr(lang, '-10 % pour les abonnés de la lettre', '10% off for newsletter subscribers', '-10 % para los suscriptores')}</li><li><a href="{PART_PATH[lang]}">{tr(lang, 'Nos partenaires · devenir partenaire', 'Our partners · become a partner', 'Nuestros socios · hazte socio')}</a></li></ul></div>
 </div><div class="wrap"><p class="note" style="color:#a9bcd8;margin-top:24px">© {TODAY.year} Pickleball du Jour</p></div></footer>
+<div class="instmodal" id="instmodal" hidden role="dialog" aria-modal="true" aria-label="{tr(lang, "Installer l’appli", "Install the app", "Instalar la app")}">
+<div class="instcard">
+<button class="instx" id="instx" type="button" aria-label="{tr(lang, "Fermer", "Close", "Cerrar")}">×</button>
+<h3>{tr(lang, "Installer Pickleball du Jour", "Install Pickleball du Jour", "Instalar Pickleball du Jour")}</h3>
+<div class="instcase" data-case="inapp" hidden>
+<p id="instinapp">{tr(lang, "Vous êtes dans le navigateur intégré à une application : l’installation n’y est pas possible. Ouvrez cette page dans votre navigateur (Chrome, Safari…), puis touchez le bouton « Installer » en haut de la page.", "You are in an app’s built-in browser: installing is not possible there. Open this page in your browser (Chrome, Safari…), then tap the “Install” button at the top of the page.", "Estás en el navegador integrado en una aplicación: ahí no se puede instalar. Abre esta página en tu navegador (Chrome, Safari…) y luego toca el botón «Instalar» en la parte superior.")}</p>
+<ol>
+<li>{tr(lang, "Touchez le menu ⋯ (ou •••), en haut ou en bas de l’écran.", "Tap the ⋯ (or •••) menu, at the top or bottom of the screen.", "Toca el menú ⋯ (o •••), en la parte superior o inferior de la pantalla.")}</li>
+<li>{tr(lang, "Choisissez « Ouvrir dans le navigateur ».", "Choose “Open in browser”.", "Elige «Abrir en el navegador».")}</li>
+<li>{tr(lang, "Une fois dans le navigateur, touchez « Installer » en haut de la page.", "Once in the browser, tap “Install” at the top of the page.", "Ya en el navegador, toca «Instalar» en la parte superior de la página.")}</li>
+</ol>
+</div>
+<div class="instcase" data-case="ios" hidden>
+<p>{tr(lang, "Sur iPhone, l’installation se fait depuis le bouton Partager :", "On iPhone, you install from the Share button:", "En iPhone, la instalación se hace desde el botón Compartir:")}</p>
+<ol>
+<li>{tr(lang, "Touchez le bouton Partager (le carré avec une flèche vers le haut), en bas de l’écran.", "Tap the Share button (the square with an arrow pointing up), at the bottom of the screen.", "Toca el botón Compartir (el cuadrado con una flecha hacia arriba), en la parte inferior de la pantalla.")}</li>
+<li>{tr(lang, "Faites défiler, puis touchez « Sur l’écran d’accueil ».", "Scroll down, then tap “Add to Home Screen”.", "Desplázate y toca «Añadir a pantalla de inicio».")}</li>
+<li>{tr(lang, "Touchez « Ajouter » en haut à droite.", "Tap “Add” in the top right corner.", "Toca «Añadir» arriba a la derecha.")}</li>
+</ol>
+</div>
+<div class="instcase" data-case="prompt" hidden>
+<p>{tr(lang, "Un seul toucher suffit :", "Just one tap:", "Con un solo toque:")}</p>
+<button class="btn instgo2" id="instgo" type="button">{tr(lang, "Installer l’application", "Install the app", "Instalar la aplicación")}</button>
+</div>
+<div class="instcase" data-case="generic" hidden>
+<p>{tr(lang, "Depuis le menu de votre navigateur :", "From your browser menu:", "Desde el menú de tu navegador:")}</p>
+<ol>
+<li>{tr(lang, "Touchez le menu ⋮ en haut à droite.", "Tap the ⋮ menu in the top right.", "Toca el menú ⋮ arriba a la derecha.")}</li>
+<li>{tr(lang, "Touchez « Installer l’application » ou « Ajouter à l’écran d’accueil ».", "Tap “Install app” or “Add to Home screen”.", "Toca «Instalar aplicación» o «Añadir a pantalla de inicio».")}</li>
+</ol>
+</div>
+<div class="instnotif">
+<p>{tr(lang, "Et pour ne rien manquer :", "And so you never miss a tip:", "Y para no perderte ningún consejo:")}</p>
+<button class="btn ghost instnf" id="instnf" type="button">{tr(lang, "Recevoir le conseil chaque matin", "Get the tip every morning", "Recibir el consejo cada mañana")}</button>
+</div>
+</div>
+</div>
 {tabbar(lang, path)}
 <script>{{const b=document.getElementById('mb'),n=document.getElementById('nv');b.addEventListener('click',()=>{{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}}</script>
 <script>{{const A='https://pickleballdujour-stats.thierry-garot-17.workers.dev/hit';try{{if(/[?&]moi=1/.test(location.search))localStorage.setItem('pbj_optout','1')}}catch(x){{}}try{{const u0=new URLSearchParams(location.search).get('utm_source');if(u0&&!/^(app|notification)$/.test(u0))localStorage.setItem('pbj_utm',u0)}}catch(x){{}}window.pbj=function(e,v){{try{{if(localStorage.getItem('pbj_optout'))return;const q=new URLSearchParams(location.search);const d=JSON.stringify({{p:location.pathname,r:e?'':document.referrer,l:navigator.language,w:innerWidth,u:q.get('utm_source')||'',e:e||'',v:v||''}});if(navigator.sendBeacon)navigator.sendBeacon(A,d);else fetch(A,{{method:'POST',body:d,keepalive:true}})}}catch(x){{}}}};pbj();{{const t0=Date.now();let mx=0,sent=0;const sc=()=>{{const h=document.documentElement;mx=Math.max(mx,Math.min(100,Math.round((scrollY+innerHeight)/Math.max(1,h.scrollHeight)*100)))}};sc();addEventListener('scroll',sc,{{passive:true}});const fin=()=>{{if(sent)return;sent=1;pbj('_fin',Math.round((Date.now()-t0)/1000)+'|'+mx)}};addEventListener('pagehide',fin);document.addEventListener('visibilitychange',()=>{{if(document.visibilityState==='hidden')fin()}})}}document.querySelectorAll('video[src*="/seances/"]').forEach(v=>{{const n=(v.getAttribute('src')||'').split('/').pop().replace('.mp4','');let h=0,e=0;v.addEventListener('timeupdate',()=>{{if(!h&&v.duration&&v.currentTime/v.duration>=.5){{h=1;pbj('mi_seance',n)}}}});v.addEventListener('ended',()=>{{if(!e){{e=1;pbj('fin_seance',n)}}}})}});document.addEventListener('click',ev=>{{const a=ev.target.closest('a');if(!a)return;if(a.pathname&&/newsletter/.test(a.pathname)&&a.host===location.host)pbj('clic_newsletter',location.pathname)}})}}</script>
@@ -353,6 +408,31 @@ const d=document.createElement('div');d.className='insttoast';d.setAttribute('ro
 d.innerHTML='<button class="avx" aria-label="'+(FR?'Fermer':ES?'Cerrar':'Close')+'">×</button><img src="/img/icon-192.png" alt="" width="44" height="44"><div><b>'+(FR?'Pickleball du Jour en appli':ES?'Pickleball du Jour como app':'Pickleball du Jour as an app')+'</b><span>'+(ios?(FR?'Touchez Partager, puis « Sur l’écran d’accueil ».':ES?'Toca Compartir y luego «Añadir a pantalla de inicio».':'Tap Share, then “Add to Home Screen”.'):(FR?'Le conseil du jour en un geste, même hors connexion.':ES?'El consejo del día en un toque, incluso sin conexión.':'Today’s tip in one tap, even offline.'))+'</span></div>'+(ios?'':'<button class="btn instgo">'+(FR?'Installer':ES?'Instalar':'Install')+'</button>');
 document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('in'));window.pbj&&pbj('appli_invite','vu');
 d.querySelector('.avx').onclick=()=>{{d.remove();window.PBJ_POP.free('inst')}};const g=d.querySelector('.instgo');if(g)g.onclick=async()=>{{if(!deferred)return;deferred.prompt();const c=await deferred.userChoice;window.pbj&&pbj('appli_invite',c.outcome);d.remove();window.PBJ_POP.free('inst')}}}}
+}})()}}</script>
+<script>{{(function(){{var btn=document.getElementById('instbtn'),modal=document.getElementById('instmodal');if(!btn||!modal)return;
+var FR=document.documentElement.lang==='fr',ES=document.documentElement.lang==='es';
+var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+window.__pbjInstallPrompt=null;
+addEventListener('beforeinstallprompt',function(e){{e.preventDefault();window.__pbjInstallPrompt=e}});
+function close(){{if(modal.hidden)return;modal.hidden=true;document.body.style.overflow=''}}
+addEventListener('appinstalled',function(){{window.__pbjInstallPrompt=null;btn.classList.remove('on');close()}});
+if(!standalone&&matchMedia('(max-width:820px)').matches)btn.classList.add('on');
+var ua=navigator.userAgent||'';
+var apps=[[/Instagram/i,'Instagram'],[/WhatsApp/i,'WhatsApp'],[/LinkedInApp/i,'LinkedIn'],[/musical_ly|TikTok/i,'TikTok'],[/FBAN|FBAV|FB_IAB/i,'Facebook']];
+var appName=null;for(var i=0;i<apps.length;i++){{if(apps[i][0].test(ua)){{appName=apps[i][1];break}}}}
+var inApp=!!appName||/; wv\\)/.test(ua);
+var ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var inappP=document.getElementById('instinapp');
+if(inappP&&appName)inappP.textContent=FR?'Vous êtes dans le navigateur de '+appName+' : l’installation n’y est pas possible. Ouvrez cette page dans votre navigateur, puis touchez le bouton « Installer » en haut de la page.':ES?'Estás en el navegador de '+appName+': ahí no se puede instalar. Abre esta página en tu navegador y luego toca el botón «Instalar» en la parte superior.':'You are in the '+appName+' browser: installing is not possible there. Open this page in your browser, then tap the “Install” button at the top of the page.';
+function open(){{var c=inApp?'inapp':(ios?'ios':(window.__pbjInstallPrompt?'prompt':'generic'));modal.querySelectorAll('.instcase').forEach(function(d){{d.hidden=d.getAttribute('data-case')!==c}});modal.hidden=false;document.body.style.overflow='hidden';var x=document.getElementById('instx');if(x)x.focus()}}
+btn.addEventListener('click',function(){{window.pbj&&pbj('appli_invite','bouton');open()}});
+document.getElementById('instx').addEventListener('click',close);
+modal.addEventListener('click',function(e){{if(e.target===modal)close()}});
+document.addEventListener('keydown',function(e){{if(e.key==='Escape')close()}});
+var go=document.getElementById('instgo');
+if(go)go.addEventListener('click',async function(){{var p=window.__pbjInstallPrompt;if(!p)return;p.prompt();var ch=await p.userChoice;window.pbj&&pbj('appli_invite',ch.outcome);window.__pbjInstallPrompt=null;if(ch.outcome==='accepted')close()}});
+var nf=document.getElementById('instnf');
+if(nf)nf.addEventListener('click',function(){{close();var tod=document.getElementById('tod');if(tod){{tod.scrollIntoView({{behavior:'smooth',block:'start'}});var nb=document.getElementById('nfb');if(nb&&!nb.hidden)setTimeout(function(){{nb.click()}},600)}}else location.href='{t['home']}#tod'}});
 }})()}}</script>
 <script>{{const o=document.getElementById('optout');if(o){{const done=()=>{{o.outerHTML='<b>'+({{fr:'C’est noté : vos visites ne sont plus comptées sur cet appareil.',es:'Hecho: tus visitas ya no se cuentan en este dispositivo.'}}[document.documentElement.lang]||'Done: your visits are no longer counted on this device.')+'</b>'}};try{{if(localStorage.getItem('pbj_optout'))done()}}catch(e){{}}o.addEventListener('click',ev=>{{ev.preventDefault();try{{localStorage.setItem('pbj_optout','1')}}catch(e){{}}done()}})}}}}</script>
 <script>{{(function(){{if(document.documentElement.lang!=='fr')return;const K='pbj_avis',P=location.pathname;let st={{}};try{{st=JSON.parse(localStorage.getItem(K)||'{{}}')}}catch(e){{}}
