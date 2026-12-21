@@ -455,7 +455,6 @@ CONTACTS = [
     ('ES-Îles Baléares', 'Club Pins Padel', '2026-12-21', 'envoyé'),
     ('ES-Barcelone', 'Can Via Racket Club', '2026-12-21', 'envoyé'),
     ('ES-Barcelone', 'Torribera Complex Esportiu', '2026-12-21', 'envoyé'),
-    ('ES-Barcelone', 'Club Tenis Montcabrer (pickleball)', '2026-12-21', 'envoyé'),
     ('ES-Tarragone', 'Club Tennis Barà (pickleball)', '2026-12-21', 'envoyé'),
     ('ES-Malaga', 'Club de Tenis Sohail (pickleball)', '2026-12-21', 'envoyé'),
     ('ES-Malaga', 'Daryl Collins Tennis & Pickleball', '2026-12-21', 'envoyé'),
