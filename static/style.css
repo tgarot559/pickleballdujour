@@ -9,3 +9,7 @@
 
 /* Chiffres clés : la carte « pratiquants » en pleine longueur sur mobile (22/12/2026) */
 @media(max-width:640px){.kpi.wide{grid-column:1/-1;flex-direction:row;justify-content:center;align-items:center;gap:10px;padding:14px 12px}.kpi.wide svg{margin:0}.kpi.wide b{white-space:nowrap}}
+
+/* Carte pratiquants en longueur : nombre et libellé en colonne (22/12/2026) */
+.kpicol{display:flex;flex-direction:column;line-height:1.15}
+@media(max-width:640px){.kpi.wide .kpicol{text-align:left;align-items:flex-start}.kpi.wide svg{flex:none}}
