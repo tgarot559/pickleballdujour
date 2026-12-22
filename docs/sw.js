@@ -1,5 +1,5 @@
 // Service worker de Pickleball du Jour : pages lues disponibles hors connexion, notifications du conseil du jour.
-const V = "86be186e-c637e0";
+const V = "048da165-c637e0";
 const PAGES = "pbj-pages-v1", STATIC = "pbj-static-" + V;
 const PRECACHE = ["/", "/conseils/", "/seances/", "/progresser/", "/hors-ligne/", "/style.css?v=" + V.split("-")[0], "/favicon.svg", "/img/icon-192.png"].concat(["/mon-carnet/", "/carnet.css?v=19bfaef2", "/carnet.js?v=8a6cee89", "/carnet-app.js?v=64e92ee8"]);
 
