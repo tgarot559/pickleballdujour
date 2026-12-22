@@ -11,28 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-22',
-     'fr': ('tournoi-temps-mort',
-            'Compétition',
-            'En tournoi, prenez votre temps mort au bon moment',
-            "Le temps mort sert à casser une série de points perdus. Le garder jusqu'à la fin de la manche par principe, c'est souvent le prendre trop tard.",
-            '<p>En tournoi, chaque équipe a droit à des temps morts pendant une manche. Leur nombre et leur durée sont fixés par le règlement : lisez-le avant le premier match, ou demandez au '
-            "juge-arbitre. Beaucoup de joueurs les gardent pour la fin de la manche et ne les prennent jamais. Pourtant, leur meilleur usage est de couper l'élan de l'adversaire quand il enchaîne les "
-            "points.</p><p>Fixez-vous un repère simple avant le match : par exemple, si l'adversaire marque trois points de suite, on demande un temps mort. Pendant cette pause, ne refaites pas les "
-            "points perdus. Mettez-vous d'accord sur une seule chose à changer, comme jouer plus au centre ou ralentir avec un dink, puis reprenez avec votre routine habituelle au service ou au "
-            'retour.</p>',
-            "Lors de vos trois prochains matchs de tournoi ou d'entraînement compté, demandez un temps mort dès que l'adversaire marque trois points d'affilée. Notez à chaque fois qui marque le premier "
-            'point après la reprise. Objectif : gagner ce premier point au moins une fois sur deux.'),
-     'en': ('tournament-timeout',
-            'Competition',
-            'In tournaments, call your timeout at the right moment',
-            'A timeout is there to break a run of lost points. Saving it for the end of the game on principle often means calling it too late.',
-            '<p>In tournaments, each team is entitled to timeouts during a game. How many and how long are set by the rules: read them before your first match, or ask the tournament director. Many '
-            "players save them for the end of the game and never use them. Yet their best use is to break your opponents' momentum when they are piling up points.</p><p>Set yourself a simple trigger "
-            "before the match: for example, if the other team wins three points in a row, you call a timeout. During the break, don't replay the lost points. Agree on one thing to change, such as "
-            'playing more to the middle or slowing down with a dink, then start again with your usual serve or return routine.</p>',
-            'In your next three tournament matches or scored practice games, call a timeout as soon as your opponents win three points in a row. Each time, note who wins the first point after play '
-            'resumes. Goal: win that first point at least half the time.')},
     {'date': '2026-12-23',
  'en': ('ball-on-the-line',
         'Rules',
