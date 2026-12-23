@@ -11,26 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-23',
- 'en': ('ball-on-the-line',
-        'Rules',
-        'A ball on the line is in',
-        'During a rally, a ball that touches any line is in. One exception: on the serve, the kitchen line counts as a fault.',
-        '<p>In pickleball, every line is part of the court during a rally: a ball that touches the baseline or a sideline is in, even if it only just catches it. When in doubt, call it in: the team '
-        'on whose side the ball lands makes the call, and only calls it out if they clearly saw it out.</p><p>There is one exception to know: on the serve, the ball must clear the kitchen. If it '
-        'touches the kitchen line, the serve is a fault. It is still good if it touches the baseline or the sideline of the correct diagonal.</p>',
-        'At your next session, ask a partner to serve ten balls close to the kitchen line while you call "in" or "fault" out loud. Then switch roles. Goal: no hesitation on the kitchen line at the '
-        'serve.'),
- 'fr': ('balle-sur-la-ligne',
-        'Règles',
-        'Une balle sur la ligne est bonne',
-        "Pendant l'échange, une balle qui touche une ligne est bonne. Une seule exception : au service, la ligne de cuisine compte comme faute.",
-        "<p>En pickleball, toutes les lignes font partie du terrain pendant l'échange : une balle qui touche la ligne de fond ou la ligne de côté est bonne, même si elle ne l'effleure qu'à peine. "
-        "Dans le doute, on la donne bonne : c'est à l'équipe du côté où tombe la balle de l'annoncer dehors, et seulement si elle l'a vue clairement dehors.</p><p>Il y a une exception à connaître : "
-        'au service, la balle doit passer la cuisine. Si elle touche la ligne de cuisine, le service est faute. Elle reste bonne si elle touche la ligne de fond ou la ligne de côté de la bonne '
-        'diagonale.</p>',
-        'Lors de votre prochaine séance, demandez à un partenaire de servir dix balles près de la ligne de cuisine pendant que vous annoncez à voix haute « bonne » ou « faute ». Puis échangez les '
-        'rôles. Objectif : zéro hésitation sur la ligne de cuisine au service.')},
     {'date': '2026-12-24',
  'en': ('gift-pickleball',
         'Gear',
