@@ -27,6 +27,24 @@ LAUNCH = datetime.date(2026, 11, 27)
 TODAY = datetime.date.today()
 import hashlib as _h
 PUSH_READY = True
+# Pixel Meta (ajouté le 23/12/2026, demande de Thierry) : mesure des visites et des inscriptions
+# pour les publicités Facebook. ID du dataset créé sur le compte publicitaire 494101625535424.
+META_PIXEL_ID = "1866744911118183"
+META_PIXEL = """<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1866744911118183');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1866744911118183&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel Code -->"""
 CSSV = _h.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "style.css"), "rb").read()).hexdigest()[:8]
 AUTHOR = {"@type": "Person", "@id": "https://thierrygarot.fr/#person", "name": "Thierry Garot", "url": "https://thierrygarot.fr/", "sameAs": ["https://thierrygarot.fr/", "https://www.linkedin.com/in/thierry-garot", "https://www.instagram.com/thierrygarot.fr/", "https://www.facebook.com/profile.php?id=100079488213913", "https://www.youtube.com/@thierrygarotfr"]}
 
@@ -301,6 +319,7 @@ def layout(lang, path, title, desc, body, alt_path, ld=None, og_type="website", 
 <!--HREFLANG-->
 <meta property="og:type" content="{og_type}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="Pickleball du Jour"><meta property="og:locale" content="{dict(fr='fr_FR', en='en_GB', es='es_ES')[lang]}">
 <meta name="theme-color" content="#1f5fbf">
+{META_PIXEL}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:image" content="{og_img if og_img.startswith('http') else SITE + og_img}"><meta name="twitter:card" content="summary_large_image">
 {FONTS}
@@ -1060,7 +1079,7 @@ def merci_page(lang):
 @keyframes mbounce{{0%,100%{{transform:translateY(0)}}45%{{transform:translateY(-26px)}}60%{{transform:translateY(0)}}70%{{transform:translateY(-6px)}}}}
 @keyframes mray{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}
 @media (prefers-reduced-motion:reduce){{.mlogo,.mlogo .ball,.mlogo .ray{{animation:none}}}}</style>
-<script>window.pbj&&pbj('inscription_newsletter','{lang}')</script>'''
+<script>window.pbj&&pbj('inscription_newsletter','{lang}')</script><script>window.fbq&&fbq('track','Lead')</script>'''
     write(path, layout(lang, path, title, h1, body, None).replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"', 1))
 
 
