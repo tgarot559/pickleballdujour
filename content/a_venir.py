@@ -11,26 +11,7 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-24',
- 'en': ('gift-pickleball',
-        'Gear',
-        'Giving pickleball: a simple starter kit',
-        "To introduce someone to pickleball this Christmas, you don't need to spend much: two paddles, a few balls, and good shoes if you can.",
-        '<p>A first kit is short: two mid-weight paddles (so two people can play right away), three or four balls suited to where they will play (indoor balls for a gym, outdoor balls for an outside '
-        'court), and a bag or cover to keep it all together. No need to go high-end: a beginner improves just as fast with an entry-level paddle.</p><p>For a truly useful gift, think of indoor court '
-        'or tennis shoes with good lateral support. And the best gift is free: take the person to a beginner session at a club near them.</p>',
-        'This week, look up the club closest to the person you are giving the kit to, and note the day of its beginner session or open play. Slip the info in with the gift.'),
- 'fr': ('offrir-le-pickleball',
-        'Matériel',
-        'Offrir le pickleball : le kit simple pour débuter',
-        'Pour faire découvrir le pickleball à Noël, pas besoin de dépenser beaucoup : deux raquettes, quelques balles, et de bonnes chaussures si possible.',
-        "<p>Un premier kit tient en peu de choses : deux raquettes de poids moyen (pour jouer à deux tout de suite), trois ou quatre balles adaptées au lieu de jeu (balles d'intérieur pour un "
-        "gymnase, balles d'extérieur pour un terrain dehors), et un sac ou une housse pour tout ranger. Inutile de viser haut de gamme : un débutant progresse aussi vite avec une raquette d'entrée "
-        'de gamme.</p><p>Si vous voulez faire un cadeau vraiment utile, pensez aux chaussures de sport en salle ou de tennis, avec un bon maintien latéral. Et le plus beau cadeau reste gratuit : '
-        'emmener la personne à une séance découverte dans un club près de chez elle.</p>',
-        'Cette semaine, cherchez sur la carte du site le club le plus proche de la personne à qui vous offrez le kit, et notez le jour de sa séance découverte ou de son créneau loisir. Glissez '
-        "l'info avec le cadeau.")},
-    {'date': '2026-12-25',
+{'date': '2026-12-25',
  'en': ('two-bounce-rule',
         'Rules',
         'The two-bounce rule',
