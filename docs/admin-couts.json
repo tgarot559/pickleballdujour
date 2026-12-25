@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-24T22:25:00+01:00",
+ "maj": "2026-12-25T22:22:26+01:00",
  "note": "Coûts du site, de la console et des publicités, et consommation des tâches automatiques. Aucun secret ni donnée personnelle ici (dépôt public). Les montants marqués « estimé » sont à confirmer sur la facture du service.",
  "services": [
   {
@@ -122,76 +122,12 @@
  ],
  "taches": [
   {
-   "nom": "Conseil du jour (texte, schémas, livret)",
-   "quand": "chaque matin à 6 h 47",
-   "modele": "Opus",
-   "passages_semaine": 7,
-   "duree_min": 6.5,
-   "dernier": "réussi le 24/12"
-  },
-  {
-   "nom": "Bienvenue, désinscriptions, liste de la console, confirmations aux clubs",
-   "quand": "toutes les 3 heures, 7 h 13 à 22 h 13",
-   "modele": "Sonnet",
-   "passages_semaine": 42,
-   "duree_min": 6.0,
-   "dernier": "réussi le 24/12"
-  },
-  {
-   "nom": "Plan de progression du bilan + synchro Brevo",
-   "quand": "toutes les heures, 7 h 27 à 23 h 27",
-   "modele": "Sonnet",
-   "passages_semaine": 119,
-   "duree_min": 0.7,
-   "dernier": "réussi le 24/12"
-  },
-  {
-   "nom": "Abonnés anglais et espagnols",
-   "quand": "toutes les heures, 7 h 19 à 23 h 19",
-   "modele": "Sonnet",
-   "passages_semaine": 119,
-   "duree_min": 0.3,
-   "dernier": "réussi le 24/12"
-  },
-  {
-   "nom": "Carte : Belgique, Suisse, Luxembourg puis Espagne",
-   "quand": "3 fois par jour (10 h 13, 14 h 13, 18 h 13) jusqu'au 31/12",
-   "modele": "Sonnet",
-   "passages_semaine": 21,
-   "duree_min": 6.8,
-   "dernier": "réussi le 24/12"
-  },
-  {
-   "nom": "Réponses des clubs français",
-   "quand": "chaque jour à 13 h 23",
-   "modele": "Sonnet",
-   "passages_semaine": 7,
-   "duree_min": 0.3,
-   "dernier": "réussi le 24/12"
-  },
-  {
-   "nom": "Groupes Facebook : plan 30 jours",
-   "quand": "chaque jour à 10 h 41 et 18 h 41, jusqu'au 11/01",
-   "modele": "Opus",
-   "passages_semaine": 14,
-   "duree_min": 0.8,
-   "dernier": "réussi le 24/12"
-  },
-  {
-   "nom": "Chiffres des pubs Facebook dans la console",
-   "quand": "chaque soir à 21 h 47",
-   "modele": "Sonnet",
-   "passages_semaine": 7,
-   "duree_min": 0.3,
-   "dernier": "réussi le 24/12"
-  },
-  {
    "nom": "Suivi quotidien du coût par inscrit (pubs)",
    "quand": "chaque soir à 23 h 41",
    "modele": "Opus",
    "passages_semaine": 7,
    "duree_min": null,
-   "dernier": "lancé le 23/12 (résultat non relevé)"
+   "dernier": "lancé le 24/12 (résultat non relevé)"
   },
   {
    "nom": "Onglet Coûts de la console",
@@ -199,47 +135,15 @@
    "modele": "Sonnet",
    "passages_semaine": 7,
    "duree_min": null,
-   "dernier": "en cours le 24/12"
+   "dernier": "en cours le 25/12"
   },
   {
-   "nom": "Tournois repérés : ajout et contact des organisateurs",
-   "quand": "jours ouvrés à 15 h 17",
+   "nom": "Chiffres des pubs Facebook dans la console",
+   "quand": "chaque soir à 21 h 47",
    "modele": "Sonnet",
-   "passages_semaine": 5,
-   "duree_min": 6.8,
-   "dernier": "réussi le 24/12"
-  },
-  {
-   "nom": "Campagne clubs (J0, J7, J17, J27)",
-   "quand": "jours ouvrés à 9 h 43",
-   "modele": "Sonnet",
-   "passages_semaine": 5,
-   "duree_min": 68.3,
-   "dernier": "réussi le 24/12"
-  },
-  {
-   "nom": "Article ciblé (Où jouer…, débuter)",
-   "quand": "mardi et vendredi à 11 h 21",
-   "modele": "Opus",
-   "passages_semaine": 2,
-   "duree_min": 7.7,
-   "dernier": "réussi le 18/12"
-  },
-  {
-   "nom": "Actus de la semaine",
-   "quand": "lundi à 7 h 47",
-   "modele": "Opus",
-   "passages_semaine": 1,
-   "duree_min": 8.8,
-   "dernier": "réussi le 21/12"
-  },
-  {
-   "nom": "Mise à jour hebdo des tournois",
-   "quand": "lundi à 5 h 13",
-   "modele": "Sonnet",
-   "passages_semaine": 1,
-   "duree_min": 10.8,
-   "dernier": "réussi le 21/12"
+   "passages_semaine": 7,
+   "duree_min": 0.4,
+   "dernier": "réussi le 25/12"
   },
   {
    "nom": "Soutien à la lettre : point abonnés",
