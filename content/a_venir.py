@@ -11,26 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-{'date': '2026-12-25',
- 'en': ('two-bounce-rule',
-        'Rules',
-        'The two-bounce rule',
-        'The return of serve must bounce, and so must the third shot. Only then can you volley.',
-        '<p>This is the rule that surprises new players most. At the start of every rally, the ball must bounce once on each side: the receiving team lets the serve bounce, then the serving team '
-        "lets the return bounce. Volleys are only allowed from the fourth shot on.</p><p>In practice: when serving, don't rush to the net, because you have to wait for the return to bounce. When "
-        'returning, on the other hand, you can move up to the kitchen right away, since your opponents must let your ball bounce.</p>',
-        'Play ten rallies counting the shots out loud ("one, two, three..."). It is a fault if anyone volleys on shot two or three. Goal: ten rallies with no bounce fault, and the returner at the '
-        'kitchen before the fourth shot.'),
- 'fr': ('regle-deux-rebonds',
-        'Règles',
-        'La règle des deux rebonds',
-        'Le retour de service doit rebondir, et le troisième coup aussi. Ensuite seulement, on peut jouer de volée.',
-        "<p>C'est la règle qui surprend le plus les nouveaux joueurs. Au début de chaque échange, la balle doit rebondir une fois de chaque côté : l'équipe qui retourne le service laisse rebondir la "
-        "balle servie, puis l'équipe au service laisse rebondir le retour. Ce n'est qu'à partir du quatrième coup que l'on peut volleyer.</p><p>Conséquence pratique : au service, ne vous précipitez "
-        "pas vers le filet, vous devez attendre le rebond du retour. Au retour, en revanche, vous pouvez monter tout de suite vers la cuisine, puisque l'adversaire, lui, devra laisser rebondir votre "
-        'balle.</p>',
-        "Jouez dix échanges en comptant les coups à voix haute (« un, deux, trois… »). Faute si quelqu'un volleye au coup deux ou trois. Objectif : dix échanges sans faute de rebond, et le relanceur "
-        'à la cuisine avant le quatrième coup.')},
     {'date': '2026-12-26',
  'en': ('cross-court-dink',
         'Strategy',
