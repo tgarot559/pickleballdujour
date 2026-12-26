@@ -2840,7 +2840,7 @@ def home(lang, pages, tips, otips):
 <h2 class="todh"><span class="sr">{t["tip_of_day"]} : </span><span id="tod-t">{esc(tip[2])}</span></h2>
 <p id="tod-s">{esc(teaser(tip[3]))}</p>
 <a class="btn ghost" id="tod-a" href="{base}{tip[0]}/">{t["read"]}</a>
-{'<button class="notifbtn" id="nfb" type="button" hidden>' if PUSH_READY else '<button class="notifbtn" id="nfb-off" type="button" hidden>'}{tr(lang, "Recevoir le conseil chaque matin", "Get the tip every morning", "Recibir el consejo cada mañana")}</button><p class="notifmsg" id="nfm" aria-live="polite"></p><p style="margin:12px 0 0;padding-top:10px;border-top:1px solid #E3E9F2;font-size:.86em;color:#142A4C">🎄 {tr(lang, "Pickleball du Jour vous souhaite de joyeuses fêtes !", "Pickleball du Jour wishes you happy holidays!", "¡Pickleball du Jour les desea felices fiestas!")}</p></div>
+{'<button class="notifbtn" id="nfb" type="button" hidden>' if PUSH_READY else '<button class="notifbtn" id="nfb-off" type="button" hidden>'}{tr(lang, "Recevoir le conseil chaque matin", "Get the tip every morning", "Recibir el consejo cada mañana")}</button><p class="notifmsg" id="nfm" aria-live="polite"></p><p style="margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);font-size:.86em;color:#EAF1FA">🎄 {tr(lang, "Pickleball du Jour vous souhaite de joyeuses fêtes !", "Pickleball du Jour wishes you happy holidays!", "¡Pickleball du Jour les desea felices fiestas!")}</p></div>
 </article>
 <div class="todside">
 {avis_c}
