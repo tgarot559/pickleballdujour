@@ -11,24 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-26',
- 'en': ('cross-court-dink',
-        'Strategy',
-        'The cross-court dink, safer than straight',
-        'Cross-court, the ball has more distance and crosses the lowest part of the net. It is the safest dink.',
-        '<p>The net is lower in the middle (34 inches) than at the posts (36 inches), and the diagonal is longer than the straight line. A cross-court dink crosses the low part of the net and has '
-        'more court to land in the kitchen, so you can play it with more margin.</p><p>The cross-court dink also forces your opponent to move sideways and sometimes opens the middle. Keep the '
-        'straight dink as a surprise, once the cross-court exchange is set.</p>',
-        'With a partner, play 30 cross-court dinks in a row, then 30 straight ones. Count the errors in each set. Most players make clearly fewer cross-court: see for yourself.'),
- 'fr': ('dink-croise',
-        'Stratégie',
-        'Le dink croisé, plus sûr que le dink droit',
-        "En diagonale, la balle a plus de distance et passe au-dessus de la partie la plus basse du filet. C'est le dink le plus sûr.",
-        "<p>Le filet est plus bas au centre (86 cm) qu'aux poteaux (91 cm), et la diagonale est plus longue que la ligne droite. Un dink croisé passe donc au-dessus de la partie basse du filet et "
-        "dispose de plus de terrain pour retomber dans la cuisine : on peut le jouer avec plus de marge.</p><p>Le dink croisé oblige aussi l'adversaire à se déplacer latéralement et ouvre parfois le "
-        "milieu. Gardez le dink droit pour surprendre, une fois que l'échange croisé est installé.</p>",
-        "Avec un partenaire, jouez 30 dinks croisés d'affilée, puis 30 dinks droits. Comptez les fautes dans chaque série. La plupart des joueurs en font nettement moins en croisé : à vous de "
-        'vérifier.')},
     {'date': '2026-12-27',
  'en': ('cold-weather',
         'Outdoor',
