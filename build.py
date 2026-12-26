@@ -2793,8 +2793,6 @@ def continuer_band(lang):
     return f'<h2 style="margin-top:0">{tr(lang, "Continuer", "Keep going", "Seguir")}</h2><div class="grid">{cards}</div>'
 
 
-_NEIGE_NOEL = """<canvas id="neige" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999"></canvas>
-<script>(function(){var c=document.getElementById('neige'),x=c.getContext('2d'),W,H,f=[],i,k;function r(){W=c.width=innerWidth;H=c.height=innerHeight}r();addEventListener('resize',r);for(i=0;i<110;i++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1.6+Math.random()*2.6,s:.5+Math.random()*1,p:Math.random()*6.28});(function t(){x.clearRect(0,0,W,H);x.fillStyle='rgba(105,145,195,.92)';for(i=0;i<f.length;i++){k=f[i];k.y+=k.s;k.p+=.01;k.x+=Math.sin(k.p)*.4;if(k.y>H+4){k.y=-4;k.x=Math.random()*W}if(k.x>W+4)k.x=-4;if(k.x<-4)k.x=W+4;x.beginPath();x.arc(k.x,k.y,k.r,0,6.29);x.fill()}requestAnimationFrame(t)})()</script>"""
 
 
 def home(lang, pages, tips, otips):
@@ -2836,8 +2834,7 @@ def home(lang, pages, tips, otips):
 <h1 class="todbrand">{hero_h}</h1>
 <div class="mk" aria-hidden="true">{ICON.replace('width="36" height="36"', 'width="120" height="120" class="mklogo"').replace('pdj', 'pdm')}<div class="mkn">Pickleball <span>du Jour</span></div><p>{tr(lang, "Le seul rendez-vous quotidien du pickleball en français", "A pickleball tip every day", "Un consejo de pickleball cada día")}</p><p style="margin:8px 0 0;font-size:15.5px">{tr(lang, "Un site d'un passionné, pour les passionnés", "A site by a pickleball lover, for pickleball lovers", "Un sitio de un apasionado, para los apasionados")} <span style="white-space:nowrap"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px;fill:#E5484D"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> — Thierry</span></p></div>
 <div class="todgrid">
-<article class="todcard" id="tod" style="position:relative;overflow:visible"><span aria-hidden="true" style="position:absolute;top:-32px;right:-16px;width:74px;height:74px;z-index:5;transform:rotate(14deg);pointer-events:none"><svg viewBox="0 0 64 64" width="74" height="74"><path d="M8 44 C10 26 24 10 46 8 C52 7.5 56 11 54.5 16 C53.5 20 48 22 44 27 C39 33 38 39 40 44 Z" fill="#E5484D"/><rect x="4" y="42" width="44" height="10" rx="5" fill="#ffffff" stroke="#d9dee6" stroke-width="1"/><circle cx="52" cy="47" r="7" fill="#ffffff" stroke="#d9dee6" stroke-width="1"/></svg></span>
-<a class="todpic" id="tod-ia" href="{base}{tip[0]}/" tabindex="-1" aria-hidden="true"><img id="tod-img" src="/img/scenes/{fk(idx)}-{il}.png" width="300" height="{scenes.H}" alt="" fetchpriority="high"></a>
+<article class="todcard" id="tod"><a class="todpic" id="tod-ia" href="{base}{tip[0]}/" tabindex="-1" aria-hidden="true"><img id="tod-img" src="/img/scenes/{fk(idx)}-{il}.png" width="300" height="{scenes.H}" alt="" fetchpriority="high"></a>
 <div class="todtxt"><p class="todmeta"><span class="lvl" id="tod-c">{esc(tip[1])}</span><span id="tod-d"></span></p>
 <span class="mkl">{tr(lang, "Le conseil du jour", "Today's tip", "El consejo del día")}</span>
 <h2 class="todh"><span class="sr">{t["tip_of_day"]} : </span><span id="tod-t">{esc(tip[2])}</span></h2>
@@ -2865,7 +2862,6 @@ document.getElementById('tod-t').textContent=x[2];document.getElementById('tod-s
            "sameAs": ["https://www.facebook.com/profile.php?id=100079488213913", "https://www.youtube.com/@thierrygarotfr", "https://www.linkedin.com/in/thierry-garot"]}}]
     title = tr(lang, "Pickleball en France : conseils et tournois | Pickleball du Jour", "Pickleball du Jour · One pickleball tip a day", "Pickleball du Jour · Un consejo de pickleball al día")
     hdesc = "Découvrez le pickleball : règles, raquettes, clubs, tournois, exercices et conseils personnalisés pour débuter et progresser à tous les niveaux." if lang == "fr" else t["hero_p"]
-    body = body + _NEIGE_NOEL
     _home_html = layout(lang, t["home"], title, hdesc, body, "/" if lang == "en" else "/en/", ld)
     # Audit 19/12/2026 : l'image du conseil du jour est l'élément principal du premier écran -> preload + fetchpriority.
     _home_html = _home_html.replace('<link rel="stylesheet"', f'<link rel="preload" as="image" href="/img/scenes/{fk(idx)}-{il}.png" fetchpriority="high"><link rel="stylesheet"', 1)
