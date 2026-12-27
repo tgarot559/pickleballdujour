@@ -11,24 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-27',
- 'en': ('cold-weather',
-        'Outdoor',
-        'In cold weather, warm up longer',
-        'Outdoors in winter, your body and the ball are both stiffer. Ten minutes of warm-up instead of five, and a spare ball in your bag.',
-        "<p>When it's cold, muscles take longer to warm up, and that is when small injuries happen, early in the session. Take ten minutes: side steps, high knees, shoulder rolls, then slow dinks "
-        'before hitting harder. Keep a layer on until you feel warm.</p><p>The ball changes too: in the cold, the plastic hardens, the ball bounces less and can crack faster. Always carry a spare '
-        'ball and swap it as soon as it is cracked.</p>',
-        'At your next outdoor session, time your warm-up: at least ten minutes before the first scored point. Note the temperature and how you feel at the end of the session.'),
- 'fr': ('froid-exterieur',
-        'Extérieur',
-        'Par temps froid, échauffez-vous plus longtemps',
-        "En hiver dehors, le corps et la balle sont plus raides. Dix minutes d'échauffement au lieu de cinq, et une balle de rechange dans le sac.",
-        "<p>Quand il fait froid, les muscles mettent plus de temps à chauffer, et c'est en début de séance que les petites blessures arrivent. Prenez dix minutes : quelques pas chassés, des montées "
-        "de genoux, des rotations d'épaules, puis des dinks lents avant de frapper plus fort. Gardez une couche jusqu'à ce que vous ayez chaud.</p><p>La balle aussi change : par temps froid, le "
-        "plastique durcit, la balle rebondit moins et peut se fendre plus vite. Ayez toujours une balle de rechange et changez-la dès qu'elle est fêlée.</p>",
-        'À votre prochaine séance dehors, chronométrez votre échauffement : au moins dix minutes avant le premier point compté. Notez la température et comment vous vous sentez à la fin de la '
-        'séance.')},
     {'date': '2026-12-28',
  'en': ('let-it-go',
         'Strategy',
