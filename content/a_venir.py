@@ -11,24 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-28',
- 'en': ('let-it-go',
-        'Strategy',
-        'Let high, deep balls go',
-        'A ball coming in above your shoulder at the back of the court will often be out. Touching it gives the point away.',
-        '<p>Many points are lost by playing a ball that was going out. If you are at or near the baseline and a ball comes in high and fast, at shoulder height or above, there is a good chance it '
-        'lands out. If you volley it, the rally goes on, when the point may have been yours.</p><p>In doubles, help your partner: a loud "out!" or "bounce it!" at the right moment saves many errors. '
-        'At the net, the same goes for speed-ups coming in above your shoulders.</p>',
-        'Ask a partner to send you twenty high, deep balls from the kitchen, some in, some out. Only play the ones you judge in. Count your good decisions. Goal: 15 out of 20.'),
- 'fr': ('laisser-sortir',
-        'Stratégie',
-        'Laissez sortir les balles hautes et longues',
-        "Une balle qui arrive au-dessus de l'épaule en fond de terrain sortira souvent. La toucher, c'est donner le point.",
-        "<p>Beaucoup de points sont perdus en jouant une balle qui allait dehors. Si vous êtes au fond ou près de la ligne de fond et qu'une balle arrive haute et rapide, à hauteur d'épaule ou "
-        "au-dessus, il y a de bonnes chances qu'elle sorte. Si vous la touchez de volée, le point continue, alors qu'il était peut-être gagné.</p><p>En double, aidez votre partenaire : un « dehors ! "
-        '» ou « laisse ! » bien fort au bon moment évite bien des fautes. Au filet, la même idée vaut pour les balles accélérées qui arrivent au-dessus de vos épaules.</p>',
-        "Demandez à un partenaire de vous envoyer vingt balles hautes et longues depuis la cuisine, certaines dedans, d'autres dehors. Ne jouez que celles que vous jugez bonnes. Comptez vos bonnes "
-        'décisions. Objectif : 15 sur 20.')},
     {'date': '2026-12-29',
  'en': ('middle-ball',
         'Doubles',
