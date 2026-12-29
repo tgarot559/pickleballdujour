@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-28T22:22:12+01:00",
+ "maj": "2026-12-29T22:22:06+01:00",
  "note": "Coûts du site, de la console et des publicités, et consommation des tâches automatiques. Aucun secret ni donnée personnelle ici (dépôt public). Les montants marqués « estimé » sont à confirmer sur la facture du service.",
  "services": [
   {
@@ -127,7 +127,7 @@
    "modele": "Opus",
    "passages_semaine": 7,
    "duree_min": null,
-   "dernier": "lancé le 27/12 (résultat non relevé)"
+   "dernier": "lancé le 28/12 (résultat non relevé)"
   },
   {
    "nom": "Onglet Coûts de la console",
@@ -135,15 +135,15 @@
    "modele": "Sonnet",
    "passages_semaine": 7,
    "duree_min": null,
-   "dernier": "en cours le 28/12"
+   "dernier": "en cours le 29/12"
   },
   {
    "nom": "Chiffres des pubs Facebook dans la console",
    "quand": "chaque soir à 21 h 47",
    "modele": "Sonnet",
    "passages_semaine": 7,
-   "duree_min": 0.3,
-   "dernier": "réussi le 28/12"
+   "duree_min": 0.4,
+   "dernier": "réussi le 29/12"
   },
   {
    "nom": "Soutien à la lettre : point abonnés",
