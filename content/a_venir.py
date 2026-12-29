@@ -11,23 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2026-12-29',
- 'en': ('middle-ball',
-        'Doubles',
-        'The middle ball: who takes it?',
-        'In doubles, the ball down the middle creates hesitation. A simple rule: usually, the forehand takes it, and you call it.',
-        '<p>The ball that comes between partners is the most dangerous: each thinks the other will play it. The most common rule: whoever has it on the forehand takes it, because the forehand covers '
-        'more ground and is played with more confidence. Another option: whoever hit the previous cross-court shot takes the middle ball, because they see the path better.</p><p>Whichever rule you '
-        'pick, the key is to agree on it before the match and to call "mine!" or "yours!" every time.</p>',
-        'With your partner, pick your rule before playing. During a match, count the middle balls that nobody played or that you both went for. Goal: zero.'),
- 'fr': ('balle-du-milieu',
-        'Double',
-        'La balle du milieu : qui la prend ?',
-        "En double, la balle au centre crée des hésitations. Une règle simple : en général, c'est le coup droit qui la prend, et on l'annonce.",
-        "<p>La balle qui arrive entre les deux partenaires est la plus dangereuse : chacun pense que l'autre va la jouer. La règle la plus répandue : celui qui l'a en coup droit la prend, car le "
-        "coup droit couvre plus de terrain et se joue avec plus d'assurance. Une autre option : celui qui a joué le coup précédent en diagonale prend la balle du milieu, car il voit mieux la "
-        "trajectoire.</p><p>Peu importe la règle choisie, l'essentiel est de la décider avant le match et d'annoncer « à moi ! » ou « à toi ! » à chaque fois.</p>",
-        "Avec votre partenaire, choisissez votre règle avant de jouer. Pendant un match, comptez les balles du milieu que personne n'a jouées ou que vous avez jouées à deux. Objectif : zéro.")},
     {'date': '2026-12-30',
  'en': ('hydration',
         'Health',
