@@ -759,4 +759,7 @@ CLUBS = [
 
     ('La Guerche Tennis Club','club','La Guerche-de-Bretagne','35',47.928,-1.227,"Club de tennis affilié à la FFT, route de la Vannerie à La Guerche-de-Bretagne : sa fiche Ten'Up déclare les pratiques tennis et pickleball.","FFT-affiliated tennis club on Route de la Vannerie in La Guerche-de-Bretagne: its Ten'Up listing declares tennis and pickleball.",'https://tenup.fft.fr/club/52350067',"Fiche Ten'Up officielle du club 52350067 (pratiques tennis et pickleball), vérifié le 29/12/2026",'2026-12-29'),
     ('Thorigné-Fouillard TC','club','Thorigné-Fouillard','35',48.131,-1.581,"Club de tennis affilié à la FFT, route de la Juteauderie à Thorigné-Fouillard : sa fiche Ten'Up déclare les pratiques tennis, padel et pickleball.","FFT-affiliated tennis club on Route de la Juteauderie in Thorigné-Fouillard: its Ten'Up listing declares tennis, padel and pickleball.",'https://tenup.fft.fr/club/52350388',"Fiche Ten'Up officielle du club 52350388 (pratiques tennis, padel et pickleball), vérifié le 29/12/2026",'2026-12-29'),
+
+
+    ("Rennes ASC Loisirs Jeanne d'Arc",'club','Rennes','35',48.117,-1.677,"Club affilié à la FFT, 5 boulevard Alexis Carel à Rennes : le pickleball figure parmi les pratiques du club sur Ten'Up, aux côtés du tennis.","FFT-affiliated club at 5 boulevard Alexis Carel in Rennes: pickleball is listed among the club's activities on Ten'Up, alongside tennis.",'http://www.jeannedarcasso.com','https://tenup.fft.fr/club/52350666','2026-12-29'),
 ]
