@@ -92,4 +92,5 @@ LOCAL = [
  ('2027-03-12', '2027-03-14', 'K250 Circuit Occitanie La Grande Motte', 'La Grande-Motte', '34', 'Occitanie', 'K250', 43.561, 4.085, 'https://www.fft.fr/circuitpickleballoccitanie'),
  ('2027-03-13', '2027-03-13', 'K100 du Tennis Club de Lèves', 'Lèves', '28', 'Centre-Val de Loire', 'K100', 48.469, 1.479, 'https://tennis-leves.com/event/tournoi-pickleball-k100/'),
  ('2027-03-20', '2027-03-21', 'Goopy Spring Open K100', 'Le Perreux-sur-Marne', '94', 'Île-de-France', 'K100', 48.842, 2.503, 'https://pickledeck.com/en/tournaments/goopy-spring-open-k100-2027-03-arvy'),
+    ("2027-01-31", "2027-01-31", "Tournoi Pickle du TCLT (K100)", "La Turballe", "44", "Pays de la Loire", "K100", 47.352, -2.513, SRC_PD),
 ]
