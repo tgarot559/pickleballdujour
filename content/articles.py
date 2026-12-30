@@ -4,6 +4,78 @@ Ajouter un article EN TÊTE de la liste, puis python3 build.py."""
 
 ARTICLES = [
  {
+  "slug": "regles-pickleball-2027",
+  "date": "2026-12-30",
+  "kicker": "Règles",
+  "title": "Règles 2027 : ce qui change vraiment",
+  "h1": "Règles 2027 : ce qui change vraiment",
+  "desc": "Le règlement officiel USA Pickleball 2027 entre en vigueur le 1er janvier aux États-Unis et au Canada : les 8 changements qui comptent en jeu libre, ce qui ne change pas, et ce que cela signifie pour les joueurs en France.",
+  "answer": "Le règlement officiel 2027 de USA Pickleball s'applique dès le 1er janvier 2027 aux États-Unis et au Canada. En jeu libre, les changements qui comptent : réagir avant le retour de service en cas d'erreur de serveur ou de point non annoncé, faute immédiate si l'on souffle sur la balle, possibilité de redonner sa raquette à son partenaire en plein échange, et les 10 secondes pour servir qui ne sont plus une faute directe. Le pointage traditionnel reste la norme. En France, les compétitions suivent le règlement de la FFT, largement aligné, qui n'a pas encore publié d'adoption point par point de cette édition.",
+  "body": """
+<p>Le nouveau règlement officiel de USA Pickleball entre en vigueur le 1er janvier 2027 aux États-Unis et au Canada. C'est le règlement de référence mondial, celui dont s'inspire largement le règlement français.</p>
+<p>Voici les changements qui comptent vraiment pour vos parties, surtout celles sans arbitre, et ce qui ne change pas.</p>
+<img src="/img/photos/regles-1400.jpg" srcset="/img/photos/regles-900.jpg 900w, /img/photos/regles-1400.jpg 1400w" sizes="(max-width: 820px) 100vw, 760px" alt="Jeune joueur en fente basse" width="1400" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px">
+
+<h2>Si personne n'a annoncé le point avant le service (règle 6.G)</h2>
+<p>C'est nouveau, et c'est la situation la plus fréquente en jeu libre.</p>
+<p>Si le service part sans que le point ait été annoncé, n'importe quel joueur peut arrêter l'échange pour demander l'annonce, mais seulement avant que le retour de service soit frappé. L'échange est alors rejoué, avec le point annoncé correctement.</p>
+<p>Si vous arrêtez l'échange après le retour, c'est faute contre vous. Et si l'échange va jusqu'au bout, son résultat compte.</p>
+
+<h2>Erreur de serveur ou de position : réagir avant le retour (règle 5.C.1)</h2>
+<p>Vous réalisez que le mauvais joueur sert, ou que les positions sont inversées ?</p>
+<p>Vous devez arrêter le jeu avant le retour de service. Après le retour, même si vous aviez raison, arrêter l'échange devient une faute contre vous, et le point se poursuit normalement.</p>
+
+<h2>Le service caché par le serveur ou son partenaire (règle 7.B.3.a)</h2>
+<p>Si le serveur, ou son partenaire, vous masque la sortie de balle au moment du service, vous pouvez demander à ce que le service soit rejoué.</p>
+<p>La demande doit partir avant votre retour, et avant que la balle soit morte. En revanche, si c'est votre propre partenaire qui vous bloque la vue, la règle ne s'applique pas.</p>
+
+<h2>Souffler sur la balle ou l'éventer : faute immédiate (règles 10.C et 10.C.6)</h2>
+<p>Il est désormais interdit de souffler sur la balle, ou de faire des gestes avec la main, la raquette ou la casquette pour influencer sa trajectoire, par exemple pour l'empêcher de retomber de votre côté du filet ou la pousser dehors.</p>
+<p>Le simple fait d'essayer suffit : c'est une faute immédiate, même si la balle ne bouge pas.</p>
+
+<h2>La raquette échappée par votre partenaire</h2>
+<p>Si votre partenaire laisse tomber sa raquette pendant un échange, vous avez le droit de la ramasser et de la lui redonner, en plein jeu.</p>
+<p>Une limite stricte : vous ne devez jamais frapper la balle pendant que vous tenez ou transportez les deux raquettes en même temps.</p>
+
+<h2>Signaler une gêne : pendant que la balle est encore en jeu</h2>
+<p>Une gêne extérieure (balle d'un terrain voisin, objet sur le terrain) doit être signalée pendant que la balle est encore en jeu, avant qu'elle soit morte.</p>
+<p>Et si vous voulez demander l'avis de vos adversaires sur un point litigieux, faites-le avant que l'annonce du point suivant commence.</p>
+
+<h2>Ne pas gêner l'adversaire qui traverse le plan du filet</h2>
+<p>Quand une balle rebondit de votre côté et repart vers le camp adverse, à cause du vent ou d'un fort effet rétro, votre adversaire a le droit de passer sa raquette au-dessus du filet pour la frapper. Vous ne devez pas bloquer son passage ni le gêner dans son mouvement.</p>
+<p>Précision : si une balle qui revient ainsi touche la barre transversale ou le support central à l'intérieur de votre terrain, sans que le joueur l'ait touchée, l'échange est rejoué.</p>
+
+<h2>Les 10 secondes pour servir : ce n'est plus une faute (règle 6.D)</h2>
+<p>Le serveur dispose toujours de 10 secondes après l'annonce complète du point pour servir.</p>
+<p>La nouveauté : dépasser ce délai n'est plus une faute immédiate. En match arbitré, l'arbitre donne d'abord un avertissement verbal, puis un avertissement technique. En jeu libre, rappelez simplement le délai courtoisement au serveur, et réannoncez le point.</p>
+<p>Autre précision : si le serveur échappe la balle après l'annonce et qu'un élément extérieur l'empêche de la récupérer, le point est réannoncé et le compte des 10 secondes repart de zéro.</p>
+
+<h2>Et en tournoi : le coaching entre les échanges devient autorisé (règle 20.G)</h2>
+<p>En tournoi officiel, un coach peut désormais donner des consignes à un joueur entre la fin d'un échange et l'annonce du point suivant, à condition de ne pas retarder le jeu. C'est le changement que les observateurs retiennent le plus pour la compétition.</p>
+<img src="/img/photos/terrain-900.jpg" alt="Un terrain de pickleball" loading="lazy" style="width:100%;height:auto;border-radius:12px">
+
+<h2>Ce qui ne change pas</h2>
+<p>Le pointage traditionnel reste la norme officielle : seule l'équipe au service marque des points. Le pointage continu (un point à chaque échange gagné) reste une option provisoire que certains organisateurs peuvent choisir pour accélérer les matchs. Ce n'est ni une obligation, ni la règle par défaut.</p>
+<p>La règle du double rebond ne bouge pas : le retour de service doit rebondir, le troisième coup aussi, avant de pouvoir jouer de volée.</p>
+<p>La zone de non-volée, la « cuisine », ne bouge pas : interdiction d'y frapper une volée en touchant la zone ou sa ligne, élan compris. Précision 2027 : si une casquette ou une visière tombe dans la cuisine pendant une volée, c'est faute, même si elle ne vous touche plus.</p>
+<p>La ligne de la zone de non-volée au service (règle 8.D) : une balle de service qui la touche est toujours faute (out).</p>
+<p>Le service qui touche le filet (let) : s'il retombe dans le bon carré de service, il reste parfaitement légal et le jeu se poursuit, sans rejouer.</p>
+<p>Le service après rebond (drop serve) reste autorisé, sans restriction de hauteur de frappe ni d'angle de raquette.</p>
+<p>Le jugement des lignes ne change pas : en jeu sans arbitre, le bénéfice du doute va toujours à l'adversaire. Si vous ne voyez pas clairement un espace entre la balle et la ligne, la balle est bonne (in).</p>
+
+<h2>Et en France ?</h2>
+<p>Ces changements sont ceux du règlement officiel de USA Pickleball, en vigueur aux États-Unis et au Canada dès le 1er janvier 2027.</p>
+<p>En France, les compétitions suivent le règlement de la FFT, largement aligné sur le règlement américain. À ce jour (30 décembre 2026), nous n'avons pas trouvé de publication de la FFT adoptant point par point cette édition 2027. En jeu libre, la plupart des clubs appliquent de toute façon ces règles d'un commun accord entre joueurs : autant les connaître.</p>
+<p>Source : USA Pickleball, <a href="https://usapickleball.org/wp-content/uploads/usa-pickleball-official-rulebook-2027.pdf">Official Rulebook 2027 (PDF officiel)</a>.</p>
+""",
+  "faq": [
+   ("Le pointage continu (rally scoring) devient-il obligatoire en 2027 ?", "Non. Le pointage traditionnel, où seule l'équipe au service marque, reste la norme officielle. Le pointage continu reste une option que certains organisateurs de tournois peuvent choisir, rien de plus."),
+   ("Ces règles 2027 s'appliquent-elles en France ?", "Elles s'appliquent aux États-Unis et au Canada dès le 1er janvier 2027. En France, les compétitions suivent le règlement de la FFT, largement aligné sur le règlement américain ; la FFT n'a pas encore publié d'adoption point par point de l'édition 2027."),
+   ("Prendre plus de 10 secondes pour servir est-il encore une faute ?", "Non, ce n'est plus une faute immédiate en 2027. En match arbitré, le serveur reçoit d'abord un avertissement verbal, puis un avertissement technique. Le délai de 10 secondes, lui, ne change pas."),
+   ("Puis-je redonner sa raquette à mon partenaire pendant un échange ?", "Oui, c'est nouveau en 2027 : si votre partenaire échappe sa raquette, vous pouvez la ramasser et la lui redonner en plein jeu. Mais vous ne devez jamais frapper la balle en tenant les deux raquettes."),
+  ],
+ },
+ {
   "slug": "pickleball-et-mal-de-dos",
   "date": "2026-12-18",
   "kicker": "Débuter",
