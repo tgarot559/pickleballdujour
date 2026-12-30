@@ -2795,6 +2795,9 @@ def continuer_band(lang):
 
 
 
+REGLES2027_BAND = '<section class="band"><div class="wrap"><a class="quizlink jeulink" href="/regles-pickleball-2027/" onclick="window.pbj&&pbj(\'clic_regles2027\',\'accueil\')"><b>Nouveau : les règles 2027 sont sorties</b> Ce qui change au 1er janvier aux États-Unis et au Canada, ce qui ne change pas, et ce que cela veut dire pour vos parties en France →</a></div></section>'
+
+
 def home(lang, pages, tips, otips):
     t = T[lang]
     pre = PRE[lang]
@@ -2847,7 +2850,7 @@ def home(lang, pages, tips, otips):
 {'<a class="rowlink" href="' + test_url("fr", "accueil") + '" onclick="window.pbj&&pbj(\'clic_test_niveau\',\'accueil-fr\')"><span class="rlic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M2 20h20"/></svg></span><span class="rltx"><b>Tester mon niveau</b><span class="rlav"><svg width="64" height="14" viewBox="0 0 64 16" aria-hidden="true" style="vertical-align:-2px"><rect x="0" y="12" width="9" height="4" rx="1.5" fill="#CFE08A"/><rect x="13" y="9" width="9" height="7" rx="1.5" fill="#B9D94A"/><rect x="26" y="6" width="9" height="10" rx="1.5" fill="#9CCB3B"/><rect x="39" y="3" width="9" height="13" rx="1.5" fill="#5FA84F"/><rect x="52" y="0" width="9" height="16" rx="1.5" fill="#2F7D57"/></svg><span style="margin-left:7px">de 2,0 à 5,0</span></span><span>14 cartes, 3 minutes, gratuit</span></span><svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' if lang == "fr" else ""}
 </div></div></div></section>
 {lettre_accueil(lang)}<section class="band"><div class="wrap">{continuer_band(lang)}</div></section>
-{AVIS_SCORE_JS if lang == "fr" else ""}{chiffres_cles() if lang == "fr" else ""}{tuiles_accueil(lang)}{CONCOURS_BAND if lang == "fr" else ""}{'<section class="band"><div class="wrap">' + programme("accueil") + '</div></section>' if lang == "fr" else ""}{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid hs">{guides}</div></div></section>
+{REGLES2027_BAND if lang == "fr" else ""}{AVIS_SCORE_JS if lang == "fr" else ""}{chiffres_cles() if lang == "fr" else ""}{tuiles_accueil(lang)}{CONCOURS_BAND if lang == "fr" else ""}{'<section class="band"><div class="wrap">' + programme("accueil") + '</div></section>' if lang == "fr" else ""}{TELETHON if lang == "fr" else ""}<section class="band"><div class="wrap"><h2 style="margin-top:0">{t["guides"]}</h2><div class="grid hs">{guides}</div></div></section>
 <section class="band tint"><div class="wrap"><h2 style="margin-top:0">{t["all_tips"]}</h2><div class="grid hs">{latest}</div><p><a href="{base}">{t["all_tips"]} →</a></p></div></section>
 {"" if lang == "es" else f'<section class="band"><div class="wrap"><h2 style="margin-top:0">{"Les actus du pickleball" if lang == "fr" else "Pickleball news"}</h2><div class="grid actus">{news_cards(lang, sorted(NEWS, key=lambda n: n["date"], reverse=True)[:3])}</div><p><a href="{NEWS_PATH[lang]}">{"Toutes les actus" if lang == "fr" else "All the news"} →</a></p></div></section>'}
 {'<section class="band tint"><div class="wrap"><a class="quizlink jeulink" href="/jeu/" onclick="window.pbj&&pbj(\'clic_jeu\',\'accueil\')"><b>Nouveau : le jeu de pickleball, avec un défi chaque jour</b> Un vrai match contre l\'ordinateur sur votre téléphone, avec les règles officielles. Gratuit, sans inscription →</a></div></section>' if lang == "fr" else ""}
