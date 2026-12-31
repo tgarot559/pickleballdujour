@@ -94,4 +94,5 @@ LOCAL = [
  ('2027-03-20', '2027-03-21', 'Goopy Spring Open K100', 'Le Perreux-sur-Marne', '94', 'Île-de-France', 'K100', 48.842, 2.503, 'https://pickledeck.com/en/tournaments/goopy-spring-open-k100-2027-03-arvy'),
     ("2027-01-31", "2027-01-31", "Tournoi Pickle du TCLT (K100)", "La Turballe", "44", "Pays de la Loire", "K100", 47.352, -2.513, SRC_PD),
  ("2027-01-15", "2027-01-16", "K100 MSD Chartres (15 € par épreuve, dès 18h30 le 15)", "Chartres", "28", "Centre-Val de Loire", "K100", 48.443, 1.489, "https://www.helloasso.com/associations/msd-chartres-tennis/evenements/tournoi-pickleball-k100-fft-dupr-15-16-01-27-dd-dh-dx-sd-sh-msd-chartres", "", "2027-01-10", "https://www.helloasso.com/associations/msd-chartres-tennis/evenements/tournoi-pickleball-k100-fft-dupr-15-16-01-27-dd-dh-dx-sd-sh-msd-chartres"),
+ ("2027-01-10", "2027-01-10", "K25 Nouvel An PBT (Pickleball Touraine)", "Tours", "37", "Centre-Val de Loire", "K25", 47.394, 0.684, "https://www.helloasso.com/associations/pickleball-touraine/evenements/k25-nouvel-an-pbt"),
 ]
