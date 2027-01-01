@@ -11,23 +11,6 @@ et les tournois sont ajoutés automatiquement au moment de l'envoi.
 """
 
 QUEUE = [
-    {'date': '2027-01-01',
- 'en': ('play-journal',
-        'Mental',
-        'Keep a play journal, three lines per session',
-        'After each session, note what worked, what cost you points, and one thing to work on. Within a few weeks, your progress becomes visible.',
-        '<p>We quickly forget what happened on court. A journal, on paper or on your phone, keeps track: three lines are enough. One thing that went well, one thing that cost you points, one single '
-        'thing to work on next time.</p><p>Read it back once a month. You will see the same errors come back, and that is exactly where your practice should go. You will also see what has '
-        'disappeared, and that is motivating.</p>',
-        'Tonight or after your next session, write your first three lines. Commit to filling it in after every session in January, then read it back on the 31st.'),
- 'fr': ('carnet-de-jeu',
-        'Mental',
-        'Tenez un carnet de jeu, trois lignes par séance',
-        'Après chaque séance, notez ce qui a marché, ce qui a coûté des points, et une chose à travailler. En quelques semaines, vos progrès deviennent visibles.',
-        "<p>On oublie vite ce qui s'est passé sur le terrain. Un carnet, papier ou téléphone, garde la trace : trois lignes suffisent. Une chose qui a bien marché, une chose qui vous a coûté des "
-        "points, une seule chose à travailler la prochaine fois.</p><p>Relisez-le une fois par mois. Vous verrez revenir les mêmes fautes, et c'est précisément là qu'il faut mettre votre "
-        "entraînement. Vous verrez aussi ce qui a disparu, et c'est motivant.</p>",
-        'Ce soir ou après votre prochaine séance, écrivez vos trois premières lignes. Fixez-vous de remplir le carnet après chaque séance de janvier, puis relisez-le le 31.')},
     {'date': '2027-01-02',
  'en': ('topspin-dink',
         'Advanced',
